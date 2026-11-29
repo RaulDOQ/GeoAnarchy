@@ -21,7 +21,6 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.inventory.InventoryClickEvent;
-import org.bukkit.event.inventory.InventoryCloseEvent;
 import org.bukkit.event.inventory.InventoryDragEvent;
 import org.bukkit.event.player.PlayerBedEnterEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
@@ -82,7 +81,7 @@ public final class Newcomers implements Listener, TabExecutor {
     private final Map<UUID, Long> nightEnds = new ConcurrentHashMap<>();
     /** The country each player stood in at the last look ("" for none), to notice walking into one. */
     private final Map<UUID, String> standingIn = new ConcurrentHashMap<>();
-    private final Set<UUID> checkingMarket = ConcurrentHashMap.newKeySet();
+    private final Set<UUID> checkedMarket = ConcurrentHashMap.newKeySet();
     private long seconds;
 
     Newcomers(GeoAnarchy plugin, Onboarding onboarding, Recruiting recruiting) {
@@ -104,6 +103,10 @@ public final class Newcomers implements Listener, TabExecutor {
             loadShield(player);
             refresh(player);
         }
+        plugin.economy().listenForSales(plugin, id -> {
+            Player player = Bukkit.getPlayer(id);
+            if (player != null) complete(player, Step.MERCADO);
+        });
         Bukkit.getScheduler().runTaskTimer(plugin, this::tick, 20L, 20L);
     }
 
@@ -168,6 +171,7 @@ public final class Newcomers implements Listener, TabExecutor {
         shield.remove(id);
         nightEnds.remove(id);
         lastTip.remove(id);
+        checkedMarket.remove(id);
         standingIn.remove(id);
         player.removeMetadata(SIDEBAR, plugin);
     }
@@ -465,21 +469,21 @@ public final class Newcomers implements Listener, TabExecutor {
     /** Asks the economy, in the background, whether this new player has sold anything to a market yet. */
     private void checkMarket(Player player) {
         UUID id = player.getUniqueId();
-        if (!isNew(player) || done(player, Step.MERCADO) || !plugin.economy().available() || !checkingMarket.add(id)) {
-            return;
-        }
-        plugin.economy().soldAtMarket(id).whenComplete((sold, error) -> {
-            if (!plugin.isEnabled()) {
-                return;
-            }
-            Bukkit.getScheduler().runTask(plugin, () -> {
-                checkingMarket.remove(id);
-                Player online = Bukkit.getPlayer(id);
-                if (online != null && Boolean.TRUE.equals(sold)) {
-                    complete(online, Step.MERCADO);
-                }
-            });
-        });
+        if (!isNew(player) || done(player, Step.MERCADO) || !plugin.economy().available()) return;
+        checkSaleOnce(checkedMarket, id, () -> plugin.economy().soldAtMarket(id),
+                task -> Bukkit.getScheduler().runTask(plugin, task), () -> Bukkit.getPlayer(id) == player,
+                () -> complete(player, Step.MERCADO));
+    }
+
+    static void checkSaleOnce(Set<UUID> checked, UUID id,
+                              java.util.function.Supplier<java.util.concurrent.CompletableFuture<Boolean>> query,
+                              java.util.concurrent.Executor main, java.util.function.BooleanSupplier sameSession, Runnable complete) {
+        if (!checked.add(id)) return;
+        query.get().whenCompleteAsync((sold, error) -> {
+            if (!sameSession.getAsBoolean()) return;
+            if (error != null) checked.remove(id);
+            else if (Boolean.TRUE.equals(sold)) complete.run();
+        }, main);
     }
 
     // ---- events --------------------------------------------------------------------------------------------------
@@ -507,7 +511,7 @@ public final class Newcomers implements Listener, TabExecutor {
         shield.remove(id);
         nightEnds.remove(id);
         standingIn.remove(id);
-        checkingMarket.remove(id);
+        checkedMarket.remove(id);
     }
 
     @EventHandler
@@ -536,18 +540,6 @@ public final class Newcomers implements Listener, TabExecutor {
         if ((event.getAction() == Action.RIGHT_CLICK_AIR || event.getAction() == Action.RIGHT_CLICK_BLOCK)
                 && onboarding.isGuideBook(event.getItem())) {
             complete(event.getPlayer(), Step.GUIA);
-        }
-    }
-
-    /** Closing a menu may mean a sale at a market just happened. */
-    @EventHandler
-    public void onAnyClose(InventoryCloseEvent event) {
-        if (event.getPlayer() instanceof Player player && isNew(player) && !done(player, Step.MERCADO)) {
-            Bukkit.getScheduler().runTaskLater(plugin, () -> {
-                if (player.isOnline()) {
-                    checkMarket(player);
-                }
-            }, 10L);
         }
     }
 

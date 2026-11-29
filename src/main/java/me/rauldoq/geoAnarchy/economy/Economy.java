@@ -79,6 +79,8 @@ public interface Economy {
         return java.util.concurrent.CompletableFuture.completedFuture(false);
     }
 
+    default void listenForSales(org.bukkit.plugin.Plugin plugin, java.util.function.Consumer<UUID> sale) {}
+
     Economy NONE = new Economy() {
         @Override
         public boolean available() {

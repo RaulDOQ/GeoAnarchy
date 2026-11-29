@@ -7,7 +7,6 @@ import me.rauldoq.geoeconomy.ledger.Result;
 import me.rauldoq.geoeconomy.market.Market;
 import me.rauldoq.geoeconomy.market.MarketItem;
 import me.rauldoq.geoeconomy.money.Money;
-import me.rauldoq.geoeconomy.storage.TransactionType;
 import org.bukkit.plugin.Plugin;
 
 import java.util.ArrayList;
@@ -154,9 +153,17 @@ public final class GeoEconomyBridge implements Economy {
 
     @Override
     public java.util.concurrent.CompletableFuture<Boolean> soldAtMarket(UUID player) {
-        // GeoEconomy names a player's wallet "player:<uuid>"; a sale to a market is a MARKET_SELL row on it
-        return geo.database().history("player:" + player, 200)
-                .thenApply(rows -> rows.stream().anyMatch(row -> row.type() == TransactionType.MARKET_SELL));
+        return geo.markets().hasSold(player);
+    }
+
+    @Override
+    public void listenForSales(Plugin plugin, java.util.function.Consumer<UUID> sale) {
+        plugin.getServer().getPluginManager().registerEvents(new org.bukkit.event.Listener() {
+            @org.bukkit.event.EventHandler
+            public void onSale(me.rauldoq.geoeconomy.market.MarketSaleEvent event) {
+                sale.accept(event.getPlayerId());
+            }
+        }, plugin);
     }
 
     @Override
