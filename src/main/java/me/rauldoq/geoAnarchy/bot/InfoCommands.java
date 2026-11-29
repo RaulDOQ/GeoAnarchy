@@ -56,6 +56,7 @@ public final class InfoCommands {
     /** Runs the work on the server thread and shows what it built, privately. */
     private void answer(SlashCommandInteractionEvent event, Supplier<List<MessageEmbed>> work) {
         event.deferReply(true).queue(hook -> plugin.onMain(work).whenComplete((embeds, error) -> {
+            if (!bot.accepting()) return;
             if (error != null || embeds == null) {
                 if (error != null) {
                     bot.failed(error);

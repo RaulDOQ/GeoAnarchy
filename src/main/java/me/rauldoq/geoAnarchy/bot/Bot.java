@@ -50,6 +50,7 @@ public final class Bot extends ListenerAdapter implements AlertService.Sender {
     private final Map<String, Consumer<ModalInteractionEvent>> modals = new LinkedHashMap<>();
     private final List<Object> listeners = new ArrayList<>();
     private volatile JDA jda;
+    private volatile boolean stopping;
 
     public Bot(GeoAnarchy plugin) {
         this.plugin = plugin;
@@ -98,11 +99,39 @@ public final class Bot extends ListenerAdapter implements AlertService.Sender {
     }
 
     public void stop() {
-        JDA current = jda;
-        jda = null;
-        if (current != null) {
-            current.shutdown();
+        JDA current;
+        synchronized (this) {
+            stopping = true;
+            current = jda;
+            jda = null;
         }
+        if (current == null) return;
+        current.removeEventListener(this);
+        current.removeEventListener(listeners.toArray());
+        stopClient(current, plugin.getLogger());
+    }
+
+    public static void stopClient(JDA client, java.util.logging.Logger logger) {
+        client.shutdown();
+        try {
+            if (!client.awaitShutdown(3, java.util.concurrent.TimeUnit.SECONDS)) {
+                client.shutdownNow();
+                if (!client.awaitShutdown(2, java.util.concurrent.TimeUnit.SECONDS)) {
+                    logger.warning("Discord shutdown deadline reached after forced cancellation.");
+                }
+            }
+        } catch (InterruptedException interrupted) {
+            client.shutdownNow();
+            Thread.currentThread().interrupt();
+        }
+    }
+
+    boolean accepting() {
+        return !stopping;
+    }
+
+    private synchronized void deliveryCallback(Runnable action) {
+        if (!stopping) action.run();
     }
 
     public boolean online() {
@@ -116,7 +145,8 @@ public final class Bot extends ListenerAdapter implements AlertService.Sender {
     }
 
     @Override
-    public void onReady(ReadyEvent event) {
+    public synchronized void onReady(ReadyEvent event) {
+        if (stopping) return;
         List<CommandData> definitions = new ArrayList<>();
         for (ICommand command : commands) {
             var definition = Commands.slash(command.getName(), command.getDescription())
@@ -135,13 +165,15 @@ public final class Bot extends ListenerAdapter implements AlertService.Sender {
         plugin.getLogger().info("Discord bot ready as " + event.getJDA().getSelfUser().getName()
                 + " in " + event.getJDA().getGuilds().size() + " server(s).");
         if (settings.statusChannel() != 0) {
-            announce(settings.statusChannel(), plugin.messages().text("status.online",
-                    "version", Bukkit.getMinecraftVersion(), "players", String.valueOf(Bukkit.getOnlinePlayers().size())));
+            plugin.onMain(() -> plugin.messages().text("status.online", "version", Bukkit.getMinecraftVersion(),
+                    "players", String.valueOf(Bukkit.getOnlinePlayers().size())))
+                    .thenAccept(text -> deliveryCallback(() -> announce(settings.statusChannel(), text)));
         }
     }
 
     @Override
-    public void onSlashCommandInteraction(SlashCommandInteractionEvent event) {
+    public synchronized void onSlashCommandInteraction(SlashCommandInteractionEvent event) {
+        if (stopping) return;
         for (ICommand command : commands) {
             if (command.getName().equals(event.getName())) {
                 try {
@@ -158,7 +190,8 @@ public final class Bot extends ListenerAdapter implements AlertService.Sender {
     }
 
     @Override
-    public void onButtonInteraction(ButtonInteractionEvent event) {
+    public synchronized void onButtonInteraction(ButtonInteractionEvent event) {
+        if (stopping) return;
         String id = event.getComponentId();
         for (Map.Entry<String, Consumer<ButtonInteractionEvent>> entry : buttons.entrySet()) {
             if (id.startsWith(entry.getKey())) {
@@ -176,7 +209,8 @@ public final class Bot extends ListenerAdapter implements AlertService.Sender {
     }
 
     @Override
-    public void onModalInteraction(ModalInteractionEvent event) {
+    public synchronized void onModalInteraction(ModalInteractionEvent event) {
+        if (stopping) return;
         String id = event.getModalId();
         for (Map.Entry<String, Consumer<ModalInteractionEvent>> entry : modals.entrySet()) {
             if (id.startsWith(entry.getKey())) {
@@ -211,18 +245,18 @@ public final class Bot extends ListenerAdapter implements AlertService.Sender {
         current.retrieveUserById(to.discord())
                 .flatMap(User::openPrivateChannel)
                 .flatMap(channel -> channel.sendMessageEmbeds(embed))
-                .queue(sent -> {
+                .queue(sent -> deliveryCallback(() -> {
                     if (plugin.prefs().dmClosed(to.minecraft())) {
                         plugin.prefs().setDmClosed(to.minecraft(), false);
                     }
-                }, error -> {
+                }), error -> deliveryCallback(() -> {
                     if (error instanceof ErrorResponseException discord
                             && discord.getErrorResponse() == ErrorResponse.CANNOT_SEND_TO_USER) {
                         plugin.prefs().setDmClosed(to.minecraft(), true);
                     } else {
                         plugin.getLogger().log(Level.WARNING, "Could not send a private message to " + to.name(), error);
                     }
-                });
+                }));
     }
 
     /** Posts a text in a channel of the server. Does nothing if the channel is gone or the bot is off. */
