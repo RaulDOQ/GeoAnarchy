@@ -8,6 +8,15 @@ import java.util.concurrent.atomic.AtomicInteger;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class MarketSessionTest {
+    @Test void restoresOnlyStepsWithExistingWalletKeys() {
+        UUID player = UUID.randomUUID();
+        var done = new HashSet<String>();
+        var paid = java.util.Set.of("step:" + player + ":" + Step.GUIA.id);
+        org.junit.jupiter.api.Assertions.assertTrue(Newcomers.restoreSteps(done, player, paid::contains));
+        assertEquals(java.util.Set.of(Step.GUIA.id), done);
+        org.junit.jupiter.api.Assertions.assertFalse(Newcomers.restoreSteps(done, player, paid::contains));
+    }
+
     @Test void successfulReadIsUsedOnlyOncePerSession() {
         var seen = new HashSet<UUID>();
         var player = UUID.randomUUID();

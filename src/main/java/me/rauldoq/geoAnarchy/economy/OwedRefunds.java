@@ -30,11 +30,25 @@ public final class OwedRefunds implements Runnable {
         }
     }
 
+    public static String stepKey(java.util.UUID player, String step) {
+        return "step:" + player + ":" + step;
+    }
+
+    /** Keep the same key on a deferred payment, including owed step rows from older versions. */
+    public void reward(java.util.UUID player, String step, long cents) {
+        String reason = "Primeiros passos: " + step;
+        if (!economy.get().giveOnce(stepKey(player, step), player, cents, reason))
+            database.addOwed(player, cents, reason, System.currentTimeMillis());
+    }
+
     /** Tries every money still owed again. Runs on the server thread. */
     @Override
     public void run() {
         for (Database.Owed owed : database.owed()) {
-            if (economy.get().giveOnce("geoanarchy:owed:" + owed.id(), owed.player(), owed.cents(), owed.reason())) {
+            String prefix = "Primeiros passos: ";
+            String key = owed.reason().startsWith(prefix) ? stepKey(owed.player(), owed.reason().substring(prefix.length()))
+                    : "geoanarchy:owed:" + owed.id();
+            if (economy.get().giveOnce(key, owed.player(), owed.cents(), owed.reason())) {
                 database.deleteOwed(owed.id());
                 log.info("Gave back " + owed.cents() + " cents owed to " + owed.player() + " (" + owed.reason() + ").");
             }

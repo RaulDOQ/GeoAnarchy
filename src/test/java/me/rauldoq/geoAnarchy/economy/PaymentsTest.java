@@ -194,6 +194,18 @@ class PaymentsTest {
     }
 
     @Test
+    void stepPaymentAndItsDeferredRowShareOneKey() {
+        var rewards = new OwedRefunds(database, () -> economy, java.util.logging.Logger.getAnonymousLogger());
+        rewards.reward(STEVE, "cama", 100);
+        long paid = economy.geoBalance(STEVE);
+        database.addOwed(STEVE, 100, "Primeiros passos: cama", 1);
+        rewards.run();
+        rewards.reward(STEVE, "cama", 100);
+        assertEquals(paid, economy.geoBalance(STEVE));
+        assertTrue(database.owed().isEmpty());
+    }
+
+    @Test
     void acknowledgedRefundKeyRetiresWithoutCreditingTwice() {
         database.addOwed(STEVE, 100, "refund", 2);
         var row = database.owed().getFirst();

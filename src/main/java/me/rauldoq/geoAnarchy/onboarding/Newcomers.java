@@ -5,6 +5,7 @@ import me.rauldoq.geoAnarchy.GeoAnarchy;
 import me.rauldoq.geoAnarchy.country.Country;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
+import me.rauldoq.geoAnarchy.economy.OwedRefunds;
 import org.bukkit.Bukkit;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Sound;
@@ -227,6 +228,15 @@ public final class Newcomers implements Listener, TabExecutor {
         return count;
     }
 
+    static boolean restoreSteps(Set<String> finished, UUID player, java.util.function.Predicate<String> paid) {
+        boolean changed = false;
+        for (Step step : Step.values()) {
+            if (!finished.contains(step.id) && paid.test(OwedRefunds.stepKey(player, step.id)))
+                changed |= finished.add(step.id);
+        }
+        return changed;
+    }
+
     String stepName(Step step) {
         return plain(game("step-" + step.id + "-name"));
     }
@@ -236,14 +246,11 @@ public final class Newcomers implements Listener, TabExecutor {
         if (!isNew(player) || done(player, step)) {
             return;
         }
+        long cents = cents(step);
+        if (cents > 0) plugin.owedRefunds().reward(player.getUniqueId(), step.id, cents);
         Set<String> finished = list(player, stepsKey);
         finished.add(step.id);
         setList(player, stepsKey, finished);
-        long cents = cents(step);
-        if (cents > 0) {
-            // paid now, or kept in geoanarchy.db and paid as soon as the economy can save
-            plugin.owedRefunds().refund(player.getUniqueId(), cents, "Primeiros passos: " + step.id);
-        }
         player.sendMessage(game("step-done", "step", stepName(step), "geos", whole(cents)));
         player.playSound(player.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 0.6f, 1.6f);
         if (doneCount(player) == Step.values().length) {
@@ -428,6 +435,9 @@ public final class Newcomers implements Listener, TabExecutor {
     /** Every five seconds, for each new player online. */
     private void slowChecks(Player player) {
         UUID id = player.getUniqueId();
+        Set<String> finished = list(player, stepsKey);
+        if (plugin.economy().available() && restoreSteps(finished, id, plugin.economy()::paid))
+            setList(player, stepsKey, finished);
         boolean citizen = !plugin.countries().of(id).isEmpty();
         if (citizen) {
             complete(player, Step.PAIS);
