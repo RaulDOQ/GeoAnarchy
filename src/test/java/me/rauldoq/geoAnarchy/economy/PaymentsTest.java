@@ -206,6 +206,18 @@ class PaymentsTest {
     }
 
     @Test
+    void confirmedBankRefundAndLegacyOwedRowUseIndependentKeys() {
+        long bank = database.startDeposit(STEVE, 200);
+        database.bankRefused(bank);
+        database.addOwed(STEVE, 100, "old refund", 1);
+        economy.giveOnce("geoanarchy:bank-refund:" + bank, STEVE, 200, "returned");
+        long current = economy.geoBalance(STEVE);
+        new OwedRefunds(database, () -> economy, java.util.logging.Logger.getAnonymousLogger()).run();
+        assertEquals(current + 100, economy.geoBalance(STEVE));
+        assertTrue(database.owed().isEmpty());
+    }
+
+    @Test
     void acknowledgedRefundKeyRetiresWithoutCreditingTwice() {
         database.addOwed(STEVE, 100, "refund", 2);
         var row = database.owed().getFirst();

@@ -24,7 +24,7 @@ public final class OwedRefunds implements Runnable {
 
     /** Only a returned refusal certifies that Lands moved no money. */
     public void refusedDeposit(long id, java.util.UUID player, long cents) {
-        if (!economy.get().giveOnce("geoanarchy:owed:" + id, player, cents, "discord:/depositar devolvido"))
+        if (!economy.get().giveOnce("geoanarchy:bank-refund:" + id, player, cents, "discord:/depositar devolvido"))
             database.bankRefused(id);
     }
 
@@ -46,8 +46,9 @@ public final class OwedRefunds implements Runnable {
             String prefix = "Primeiros passos: ";
             String key = owed.reason().startsWith(prefix) ? stepKey(owed.player(), owed.reason().substring(prefix.length()))
                     : "geoanarchy:owed:" + owed.id();
+            if (owed.bankRefund()) key = "geoanarchy:bank-refund:" + owed.id();
             if (economy.get().giveOnce(key, owed.player(), owed.cents(), owed.reason())) {
-                database.deleteOwed(owed.id());
+                database.deleteOwed(owed);
                 log.info("Gave back " + owed.cents() + " cents owed to " + owed.player() + " (" + owed.reason() + ").");
             }
         }

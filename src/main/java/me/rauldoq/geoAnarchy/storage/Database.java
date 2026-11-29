@@ -54,6 +54,8 @@ public final class Database implements AutoCloseable {
             // Money to give back because a refund failed (see OwedRefunds). Deleted once given back.
             statement.execute("CREATE TABLE IF NOT EXISTS owed (id INTEGER PRIMARY KEY AUTOINCREMENT, "
                     + "minecraft TEXT NOT NULL, cents INTEGER NOT NULL, reason TEXT NOT NULL, at INTEGER NOT NULL)");
+            statement.execute("CREATE TABLE IF NOT EXISTS country_deposits (id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                    + "minecraft TEXT NOT NULL, cents INTEGER NOT NULL, refused INTEGER NOT NULL DEFAULT 0)");
             // Countries on the /recrutando list, with their leader's message.
             statement.execute("CREATE TABLE IF NOT EXISTS recruiting (country TEXT PRIMARY KEY, message TEXT NOT NULL, "
                     + "set_by TEXT NOT NULL, at INTEGER NOT NULL)");
@@ -139,11 +141,9 @@ public final class Database implements AutoCloseable {
 
     // ---- Money owed because a refund failed ----
 
-    private static final String BANK_STARTED = "geoanarchy:bank-started";
-
     /** Persist the attempt before the debit. An unresolved attempt remains intact across restarts. */
     public synchronized long startDeposit(UUID player, long cents) {
-        addOwed(player, cents, BANK_STARTED, System.currentTimeMillis());
+        update("INSERT INTO country_deposits(minecraft,cents) VALUES (?,?)", player.toString(), cents);
         try (var query = connection.createStatement(); var row = query.executeQuery("SELECT last_insert_rowid()")) {
             row.next();
             return row.getLong(1);
@@ -153,16 +153,16 @@ public final class Database implements AutoCloseable {
     }
 
     public synchronized void bankRefused(long id) {
-        update("UPDATE owed SET reason = ? WHERE id = ? AND reason = ?", "discord:/depositar devolvido", id, BANK_STARTED);
+        update("UPDATE country_deposits SET refused = 1 WHERE id = ?", id);
     }
 
     /** Called only after the live action returned a confirmed outcome. */
     public synchronized void finishDeposit(long id) {
-        update("DELETE FROM owed WHERE id = ? AND reason = ?", id, BANK_STARTED);
+        update("DELETE FROM country_deposits WHERE id = ? AND refused = 0", id);
     }
 
     /** One amount still to give back to a player. */
-    public record Owed(long id, UUID player, long cents, String reason, long at) {
+    public record Owed(long id, UUID player, long cents, String reason, long at, boolean bankRefund) {
     }
 
     public synchronized void addOwed(UUID player, long cents, String reason, long at) {
@@ -172,16 +172,21 @@ public final class Database implements AutoCloseable {
     /** Everything still owed, oldest first. */
     public synchronized List<Owed> owed() {
         List<Owed> result = new ArrayList<>();
-        try (PreparedStatement statement = connection.prepareStatement("SELECT id, minecraft, cents, reason, at FROM owed ORDER BY id");
+        try (PreparedStatement statement = connection.prepareStatement("SELECT id, minecraft, cents, reason, at, 0 FROM owed "
+                + "UNION ALL SELECT id, minecraft, cents, 'discord:/depositar devolvido', 0, 1 FROM country_deposits WHERE refused = 1 ORDER BY id");
              ResultSet rows = statement.executeQuery()) {
             while (rows.next()) {
-                if (BANK_STARTED.equals(rows.getString(4))) continue;
-                result.add(new Owed(rows.getLong(1), UUID.fromString(rows.getString(2)), rows.getLong(3), rows.getString(4), rows.getLong(5)));
+                result.add(new Owed(rows.getLong(1), UUID.fromString(rows.getString(2)), rows.getLong(3), rows.getString(4), rows.getLong(5), rows.getBoolean(6)));
             }
         } catch (SQLException error) {
             throw new IllegalStateException(error);
         }
         return result;
+    }
+
+    public synchronized void deleteOwed(Owed row) {
+        if (row.bankRefund()) update("DELETE FROM country_deposits WHERE id = ? AND refused = 1", row.id());
+        else deleteOwed(row.id());
     }
 
     public synchronized void deleteOwed(long id) {

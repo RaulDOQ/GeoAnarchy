@@ -46,7 +46,7 @@ class DatabaseTest {
         database = new Database(folder.resolve("test.db"));
         assertEquals(List.of(refused), database.owed().stream().map(Database.Owed::id).toList());
         try (var inspect = DriverManager.getConnection("jdbc:sqlite:" + folder.resolve("test.db"));
-             var statement = inspect.prepareStatement("SELECT minecraft,cents FROM owed WHERE id=?")) {
+             var statement = inspect.prepareStatement("SELECT minecraft,cents FROM country_deposits WHERE id=?")) {
             statement.setLong(1, uncertain);
             try (var rows = statement.executeQuery()) {
                 assertTrue(rows.next());
