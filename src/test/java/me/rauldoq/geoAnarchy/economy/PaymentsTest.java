@@ -207,7 +207,7 @@ class PaymentsTest {
 
     @Test
     void confirmedBankRefundAndLegacyOwedRowUseIndependentKeys() {
-        long bank = database.startDeposit(STEVE, 200);
+        long bank = database.startDeposit(STEVE, "country-a", 200);
         database.bankRefused(bank);
         database.addOwed(STEVE, 100, "old refund", 1);
         economy.giveOnce("geoanarchy:bank-refund:" + bank, STEVE, 200, "returned");

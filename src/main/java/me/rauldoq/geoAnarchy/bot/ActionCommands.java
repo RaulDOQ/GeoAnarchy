@@ -253,7 +253,7 @@ public final class ActionCommands {
         event.deferEdit().queue(hook -> {
             java.util.concurrent.Executor worker = task -> Bukkit.getScheduler().runTaskAsynchronously(plugin, task);
             java.util.concurrent.CompletableFuture.supplyAsync(
-                    () -> plugin.database().startDeposit(action.player(), action.cents()), worker)
+                    () -> plugin.database().startDeposit(action.player(), action.target(), action.cents()), worker)
                     .thenCompose(row -> plugin.onMain(() -> perform(action, row)).thenApplyAsync(text -> {
                         plugin.database().finishDeposit(row);
                         return text;

@@ -55,7 +55,7 @@ public final class Database implements AutoCloseable {
             statement.execute("CREATE TABLE IF NOT EXISTS owed (id INTEGER PRIMARY KEY AUTOINCREMENT, "
                     + "minecraft TEXT NOT NULL, cents INTEGER NOT NULL, reason TEXT NOT NULL, at INTEGER NOT NULL)");
             statement.execute("CREATE TABLE IF NOT EXISTS country_deposits (id INTEGER PRIMARY KEY AUTOINCREMENT, "
-                    + "minecraft TEXT NOT NULL, cents INTEGER NOT NULL, refused INTEGER NOT NULL DEFAULT 0)");
+                    + "minecraft TEXT NOT NULL, country TEXT NOT NULL, cents INTEGER NOT NULL, refused INTEGER NOT NULL DEFAULT 0)");
             // Countries on the /recrutando list, with their leader's message.
             statement.execute("CREATE TABLE IF NOT EXISTS recruiting (country TEXT PRIMARY KEY, message TEXT NOT NULL, "
                     + "set_by TEXT NOT NULL, at INTEGER NOT NULL)");
@@ -142,8 +142,8 @@ public final class Database implements AutoCloseable {
     // ---- Money owed because a refund failed ----
 
     /** Persist the attempt before the debit. An unresolved attempt remains intact across restarts. */
-    public synchronized long startDeposit(UUID player, long cents) {
-        update("INSERT INTO country_deposits(minecraft,cents) VALUES (?,?)", player.toString(), cents);
+    public synchronized long startDeposit(UUID player, String country, long cents) {
+        update("INSERT INTO country_deposits(minecraft,country,cents) VALUES (?,?,?)", player.toString(), country, cents);
         try (var query = connection.createStatement(); var row = query.executeQuery("SELECT last_insert_rowid()")) {
             row.next();
             return row.getLong(1);
