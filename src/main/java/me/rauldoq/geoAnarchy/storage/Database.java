@@ -139,6 +139,28 @@ public final class Database implements AutoCloseable {
 
     // ---- Money owed because a refund failed ----
 
+    private static final String BANK_STARTED = "geoanarchy:bank-started";
+
+    /** Persist the attempt before the debit. An unresolved attempt remains intact across restarts. */
+    public synchronized long startDeposit(UUID player, long cents) {
+        addOwed(player, cents, BANK_STARTED, System.currentTimeMillis());
+        try (var query = connection.createStatement(); var row = query.executeQuery("SELECT last_insert_rowid()")) {
+            row.next();
+            return row.getLong(1);
+        } catch (SQLException error) {
+            throw new IllegalStateException(error);
+        }
+    }
+
+    public synchronized void bankRefused(long id) {
+        update("UPDATE owed SET reason = ? WHERE id = ? AND reason = ?", "discord:/depositar devolvido", id, BANK_STARTED);
+    }
+
+    /** Called only after the live action returned a confirmed outcome. */
+    public synchronized void finishDeposit(long id) {
+        update("DELETE FROM owed WHERE id = ? AND reason = ?", id, BANK_STARTED);
+    }
+
     /** One amount still to give back to a player. */
     public record Owed(long id, UUID player, long cents, String reason, long at) {
     }
@@ -153,6 +175,7 @@ public final class Database implements AutoCloseable {
         try (PreparedStatement statement = connection.prepareStatement("SELECT id, minecraft, cents, reason, at FROM owed ORDER BY id");
              ResultSet rows = statement.executeQuery()) {
             while (rows.next()) {
+                if (BANK_STARTED.equals(rows.getString(4))) continue;
                 result.add(new Owed(rows.getLong(1), UUID.fromString(rows.getString(2)), rows.getLong(3), rows.getString(4), rows.getLong(5)));
             }
         } catch (SQLException error) {

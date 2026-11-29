@@ -49,6 +49,9 @@ public interface Economy {
      */
     boolean give(UUID player, long cents, String reason);
 
+    /** A fresh debit authorizes one external bank call. */
+    default boolean takeOnce(String key, UUID player, long cents, String reason) { return false; }
+
     /** Durable credit. Both a new credit and an acknowledged replay return true. */
     default boolean giveOnce(String id, UUID player, long cents, String reason) {
         return false;

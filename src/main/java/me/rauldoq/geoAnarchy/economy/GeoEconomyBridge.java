@@ -7,6 +7,7 @@ import me.rauldoq.geoeconomy.ledger.Result;
 import me.rauldoq.geoeconomy.market.Market;
 import me.rauldoq.geoeconomy.market.MarketItem;
 import me.rauldoq.geoeconomy.money.Money;
+import me.rauldoq.geoeconomy.storage.TransactionType;
 import org.bukkit.plugin.Plugin;
 
 import java.util.ArrayList;
@@ -87,6 +88,12 @@ public final class GeoEconomyBridge implements Economy {
         Optional<Account> account = geo.accounts().get(player);
         return account.isPresent()
                 && geo.ledger().deposit(account.get().wallet(), geo.currencies().geo().code(), cents, reason).success();
+    }
+
+    @Override
+    public boolean takeOnce(String key, UUID player, long cents, String reason) {
+        return available() && geo.accounts().get(player).map(account -> geo.ledger()
+                .withdrawOnce(key, account.wallet(), geo.currencies().geo().code(), cents, reason).success()).orElse(false);
     }
 
     @Override

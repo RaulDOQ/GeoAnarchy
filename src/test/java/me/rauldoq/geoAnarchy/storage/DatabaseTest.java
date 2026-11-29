@@ -37,6 +37,26 @@ class DatabaseTest {
     }
 
     @Test
+    void interruptedAttemptSurvivesRestartAndOnlyRefusedCreditIsRefundable() throws Exception {
+        long uncertain = database.startDeposit(STEVE, 500);
+        long refused = database.startDeposit(ALEX, 300);
+        database.bankRefused(refused);
+        database.finishDeposit(refused);
+        database.close();
+        database = new Database(folder.resolve("test.db"));
+        assertEquals(List.of(refused), database.owed().stream().map(Database.Owed::id).toList());
+        try (var inspect = DriverManager.getConnection("jdbc:sqlite:" + folder.resolve("test.db"));
+             var statement = inspect.prepareStatement("SELECT minecraft,cents FROM owed WHERE id=?")) {
+            statement.setLong(1, uncertain);
+            try (var rows = statement.executeQuery()) {
+                assertTrue(rows.next());
+                assertEquals(STEVE.toString(), rows.getString(1));
+                assertEquals(500, rows.getLong(2));
+            }
+        }
+    }
+
+    @Test
     void receiptDeliveryOnlyAcknowledgesThisPlayersDeliveredRows() throws Exception {
         database.log(STEVE, "first", 1);
         database.log(ALEX, "other", 2);

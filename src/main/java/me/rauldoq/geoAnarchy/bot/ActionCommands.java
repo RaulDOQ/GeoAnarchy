@@ -250,14 +250,21 @@ public final class ActionCommands {
             event.reply(texts.text("action.already")).setEphemeral(true).queue();
             return;
         }
-        event.deferEdit().queue(hook -> plugin.onMain(() -> perform(action)).whenComplete((text, error) -> {
-            if (error != null) {
-                bot.failed(error);
-            }
-            hook.editOriginal(new MessageEditBuilder()
-                    .setContent(error != null || text == null ? plugin.messages().text("error") : text)
-                    .setComponents().build()).queue();
-        }));
+        event.deferEdit().queue(hook -> {
+            java.util.concurrent.Executor worker = task -> Bukkit.getScheduler().runTaskAsynchronously(plugin, task);
+            java.util.concurrent.CompletableFuture.supplyAsync(
+                    () -> plugin.database().startDeposit(action.player(), action.cents()), worker)
+                    .thenCompose(row -> plugin.onMain(() -> perform(action, row)).thenApplyAsync(text -> {
+                        plugin.database().finishDeposit(row);
+                        return text;
+                    }, worker)).whenComplete((text, error) -> {
+                        if (!bot.accepting()) return;
+                        if (error != null) bot.failed(error);
+                        hook.editOriginal(new MessageEditBuilder()
+                                .setContent(error != null || text == null ? texts.text("error") : text)
+                                .setComponents().build()).queue();
+                    });
+        });
     }
 
     /**
@@ -301,7 +308,7 @@ public final class ActionCommands {
     }
 
     /** Does a confirmed deposit. Runs on the server thread. @return the text to show in Discord */
-    private String perform(Pending action) {
+    private String perform(Pending action, long row) {
         Messages texts = plugin.messages();
         Economy economy = plugin.economy();
         Optional<Link> link = plugin.links().byDiscord(action.discordId());
@@ -317,19 +324,12 @@ public final class ActionCommands {
             if (!plugin.countries().canDeposit(action.target(), action.player())) {
                 return texts.text("deposit.no-country");
             }
-            if (!economy.take(action.player(), action.cents(), "discord:/depositar " + action.targetName())) {
+            if (!economy.takeOnce("geoanarchy:deposit:" + row, action.player(), action.cents(), "discord:/depositar " + action.targetName())) {
                 return texts.text("action.not-enough", "balance", economy.geos(economy.geoBalance(action.player())));
             }
-            // The money has left the wallet: from here on, anything that goes wrong gives it back.
-            boolean banked;
-            try {
-                banked = plugin.countries().addToBank(action.target(), action.cents() / 100.0);
-            } catch (RuntimeException | LinkageError lands) {
-                plugin.getLogger().warning("/depositar: the bank of " + action.targetName() + " refused a deposit: " + lands);
-                banked = false;
-            }
-            if (!banked) {
-                plugin.owedRefunds().refund(action.player(), action.cents(), "discord:/depositar devolvido");
+            // An exception leaves the original attempt intact. Only an explicit refusal permits a refund.
+            if (!plugin.countries().addToBank(action.target(), action.cents() / 100.0)) {
+                plugin.owedRefunds().refusedDeposit(row, action.player(), action.cents());
                 return texts.text("deposit.failed");
             }
             plugin.rememberAction(action.player(), texts.text("log.deposit", "amount", amount, "country", action.targetName()));

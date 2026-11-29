@@ -22,12 +22,10 @@ public final class OwedRefunds implements Runnable {
         this.log = log;
     }
 
-    /** Gives back what it can now, or keeps it in geoanarchy.db for the next round. */
-    public void refund(java.util.UUID player, long cents, String reason) {
-        if (!economy.get().give(player, cents, reason)) {
-            database.addOwed(player, cents, reason, System.currentTimeMillis());
-            log.warning("Could not give back " + cents + " cents to " + player + " (" + reason + "); trying again in a few minutes.");
-        }
+    /** Only a returned refusal certifies that Lands moved no money. */
+    public void refusedDeposit(long id, java.util.UUID player, long cents) {
+        if (!economy.get().giveOnce("geoanarchy:owed:" + id, player, cents, "discord:/depositar devolvido"))
+            database.bankRefused(id);
     }
 
     public static String stepKey(java.util.UUID player, String step) {
