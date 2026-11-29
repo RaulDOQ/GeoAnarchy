@@ -165,10 +165,15 @@ public final class Bot extends ListenerAdapter implements AlertService.Sender {
         plugin.getLogger().info("Discord bot ready as " + event.getJDA().getSelfUser().getName()
                 + " in " + event.getJDA().getGuilds().size() + " server(s).");
         if (settings.statusChannel() != 0) {
-            plugin.onMain(() -> plugin.messages().text("status.online", "version", Bukkit.getMinecraftVersion(),
-                    "players", String.valueOf(Bukkit.getOnlinePlayers().size())))
-                    .thenAccept(text -> deliveryCallback(() -> announce(settings.statusChannel(), text)));
+            publishStatus(plugin::onMain, () -> plugin.messages().text("status.online", "version", Bukkit.getMinecraftVersion(),
+                    "players", String.valueOf(Bukkit.getOnlinePlayers().size())),
+                    text -> deliveryCallback(() -> announce(settings.statusChannel(), text)));
         }
+    }
+
+    static void publishStatus(java.util.function.Function<java.util.function.Supplier<String>,
+            java.util.concurrent.CompletableFuture<String>> onMain, java.util.function.Supplier<String> snapshot, Consumer<String> publish) {
+        onMain.apply(snapshot).thenAccept(publish);
     }
 
     @Override
