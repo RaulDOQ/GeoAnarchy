@@ -127,9 +127,6 @@ public final class Recruiting implements Listener, TabExecutor {
             String id = listed.getKey();
             Optional<Countries.Status> status = countries().status(id);
             if (status.isEmpty()) {
-                if (countries().presence(id) == Countries.Presence.DELETED) {
-                    database().stopRecruiting(id);
-                }
                 continue;
             }
             int online = (int) countries().leaders(id, leaderRoles()).stream().map(Bukkit::getPlayer).filter(Objects::nonNull).count();

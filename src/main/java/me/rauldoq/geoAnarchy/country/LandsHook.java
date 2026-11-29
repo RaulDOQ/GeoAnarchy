@@ -219,19 +219,11 @@ public final class LandsHook implements Countries, Listener {
         return Bukkit.getPluginManager().isPluginEnabled("Lands");
     }
 
-    @Override
-    public Presence presence(String countryId) {
-        return presence(available(), () -> lands.getLandByULID(ULID.fromString(countryId)));
-    }
-
-    static Presence presence(boolean available, Supplier<Land> lookup) {
-        if (!available) return Presence.UNAVAILABLE;
+    static boolean confirmedDeletion(boolean available, boolean cancelled, java.util.function.BooleanSupplier exists) {
         try {
-            Land land = lookup.get();
-            if (land == null) return Presence.UNKNOWN;
-            return land.exists() ? Presence.PRESENT : Presence.DELETED;
+            return available && !cancelled && !exists.getAsBoolean();
         } catch (RuntimeException | LinkageError unavailable) {
-            return Presence.UNKNOWN;
+            return false;
         }
     }
 
@@ -240,7 +232,7 @@ public final class LandsHook implements Countries, Listener {
         Land land = event.getLand();
         String id = land.getULID().toString();
         Bukkit.getScheduler().runTask(plugin, () -> {
-            if (!event.isCancelled() && available() && !land.exists()) {
+            if (confirmedDeletion(available(), event.isCancelled(), land::exists)) {
                 Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> countryDeleted.accept(id));
             }
         });
