@@ -233,7 +233,7 @@ public final class LandsHook implements Countries, Listener {
         String id = land.getULID().toString();
         Bukkit.getScheduler().runTask(plugin, () -> {
             if (confirmedDeletion(available(), event.isCancelled(), land::exists)) {
-                Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> countryDeleted.accept(id));
+                removeListing(id);
             }
         });
     }
@@ -350,11 +350,18 @@ public final class LandsHook implements Countries, Listener {
         return land != null && amount > 0 && land.modifyBalance(amount);
     }
 
+    private void removeListing(String id) {
+        Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> countryDeleted.accept(id));
+    }
+
     private Land find(String countryId) {
         try {
             Land land = lands.getLandByULID(ULID.fromString(countryId));
-            return land != null && land.exists() && isCountry(land) ? land : null;
-        } catch (RuntimeException notAnId) {
+            if (land == null || !available()) return null;
+            if (land.exists()) return isCountry(land) ? land : null;
+            removeListing(countryId);
+            return null;
+        } catch (RuntimeException | LinkageError notAnId) {
             return null;
         }
     }
