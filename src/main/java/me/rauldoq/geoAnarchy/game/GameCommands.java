@@ -82,7 +82,14 @@ public final class GameCommands implements TabExecutor {
         if (player == null) {
             return;
         }
-        Optional<Link> removed = plugin.links().unlinkMinecraft(player.getUniqueId());
+        Optional<Link> removed;
+        try {
+            removed = plugin.links().unlinkMinecraft(player.getUniqueId());
+        } catch (IllegalStateException storage) {
+            plugin.getLogger().log(java.util.logging.Level.WARNING, "Could not persist an account unlink", storage);
+            player.sendMessage(plugin.messages().text("error"));
+            return;
+        }
         if (removed.isEmpty()) {
             plugin.messages().send(player, "unlink-none");
             return;

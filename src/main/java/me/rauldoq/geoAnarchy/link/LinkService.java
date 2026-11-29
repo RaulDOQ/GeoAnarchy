@@ -138,12 +138,13 @@ public final class LinkService {
 
     /** Undoes the link of a Minecraft account. @return the link that was removed */
     public synchronized Optional<Link> unlinkMinecraft(UUID player) {
-        Link link = byMinecraft.remove(player);
+        Link link = byMinecraft.get(player);
         if (link == null) {
             return Optional.empty();
         }
-        byDiscord.remove(link.discord());
         database.deleteLink(player);
+        byMinecraft.remove(player);
+        byDiscord.remove(link.discord());
         return Optional.of(link);
     }
 

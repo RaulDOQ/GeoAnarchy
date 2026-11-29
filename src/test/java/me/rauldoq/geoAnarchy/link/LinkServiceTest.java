@@ -119,6 +119,22 @@ class LinkServiceTest {
     }
 
     @Test
+    void refusedDeletionKeepsBothCachesAndCanBeRetried() throws Exception {
+        LinkService links = service();
+        links.redeem("111", links.issueCode(STEVE, "Steve").orElseThrow());
+        try (var sql = java.sql.DriverManager.getConnection("jdbc:sqlite:" + folder.resolve("test.db"));
+             var statement = sql.createStatement()) {
+            statement.execute("CREATE TRIGGER fail_delete BEFORE DELETE ON links BEGIN SELECT RAISE(ABORT, 'busy'); END");
+            org.junit.jupiter.api.Assertions.assertThrows(IllegalStateException.class, () -> links.unlinkDiscord("111"));
+            assertEquals(links.byMinecraft(STEVE), links.byDiscord("111"));
+            assertTrue(links.byMinecraft(STEVE).isPresent());
+            statement.execute("DROP TRIGGER fail_delete");
+        }
+        assertTrue(links.unlinkMinecraft(STEVE).isPresent());
+        assertTrue(service().byDiscord("111").isEmpty());
+    }
+
+    @Test
     void unlinkingWorksFromBothSides() {
         LinkService links = service();
         links.redeem("111", links.issueCode(STEVE, "Steve").orElseThrow());

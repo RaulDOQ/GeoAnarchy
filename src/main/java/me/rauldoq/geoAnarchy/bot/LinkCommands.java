@@ -114,7 +114,14 @@ public final class LinkCommands {
     }
 
     private void desvincular(SlashCommandInteractionEvent event) {
-        Optional<Link> removed = plugin.links().unlinkDiscord(event.getUser().getId());
+        Optional<Link> removed;
+        try {
+            removed = plugin.links().unlinkDiscord(event.getUser().getId());
+        } catch (IllegalStateException storage) {
+            bot.failed(storage);
+            event.reply(plugin.messages().text("error")).setEphemeral(true).queue();
+            return;
+        }
         if (removed.isEmpty()) {
             event.reply(plugin.messages().text("link.none")).setEphemeral(true).queue();
             return;
