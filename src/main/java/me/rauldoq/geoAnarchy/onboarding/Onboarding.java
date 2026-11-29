@@ -57,6 +57,8 @@ public final class Onboarding implements Listener, TabExecutor {
     private final NamespacedKey bookKey;
     /** On the guide book item, so opening it can count as reading it. */
     private final NamespacedKey guideItemKey;
+    /** Set once the starter kit was given, so it is never given twice. */
+    private final NamespacedKey kitKey;
     private Newcomers newcomers;
     private Recruiting recruiting;
     /** Players whose landing spot is being searched (one search at a time each). */
@@ -75,6 +77,7 @@ public final class Onboarding implements Listener, TabExecutor {
         this.chosenKey = new NamespacedKey(plugin, "start");
         this.bookKey = new NamespacedKey(plugin, "guide");
         this.guideItemKey = new NamespacedKey(plugin, "guide_book");
+        this.kitKey = new NamespacedKey(plugin, "starter_kit");
     }
 
     /** The first hours after landing (steps, protection, tips) and recruiting. */
@@ -364,11 +367,25 @@ public final class Onboarding implements Listener, TabExecutor {
                 Title.Times.times(Duration.ofMillis(400), Duration.ofSeconds(3), Duration.ofMillis(800))));
         player.playSound(player.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 0.8f, 1.2f);
         player.sendMessage(game("start-landed", "continent", continent.name()));
+        ItemStack book = null;
         if (config().getBoolean("guide-book", true) && !player.getPersistentDataContainer().has(bookKey)) {
             player.getPersistentDataContainer().set(bookKey, PersistentDataType.BYTE, (byte) 1);
-            ItemStack book = guideBook();
+            book = guideBook();
+        }
+        if (config().getBoolean("starter-kit.enabled", true) && !player.getPersistentDataContainer().has(kitKey)) {
+            player.getPersistentDataContainer().set(kitKey, PersistentDataType.BYTE, (byte) 1);
+            java.util.function.Consumer<String> warn = plugin.getLogger()::warning;
+            StarterKit.give(player,
+                    StarterKit.parseAll(kitList("starter-kit.hotbar", StarterKit.HOTBAR), warn),
+                    StarterKit.parseAll(kitList("starter-kit.armor", StarterKit.ARMOR), warn), book);
+            player.sendMessage(game("start-kit"));
+        } else if (book != null) {
             player.getInventory().addItem(book).values().forEach(left -> player.getWorld().dropItem(player.getLocation(), left));
         }
+    }
+
+    private List<String> kitList(String path, List<String> fallback) {
+        return config().isList(path) ? config().getStringList(path) : fallback;
     }
 
     /** "Guia do GeoAnarchy": its pages are game.guide-page-1, -2... in messages.yml. */
@@ -405,6 +422,7 @@ public final class Onboarding implements Listener, TabExecutor {
             }
             target.getPersistentDataContainer().remove(chosenKey);
             target.getPersistentDataContainer().remove(bookKey);
+            target.getPersistentDataContainer().remove(kitKey);
             if (newcomers != null) {
                 newcomers.reset(target);
             }

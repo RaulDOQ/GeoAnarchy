@@ -77,6 +77,7 @@ game:
   start-failed: "<prefix><red>Não achei um lugar seguro agora.</red> <gray>Tente de novo com <white>/comecar</white>."
   start-busy: "<prefix><gray>Calma, ainda procurando o lugar..."
   start-landed: "<prefix><gray>Você chegou: <white><continent></white>. Se morrer, você renasce aqui (até dormir numa cama). O <white>Guia do GeoAnarchy</white> está no seu inventário, e <white>/guia</white> abre ele quando quiser."
+  start-kit: "<prefix><gray>Seu kit inicial: ferramentas de madeira, armadura de couro (já vestida), 16 pães, 8 tochas e um barco."
   start-title-sub: "<gray>Boa sorte, <white><player></white>!"
   start-closed: "<prefix><gray>Você ainda não escolheu onde começar. Use <white>/comecar</white> quando quiser (só nos seus primeiros <minutes> minutos)."
   start-already: "<prefix><gray>Você já escolheu onde começar."

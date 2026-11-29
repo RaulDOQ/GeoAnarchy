@@ -100,6 +100,14 @@ onboarding:
   # Segundos de proteção (Resistência V) logo depois de chegar, para um creeper ou uma queda não matar na hora.
   protection-seconds: 15
   guide-book: true
+  # O kit de quem acabou de chegar, entregue uma vez, junto com o guia, ao chegar no continente.
+  # A barra recebe os itens na ordem da lista e o guia fica no último espaço dela. O que já estava na barra
+  # (as ferramentas do Lands) vai para o inventário. "BREAD 16" = 16 pães.
+  starter-kit:
+    enabled: true
+    hotbar: [WOODEN_SWORD, WOODEN_PICKAXE, WOODEN_AXE, WOODEN_SHOVEL, WOODEN_HOE, BREAD 16, TORCH 8, OAK_BOAT]
+    # Vestida.
+    armor: [LEATHER_HELMET, LEATHER_CHESTPLATE, LEATHER_LEGGINGS, LEATHER_BOOTS]
 
 # Quem chegou pelo seletor de continente: primeiros passos, proteção e dicas.
 newcomers:
