@@ -49,6 +49,24 @@ class RunOnceTest {
     }
 
     @Test
+    void interruptionSkipsOnlyTheClaimedLineAndKeepsItsResult(@TempDir Path folder) throws Exception {
+        Files.write(folder.resolve(RunOnce.FILE), List.of("first", "interrupted", "tail"));
+        org.junit.jupiter.api.Assertions.assertThrows(AssertionError.class, () -> RunOnce.run(folder, command -> {
+            if (command.equals("interrupted")) throw new AssertionError("interrupted");
+            return true;
+        }, LOG));
+        List<String> resumed = new ArrayList<>();
+        assertEquals(1, RunOnce.run(folder, resumed::add, LOG));
+        assertEquals(List.of("tail"), resumed);
+        try (var files = Files.list(folder)) {
+            var report = Files.readString(files.filter(f -> f.toString().endsWith(".done")).findFirst().orElseThrow());
+            assertTrue(report.contains("first\n#   ok"));
+            assertTrue(report.contains("interrupted\n#   interrupted"));
+            assertTrue(report.contains("tail\n#   ok"));
+        }
+    }
+
+    @Test
     void withoutTheFileNothingHappens(@TempDir Path folder) {
         assertEquals(0, RunOnce.run(folder, command -> {
             throw new AssertionError("nothing should run");

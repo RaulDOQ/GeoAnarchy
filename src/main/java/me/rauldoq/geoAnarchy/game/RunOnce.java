@@ -54,46 +54,49 @@ public final class RunOnce {
         if (!Files.isRegularFile(file)) {
             return 0;
         }
-        List<String> lines;
-        try {
-            lines = Files.readAllLines(file, StandardCharsets.UTF_8);
-        } catch (IOException error) {
-            log.warning("Could not read " + FILE + ": " + error.getMessage() + ". Nothing was run.");
-            return 0;
-        }
-        String when = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd_HH-mm-ss"));
-        Path done = folder.resolve("run-once-" + when + ".done");
-        // Moved first: if a command crashes the server, the file can't run again at the next start.
-        try {
-            Files.move(file, done);
-        } catch (IOException error) {
-            log.warning("Could not rename " + FILE + " (" + error.getMessage() + "). Nothing was run, so it can't run twice.");
-            return 0;
-        }
-
-        List<String> commands = commands(lines);
-        List<String> report = new ArrayList<>();
-        report.add("# Ran at the start of " + when + ". Each command's result is on the line under it.");
         int ran = 0;
-        for (String command : commands) {
-            boolean known;
-            try {
-                known = console.test(command);
-            } catch (RuntimeException error) {
-                known = false;
-                log.warning("run-once: '" + command + "' failed: " + error.getMessage());
-            }
-            ran++;
-            report.add(command);
-            report.add(known ? "#   ok (see the console for what it printed)" : "#   the server did not know this command");
-            log.info("run-once: " + command + (known ? "" : "  <- unknown command"));
-        }
         try {
-            Files.writeString(done, String.join("\n", report) + "\n", StandardCharsets.UTF_8);
+            List<String> lines = new ArrayList<>(Files.readAllLines(file, StandardCharsets.UTF_8));
+            for (int i = 0; i < lines.size(); i++) {
+                List<String> parsed = commands(List.of(lines.get(i)));
+                if (parsed.isEmpty()) continue;
+                if (i + 1 < lines.size() && isResult(lines.get(i + 1))) {
+                    i++;
+                    continue;
+                }
+                String command = parsed.getFirst();
+                lines.add(++i, INTERRUPTED);
+                save(file, lines); // Claim before dispatch. A crash leaves this line visible and the tail runnable.
+                boolean known = false;
+                try {
+                    known = console.test(command);
+                } catch (RuntimeException error) {
+                    log.warning("run-once: '" + command + "' failed: " + error.getMessage());
+                }
+                ran++;
+                lines.set(i, known ? OK : UNKNOWN);
+                log.info("run-once: " + command + (known ? "" : "  <- unknown command"));
+            }
+            save(file, lines);
+            String when = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd_HH-mm-ss_SSS"));
+            Files.move(file, folder.resolve("run-once-" + when + ".done"));
         } catch (IOException error) {
-            log.warning("Could not write the results to " + done.getFileName() + ": " + error.getMessage());
+            log.warning("Could not finish " + FILE + ": " + error.getMessage());
         }
-        log.info("run-once: ran " + ran + " command(s) from " + FILE + ". The file is now " + done.getFileName() + ".");
         return ran;
+    }
+
+    private static final String INTERRUPTED = "#   interrupted: check the console before retrying manually";
+    private static final String OK = "#   ok (see the console for what it printed)";
+    private static final String UNKNOWN = "#   the server did not know this command";
+
+    private static boolean isResult(String line) {
+        return line.equals(INTERRUPTED) || line.equals(OK) || line.equals(UNKNOWN);
+    }
+
+    private static void save(Path file, List<String> lines) throws IOException {
+        Path temp = file.resolveSibling(FILE + ".tmp");
+        Files.writeString(temp, String.join("\n", lines) + "\n", StandardCharsets.UTF_8);
+        Files.move(temp, file, java.nio.file.StandardCopyOption.ATOMIC_MOVE, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
     }
 }
