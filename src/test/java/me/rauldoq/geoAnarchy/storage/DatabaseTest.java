@@ -37,6 +37,25 @@ class DatabaseTest {
     }
 
     @Test
+    void receiptDeliveryOnlyAcknowledgesThisPlayersDeliveredRows() throws Exception {
+        database.log(STEVE, "first", 1);
+        database.log(ALEX, "other", 2);
+        database.log(STEVE, "second", 3);
+        var unread = database.unseen(STEVE);
+        assertEquals(unread, database.unseen(STEVE));
+        database.acknowledgeThrough(STEVE, unread.getFirst().id());
+        assertEquals(List.of(unread.getLast()), database.unseen(STEVE));
+        assertEquals("other", database.unseen(ALEX).getFirst().text());
+        try (var db = java.sql.DriverManager.getConnection("jdbc:sqlite:" + folder.resolve("test.db"));
+             var stmt = db.createStatement();
+             var rows = stmt.executeQuery("EXPLAIN QUERY PLAN SELECT id,text FROM discord_log "
+                     + "WHERE minecraft = 'synthetic' AND seen = 0 ORDER BY id LIMIT 20")) {
+            assertTrue(rows.next());
+            assertTrue(rows.getString("detail").contains("discord_log_unseen"));
+        }
+    }
+
+    @Test
     void moneyOwedStaysUntilItIsGivenBackEvenAcrossARestart() throws Exception {
         database.addOwed(STEVE, 2500, "discord:/depositar devolvido", 1000);
         database.addOwed(STEVE, 100, "discord:/depositar devolvido", 2000);

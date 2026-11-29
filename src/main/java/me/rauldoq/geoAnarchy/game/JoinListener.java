@@ -3,6 +3,7 @@ package me.rauldoq.geoAnarchy.game;
 import me.rauldoq.geoAnarchy.GeoAnarchy;
 import me.rauldoq.geoAnarchy.config.Messages;
 import me.rauldoq.geoAnarchy.country.Country;
+import me.rauldoq.geoAnarchy.storage.Database;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -11,6 +12,9 @@ import org.bukkit.event.player.PlayerJoinEvent;
 
 import java.util.List;
 import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.Executor;
+import java.util.function.Function;
 
 /**
  * A few seconds after a player joins, tells them what concerns their Discord link:
@@ -21,6 +25,7 @@ public final class JoinListener implements Listener {
     /** Long enough for the login plugin to finish and for the join messages to scroll by. */
     private static final long DELAY_TICKS = 160L;
 
+    private final java.util.Set<UUID> delivering = java.util.concurrent.ConcurrentHashMap.newKeySet();
     private final GeoAnarchy plugin;
 
     public JoinListener(GeoAnarchy plugin) {
@@ -31,24 +36,54 @@ public final class JoinListener implements Listener {
     public void onJoin(PlayerJoinEvent event) {
         UUID id = event.getPlayer().getUniqueId();
         plugin.links().rename(id, event.getPlayer().getName());
-        Bukkit.getScheduler().runTaskLater(plugin, () -> {
-            Player player = Bukkit.getPlayer(id);
-            if (player != null) {
-                greet(player);
+        Player session = event.getPlayer();
+        Bukkit.getScheduler().runTaskLater(plugin, () -> awaitLogin(session), DELAY_TICKS);
+    }
+
+    private boolean authenticated(Player player) {
+        if (Bukkit.getPlayer(player.getUniqueId()) != player || !player.isOnline()) return false;
+        if (Bukkit.getPluginManager().getPlugin("AuthMe") == null) return Bukkit.getOnlineMode();
+        return Bukkit.getPluginManager().isPluginEnabled("AuthMe") && AuthMeSession.authenticated(player);
+    }
+
+    private void awaitLogin(Player player) {
+        if (!player.isOnline() || Bukkit.getPlayer(player.getUniqueId()) != player) return;
+        UUID id = player.getUniqueId();
+        if (!authenticated(player) || !delivering.add(id)) {
+            Bukkit.getScheduler().runTaskLater(plugin, () -> awaitLogin(player), 20);
+            return;
+        }
+        deliver(plugin.database(), task -> Bukkit.getScheduler().runTaskAsynchronously(plugin, task), id, lines -> plugin.onMain(() -> {
+            if (!authenticated(player)) return 0L;
+            long last = 0;
+            if (!lines.isEmpty()) plugin.messages().send(player, "login-log-header");
+            for (var line : lines) {
+                plugin.messages().send(player, "login-log-line", "text", line.text());
+                last = line.id();
             }
-        }, DELAY_TICKS);
+            return last;
+        })).whenComplete((unused, error) -> {
+            delivering.remove(id);
+            if (error == null) plugin.onMain(() -> {
+                if (authenticated(player)) greet(player);
+                return null;
+            });
+            if (error != null && plugin.isEnabled()) plugin.getLogger().log(java.util.logging.Level.WARNING,
+                    "Discord receipt delivery was interrupted", error);
+        });
+    }
+
+    static CompletableFuture<Void> deliver(Database db, Executor writer, UUID id,
+                                           Function<List<Database.LogLine>, CompletableFuture<Long>> send) {
+        return CompletableFuture.supplyAsync(() -> db.unseen(id), writer).thenCompose(send)
+                .thenAcceptAsync(last -> {
+                    if (last != 0) db.acknowledgeThrough(id, last);
+                }, writer);
     }
 
     private void greet(Player player) {
         Messages texts = plugin.messages();
         UUID id = player.getUniqueId();
-        List<String> done = plugin.database().takeUnseenLog(id);
-        if (!done.isEmpty()) {
-            texts.send(player, "login-log-header");
-            for (String line : done) {
-                texts.send(player, "login-log-line", "text", line);
-            }
-        }
         if (plugin.links().byMinecraft(id).isPresent()) {
             if (plugin.prefs().dmClosed(id)) {
                 texts.send(player, "dm-closed");

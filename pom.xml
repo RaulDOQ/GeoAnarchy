@@ -98,6 +98,14 @@
             <scope>provided</scope>
         </dependency>
 
+        <dependency>
+            <groupId>local</groupId>
+            <artifactId>authme-paper</artifactId>
+            <version>6.0.1</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/libs/AuthMe-6.0.1-Paper.jar</systemPath>
+        </dependency>
+
         <!-- Tests -->
         <!-- Only for the continent selector's Bedrock window. libs/ holds a copy of the server's floodgate-spigot.jar,
              used to compile against (not in git); the plugin works without Floodgate. -->

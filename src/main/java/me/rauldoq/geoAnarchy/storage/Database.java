@@ -43,6 +43,7 @@ public final class Database implements AutoCloseable {
                     + "value TEXT NOT NULL, PRIMARY KEY (minecraft, key))");
             statement.execute("CREATE TABLE IF NOT EXISTS discord_log (id INTEGER PRIMARY KEY AUTOINCREMENT, "
                     + "minecraft TEXT NOT NULL, text TEXT NOT NULL, at INTEGER NOT NULL, seen INTEGER NOT NULL DEFAULT 0)");
+            statement.execute("CREATE INDEX IF NOT EXISTS discord_log_unseen ON discord_log(minecraft,id) WHERE seen = 0");
             statement.execute("CREATE TABLE IF NOT EXISTS spending (minecraft TEXT NOT NULL, day TEXT NOT NULL, "
                     + "cents INTEGER NOT NULL, PRIMARY KEY (minecraft, day))");
             // A /pagar from the moment it waits for its Confirmar button until it is booked or refused.
@@ -221,8 +222,27 @@ public final class Database implements AutoCloseable {
     static final int LOG_PER_LOGIN = 20;
 
     /** One line of the Discord log: its row in the table and its text. */
-    record LogLine(long id, String text) {
+    public record LogLine(long id, String text) {
     }
+
+    public synchronized List<LogLine> unseen(UUID player) {
+        List<LogLine> result = new ArrayList<>();
+        try (var query = connection.prepareStatement("SELECT id, text FROM discord_log WHERE minecraft = ? AND seen = 0 ORDER BY id LIMIT ?")) {
+            query.setString(1, player.toString());
+            query.setInt(2, LOG_PER_LOGIN);
+            try (var rows = query.executeQuery()) {
+                while (rows.next()) result.add(new LogLine(rows.getLong(1), rows.getString(2)));
+            }
+        } catch (SQLException error) {
+            throw new IllegalStateException(error);
+        }
+        return result;
+    }
+
+    public synchronized void acknowledgeThrough(UUID player, long lastDelivered) {
+        update("UPDATE discord_log SET seen = 1 WHERE minecraft = ? AND seen = 0 AND id <= ?", player.toString(), lastDelivered);
+    }
+
 
     /**
      * Returns what the player has not been shown yet, oldest first and at most {@link #LOG_PER_LOGIN} lines,
@@ -241,16 +261,7 @@ public final class Database implements AutoCloseable {
         try {
             connection.setAutoCommit(false);
             try {
-                try (PreparedStatement select = connection.prepareStatement(
-                        "SELECT id, text FROM discord_log WHERE minecraft = ? AND seen = 0 ORDER BY id LIMIT ?")) {
-                    select.setString(1, player.toString());
-                    select.setInt(2, LOG_PER_LOGIN);
-                    try (ResultSet rows = select.executeQuery()) {
-                        while (rows.next()) {
-                            result.add(new LogLine(rows.getLong(1), rows.getString(2)));
-                        }
-                    }
-                }
+                result.addAll(unseen(player));
                 if (!result.isEmpty()) {
                     try (PreparedStatement mark = connection.prepareStatement("UPDATE discord_log SET seen = 1 WHERE id = ?")) {
                         for (LogLine line : result) {
