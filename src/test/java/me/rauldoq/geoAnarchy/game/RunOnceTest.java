@@ -49,6 +49,14 @@ class RunOnceTest {
     }
 
     @Test
+    void ownerCommentsAreNotTreatedAsCompletionMarkers(@TempDir Path folder) throws Exception {
+        Files.write(folder.resolve(RunOnce.FILE), List.of("first", "#   ok (see the console for what it printed)", "last"));
+        List<String> ran = new ArrayList<>();
+        assertEquals(2, RunOnce.run(folder, ran::add, LOG));
+        assertEquals(List.of("first", "last"), ran);
+    }
+
+    @Test
     void interruptionSkipsOnlyTheClaimedLineAndKeepsItsResult(@TempDir Path folder) throws Exception {
         Files.write(folder.resolve(RunOnce.FILE), List.of("first", "interrupted", "tail"));
         org.junit.jupiter.api.Assertions.assertThrows(AssertionError.class, () -> RunOnce.run(folder, command -> {

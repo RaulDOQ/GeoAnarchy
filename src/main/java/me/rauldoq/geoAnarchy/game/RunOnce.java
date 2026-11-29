@@ -57,15 +57,17 @@ public final class RunOnce {
         int ran = 0;
         try {
             List<String> lines = new ArrayList<>(Files.readAllLines(file, StandardCharsets.UTF_8));
-            for (int i = 0; i < lines.size(); i++) {
+            int next = 1;
+            if (!lines.isEmpty() && lines.getFirst().startsWith(CURSOR))
+                next = Integer.parseInt(lines.getFirst().substring(CURSOR.length()));
+            else lines.addFirst(CURSOR + next);
+            if (next < 1 || next > lines.size()) throw new IOException("invalid run-once cursor");
+            for (int i = next; i < lines.size(); i++) {
                 List<String> parsed = commands(List.of(lines.get(i)));
                 if (parsed.isEmpty()) continue;
-                if (i + 1 < lines.size() && isResult(lines.get(i + 1))) {
-                    i++;
-                    continue;
-                }
                 String command = parsed.getFirst();
                 lines.add(++i, INTERRUPTED);
+                lines.set(0, CURSOR + (i + 1));
                 save(file, lines); // Claim before dispatch. A crash leaves this line visible and the tail runnable.
                 boolean known = false;
                 try {
@@ -80,19 +82,16 @@ public final class RunOnce {
             save(file, lines);
             String when = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd_HH-mm-ss_SSS"));
             Files.move(file, folder.resolve("run-once-" + when + ".done"));
-        } catch (IOException error) {
+        } catch (IOException | NumberFormatException error) {
             log.warning("Could not finish " + FILE + ": " + error.getMessage());
         }
         return ran;
     }
 
+    private static final String CURSOR = "# GeoAnarchy run-once next line: ";
     private static final String INTERRUPTED = "#   interrupted: check the console before retrying manually";
     private static final String OK = "#   ok (see the console for what it printed)";
     private static final String UNKNOWN = "#   the server did not know this command";
-
-    private static boolean isResult(String line) {
-        return line.equals(INTERRUPTED) || line.equals(OK) || line.equals(UNKNOWN);
-    }
 
     private static void save(Path file, List<String> lines) throws IOException {
         Path temp = file.resolveSibling(FILE + ".tmp");
