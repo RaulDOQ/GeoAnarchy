@@ -49,6 +49,11 @@ public interface Economy {
      */
     boolean give(UUID player, long cents, String reason);
 
+    /** Durable credit. Both a new credit and an acknowledged replay return true. */
+    default boolean giveOnce(String id, UUID player, long cents, String reason) {
+        return false;
+    }
+
     /** The account's exact name, if a player with that name has ever joined. */
     Optional<String> accountName(String typedName);
 

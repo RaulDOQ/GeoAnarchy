@@ -34,7 +34,7 @@ public final class OwedRefunds implements Runnable {
     @Override
     public void run() {
         for (Database.Owed owed : database.owed()) {
-            if (economy.get().give(owed.player(), owed.cents(), owed.reason())) {
+            if (economy.get().giveOnce("geoanarchy:owed:" + owed.id(), owed.player(), owed.cents(), owed.reason())) {
                 database.deleteOwed(owed.id());
                 log.info("Gave back " + owed.cents() + " cents owed to " + owed.player() + " (" + owed.reason() + ").");
             }

@@ -91,6 +91,17 @@ public final class GeoEconomyBridge implements Economy {
     }
 
     @Override
+    public boolean giveOnce(String id, UUID player, long cents, String reason) {
+        if (!available()) {
+            return false;
+        }
+        return geo.accounts().get(player).map(account -> {
+            var result = geo.ledger().depositOnce(id, account.wallet(), geo.currencies().geo().code(), cents, reason);
+            return result.success() || result.status() == Result.Status.ALREADY_DONE;
+        }).orElse(false);
+    }
+
+    @Override
     public Optional<String> accountName(String typedName) {
         return geo.accounts().findByName(typedName).map(Account::name);
     }

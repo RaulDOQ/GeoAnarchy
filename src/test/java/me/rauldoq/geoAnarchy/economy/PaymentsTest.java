@@ -193,6 +193,17 @@ class PaymentsTest {
         assertEquals(Database.REFUSED, database.payment(waiting).orElseThrow().state(), "never sent and out of time");
     }
 
+    @Test
+    void acknowledgedRefundKeyRetiresWithoutCreditingTwice() {
+        database.addOwed(STEVE, 100, "refund", 2);
+        var row = database.owed().getFirst();
+        economy.giveOnce("geoanarchy:owed:" + row.id(), STEVE, 100, row.reason());
+        long beforeRetry = economy.geoBalance(STEVE);
+        new OwedRefunds(database, () -> economy, java.util.logging.Logger.getAnonymousLogger()).run();
+        assertTrue(database.owed().isEmpty());
+        assertEquals(beforeRetry, economy.geoBalance(STEVE));
+    }
+
     /** An economy that keeps balances in memory and, like GeoEconomy, pays each payment id once. */
     private static final class FakeEconomy implements Economy {
         final Map<UUID, Long> balances = new HashMap<>();
@@ -228,6 +239,12 @@ class PaymentsTest {
         @Override
         public boolean take(UUID player, long cents, String reason) {
             return false;
+        }
+
+        @Override
+        public boolean giveOnce(String key, UUID player, long cents, String reason) {
+            if (paid.add(key)) balances.merge(player, cents, Long::sum);
+            return true;
         }
 
         @Override
