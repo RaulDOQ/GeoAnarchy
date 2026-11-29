@@ -27,6 +27,12 @@ public interface Countries {
 
     Optional<Status> status(String countryId);
 
+    enum Presence { PRESENT, DELETED, UNKNOWN, UNAVAILABLE }
+
+    default Presence presence(String countryId) {
+        return available() ? Presence.UNKNOWN : Presence.UNAVAILABLE;
+    }
+
     /** May this player put money into the country's bank? The founder always may. */
     boolean canDeposit(String countryId, UUID player);
 

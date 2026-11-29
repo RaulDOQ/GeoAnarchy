@@ -175,7 +175,7 @@ public final class GeoAnarchy extends JavaPlugin {
         if (lands != null) {
             try {
                 LandsHook hook = new LandsHook(this, alerts, this::settings, this::messages, this::economy,
-                        text -> bot.announce(settings.warChannel(), text));
+                        text -> bot.announce(settings.warChannel(), text), database::stopRecruiting);
                 hook.listen();
                 countries = hook;
             } catch (Throwable error) {

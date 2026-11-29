@@ -61,6 +61,7 @@ public final class LandsHook implements Countries, Listener {
     private final Supplier<Economy> economy;
     /** Posts a text in the public war channel. */
     private final Consumer<String> announce;
+    private final Consumer<String> countryDeleted;
 
     /** Wars that were declared and have not started: "attackerId>defenderId" to the moment the fight begins. */
     private final Map<String, Long> declared = new ConcurrentHashMap<>();
@@ -68,7 +69,7 @@ public final class LandsHook implements Countries, Listener {
     private final Map<String, Integer> lostChunks = new ConcurrentHashMap<>();
 
     public LandsHook(Plugin plugin, AlertService alerts, Supplier<Settings> settings, Supplier<Messages> messages,
-                     Supplier<Economy> economy, Consumer<String> announce) {
+                     Supplier<Economy> economy, Consumer<String> announce, Consumer<String> countryDeleted) {
         this.plugin = plugin;
         this.lands = LandsIntegration.of(plugin);
         this.alerts = alerts;
@@ -76,6 +77,7 @@ public final class LandsHook implements Countries, Listener {
         this.messages = messages;
         this.economy = economy;
         this.announce = announce;
+        this.countryDeleted = countryDeleted;
     }
 
     @Override
@@ -214,7 +216,34 @@ public final class LandsHook implements Countries, Listener {
 
     @Override
     public boolean available() {
-        return true;
+        return Bukkit.getPluginManager().isPluginEnabled("Lands");
+    }
+
+    @Override
+    public Presence presence(String countryId) {
+        return presence(available(), () -> lands.getLandByULID(ULID.fromString(countryId)));
+    }
+
+    static Presence presence(boolean available, Supplier<Land> lookup) {
+        if (!available) return Presence.UNAVAILABLE;
+        try {
+            Land land = lookup.get();
+            if (land == null) return Presence.UNKNOWN;
+            return land.exists() ? Presence.PRESENT : Presence.DELETED;
+        } catch (RuntimeException | LinkageError unavailable) {
+            return Presence.UNKNOWN;
+        }
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onCountryDeleted(me.angeschossen.lands.api.events.LandDeleteEvent event) {
+        Land land = event.getLand();
+        String id = land.getULID().toString();
+        Bukkit.getScheduler().runTask(plugin, () -> {
+            if (!event.isCancelled() && available() && !land.exists()) {
+                Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> countryDeleted.accept(id));
+            }
+        });
     }
 
     @Override
