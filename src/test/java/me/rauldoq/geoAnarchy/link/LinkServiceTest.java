@@ -101,6 +101,19 @@ class LinkServiceTest {
     }
 
     @Test
+    void inactiveAttemptsExpireWithoutShorteningAnActiveLock() {
+        LinkService links = service();
+        for (int i = 0; i < 4; i++) links.redeem("partial", "invalid");
+        for (int i = 0; i < 5; i++) links.redeem("locked", "invalid");
+        now += 4 * 60_000;
+        links.tidy();
+        assertEquals(Status.LOCKED, links.redeem("locked", "invalid").status());
+        now += 60_001;
+        links.tidy();
+        assertEquals(Status.WRONG_CODE, links.redeem("partial", "invalid").status());
+    }
+
+    @Test
     void wrongCodesLockThatDiscordAccountForAWhile() {
         LinkService links = service();
         String real = links.issueCode(STEVE, "Steve").orElseThrow();

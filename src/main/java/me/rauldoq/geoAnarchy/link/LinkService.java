@@ -43,6 +43,7 @@ public final class LinkService {
     private static final class Attempts {
         int wrong;
         long lockedUntil;
+        long lastWrong;
     }
 
     private final Database database;
@@ -118,6 +119,8 @@ public final class LinkService {
             pending = null;
         }
         if (pending == null || byMinecraft.containsKey(pending.player())) {
+            if (now - tries.lastWrong >= lockMillis) tries.wrong = 0;
+            tries.lastWrong = now;
             tries.wrong++;
             if (tries.wrong >= maxAttempts) {
                 tries.wrong = 0;
@@ -171,7 +174,7 @@ public final class LinkService {
         codes.values().removeIf(pending -> pending.expiresAt() <= now);
         for (Iterator<Attempts> it = attempts.values().iterator(); it.hasNext(); ) {
             Attempts tries = it.next();
-            if (tries.lockedUntil <= now && tries.wrong == 0) {
+            if (tries.lockedUntil <= now && (tries.wrong == 0 || now - tries.lastWrong >= lockMillis)) {
                 it.remove();
             }
         }

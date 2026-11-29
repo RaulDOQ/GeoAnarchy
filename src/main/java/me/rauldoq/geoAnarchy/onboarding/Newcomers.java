@@ -509,6 +509,7 @@ public final class Newcomers implements Listener, TabExecutor {
             saveShield(player);
         }
         shield.remove(id);
+        lastTip.remove(id);
         nightEnds.remove(id);
         standingIn.remove(id);
         checkedMarket.remove(id);
