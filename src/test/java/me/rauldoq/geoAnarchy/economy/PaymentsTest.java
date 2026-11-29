@@ -210,7 +210,7 @@ class PaymentsTest {
         long bank = database.startDeposit(STEVE, "country-a", 200);
         database.bankRefused(bank);
         database.addOwed(STEVE, 100, "old refund", 1);
-        economy.giveOnce("geoanarchy:bank-refund:" + bank, STEVE, 200, "returned");
+        new OwedRefunds(database, () -> economy, java.util.logging.Logger.getAnonymousLogger()).refundDeposit(bank, STEVE, 200);
         long current = economy.geoBalance(STEVE);
         new OwedRefunds(database, () -> economy, java.util.logging.Logger.getAnonymousLogger()).run();
         assertEquals(current + 100, economy.geoBalance(STEVE));

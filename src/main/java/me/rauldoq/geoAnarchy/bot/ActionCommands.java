@@ -251,12 +251,15 @@ public final class ActionCommands {
             return;
         }
         event.deferEdit().queue(hook -> {
-            java.util.concurrent.Executor worker = task -> Bukkit.getScheduler().runTaskAsynchronously(plugin, task);
+            var worker = plugin.bankWriter();
             java.util.concurrent.CompletableFuture.supplyAsync(
                     () -> plugin.database().startDeposit(action.player(), action.target(), action.cents()), worker)
-                    .thenCompose(row -> plugin.onMain(() -> perform(action, row)).thenApplyAsync(text -> {
-                        plugin.database().finishDeposit(row);
-                        return text;
+                    .thenCompose(row -> plugin.onMain(() -> perform(action, row)).thenApplyAsync(result -> {
+                        if (result.refused()) {
+                            plugin.database().bankRefused(row);
+                            plugin.onMain(() -> plugin.owedRefunds().refundDeposit(row, action.player(), action.cents()));
+                        } else plugin.database().finishDeposit(row);
+                        return result.text();
                     }, worker)).whenComplete((text, error) -> {
                         if (!bot.accepting()) return;
                         if (error != null) bot.failed(error);
@@ -308,36 +311,39 @@ public final class ActionCommands {
     }
 
     /** Does a confirmed deposit. Runs on the server thread. @return the text to show in Discord */
-    private String perform(Pending action, long row) {
+    private record DepositResult(String text, boolean refused) {
+        DepositResult(String text) { this(text, false); }
+    }
+
+    private DepositResult perform(Pending action, long row) {
         Messages texts = plugin.messages();
         Economy economy = plugin.economy();
         Optional<Link> link = plugin.links().byDiscord(action.discordId());
         if (link.isEmpty() || !link.get().minecraft().equals(action.player())) {
-            return texts.text("link.needed");
+            return new DepositResult(texts.text("link.needed"));
         }
         String blocked = blocked(link.get());
         if (blocked != null) {
-            return blocked;
+            return new DepositResult(blocked);
         }
         String amount = economy.geos(action.cents());
         if (action.kind() == Kind.DEPOSIT) {
             if (!plugin.countries().canDeposit(action.target(), action.player())) {
-                return texts.text("deposit.no-country");
+                return new DepositResult(texts.text("deposit.no-country"));
             }
             if (!economy.takeOnce("geoanarchy:deposit:" + row, action.player(), action.cents(), "discord:/depositar " + action.targetName())) {
-                return texts.text("action.not-enough", "balance", economy.geos(economy.geoBalance(action.player())));
+                return new DepositResult(texts.text("action.not-enough", "balance", economy.geos(economy.geoBalance(action.player()))));
             }
             // An exception leaves the original attempt intact. Only an explicit refusal permits a refund.
             if (!plugin.countries().addToBank(action.target(), action.cents() / 100.0)) {
-                plugin.owedRefunds().refusedDeposit(row, action.player(), action.cents());
-                return texts.text("deposit.failed");
+                return new DepositResult(texts.text("deposit.failed"), true);
             }
             plugin.rememberAction(action.player(), texts.text("log.deposit", "amount", amount, "country", action.targetName()));
-            return texts.text("deposit.done", "amount", amount, "country", action.targetName(),
-                    "balance", economy.geos(economy.geoBalance(action.player())));
+            return new DepositResult(texts.text("deposit.done", "amount", amount, "country", action.targetName(),
+                    "balance", economy.geos(economy.geoBalance(action.player()))));
         }
 
         // Only deposits wait in memory: a /pagar is kept and paid by Payments.
-        return texts.text("error");
+        return new DepositResult(texts.text("error"));
     }
 }

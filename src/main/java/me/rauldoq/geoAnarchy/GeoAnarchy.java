@@ -59,6 +59,9 @@ public final class GeoAnarchy extends JavaPlugin {
 
     private volatile Settings settings;
     private volatile Messages messages;
+    private final java.util.concurrent.ExecutorService bankWriter = java.util.concurrent.Executors.newSingleThreadExecutor();
+    public java.util.concurrent.Executor bankWriter() { return bankWriter; }
+
     private Database database;
     private OwedRefunds owedRefunds;
     private LinkService links;
@@ -200,6 +203,7 @@ public final class GeoAnarchy extends JavaPlugin {
         if (bot != null) {
             bot.stop();
         }
+        bankWriter.close(); // drain confirmed bank outcomes before closing SQLite
         if (database != null) {
             database.close();
         }
