@@ -12,9 +12,6 @@ import org.bukkit.event.player.PlayerJoinEvent;
 
 import java.util.List;
 import java.util.UUID;
-import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.Executor;
-import java.util.function.Function;
 
 /**
  * A few seconds after a player joins, tells them what concerns their Discord link:
@@ -25,7 +22,6 @@ public final class JoinListener implements Listener {
     /** Long enough for the login plugin to finish and for the join messages to scroll by. */
     private static final long DELAY_TICKS = 160L;
 
-    private final java.util.Set<UUID> delivering = java.util.concurrent.ConcurrentHashMap.newKeySet();
     private final GeoAnarchy plugin;
 
     public JoinListener(GeoAnarchy plugin) {
@@ -40,45 +36,34 @@ public final class JoinListener implements Listener {
         Bukkit.getScheduler().runTaskLater(plugin, () -> awaitLogin(session), DELAY_TICKS);
     }
 
-    private boolean authenticated(Player player) {
-        if (Bukkit.getPlayer(player.getUniqueId()) != player || !player.isOnline()) return false;
-        if (Bukkit.getPluginManager().getPlugin("AuthMe") == null) return Bukkit.getOnlineMode();
-        return Bukkit.getPluginManager().isPluginEnabled("AuthMe") && AuthMeSession.authenticated(player);
-    }
-
     private void awaitLogin(Player player) {
-        if (!player.isOnline() || Bukkit.getPlayer(player.getUniqueId()) != player) return;
         UUID id = player.getUniqueId();
-        if (!authenticated(player) || !delivering.add(id)) {
+        if (!player.isOnline() || Bukkit.getPlayer(id) != player) return;
+        if (!authenticated(player)) {
             Bukkit.getScheduler().runTaskLater(plugin, () -> awaitLogin(player), 20);
             return;
         }
-        deliver(plugin.database(), task -> Bukkit.getScheduler().runTaskAsynchronously(plugin, task), id, lines -> plugin.onMain(() -> {
-            if (!authenticated(player)) return 0L;
-            long last = 0;
+        deliver(plugin.database(), id, lines -> {
             if (!lines.isEmpty()) plugin.messages().send(player, "login-log-header");
-            for (var line : lines) {
-                plugin.messages().send(player, "login-log-line", "text", line.text());
-                last = line.id();
-            }
-            return last;
-        })).whenComplete((unused, error) -> {
-            delivering.remove(id);
-            if (error == null) plugin.onMain(() -> {
-                if (authenticated(player)) greet(player);
-                return null;
-            });
-            if (error != null && plugin.isEnabled()) plugin.getLogger().log(java.util.logging.Level.WARNING,
-                    "Discord receipt delivery was interrupted", error);
+            for (var line : lines) plugin.messages().send(player, "login-log-line", "text", line.text());
         });
+        greet(player);
     }
 
-    static CompletableFuture<Void> deliver(Database db, Executor writer, UUID id,
-                                           Function<List<Database.LogLine>, CompletableFuture<Long>> send) {
-        return CompletableFuture.supplyAsync(() -> db.unseen(id), writer).thenCompose(send)
-                .thenAcceptAsync(last -> {
-                    if (last != 0) db.acknowledgeThrough(id, last);
-                }, writer);
+    private static boolean authenticated(Player player) {
+        if (Bukkit.getPluginManager().getPlugin("AuthMe") == null) return Bukkit.getOnlineMode();
+        try {
+            return Bukkit.getPluginManager().isPluginEnabled("AuthMe")
+                    && fr.xephi.authme.api.v3.AuthMeApi.getInstance().isAuthenticated(player);
+        } catch (RuntimeException | LinkageError unavailable) {
+            return false;
+        }
+    }
+
+    static void deliver(Database db, UUID id, java.util.function.Consumer<List<Database.LogLine>> send) {
+        var lines = db.unseen(id);
+        send.accept(lines);
+        if (!lines.isEmpty()) db.acknowledgeThrough(id, lines.getLast().id());
     }
 
     private void greet(Player player) {
