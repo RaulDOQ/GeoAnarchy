@@ -11,17 +11,30 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.Sound;
 import org.bukkit.Statistic;
 import org.bukkit.World;
+import org.bukkit.block.DoubleChest;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabExecutor;
 import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.event.block.Action;
+import org.bukkit.event.block.BlockDispenseArmorEvent;
+import org.bukkit.event.entity.EntityPickupItemEvent;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryCloseEvent;
 import org.bukkit.event.inventory.InventoryDragEvent;
+import org.bukkit.event.inventory.InventoryOpenEvent;
+import org.bukkit.event.inventory.InventoryType;
+import org.bukkit.event.player.PlayerArmorStandManipulateEvent;
+import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
+import org.bukkit.event.player.PlayerPickupArrowEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.inventory.BlockInventoryHolder;
+import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.BookMeta;
 import org.bukkit.persistence.PersistentDataType;
@@ -66,6 +79,8 @@ public final class Onboarding implements Listener, TabExecutor {
     /** Players who pressed a button: their menu closing is not "closed without choosing". */
     private final Set<UUID> pressed = ConcurrentHashMap.newKeySet();
     private final Map<UUID, BukkitTask> waiting = new ConcurrentHashMap<>();
+    /** When each player was last told they can't take items yet: picking up is tried again every tick. */
+    private final Map<UUID, Long> toldNoItems = new HashMap<>();
     private Method authMeCheck;
     private Object authMeApi;
 
@@ -408,6 +423,86 @@ public final class Onboarding implements Listener, TabExecutor {
     boolean isGuideBook(ItemStack item) {
         return item != null && item.getType() == Material.WRITTEN_BOOK && item.hasItemMeta()
                 && item.getItemMeta().getPersistentDataContainer().has(guideItemKey);
+    }
+
+    // ---- empty-handed until the landing --------------------------------------------------------------------------
+
+    /**
+     * True while this is a player who has not landed yet: until then they can't gain items in the world, and are
+     * told why (at most every 10 seconds). Otherwise a fresh account at the spawn could be handed a full inventory
+     * (items a clanmate drops, a stash chest) and use its one teleport to carry it to another continent in seconds.
+     * What they already hold (the tools Lands gives on the first join) stays with them.
+     */
+    private boolean emptyHanded(Entity entity) {
+        if (!(entity instanceof Player player) || !eligible(player) || !config().getBoolean("empty-handed-landing", true)) {
+            return false;
+        }
+        long now = System.currentTimeMillis();
+        if (now - toldNoItems.getOrDefault(player.getUniqueId(), 0L) >= 10_000) {
+            toldNoItems.put(player.getUniqueId(), now);
+            player.sendMessage(game("start-no-items"));
+        }
+        return true;
+    }
+
+    @EventHandler(ignoreCancelled = true)
+    public void onPickup(EntityPickupItemEvent event) {
+        if (emptyHanded(event.getEntity())) {
+            event.setCancelled(true);
+        }
+    }
+
+    /** Arrows and tridents stuck in the ground. */
+    @EventHandler(ignoreCancelled = true)
+    public void onPickupArrow(PlayerPickupArrowEvent event) {
+        if (emptyHanded(event.getPlayer())) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler(ignoreCancelled = true)
+    public void onOpen(InventoryOpenEvent event) {
+        InventoryHolder holder = event.getInventory().getHolder(false);
+        // In the world: held by a block (chests, barrels, furnaces, hoppers... and anvils and the like, which is
+        // harmless), by a double chest, or by an entity that is not the player (chest minecarts and boats, donkeys,
+        // villagers). The ender chest is held by the player, so it goes by its type. Plugin menus (the continent
+        // selector too) have their own holder or none, and a crafting table's grid is held by the player.
+        boolean inWorld = holder instanceof BlockInventoryHolder || holder instanceof DoubleChest
+                || holder instanceof Entity && !holder.equals(event.getPlayer())
+                || event.getInventory().getType() == InventoryType.ENDER_CHEST;
+        if (inWorld && emptyHanded(event.getPlayer())) {
+            event.setCancelled(true);
+        }
+    }
+
+    /** Shelves and chiseled bookshelves hand their items straight over on a right click, without an inventory. */
+    @EventHandler(ignoreCancelled = true)
+    public void onUseBlock(PlayerInteractEvent event) {
+        if (event.getAction() == Action.RIGHT_CLICK_BLOCK && event.getClickedBlock() != null
+                && event.getClickedBlock().getState(false) instanceof BlockInventoryHolder
+                && emptyHanded(event.getPlayer())) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler(ignoreCancelled = true)
+    public void onArmorStand(PlayerArmorStandManipulateEvent event) {
+        if (emptyHanded(event.getPlayer())) {
+            event.setCancelled(true);
+        }
+    }
+
+    /** A dispenser putting armor straight onto the player. */
+    @EventHandler(ignoreCancelled = true)
+    public void onDispenseArmor(BlockDispenseArmorEvent event) {
+        if (emptyHanded(event.getTargetEntity())) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler
+    public void onQuit(PlayerQuitEvent event) {
+        toldNoItems.remove(event.getPlayer().getUniqueId());
     }
 
     // ---- /comecar ------------------------------------------------------------------------------------------------

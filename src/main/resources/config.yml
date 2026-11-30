@@ -93,6 +93,8 @@ onboarding:
   world: earth
   # A escolha só aparece (e o /comecar só funciona) nestes primeiros minutos de jogo, e só até ser feita.
   first-minutes: 30
+  # Até chegar no continente o jogador não pega itens nem abre baús, para o teleporte não levar um inventário cheio.
+  empty-handed-landing: true
   # O lugar de chegada fica pelo menos a esta distância (em chunks) de qualquer país.
   distance-from-countries-chunks: 8
   # Quantos lugares tentar antes de desistir (água, país perto...).

@@ -82,6 +82,7 @@ game:
   start-closed: "<prefix><gray>Você ainda não escolheu onde começar. Use <white>/comecar</white> quando quiser (só nos seus primeiros <minutes> minutos)."
   start-already: "<prefix><gray>Você já escolheu onde começar."
   start-too-late: "<prefix><gray>A escolha de onde começar é só para quem acabou de chegar."
+  start-no-items: "<prefix><gray>Você só pode pegar itens e abrir baús depois de escolher seu continente. Use <white>/comecar</white>."
   start-reset: "<prefix><gray>A escolha de <white><player></white> foi zerada. O menu aparece de novo com <white>/comecar</white>."
   start-not-online: "<prefix><red><player> não está online."
 
