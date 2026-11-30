@@ -26,7 +26,7 @@ O que cada cargo pode fazer quando o país é criado:
 | **Aliado** | Membro de um país aliado | Entrar, usar portas e mecanismos, negociar com aldeões. Não constrói nem abre baús |
 | **Estrangeiro** | Qualquer outra pessoa | Só entrar, pegar itens do chão e lutar |
 
-Algumas coisas ficam só com o Fundador até ele liberar para um cargo: **comprar território**, **depositar e sacar do banco**, **subir de nível**, **cuidar das guerras** e **mexer na economia** (moeda, tesouro e mercado). O Fundador muda tudo isso no menu de cargos, dentro de **/pais**.
+Algumas coisas ficam só com o Fundador até ele liberar para um cargo: **comprar território**, **depositar e sacar do banco**, **subir de nível** e **cuidar das guerras**. O Fundador muda tudo isso no menu de cargos, dentro de **/pais**. Aprovar as lojinhas e escolher o imposto delas fica sempre com o Fundador (veja [Lojinhas no país](/wiki/pais/economia/lojinhas-do-pais/)).
 
 > **Exemplo:** o Pedro, Fundador de Portugal, quer que a Ana cuide do território enquanto ele viaja. Ele dá a ela o cargo de Admin e, no menu de cargos, libera para os Admins a compra de chunks e o depósito no banco.
 

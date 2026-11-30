@@ -1,40 +1,21 @@
 ---
 title: Visão geral
-summary: O que um país pode fazer na economia, quanto custa e por onde começar.
+summary: "O que o Fundador cuida na economia: o banco do país, as lojinhas e o imposto delas."
 order: 1
 ---
 
-## O que um país pode ter
+O servidor tem uma moeda só, o **Geo**. Um país não cria moeda nem mercado próprio. A parte da economia que fica com o **Fundador** são três coisas:
 
-| | O que é | Custo |
+| O quê | Para que serve | Onde ler |
 |---|---|---|
-| **Tesouro** | O dinheiro do país: os Geos do banco e as outras moedas | Nada |
-| **Moeda própria** | Uma moeda com o nome que você escolher, que só o seu país imprime | 70.000 Geos |
-| **Mercado** | Um ponto de venda no seu território, que negocia na sua moeda | 25.000 Geos |
+| **O banco do país** | Paga a manutenção do território e recebe o imposto das lojinhas | [O banco do país](/wiki/pais/economia/banco/) |
+| **As lojinhas** | Os membros pedem lojinhas nas terras do país, e o Fundador aprova ou recusa | [Lojinhas no país](/wiki/pais/economia/lojinhas-do-pais/) |
+| **O imposto** | Uma parte de cada negócio das lojinhas, de 0 a 20%, vai para o banco | [O imposto das lojinhas](/wiki/pais/economia/imposto/) |
 
-Nada disso é obrigatório. Um país pode existir só com Geos, ou [adotar a moeda de outro país](/wiki/pais/economia/adocao/) sem gastar nada.
+## Por que ter lojinhas no país
 
-## Quem pode mexer na economia do país
+- **Comércio perto de casa.** Os membros vendem e compram uns dos outros sem viajar.
+- **Dinheiro para o banco.** Com um imposto, cada venda numa lojinha ajuda a pagar a manutenção.
+- **Gente de fora vem até vocês.** As lojinhas aparecem no `/lojinhas` e no mapa ao vivo, para qualquer jogador.
 
-- **O dono do país** (o cargo Fundador), sempre.
-- **Membros de um cargo que tenha a permissão "Gerenciar economia"**. O dono liga essa permissão no menu de cargos do país (`/pais menu`). Nenhum cargo vem com ela ligada.
-
-Quem tem essa permissão pode imprimir dinheiro e sacar do tesouro. Dê só a quem você confia.
-
-> **Se você governa mais de um país:** os comandos valem para o país onde você está pisando. Se não estiver em nenhum, valem para o país escolhido com `/pais edit`.
-
-## Por onde começar
-
-1. **Junte Geos no banco do país.** Você vai precisar de 70.000 para a moeda e mais 25.000 para o mercado. Veja [Banco e tesouro](/wiki/pais/economia/banco-e-tesouro/).
-2. **Crie a moeda.** Veja [Criar uma moeda](/wiki/pais/economia/criar-moeda/).
-3. **Construa o mercado.** Veja [Criar um mercado](/wiki/pais/economia/criar-mercado/).
-4. **Escolha o que o mercado negocia.** Ele começa sem nenhum item. Veja [Escolher os itens](/wiki/pais/economia/itens-do-mercado/).
-5. **Ajuste impostos e preços** e mantenha o tesouro abastecido. Veja [Gerenciar o mercado](/wiki/pais/economia/gerenciar-mercado/).
-
-## Antes de gastar 95.000 Geos
-
-Uma moeda só vale alguma coisa se as pessoas tiverem motivo para usá-la. O que dá esse motivo é o **mercado** do país: é lá que os jogadores recebem e gastam a sua moeda.
-
-Moeda sem mercado quase não tem uso. Mercado sem itens e sem dinheiro no tesouro não atrai ninguém. Planeje os dois juntos.
-
-Leia também [O que o país ganha](/wiki/pais/economia/o-que-o-pais-ganha/) para decidir se compensa para o seu país agora.
+Como funciona uma lojinha do ponto de vista de quem compra e de quem tem uma: [Comprar nas lojinhas](/wiki/economia/lojinhas/) e [Ter uma lojinha](/wiki/economia/ter-uma-lojinha/).

@@ -1,77 +1,57 @@
 ---
 title: Comandos
-summary: Todos os comandos de economia que um jogador pode usar, num lugar só.
-order: 10
+summary: Todos os comandos da economia para jogadores.
+order: 9
 ---
 
-O que está entre `< >` é obrigatório e o que está entre `[ ]` é opcional. Não digite os sinais.
+Os nomes de itens são os do Minecraft em inglês (`diamond`, `iron_ingot`, `oak_log`). A tecla Tab completa.
 
 ## Dinheiro
 
 | Comando | O que faz |
 |---|---|
-| `/saldo` | Mostra o seu dinheiro em todas as moedas |
-| `/saldo <jogador>` | Mostra o dinheiro de outro jogador |
-| `/pagar <jogador> <valor>` | Paga em Geos |
-| `/pagar <jogador> <valor> <moeda>` | Paga em outra moeda, por exemplo `/pagar Maria 100 PESO` |
-| `/ricos [moeda] [página]` | Mostra os mais ricos |
+| `/saldo` | O seu saldo |
+| `/saldo Nome` | O saldo de outro jogador |
+| `/pagar Nome 250` | Paga 250 Geos a outro jogador |
+| `/ricos` | Os jogadores mais ricos (`/ricos 2` para a página 2) |
+| `/economia` | O menu da economia |
 
-`/dinheiro` é o mesmo que `/saldo`.
-
-## Mercados
-
-Os comandos de vender e comprar só funcionam dentro do ponto de venda de um mercado.
+## Vender ao mercado
 
 | Comando | O que faz |
 |---|---|
-| `/mercado` | Abre o menu do mercado onde você está |
-| `/mercado lista` | Lista todos os mercados, com coordenadas e preços |
-| `/vender` | Abre o menu de venda: coloque itens ou caixas de shulker cheias, veja quanto valem e venda |
-| `/vender mao` | Vende a pilha que está na sua mão |
-| `/vender tudo` | Vende tudo o que você carrega e o mercado aceita |
-| `/vender <item> [quantidade]` | Vende um item. Sem a quantidade, vende todos |
-| `/comprar <item> [quantidade]` | Compra um item. Sem a quantidade, compra 1 |
+| `/vender` | Abre o menu de venda |
+| `/vender mao` | Vende o que está na sua mão |
+| `/vender tudo` | Vende tudo do inventário que o mercado compra |
+| `/vender diamond` | Vende todos os seus diamantes |
+| `/vender diamond 32` | Vende 32 diamantes |
+| `/mercado` | Mostra quanto o mercado paga por cada item |
 
-Os nomes dos itens são em inglês, como no Minecraft: `diamond`, `iron_ingot`, `oak_log`.
-
-## Câmbio e moedas
+## O /shop
 
 | Comando | O que faz |
 |---|---|
-| `/cambio <valor> <de> <para>` | Pede a cotação de uma troca, por exemplo `/cambio 100 GEO PESO` |
-| `/cambio confirmar` | Confirma a troca cotada |
-| `/cambio taxas` | Mostra a taxa de todas as moedas |
-| `/moeda lista` | Lista todas as moedas |
-| `/moeda info <código>` | Mostra os detalhes de uma moeda |
+| `/shop` | Abre a loja do Nether e do End (`/comprar` também) |
+| `/shop quartz 20` | Compra 20 quartzos |
+| `/shop confirmar` | Confirma uma compra grande |
 
-## Menu
+## Lojinhas
 
-| Comando | O que faz |
-|---|---|
-| `/economia` | Abre o menu com carteira, moedas, mercados e números da economia |
+| Comando | Onde | O que faz |
+|---|---|---|
+| `/lojinhas` | Qualquer lugar | O que todas as lojinhas vendem e compram |
+| `/lojinhas diamond` | Qualquer lugar | Só as ofertas de diamante |
+| `/lojinha` | Dentro de uma lojinha | Abre o menu dela. Fora de uma, mostra as suas |
+| `/lojinha criar <nome>` | Nas terras do seu país | Pede uma lojinha de 10×10 à sua volta |
+| `/lojinha borda` | Dentro de uma lojinha | Mostra a borda por alguns segundos |
+| `/lojinha vender <preço>` | Na sua lojinha | Põe à venda o item da sua mão |
+| `/lojinha comprar <item> <preço> <limite>` | Na sua lojinha | Cria ou muda uma ordem de compra |
+| `/lojinha preco <oferta> <preço>` | Na sua lojinha | Muda o preço de uma oferta |
+| `/lojinha expandir` | Na sua lojinha | Pede para aumentar a área |
+| `/lojinha fechar` | Na sua lojinha | Fecha a lojinha (pergunta antes) |
 
-## Nomes em inglês
+Os comandos do Fundador estão na [Wiki do País](/wiki/pais/economia/comandos/).
 
-Cada comando também funciona com o nome em inglês, que é o mesmo de outros servidores:
+## Em inglês
 
-| Comando | Em inglês |
-|---|---|
-| `/saldo` | `/bal`, `/balance`, `/money` |
-| `/pagar` | `/pay` |
-| `/ricos` | `/baltop` |
-| `/mercado` | `/market` |
-| `/vender` | `/sell` |
-| `/comprar` | `/buy` |
-| `/cambio` | `/exchange` |
-| `/moeda` | `/currency` |
-| `/economia` | `/economy` |
-
-As palavras depois do comando também funcionam em inglês: `/sell all` é o mesmo que `/vender tudo`, e `/exchange confirm` é o mesmo que `/cambio confirmar`. Acentos não fazem diferença: `/vender mão` e `/vender mao` funcionam.
-
-Os valores aceitam vírgula: `/pagar Maria 12,5` envia 12 Geos e 50 centavos.
-
-## Comandos que não existem aqui
-
-Em outros servidores você talvez use `/worth` ou venda itens de qualquer lugar. No GeoAnarchy isso não existe: o preço de um item depende do mercado, e para vender é preciso estar num deles.
-
-Os comandos para quem governa um país estão na [Wiki do País](/wiki/pais/economia/comandos/).
+Os comandos também têm nomes em inglês: `/balance`, `/pay`, `/baltop`, `/economy`, `/sell`, `/market` e `/buy`. Esta wiki usa os nomes em português.

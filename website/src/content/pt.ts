@@ -101,7 +101,7 @@ export const pt = {
     points: [
       {
         label: 'Economia',
-        body: 'No GeoAnarchy, toda a economia é controlada por jogadores, sem loja do servidor.',
+        body: 'No GeoAnarchy, o comércio é dos jogadores: o servidor só compra itens comuns e vende os do Nether e do End. O resto se compra de outros jogadores, nas lojinhas.',
       },
       {
         label: 'Viagem',
@@ -175,7 +175,7 @@ export const pt = {
       },
       {
         q: 'Tem teleporte ou loja do servidor?',
-        a: 'Não. Não existe nenhum comando de teleporte, e toda a economia é controlada pelos jogadores, sem loja do servidor.',
+        a: 'Não existe nenhum comando de teleporte. O servidor compra itens comuns e só vende os do Nether e do End, que estão fechados. O resto se compra de outros jogadores, nas lojinhas.',
       },
       {
         q: 'Dá para jogar no celular?',
@@ -220,7 +220,7 @@ export const pt = {
       },
       {
         title: 'Um servidor realista',
-        body: 'Toda a economia é controlada por jogadores, sem loja do servidor, e não temos nenhum comando de teleporte.',
+        body: 'O comércio é feito pelos jogadores, nas lojinhas dos países, e não temos nenhum comando de teleporte.',
         href: '/#realismo',
       },
     ],
@@ -437,7 +437,7 @@ export const pt = {
     },
     note: {
       title: 'E dentro do jogo?',
-      body: 'No GeoAnarchy, toda a economia é controlada por jogadores, sem loja do servidor.',
+      body: 'No GeoAnarchy, o comércio de itens é dos jogadores, nas lojinhas dos países.',
     },
     // The category tabs over every store page, by the ids in src/config/store.ts.
     categoriesLabel: 'Categorias da loja',
@@ -567,7 +567,7 @@ export const pt = {
     economy: {
       id: 'economia',
       title: 'Economia',
-      intro: 'O Geo, as moedas dos países, o câmbio e os mercados: como o dinheiro funciona no servidor.',
+      intro: 'O Geo, o mercado que compra os seus itens, o /shop e as lojinhas: como o dinheiro funciona no servidor.',
     },
     // The other sections listed on the players' front page, after the economy.
     countries: {
@@ -632,10 +632,10 @@ export const pt = {
     country: {
       meta: {
         title: 'Wiki do País | GeoWiki',
-        description: 'O guia para quem funda e governa um país no GeoAnarchy: o passo a passo, cargos, níveis, território, guerras, moeda própria, tesouro e mercado.',
+        description: 'O guia para quem funda e governa um país no GeoAnarchy: o passo a passo, cargos, níveis, território, guerras, o banco, as lojinhas e o imposto delas.',
       },
       title: ['O guia do', 'fundador'],
-      lead: 'Para quem fundou um país ou quer fundar um: o passo a passo, território, guerras, moeda própria, tesouro e mercado.',
+      lead: 'Para quem fundou um país ou quer fundar um: o passo a passo, território, guerras, o banco e as lojinhas.',
       intro: {
         id: 'para-quem',
         title: 'Para quem é esta wiki',
@@ -683,9 +683,9 @@ export const pt = {
         'Um país pode atacar o outro quando quiser.',
         'O servidor não impõe nenhuma regra de roleplay.',
         'Cada país pode ter o nome que quiser, onde quiser, e ter suas próprias leis e filosofias.',
-        'Toda a economia é controlada por jogadores, sem loja do servidor.',
+        'O comércio é dos jogadores: o servidor só compra itens comuns e vende os do Nether e do End.',
         'Não existe nenhum comando de teleporte.',
-        'O Nether e o End estão fechados: os itens deles vêm dos mercados.',
+        'O Nether e o End estão fechados: os itens deles são vendidos no /shop.',
         'Cristais do End e âncoras de renascimento são proibidos.',
       ],
     },

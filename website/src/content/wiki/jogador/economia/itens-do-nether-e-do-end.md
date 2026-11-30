@@ -1,52 +1,52 @@
 ---
-title: Itens do Nether e do End
-summary: Com o Nether e o End fechados, os mercados continentais fabricam a netherita e trazem os outros itens de fora. Como, quanto e por quanto.
-order: 5.5
+title: O /shop (Nether e End)
+summary: Com o Nether e o End fechados, os itens deles são vendidos pelo servidor no /shop, a preço fixo.
+order: 5
 ---
 
-O Nether e o End estão fechados (veja [O Nether e o End](/wiki/geral/nether-e-end/)). Os itens deles chegam aos **mercados continentais** de dois jeitos. Os mercados de países não fabricam nem trazem nada: eles só têm o que os jogadores vendem a eles.
+O Nether e o End estão fechados (veja [O Nether e o End](/wiki/geral/nether-e-end/)). Os itens deles são vendidos pelo servidor no **`/shop`**, por um **preço fixo** que não muda com o tempo.
 
-## Itens fabricados
+## Como comprar
 
-A cada 30 minutos, cada mercado continental fabrica estes itens com o próprio estoque:
+```text
+/shop
+```
 
-| Item | Gasta do estoque |
-|---|---|
-| Lingote de netherita | 100 diamantes e 1.000 pedregulhos |
-| Molde de melhoria de netherita | 300 pedregulhos |
-| Casco de shulker | 100 lingotes de ferro |
+Abre o menu da loja.
 
-- O mercado só usa o que está **acima do estoque normal** de cada ingrediente. Assim, fabricar netherita nunca deixa o diamante mais caro para quem compra.
-- No máximo **um de cada** por mercado a cada 30 minutos.
-- Itens fabricados **nunca somem** com o tempo: ficam no mercado até alguém comprar.
+- **Clique** num item para comprar 1.
+- **Shift + clique** compra uma pilha.
+- Outra quantidade: `/shop quartz 20`, com o nome do item em inglês.
 
-> **Exemplo:** o estoque normal de diamante é 800 e o de pedregulho é 50.000. Um mercado com 1.000 diamantes e 52.000 pedregulhos tem sobra para fabricar um lingote de netherita.
+A compra é tudo ou nada: se faltar dinheiro ou espaço no inventário, nada é comprado e o jogo diz o que faltou. `/comprar` é o mesmo que `/shop`.
 
-Quanto mais os jogadores vendem diamantes, pedregulhos e ferro a um mercado, mais netherita, moldes e cascos ele fabrica.
+> **Compras grandes:** acima de **10.000 Geos**, o jogo pergunta antes. Clique em **[Confirmar]** no chat ou repita a mesma compra em até 30 segundos. O botão só confirma a compra que ele mostra.
 
-## O preço da netherita
+## Os preços
 
-| Lingotes no mercado | Preço |
-|---|---|
-| Nenhum | 1.000.000 de Geos |
-| 20 (o estoque normal) | 333.334 |
-| 41 ou mais | 200.000 (o mínimo) |
+| Item | Preço | Item | Preço |
+|---|---:|---|---:|
+| Lingote de netherita | 500.000 | Molde de melhoria de netherita | 200 |
+| Casco de shulker | 1.200 | Lágrima de ghast | 50 |
+| Vara de blaze | 15 | Creme de magma | 8 |
+| Pedra luminosa | 7 | Quartzo do Nether | 4 |
+| Cogumeluz | 4 | Barra do End | 4 |
+| Fungo do Nether | 2 | Pó de pedra luminosa | 2 |
+| Caule carmesim | 2 | Caule distorcido | 2 |
+| Bloco de purpúr | 1,50 | Fruta do coro estourada | 1,50 |
+| Fruta do coro | 1,20 | Bloco de fungo do Nether | 1 |
+| Bloco de fungo distorcido | 1 | Areia das almas | 0,60 |
+| Solo das almas | 0,50 | Pedra do End | 0,50 |
+| Tijolos do Nether (bloco) | 0,20 | Pedra-negra | 0,20 |
+| Basalto | 0,15 | Netherrack | 0,05 |
+| Tijolo do Nether | 0,05 | | |
 
-Como em qualquer item, comprar custa 15% a mais que esse preço, e o mercado paga esse preço a quem vende netherita para ele.
+Com casco de shulker dá para fazer caixas de shulker numa bancada. Com fungo do Nether e areia das almas você planta fungo no seu próprio país.
 
-## Itens trazidos de fora
+## Não dá para vender de volta
 
-Itens de poções, de redstone e de construção do Nether e do End **aparecem sozinhos** nos mercados continentais, a cada 30 minutos: fungo do Nether, areia das almas, vara de blaze, pó de pedra luminosa, creme de magma, lágrima de ghast, quartzo do Nether, netherrack, pedra-negra, basalto, solo das almas, caules carmesim e distorcido, blocos de fungo, cogumeluz, pedra do End, fruta do coro, bloco de purpúr e barra do End.
-
-Quanto chega depende do **tamanho do mercado**: o valor de tudo o que os jogadores já venderam a ele.
-
-- Um mercado com cerca de **2,3 milhões de Geos** em mercadorias recebe a quantidade normal.
-- Um mercado com metade disso recebe metade.
-- Um mercado vazio **não recebe nada**.
-- Um mercado muito grande recebe no máximo **três vezes** o normal.
-
-Esses itens somem aos poucos, como os outros, quando o estoque passa do normal. Por isso o estoque deles fica perto do dobro do normal num mercado de tamanho normal.
+O mercado **não compra** nenhum item do `/shop`, nem dentro de caixas de shulker. O que você comprar, você usa ou vende para outros jogadores numa [lojinha](/wiki/economia/lojinhas/).
 
 ## O que não existe
 
-Élitros, estrela do Nether, sinalizador, crânio de esqueleto wither, itens do dragão, detritos ancestrais, fragmentos e blocos de netherita, cristais do End e âncoras de renascimento **não são negociados** em nenhum mercado.
+Élitros, estrela do Nether, sinalizador, crânio de esqueleto wither, itens do dragão, detritos ancestrais e fragmentos de netherita **não são vendidos**. Cristais do End e âncoras de renascimento são [proibidos](/wiki/geral/itens-proibidos/).
