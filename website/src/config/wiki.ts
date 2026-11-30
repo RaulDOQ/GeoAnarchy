@@ -49,7 +49,7 @@ export function sectionTitle(section: string): string {
 
 export const articleSectionTitle = (article: WikiArticle): string => sectionTitle(place(article).section);
 
-/** The part of the address after /wiki/: "economia/dinheiro", or "pais/economia/criar-moeda". */
+/** The part of the address after /wiki/: "economia/dinheiro", or "pais/economia/imposto". */
 export function articlePath(article: WikiArticle): string {
   const { wiki, section, slug } = place(article);
   return wiki === 'jogador' ? `${section}/${slug}` : `pais/${section}/${slug}`;

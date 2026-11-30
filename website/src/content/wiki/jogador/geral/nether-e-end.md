@@ -8,39 +8,28 @@ order: 2
 
 No GeoAnarchy **não existe Nether nem End**. Os portais podem até ser montados, mas não levam a lugar nenhum. O jogo inteiro acontece no mapa da Terra.
 
-Isso muda de onde vêm vários itens. Eles se dividem em três grupos.
+Isso muda de onde vêm vários itens. Eles se dividem em dois grupos.
 
-## Feitos pelos mercados
+## Vendidos no /shop
 
-Alguns itens que só existiam no Nether agora são **fabricados pelos mercados continentais**, usando o estoque que os jogadores venderam a eles.
+O servidor vende os itens do Nether e do End no **`/shop`**, a **preço fixo**:
 
-| Item | De que é feito |
-|---|---|
-| Lingote de netherita | 100 diamantes e 1.000 pedregulhos |
-| Molde de melhoria de netherita | 300 pedregulhos |
-| Casco de shulker | 100 lingotes de ferro |
-
-A netherita é cara de propósito: **1.000.000 de Geos** quando o mercado não tem nenhuma, caindo até **200.000** conforme o estoque cresce. Os detalhes estão em [Itens do Nether e do End](/wiki/economia/itens-do-nether-e-do-end/).
-
-Com o casco de shulker dá para fazer caixas de shulker normalmente, numa bancada.
-
-## Trazidos de fora
-
-Itens de decoração, de poções e de redstone **aparecem sozinhos** nos mercados continentais, aos poucos, como se viessem de longe:
-
+- **Netherita e afins:** lingote de netherita (500.000 Geos), molde de melhoria de netherita (200) e casco de shulker (1.200).
 - **Poções:** fungo do Nether, areia das almas, vara de blaze, pó de pedra luminosa, creme de magma e lágrima de ghast.
 - **Redstone:** quartzo do Nether.
 - **Construção:** netherrack, pedra-negra, basalto, solo das almas, caules carmesim e distorcido, blocos de fungo, cogumeluz, pedra do End, fruta do coro, bloco de purpúr e barra do End.
 
-Com fungo do Nether e areia das almas você planta fungo no seu próprio país e nunca mais depende do mercado para fazer poções.
+A lista completa com os preços está em [O /shop](/wiki/economia/itens-do-nether-e-do-end/). Esses itens **não podem ser vendidos** ao mercado depois.
+
+Com o casco de shulker dá para fazer caixas de shulker numa bancada, e com lingotes de netherita, blocos de netherita. Com fungo do Nether e areia das almas você planta fungo no seu próprio país.
 
 ## Não existem mais
 
-Estes itens **não podem ser conseguidos** de forma nenhuma: nem nos mercados, nem pescando, nem cavando.
+Estes itens **não podem ser conseguidos** de forma nenhuma: nem no /shop, nem pescando, nem cavando.
 
 - Élitros
 - Estrela do Nether e sinalizador
 - Crânio de esqueleto wither
 - Cabeça, ovo e bafo do dragão
-- Detritos ancestrais, fragmento e bloco de netherita
+- Detritos ancestrais e fragmento de netherita
 - Cristal do End e âncora de renascimento (veja [Itens proibidos](/wiki/geral/itens-proibidos/))

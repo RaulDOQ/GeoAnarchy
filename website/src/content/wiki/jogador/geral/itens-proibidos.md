@@ -16,7 +16,7 @@ Os dois são explosivos fortíssimos no combate. Sem o Nether e o End, eles tamb
 ## O que isso quer dizer
 
 - **Não dá para fabricar.** As receitas foram tiradas do jogo: nem a bancada nem o fabricador fazem esses itens, e eles somem do livro de receitas.
-- **Não dá para comprar nem vender.** Nenhum mercado negocia esses itens.
+- **Não dá para comprar nem vender.** Nem o mercado nem o /shop negociam esses itens.
 - **Não dá para usar.** Se algum aparecer por outro caminho, ele não pode ser colocado no chão, e uma âncora que já esteja no mundo não pode ser carregada nem explodida. O jogo avisa: *“Este item não pode ser usado neste servidor.”*
 
 ## Os ingredientes continuam

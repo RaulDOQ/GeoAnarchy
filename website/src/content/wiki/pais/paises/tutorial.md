@@ -10,7 +10,7 @@ O que está entre `< >` você troca pelo que quiser. Não digite os sinais.
 
 ## Antes de começar
 
-- **Junte 20.000 Geos.** É o preço para fundar um país. Para ganhar dinheiro, veja [Vender e comprar](/wiki/economia/vender-e-comprar/).
+- **Junte 20.000 Geos.** É o preço para fundar um país. Para ganhar dinheiro, veja [Vender ao mercado](/wiki/economia/vender/).
 - **Vá até o lugar.** O mapa é a Terra e não existe teleporte, então vá até a região onde quer o país.
 - **Veja se o lugar está livre.** `/pais map` mostra no chat um mapa dos chunks em volta, com os que já têm dono.
 
@@ -127,7 +127,7 @@ A guerra começa **1 hora** depois de declarada. Como se ganha e o que o vencedo
 
 ## 9. A economia do país
 
-Com o país pronto, ele pode ter **moeda própria**, um **tesouro** e um **mercado**. Isso está na [Wiki do País](/wiki/pais/).
+Com o país pronto, os membros podem pedir **lojinhas** nas terras dele, e você escolhe o **imposto** delas, que vai para o banco. Isso está em [Lojinhas no país](/wiki/pais/economia/lojinhas-do-pais/).
 
 ## Resumo dos comandos
 

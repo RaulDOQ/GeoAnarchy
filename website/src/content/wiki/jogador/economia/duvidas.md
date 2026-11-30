@@ -1,81 +1,53 @@
 ---
 title: Dúvidas comuns
-summary: Respostas curtas para o que mais confunde quem está começando.
-order: 11
+summary: As perguntas que mais aparecem sobre dinheiro, vendas e lojinhas.
+order: 10
 ---
 
-## Vender e comprar
+## Onde eu vendo os meus itens?
 
-### Por que não consigo vender de onde estou?
+De qualquer lugar, com `/vender`. Não precisa ir a lugar nenhum. Veja [Vender ao mercado](/wiki/economia/vender/).
 
-Porque só dá para vender **dentro do ponto de venda** de um mercado. Use `/mercado lista` para ver onde eles ficam e vá até um. Você chegou quando aparecer o aviso acima da barra de itens.
+## Por que o meu item passou a valer menos?
 
-### O mercado não aceita o meu item. Por quê?
+Porque muita gente vendeu esse item há pouco. O preço volta ao normal sozinho, aos poucos. Veja [Como os preços funcionam](/wiki/economia/precos/).
 
-Existem três motivos possíveis:
+## Dá para comprar diamantes do servidor?
 
-- **O mercado não negocia aquele item.** Cada mercado tem a própria lista. Tente outro.
-- **O item não está limpo.** Itens danificados, renomeados ou encantados não são aceitos.
-- **O mercado está cheio daquele item.** Aparece `Full`. Espere ou leve para outro mercado.
+Não. O servidor só vende itens do Nether e do End, no [/shop](/wiki/economia/itens-do-nether-e-do-end/). Os outros itens você compra de outros jogadores, nas [lojinhas](/wiki/economia/lojinhas/).
 
-### Vendi 64 itens e recebi menos do que eu esperava. Foi erro?
+## Como eu consigo netherita?
 
-Não. Cada unidade vendida enche um pouco o estoque e baixa o preço da próxima. O valor que aparece no menu para "1 unidade" é o da primeira. O valor certo para todas está na linha `Você tem ... vale ...`. Veja [Como os preços funcionam](/wiki/economia/precos/).
+No `/shop`, por 500.000 Geos o lingote. O Nether está fechado, então não dá para minerar.
 
-### Por que comprar é mais caro do que vender?
+## Posso vender de volta o que comprei no /shop?
 
-Comprar custa 15% a mais do que o mercado paga, sempre. É isso que impede alguém de ganhar dinheiro vendendo e comprando de volta no mesmo lugar.
+Não. O mercado não compra nenhum item do `/shop`. Dá para vender a outros jogadores, numa lojinha.
 
-### O preço do meu item despencou. Ele volta?
+## Por que não consigo vender agora?
 
-Nos mercados continentais, sim. A cada meia hora, parte do estoque em excesso some e o preço sobe de volta. Itens comuns se recuperam em horas, itens raros em alguns dias.
+Provavelmente você está **em combate**. Espere o combate acabar. Se o jogo diz que o item não é comprado, ele pode estar danificado, renomeado ou encantado, ou ser um item do Nether ou do End.
 
-### Quero comprar um item, mas o mercado não tem.
+## Por que `1.000` não funciona?
 
-O mercado só vende o que os jogadores venderam para ele. Procure em outro mercado com `/mercado lista`, ou espere alguém abastecer aquele.
+Porque pode querer dizer mil ou um. Escreva `1000` ou `1k` para mil. Veja [Como escrever valores](/wiki/economia/dinheiro/#como-escrever-valores).
 
-## Dinheiro
+## Eu perco dinheiro quando morro?
 
-### Perco dinheiro quando morro?
+Não. O dinheiro fica na carteira, não no inventário. Só os itens caem.
 
-Não. O dinheiro fica na carteira, não no inventário. O que você perde são os itens que estava carregando.
+## O dono de uma lojinha pode me enganar no preço?
 
-### Digitei `1.000` e paguei só 1 Geo. O que houve?
+Não. Você sempre paga o preço que viu no menu. Se ele mudar o preço enquanto o seu menu está aberto, o jogo mostra o preço novo antes de cobrar. Acima de 10.000 Geos, o jogo também pergunta antes.
 
-Com um ponto só, o jogo lê centavos: `1.000` é 1. Para mil, digite `1000`, `1k` ou `1,000`. Para centavos, ponto e vírgula funcionam: `12.5` e `12,5` são doze e cinquenta.
+## Por que não consigo vender para uma ordem de compra?
 
-### Paguei a pessoa errada. Dá para desfazer?
+O dono pode estar sem dinheiro, a ordem pode ter chegado ao limite ou os baús da lojinha podem estar cheios. O jogo diz qual foi o motivo. Você fica com os seus itens.
 
-Não. Peça para a pessoa devolver. Sempre confira o nome antes de enviar.
+## A minha lojinha sumiu. O que houve?
 
-### Como eu ganho Geos se todo mundo começa com zero?
+Uma lojinha fecha quando você sai do país, quando parte da área deixa de ser terra do país, quando o país acaba ou quando o Fundador a fecha. Os baús continuam onde estavam, com tudo dentro. Você recebe um aviso com o motivo.
 
-Os mercados continentais pagam em Geos por tudo o que compram. O primeiro dinheiro de todo jogador vem de vender itens a um deles.
+## Posso pagar alguém pelo Discord?
 
-## Moedas e câmbio
-
-### Tenho Pesos, mas quero comprar num mercado que usa Geos.
-
-Troque no câmbio: `/cambio 500 PESO GEO`, depois `/cambio confirmar`. Veja [Câmbio](/wiki/economia/cambio/).
-
-### Por que recebi menos do que a taxa mostrada em `/cambio taxas`?
-
-A taxa mostrada é a de uma troca muito pequena. A sua própria troca move a taxa, e quanto maior o valor, pior a cotação. Além disso há 1% de taxa. A cotação que aparece antes de confirmar é sempre o valor exato.
-
-### A moeda que eu guardava perdeu valor. Por quê?
-
-Provavelmente o país imprimiu dinheiro, ou muita gente trocou a moeda por Geos. As impressões são anunciadas no chat e ficam registradas em `/moeda info`. Veja [Moedas dos países](/wiki/economia/moedas/).
-
-### O país da minha moeda acabou. Perdi tudo?
-
-Não. A moeda continua na sua carteira e ainda pode ser trocada no câmbio. Só não pode mais ser impressa, e os mercados daquele país deixam de existir.
-
-## Outras
-
-### Os menus e as mensagens estão em inglês. Tem em português?
-
-Por enquanto não. Esta wiki mostra as mensagens como aparecem no jogo e explica cada uma.
-
-### Posso criar a minha própria moeda ou o meu próprio mercado?
-
-Sim, se você for o dono de um país. Veja a [Wiki do País](/wiki/pais/).
+Sim, com `/pagar` no Discord, até 10.000 Geos por dia. Veja [O Discord](/wiki/geral/discord/).

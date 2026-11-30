@@ -34,10 +34,10 @@ Para receber, deixe abertas as mensagens privadas do servidor do GeoAnarchy no D
 
 | Comando | O que faz |
 |---|---|
-| `/saldo` | O seu dinheiro, em todas as moedas |
+| `/saldo` | O seu dinheiro em Geos |
 | `/pais` | O banco, a manutenção, o território e quem está online no seu país |
 | `/guerra` | As guerras do seu país: contra quem, quando começam e o placar |
-| `/preco` | Quanto cada mercado paga e cobra por um item |
+| `/preco` | Quanto o mercado paga por um item agora, ou quanto ele custa no /shop |
 | `/depositar` | Deposita Geos da sua carteira no banco do seu país |
 | `/pagar` | Envia Geos da sua carteira para outro jogador, até **10.000 por dia** |
 | `/notificacoes` | Escolhe os avisos que chegam por mensagem privada |

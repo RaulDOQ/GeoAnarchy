@@ -23,7 +23,7 @@ Dentro de um país, só os membros podem construir, quebrar blocos e abrir baús
 
 > **Exemplo:** o Lucas construiu uma casa sozinho, longe de tudo. Um grupo passou por lá e levou tudo dos baús dele. A Ana entrou num país, e a casa dela fica dentro do território: quem é de fora pode entrar, mas não consegue abrir a porta nem quebrar nada.
 
-Um país também tem mais força: membros para lutar junto, um banco para comprar território e, se quiser, moeda e mercado próprios.
+Um país também tem mais força: membros para lutar junto, um banco para comprar território e lojinhas onde os membros vendem e compram (veja [Ter uma lojinha](/wiki/economia/ter-uma-lojinha/)).
 
 ## Cada jogador, um país
 
