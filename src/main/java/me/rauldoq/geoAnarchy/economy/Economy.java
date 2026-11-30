@@ -35,7 +35,7 @@ public interface Economy {
     /** Reads an amount a player typed, such as "250", "12,5" or "3k". Empty if it is not a valid amount. */
     OptionalLong parse(String typed);
 
-    /** "1,234.50 Geos" */
+    /** "1.234,50 Geos" */
     String geos(long cents);
 
     long geoBalance(UUID player);
@@ -97,7 +97,7 @@ public interface Economy {
 
         @Override
         public String geos(long cents) {
-            return String.format(java.util.Locale.US, "%,.2f Geos", cents / 100.0);
+            return String.format(java.util.Locale.forLanguageTag("pt-BR"), "%,.2f Geos", cents / 100.0);
         }
 
         @Override

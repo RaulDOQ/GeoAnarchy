@@ -51,12 +51,12 @@ class MessagesTest {
 
     @Test
     void valuesGoInAsPlainText() {
-        assertEquals("[GeoAnarchy] Você recebeu 500.00 Geos de Steve (enviado pelo Discord).",
-                plain("pay-received", "amount", "500.00 Geos", "player", "Steve"));
+        assertEquals("[GeoAnarchy] Você recebeu 500,00 Geos de Steve (enviado pelo Discord).",
+                plain("pay-received", "amount", "500,00 Geos", "player", "Steve"));
         // A name with formatting in it must show up as typed instead of changing how the line looks.
         assertTrue(plain("vip-unknown-player", "player", "<red>Evil</red>").contains("<red>Evil</red>"));
-        assertEquals("Depositar **2,500.00 Geos** no banco de **Brasil**?\nSua carteira tem 9,000.00 Geos.",
-                messages.text("deposit.confirm", "amount", "2,500.00 Geos", "country", "Brasil", "balance", "9,000.00 Geos"));
+        assertEquals("Depositar **2.500,00 Geos** no banco de **Brasil**?\nSua carteira tem 9.000,00 Geos.",
+                messages.text("deposit.confirm", "amount", "2.500,00 Geos", "country", "Brasil", "balance", "9.000,00 Geos"));
         assertTrue(plain("discord-usage").contains("/discord acoes <on|off>"), "usage text keeps its angle brackets");
     }
 
@@ -147,6 +147,6 @@ class MessagesTest {
         while (file.isString("game.guide-page-" + (pages + 1))) {
             pages++;
         }
-        assertEquals(7, pages);
+        assertEquals(8, pages);
     }
 }

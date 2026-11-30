@@ -180,6 +180,6 @@ public final class InfoCommands {
     }
 
     private static String number(double value) {
-        return String.format(Locale.US, Math.abs(value) >= 1 ? "%,.2f" : "%,.4f", value);
+        return String.format(Locale.forLanguageTag("pt-BR"), Math.abs(value) >= 1 ? "%,.2f" : "%,.4f", value);
     }
 }
