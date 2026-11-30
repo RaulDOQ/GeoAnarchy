@@ -190,7 +190,7 @@ public final class GeoAnarchy extends JavaPlugin {
             try {
                 economy = GeoEconomyBridge.connect(geoEconomy);
             } catch (Throwable error) {
-                getLogger().log(Level.WARNING, "Could not connect to GeoEconomy. /saldo, /preco, /depositar and /pagar are off.", error);
+                getLogger().log(Level.WARNING, "Could not connect to GeoEconomy (it has to be 1.0.0 or newer). /saldo, /preco, /depositar and /pagar are off.", error);
             }
         }
     }

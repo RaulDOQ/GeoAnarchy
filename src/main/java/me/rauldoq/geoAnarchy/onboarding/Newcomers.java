@@ -476,7 +476,7 @@ public final class Newcomers implements Listener, TabExecutor {
         refresh(player);
     }
 
-    /** Asks the economy, in the background, whether this new player has sold anything to a market yet. */
+    /** Asks the economy, in the background, whether this new player has sold anything to the market yet. */
     private void checkMarket(Player player) {
         UUID id = player.getUniqueId();
         if (!isNew(player) || done(player, Step.MERCADO) || !plugin.economy().available()) return;

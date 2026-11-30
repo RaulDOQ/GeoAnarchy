@@ -35,10 +35,10 @@ public final class InfoCommands {
     }
 
     public void register() {
-        bot.add(new Slash("saldo", "Mostra o seu dinheiro no servidor, em todas as moedas.", null, this::saldo));
+        bot.add(new Slash("saldo", "Mostra quantos Geos você tem no servidor.", null, this::saldo));
         bot.add(new Slash("pais", "Mostra o banco, a manutenção, o território e quem está online no seu país.", null, this::pais));
         bot.add(new Slash("guerra", "Mostra as guerras do seu país: contra quem, quando começa e o placar.", null, this::guerra));
-        bot.add(new Slash("preco", "Mostra quanto cada mercado paga e cobra por um item.",
+        bot.add(new Slash("preco", "Mostra quanto o mercado paga por um item, ou quanto ele custa no /shop.",
                 List.of(new OptionData(OptionType.STRING, "item", "O nome do item como no Minecraft em inglês, por exemplo diamond", true)
                         .setMaxLength(60)),
                 this::preco));
@@ -83,11 +83,8 @@ public final class InfoCommands {
             if (!economy.available()) {
                 return List.of(card(texts.text("saldo.title", "player", link.get().name()), texts.text("economy-off")));
             }
-            StringBuilder lines = new StringBuilder();
-            for (String line : economy.balances(link.get().minecraft())) {
-                lines.append("• ").append(line).append('\n');
-            }
-            return List.of(card(texts.text("saldo.title", "player", link.get().name()), lines.toString()));
+            return List.of(card(texts.text("saldo.title", "player", link.get().name()),
+                    economy.geos(economy.geoBalance(link.get().minecraft()))));
         });
     }
 
@@ -173,26 +170,12 @@ public final class InfoCommands {
             if (!economy.available()) {
                 return List.of(card(title, texts.text("economy-off")));
             }
-            List<Economy.Price> prices = economy.prices(item);
-            if (prices.isEmpty()) {
+            Optional<Economy.Price> price = economy.price(item);
+            if (price.isEmpty()) {
                 return List.of(card(title, texts.text("preco.none", "item", item)));
             }
-            StringBuilder lines = new StringBuilder();
-            for (Economy.Price price : prices) {
-                lines.append("**").append(price.market()).append("** (").append(price.currency()).append(")");
-                if (!price.open()) {
-                    lines.append(" · ").append(texts.text("preco.closed"));
-                }
-                lines.append('\n')
-                        .append(texts.text("preco.sell", "price", price.sell() < 0 ? texts.text("preco.not-now") : number(price.sell())))
-                        .append(" · ")
-                        .append(texts.text("preco.buy", "price", price.buy() < 0 ? texts.text("preco.no-stock") : number(price.buy())))
-                        .append(" · ")
-                        .append(texts.text("preco.stock", "amount", String.format(Locale.US, "%,d", price.stock())))
-                        .append("\n\n");
-            }
-            lines.append(texts.text("preco.footer"));
-            return List.of(card(title, lines.toString()));
+            String key = price.get().shop() ? "preco.shop" : price.get().geos() < 0 ? "preco.full" : "preco.sell";
+            return List.of(card(title, texts.text(key, "price", number(price.get().geos()))));
         });
     }
 

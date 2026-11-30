@@ -246,14 +246,10 @@ discord:
     to-win: "Vence antes do fim quem chegar a {points} pontos."
   preco:
     title: "🏷️ Preço de {item}"
-    none: "Nenhum mercado negocia `{item}`.\nUse o nome do item como no Minecraft em inglês: `diamond`, `iron_ingot`, `oak_log`."
-    sell: "paga **{price}**"
-    buy: "cobra **{price}**"
-    stock: "estoque {amount}"
-    closed: "fechado"
-    not-now: "não compra agora"
-    no-stock: "sem estoque"
-    footer: "Os preços mudam a cada venda. Para negociar é preciso estar no mercado."
+    none: "O servidor não compra nem vende `{item}`.\nUse o nome do item como no Minecraft em inglês: `diamond`, `iron_ingot`, `oak_log`."
+    sell: "O mercado paga **{price} Geos** por unidade agora.\nVenda no jogo com `/vender`, de onde você estiver. O preço cai a cada venda e volta ao normal com o tempo."
+    full: "O mercado está cheio deste item e não compra mais agora. Ele volta a comprar com o tempo."
+    shop: "À venda no `/shop` por **{price} Geos** cada, a preço fixo.\nO mercado não compra este item."
 
   # ---- Ações com dinheiro ----
   action:

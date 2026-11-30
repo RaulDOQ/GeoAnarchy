@@ -1,6 +1,5 @@
 package me.rauldoq.geoAnarchy.economy;
 
-import java.util.List;
 import java.util.Optional;
 import java.util.OptionalLong;
 import java.util.UUID;
@@ -23,8 +22,12 @@ public interface Economy {
     record Pay(PayStatus status, String receiver, UUID receiverId) {
     }
 
-    /** What one market pays and charges for an item. A price below zero means "not right now". */
-    record Price(String market, String currency, double sell, double buy, long stock, boolean open) {
+    /**
+     * The server's price for one of an item, in Geos. With {@code shop} false it is what the market pays for it
+     * right now (/vender), below zero while the market is full and not buying it. With {@code shop} true it is
+     * the fixed price /shop sells it for.
+     */
+    record Price(boolean shop, double geos) {
     }
 
     boolean available();
@@ -36,9 +39,6 @@ public interface Economy {
     String geos(long cents);
 
     long geoBalance(UUID player);
-
-    /** One line per currency the player holds, Geos first. */
-    List<String> balances(UUID player);
 
     /** Takes Geos out of a player's wallet. @return false if they don't have that much */
     boolean take(UUID player, long cents, String reason);
@@ -71,11 +71,11 @@ public interface Economy {
     /** True once a payment with this id was paid by {@link #payOnce}. */
     boolean paid(String paymentId);
 
-    /** Every market's price for an item, or empty if no market trades it. The item is its Minecraft name. */
-    List<Price> prices(String item);
+    /** The server's price for an item, or empty if it neither buys nor sells it. The item is its Minecraft name. */
+    Optional<Price> price(String item);
 
     /**
-     * True once this player has sold anything to a market. Read from the economy's history in the background:
+     * True once this player has sold anything to the market. Read from the economy's history in the background:
      * the answer arrives on another thread.
      */
     default java.util.concurrent.CompletableFuture<Boolean> soldAtMarket(UUID player) {
@@ -103,11 +103,6 @@ public interface Economy {
         @Override
         public long geoBalance(UUID player) {
             return 0;
-        }
-
-        @Override
-        public List<String> balances(UUID player) {
-            return List.of();
         }
 
         @Override
@@ -141,8 +136,8 @@ public interface Economy {
         }
 
         @Override
-        public List<Price> prices(String item) {
-            return List.of();
+        public Optional<Price> price(String item) {
+            return Optional.empty();
         }
     };
 }

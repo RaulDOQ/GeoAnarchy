@@ -256,11 +256,6 @@ class PaymentsTest {
         }
 
         @Override
-        public List<String> balances(UUID player) {
-            return List.of();
-        }
-
-        @Override
         public boolean take(UUID player, long cents, String reason) {
             return false;
         }
@@ -307,8 +302,8 @@ class PaymentsTest {
         }
 
         @Override
-        public List<Price> prices(String item) {
-            return List.of();
+        public Optional<Price> price(String item) {
+            return Optional.empty();
         }
     }
 }
