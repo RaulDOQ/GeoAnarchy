@@ -83,6 +83,7 @@ game:
   start-already: "<prefix><gray>Você já escolheu onde começar."
   start-too-late: "<prefix><gray>A escolha de onde começar é só para quem acabou de chegar."
   start-no-items: "<prefix><gray>Você só pode pegar itens e abrir baús depois de escolher seu continente. Use <white>/comecar</white>."
+  start-carrying: "<prefix><gray>Você só pode pousar levando as ferramentas do Lands. Largue os outros itens (tecla Q) e escolha de novo com <white>/comecar</white>."
   start-reset: "<prefix><gray>A escolha de <white><player></white> foi zerada. O menu aparece de novo com <white>/comecar</white>."
   start-not-online: "<prefix><red><player> não está online."
 
@@ -112,16 +113,16 @@ game:
   protection-self: "<gray>Você ainda está protegido e não pode atacar jogadores. Veja <white>/protecao</white>."
 
   # ---- Primeiros passos (os Geos de cada um ficam no config.yml) ----
-  steps-intro: "<prefix><gray>Seus <white>Primeiros passos</white> estão no painel da direita: cada um vale Geos, até <white><geos> Geos</white> no total. Veja todos com <white>/passos</white>."
-  step-done: "<prefix><green>Passo feito: <white><step></white>!</green> <gray>+<white><geos> Geos</white>"
-  steps-all-done: "<prefix><gold>Todos os primeiros passos feitos!</gold> <gray>Você ganhou <white><geos> Geos</white>. Boa sorte na Terra."
+  steps-intro: "<prefix><gray>Seus <white>Primeiros passos</white> estão no painel da direita: cada um vale Geos, até <white>₲ <geos></white> no total. Veja todos com <white>/passos</white>."
+  step-done: "<prefix><green>Passo feito: <white><step></white>!</green> <gray>+<white>₲ <geos></white>"
+  steps-all-done: "<prefix><gold>Todos os primeiros passos feitos!</gold> <gray>Você ganhou <white>₲ <geos></white>. Boa sorte na Terra."
   steps-not-new: "<prefix><gray>Os primeiros passos são para quem acabou de chegar."
   steps-hidden: "<prefix><gray>Os passos saíram do painel. <white>/passos mostrar</white> traz de volta."
   steps-shown: "<prefix><gray>Os passos voltaram para o painel."
   steps-title: "Primeiros passos <done>/<total>"
   steps-name-done: "<green>✔ <step>"
   steps-name-todo: "<white><step>"
-  steps-lore-reward: "<gray>Recompensa: <gold><geos> Geos"
+  steps-lore-reward: "<gray>Recompensa: <gold>₲ <geos>"
   steps-lore-done: "<green>Feito!"
   steps-lore-todo: "<yellow>Ainda falta."
   steps-toggle-hide: "<white>Tirar do painel"
@@ -130,7 +131,7 @@ game:
   # No painel da direita (sem cores: o GeoRoster pinta).
   side-protection: "Proteção"
   side-steps: "Primeiros passos"
-  side-reward: "Valem até <geos> Geos"
+  side-reward: "Valem até ₲ <geos>"
   step-guia-name: "Abrir o guia"
   step-guia-how: "<gray>Use <white>/guia</white> ou abra o livro Guia do GeoAnarchy."
   step-cama-name: "Dormir numa cama"
@@ -249,9 +250,9 @@ discord:
   preco:
     title: "🏷️ Preço de {item}"
     none: "O servidor não compra nem vende `{item}`.\nUse o nome do item como no Minecraft em inglês: `diamond`, `iron_ingot`, `oak_log`."
-    sell: "O mercado paga **{price} Geos** por unidade agora.\nVenda no jogo com `/vender`, de onde você estiver. O preço cai a cada venda e volta ao normal com o tempo."
+    sell: "O mercado paga **₲ {price}** por unidade agora.\nVenda no jogo com `/vender`, de onde você estiver. O preço cai a cada venda e volta ao normal com o tempo."
     full: "O mercado está cheio deste item e não compra mais agora. Ele volta a comprar com o tempo."
-    shop: "À venda no `/shop` por **{price} Geos** cada, a preço fixo.\nO mercado não compra este item."
+    shop: "À venda no `/shop` por **₲ {price}** cada, a preço fixo.\nO mercado não compra este item."
 
   # ---- Ações com dinheiro ----
   action:

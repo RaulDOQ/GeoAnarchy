@@ -72,6 +72,8 @@ public final class Onboarding implements Listener, TabExecutor {
     private final NamespacedKey guideItemKey;
     /** Set once the starter kit was given, so it is never given twice. */
     private final NamespacedKey kitKey;
+    /** Lands' own tag on every item it makes (selection tool, info tool, camp...): how Lands itself knows them. */
+    private final NamespacedKey landsItem = new NamespacedKey("lands", "type");
     private Newcomers newcomers;
     private Recruiting recruiting;
     /** Players whose landing spot is being searched (one search at a time each). */
@@ -326,6 +328,9 @@ public final class Onboarding implements Listener, TabExecutor {
             player.sendMessage(game("start-already"));
             return;
         }
+        if (carrying(player)) {
+            return;
+        }
         if (!searching.add(player.getUniqueId())) {
             player.sendMessage(game("start-busy"));
             return;
@@ -349,6 +354,10 @@ public final class Onboarding implements Listener, TabExecutor {
         if (spot == null) {
             searching.remove(player.getUniqueId());
             player.sendMessage(game("start-failed"));
+            return;
+        }
+        if (carrying(player)) { // again: items can arrive during the search
+            searching.remove(player.getUniqueId());
             return;
         }
         player.teleportAsync(spot).whenComplete((ok, error) -> Bukkit.getScheduler().runTask(plugin, () -> {
@@ -443,6 +452,25 @@ public final class Onboarding implements Listener, TabExecutor {
             player.sendMessage(game("start-no-items"));
         }
         return true;
+    }
+
+    /**
+     * True (and says why) while a player about to land carries anything but Lands' tools: graves and shop purchases
+     * still put items in a new account's hands. Closing the inventory first hands back what is on the cursor or in
+     * a crafting grid, so those count too.
+     */
+    private boolean carrying(Player player) {
+        if (!config().getBoolean("empty-handed-landing", true)) {
+            return false;
+        }
+        player.closeInventory();
+        for (ItemStack item : player.getInventory().getContents()) { // main inventory, armor and off hand
+            if (item != null && !item.isEmpty() && !item.getPersistentDataContainer().has(landsItem)) {
+                player.sendMessage(game("start-carrying"));
+                return true;
+            }
+        }
+        return false;
     }
 
     @EventHandler(ignoreCancelled = true)
