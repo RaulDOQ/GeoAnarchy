@@ -138,7 +138,7 @@ game:
   step-recrutando-name: "Ver países recrutando"
   step-recrutando-how: "<gray>Use <white>/recrutando</white> e veja quem procura gente."
   step-mercado-name: "Vender ao mercado"
-  step-mercado-how: "<gray>Venda qualquer coisa com <white>/vender</white>, de onde você estiver. Os preços estão em <white>/mercado</white>."
+  step-mercado-how: "<gray>Venda itens ao mercado com <white>/vender</white>, de onde você estiver. Os preços estão em <white>/mercado</white>."
   step-pais-name: "Entrar num país"
   step-pais-how: "<gray>Peça para entrar num país e aceite o convite do líder."
 
