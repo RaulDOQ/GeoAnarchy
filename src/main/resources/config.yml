@@ -119,12 +119,12 @@ newcomers:
   protection-minutes: 20
   # Geos de cada primeiro passo (1.000 no total). 0 = o passo não paga nada.
   steps:
-    guia: 50
-    cama: 150
-    noite: 150
-    recrutando: 50
-    mercado: 200
-    pais: 400
+    guia: 5
+    cama: 15
+    noite: 15
+    recrutando: 5
+    mercado: 20
+    pais: 40
   # Depois de tantas horas de jogo os passos saem do painel da direita (o /passos continua funcionando).
   steps-sidebar-hours: 5
   # Segundos entre uma dica e a próxima.
