@@ -10,7 +10,7 @@ O que está entre `< >` você troca pelo que quiser. Não digite os sinais.
 
 ## Antes de começar
 
-- **Junte 20.000 Geos.** É o preço para fundar um país. Para ganhar dinheiro, veja [Vender ao mercado](/wiki/economia/vender/).
+- **Junte 2.000 Geos.** É o preço para fundar um país. Para ganhar dinheiro, veja [Vender ao mercado](/wiki/economia/vender/).
 - **Vá até o lugar.** O mapa é a Terra e não existe teleporte, então vá até a região onde quer o país.
 - **Veja se o lugar está livre.** `/pais map` mostra no chat um mapa dos chunks em volta, com os que já têm dono.
 
@@ -22,7 +22,7 @@ Fique no lugar que vai ser o centro do país e digite:
 /pais create Portugal
 ```
 
-- Custa **20.000 Geos**, tirados do seu dinheiro.
+- Custa **2.000 Geos**, tirados do seu dinheiro.
 - O país já nasce com os **9 chunks** em volta de você (um quadrado de 3 × 3), sem custo extra.
 - Você vira o **Fundador** e pode tudo no país.
 - O nome pode ter de 3 a 32 letras, com espaços.
@@ -51,7 +51,7 @@ Quase tudo do país é pago pelo **banco do país**, não pelo seu bolso: territ
 
 ## 4. Comprar território
 
-Cada chunk novo custa **1.000 Geos**.
+Cada chunk novo custa **100 Geos**.
 
 | Comando | O que faz |
 |---|---|
@@ -63,7 +63,7 @@ Cada chunk novo custa **1.000 Geos**.
 
 > **Exemplo:** o Pedro digita `/pais claim radius 2` no centro de Lisboa. Isso pega um quadrado de 5 × 5 chunks em volta dele. Ele só paga pelos chunks que o país ainda não tinha.
 
-Antes de comprar muito, lembre que **cada chunk custa 200 Geos por dia** de manutenção, cobrados do banco todo dia às 15:00. Com os 9 chunks iniciais, são 1.800 Geos por dia. Veja [Território e manutenção](/wiki/pais/paises/territorio/).
+Antes de comprar muito, lembre que **cada chunk custa 20 Geos por dia** de manutenção, cobrados do banco todo dia às 15:00. Com os 9 chunks iniciais, são 180 Geos por dia. Veja [Território e manutenção](/wiki/pais/paises/territorio/).
 
 O país começa com até **100 chunks** e pode ter até **6 partes separadas**: o território principal e 5 colônias.
 
@@ -97,7 +97,7 @@ Para mudar o cargo de alguém (Civil, Admin), abra o menu do país com `/pais` e
 
 O menu de níveis mostra quanto custa o próximo nível e o que ele dá. Clique em **Level up** para subir. O dinheiro sai do banco do país, e só o Fundador pode subir de nível.
 
-O nível 2 (Território) custa **30.000 Geos** e aumenta o limite para 150 chunks e 22 membros. A tabela completa está em [Fundar e evoluir](/wiki/pais/paises/fundar-e-evoluir/).
+O nível 2 (Território) custa **3.000 Geos** e aumenta o limite para 150 chunks e 22 membros. A tabela completa está em [Fundar e evoluir](/wiki/pais/paises/fundar-e-evoluir/).
 
 ## 7. Aliados e inimigos
 
@@ -134,11 +134,11 @@ Com o país pronto, os membros podem pedir **lojinhas** nas terras dele, e você
 | Comando | O que faz |
 |---|---|
 | `/pais` | Abre o menu do seu país |
-| `/pais create <nome>` | Funda um país (20.000 Geos) |
+| `/pais create <nome>` | Funda um país (2.000 Geos) |
 | `/pais map` | Mapa dos chunks em volta |
 | `/pais view` | Mostra as bordas |
 | `/pais bank deposit <valor>` | Guarda dinheiro no banco |
-| `/pais claim` | Compra o chunk onde você está (1.000 Geos) |
+| `/pais claim` | Compra o chunk onde você está (100 Geos) |
 | `/pais trust <jogador>` | Convida um jogador |
 | `/pais menu land level` | Abre o menu de níveis |
 | `/pais war declare <país>` | Declara guerra |

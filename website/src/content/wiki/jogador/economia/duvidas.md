@@ -18,7 +18,7 @@ Não. O servidor só vende itens do Nether e do End, no [/shop](/wiki/economia/i
 
 ## Como eu consigo netherita?
 
-No `/shop`, por 500.000 Geos o lingote. O Nether está fechado, então não dá para minerar.
+No `/shop`, por 50.000 Geos o lingote. O Nether está fechado, então não dá para minerar.
 
 ## Posso vender de volta o que comprei no /shop?
 

@@ -61,7 +61,7 @@ Na página das ordens de compra do menu:
 
 O Fundador de cada país pode cobrar um imposto de **0 a 20%** nas lojinhas das terras dele. Quem **recebe** o dinheiro paga o imposto, e ele vai para o banco do país. O menu da lojinha mostra a taxa.
 
-> **Exemplo, com 10%:** você compra um diamante por 300 Geos. Você paga 300; o dono recebe 270 e o país 30. Se você vende um diamante para uma ordem de 300, o dono paga 300, você recebe 270 e o país 30.
+> **Exemplo, com 10%:** você compra um diamante por 30 Geos. Você paga 30; o dono recebe 27 e o país 3. Se você vende um diamante para uma ordem de 30, o dono paga 30, você recebe 27 e o país 3.
 
 ## Regras
 

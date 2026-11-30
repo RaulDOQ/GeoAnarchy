@@ -66,7 +66,7 @@ Os números separados por barra são os de cada nível: I / II / III / IV. No jo
 | **Última Chance** | Peitoral | 10 / 20 / 30% de chance de sobreviver a um golpe mortal com 2 corações, uma vez a cada 5 minutos |
 | **Ceifador** | Espada, machado | Matar um jogador cura 2 / 3 / 4 corações |
 | **Eterno** | Ferramentas, espada, arco, armaduras | 30 / 50 / 70% de chance de o item não gastar durabilidade |
-| **Memória** | Capacete | Ao morrer, você guarda 20 / 35 / 50% do seu XP |
+| **Memória** | Capacete | Ao morrer, você guarda 20 / 35 / 50% do seu XP. **Uso único:** depois de salvar o XP, a Memória some do capacete |
 | **Trovão** | Espada, machado, arco | 4 / 6 / 8% de chance de um raio tirar 2 / 2,5 / 3 corações do alvo, ignorando a armadura |
 | **Frenesi** | Espada, machado | Matar um jogador dá Força I e Velocidade I por 6 / 9 / 12 segundos |
 | **Vitalidade** | Peitoral | 1 / 2 / 3 corações de vida a mais enquanto usa |

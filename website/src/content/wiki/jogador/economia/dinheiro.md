@@ -16,7 +16,7 @@ Todo jogador começa com **0 Geos**. O seu dinheiro fica na sua carteira, não n
 /saldo
 ```
 
-Mostra quanto você tem, por exemplo `Saldo: 1.234,50 Geos`. Para ver o dinheiro de outro jogador, use `/saldo Nome`. `/dinheiro` faz a mesma coisa.
+Mostra quanto você tem, por exemplo `Saldo: ₲ 1.234,50`. Para ver o dinheiro de outro jogador, use `/saldo Nome`. `/dinheiro` faz a mesma coisa.
 
 ## Pagar outro jogador
 
@@ -48,7 +48,7 @@ Pelo Discord também dá para pagar, até 10.000 Geos por dia (veja [O Discord](
 
 > **Atenção:** `1.000`, com um ponto só e três números depois, **não é aceito**, porque pode querer dizer mil ou um. Escreva `1000` ou `1k`.
 
-O jogo mostra os valores do jeito brasileiro: `1.234,50 Geos` são mil duzentos e trinta e quatro Geos e cinquenta centavos.
+O jogo mostra os valores do jeito brasileiro, com o símbolo do Geo, **₲**: `₲ 1.234,50` são mil duzentos e trinta e quatro Geos e cinquenta centavos.
 
 ## Como ganhar dinheiro
 

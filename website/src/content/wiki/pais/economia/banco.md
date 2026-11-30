@@ -30,11 +30,11 @@ Por padrão, só o Fundador deposita e saca. Ele pode liberar isso para um cargo
 
 | | Valor |
 |---|---|
-| Fundar o país | 20.000 Geos, pagos por quem funda. Vem com 9 chunks |
-| Cada chunk a mais | 1.000 Geos |
-| Manutenção | 200 Geos por chunk, **todo dia às 15:00** |
+| Fundar o país | 2.000 Geos, pagos por quem funda. Vem com 9 chunks |
+| Cada chunk a mais | 100 Geos |
+| Manutenção | 20 Geos por chunk, **todo dia às 15:00** |
 
-> **Exemplo:** um país com 30 chunks paga 6.000 Geos por dia. Se o banco não tiver esse valor, o país perde os chunks mais novos até a conta fechar. O país em si não é apagado.
+> **Exemplo:** um país com 30 chunks paga 600 Geos por dia. Se o banco não tiver esse valor, o país perde os chunks mais novos até a conta fechar. O país em si não é apagado.
 
 Um país novo não paga manutenção nos primeiros 2 dias. Os níveis 5, 7 e 9 do país deixam a manutenção 10% mais barata cada um.
 
@@ -42,4 +42,4 @@ Um país novo não paga manutenção nos primeiros 2 dias. Os níveis 5, 7 e 9 d
 
 ## O que não vai para o banco
 
-O preço que um membro paga para ter uma lojinha (5.000 Geos) e para aumentá-la **não vai para o país**: esse dinheiro sai da economia.
+O preço que um membro paga para ter uma lojinha (500 Geos) e para aumentá-la **não vai para o país**: esse dinheiro sai da economia.

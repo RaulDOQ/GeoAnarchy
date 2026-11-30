@@ -6,7 +6,7 @@ order: 4
 
 ## Comprar território
 
-Cada chunk custa **1.000 Geos**, pago pelo banco do país. Fique no chunk e use **/pais claim**.
+Cada chunk custa **100 Geos**, pago pelo banco do país. Fique no chunk e use **/pais claim**.
 
 O tamanho máximo depende do nível: **100 chunks** na Tribo, até **1.500** na Superpotência (veja [Fundar e evoluir](/wiki/pais/paises/fundar-e-evoluir/)).
 
@@ -16,15 +16,15 @@ Um país pode ter **até 6 partes separadas**: o território principal e até **
 
 ## Manutenção
 
-Todo dia, às **15:00 (horário de Brasília)**, o banco do país paga **200 Geos por chunk**.
+Todo dia, às **15:00 (horário de Brasília)**, o banco do país paga **20 Geos por chunk**.
 
-> **Exemplo:** um país com 300 chunks paga 60.000 Geos por dia. No nível 9, com 30% de desconto, paga 42.000.
+> **Exemplo:** um país com 300 chunks paga 6.000 Geos por dia. No nível 9, com 30% de desconto, paga 4.200.
 
 Se o banco **não tiver dinheiro**, o país **perde chunks** até a conta fechar. O jogo avisa antes, então deixe sempre uma reserva no banco com **/pais bank deposit <valor>**.
 
 ## Impostos
 
-O país pode cobrar dos membros um imposto diário de até **500 Geos**, que vai para o banco.
+O país pode cobrar dos membros um imposto diário de até **50 Geos**, que vai para o banco.
 
 ## Alugar terrenos
 

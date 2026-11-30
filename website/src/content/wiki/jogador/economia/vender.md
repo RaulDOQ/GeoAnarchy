@@ -39,13 +39,21 @@ O nome do item é o do Minecraft em inglês: `diamond`, `iron_ingot`, `oak_log`.
 
 ## Ver os preços
 
+Passe o mouse sobre um item no seu inventário ou num baú. Se o mercado compra, a última linha mostra quanto ele paga **por 1, agora**:
+
+```text
+Valor: ₲ 0,65
+```
+
+Para ver todos os preços de uma vez:
+
 ```text
 /mercado
 ```
 
 Mostra quanto o mercado paga **agora** por cada item, separado por categoria, e quanto valem os que você tem. O baú do menu abre o menu de venda.
 
-O preço de um item cai quando muita gente vende e volta ao normal com o tempo. Veja [Como os preços funcionam](/wiki/economia/precos/).
+O preço de um item cai quando muita gente vende e volta ao normal com o tempo. As **plantações** são o que mais paga. Veja [Como os preços funcionam](/wiki/economia/precos/).
 
 ## O que o mercado não compra
 

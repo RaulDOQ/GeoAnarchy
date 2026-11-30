@@ -26,7 +26,7 @@ A compra é tudo ou nada: se faltar dinheiro ou espaço no inventário, nada é 
 
 | Item | Preço | Item | Preço |
 |---|---:|---|---:|
-| Lingote de netherita | 500.000 | Molde de melhoria de netherita | 200 |
+| Lingote de netherita | 50.000 | Molde de melhoria de netherita | 200 |
 | Casco de shulker | 1.200 | Lágrima de ghast | 50 |
 | Vara de blaze | 15 | Creme de magma | 8 |
 | Pedra luminosa | 7 | Quartzo do Nether | 4 |
@@ -34,12 +34,11 @@ A compra é tudo ou nada: se faltar dinheiro ou espaço no inventário, nada é 
 | Fungo do Nether | 2 | Pó de pedra luminosa | 2 |
 | Caule carmesim | 2 | Caule distorcido | 2 |
 | Bloco de purpúr | 1,50 | Fruta do coro estourada | 1,50 |
-| Fruta do coro | 1,20 | Bloco de fungo do Nether | 1 |
-| Bloco de fungo distorcido | 1 | Areia das almas | 0,60 |
-| Solo das almas | 0,50 | Pedra do End | 0,50 |
-| Tijolos do Nether (bloco) | 0,20 | Pedra-negra | 0,20 |
-| Basalto | 0,15 | Netherrack | 0,05 |
-| Tijolo do Nether | 0,05 | | |
+| Bloco de fungo do Nether | 1 | Bloco de fungo distorcido | 1 |
+| Areia das almas | 0,60 | Solo das almas | 0,50 |
+| Pedra do End | 0,50 | Tijolos do Nether (bloco) | 0,20 |
+| Pedra-negra | 0,20 | Basalto | 0,15 |
+| Netherrack | 0,05 | Tijolo do Nether | 0,05 |
 
 Com casco de shulker dá para fazer caixas de shulker numa bancada. Com fungo do Nether e areia das almas você planta fungo no seu próprio país.
 

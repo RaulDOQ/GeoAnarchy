@@ -25,12 +25,12 @@ A economia do GeoAnarchy tem uma moeda só, o **Geo**, e três jeitos de usar:
 
 Todo jogador começa com 0 Geos. O caminho mais simples:
 
-1. Junte itens: minérios, comida, madeira, drops de mobs.
+1. Junte itens. O que mais paga são as **plantações**: cana-de-açúcar, trigo, batata, cenoura e as outras. Minérios, madeira e drops de mobs também vendem.
 2. Digite `/vender` e coloque os itens no menu. O botão mostra quanto eles valem.
 3. Clique no botão para vender.
 4. Confira o seu saldo com `/saldo`.
 
-> **Dica:** veja quanto cada item vale agora com `/mercado`. Funda os minérios antes de vender: lingotes valem mais que o minério bruto.
+> **Dica:** passe o mouse sobre um item para ver **`Valor: ₲ …`**, quanto o mercado paga por ele agora. Todos os preços estão no `/mercado`. Quando uma plantação fica barata porque muita gente vende, troque por outra.
 
 ## Os comandos do dia a dia
 

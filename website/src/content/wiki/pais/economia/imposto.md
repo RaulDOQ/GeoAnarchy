@@ -18,10 +18,10 @@ Só o Fundador pode mudar. Se você for Fundador de mais de um país, o comando 
 
 Paga **quem recebe o dinheiro** do negócio. O imposto sai do que essa pessoa recebe e vai para o banco do país.
 
-| Negócio | Quem recebe | Com 10% sobre 300 Geos |
+| Negócio | Quem recebe | Com 10% sobre 30 Geos |
 |---|---|---|
-| Um cliente **compra** de uma lojinha | O dono da lojinha | O cliente paga 300, o dono recebe 270, o país 30 |
-| Um cliente **vende** para uma ordem de compra | O cliente | O dono paga 300, o cliente recebe 270, o país 30 |
+| Um cliente **compra** de uma lojinha | O dono da lojinha | O cliente paga 30, o dono recebe 27, o país 3 |
+| Um cliente **vende** para uma ordem de compra | O cliente | O dono paga 30, o cliente recebe 27, o país 3 |
 
 Os centavos são arredondados para baixo a favor de quem recebe.
 

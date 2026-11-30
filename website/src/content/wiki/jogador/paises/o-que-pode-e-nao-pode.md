@@ -49,7 +49,7 @@ Quem ganha leva **30% do banco** do perdedor. Os detalhes estão em [Guerras](/w
 
 ## O que um membro paga
 
-O país pode cobrar de cada membro um **imposto diário de até 500 Geos**, que vai para o banco do país. Cada país decide se cobra e quanto. O jogo avisa quando você não tem dinheiro para pagar.
+O país pode cobrar de cada membro um **imposto diário de até 50 Geos**, que vai para o banco do país. Cada país decide se cobra e quanto. O jogo avisa quando você não tem dinheiro para pagar.
 
 ## O que ninguém pode
 
