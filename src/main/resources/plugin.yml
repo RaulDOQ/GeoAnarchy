@@ -48,7 +48,7 @@ commands:
     description: Quanto falta da sua proteção de novato contra jogadores.
     usage: /<command> [desligar]
   recrutar:
-    description: Põe o seu país na lista de países recrutando (fundador ou Admin).
+    description: Põe o seu país na lista de países recrutando (fundador ou Ministro).
     usage: /<command> [ligar <mensagem>|desligar|avisos|pedidos|dispensar <jogador>]
   recrutando:
     description: Os países que procuram gente, para pedir para entrar.

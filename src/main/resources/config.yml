@@ -44,6 +44,18 @@ alerts:
   # No máximo um aviso de "falta dinheiro para a manutenção" por país a cada tantas horas.
   upkeep-cooldown-hours: 12
 
+# Regras de guerra e de luta dentro dos países. Precisam do Lands.
+wars:
+  # Só dá para declarar guerra a um país com pelo menos tantos jogadores dele online (o fundador conta).
+  # Numa nação contam os jogadores de todos os países dela.
+  # Com menos, a declaração é recusada e quem tentou é avisado. 0 = sem exigência.
+  declare-min-online: 2
+  # true = dentro de um país (e de acampamentos e terras de admin) um jogador só acerta outro se os dois
+  # estiverem em lados opostos de uma guerra que já começou. A 1 hora de preparação ainda não conta.
+  # Vale quando quem ataca OU quem apanha está dentro de um país, com espada, flecha ou outro projétil.
+  # Fora dos países nada muda. false = o PvP segue só as regras do Lands.
+  pvp-only-in-war: true
+
 # Coisas que mexem em dinheiro pelo Discord: /depositar e /pagar.
 actions:
   enabled: true
@@ -148,7 +160,7 @@ newcomers:
   # Minutos de proteção contra outros jogadores depois de chegar (só contam enquanto o jogador está online).
   # Ninguém pode machucar o novato, e ele também não pode atacar jogadores. Acaba antes se ele entrar num país.
   protection-minutes: 20
-  # Geos de cada primeiro passo (1.000 no total). 0 = o passo não paga nada.
+  # Geos de cada primeiro passo (100 no total). 0 = o passo não paga nada.
   steps:
     guia: 5
     cama: 15

@@ -15,9 +15,12 @@ import me.angeschossen.lands.api.flags.type.Flags;
 import me.angeschossen.lands.api.flags.type.RoleFlag;
 import me.angeschossen.lands.api.land.Land;
 import me.angeschossen.lands.api.memberholder.MemberHolder;
+import me.angeschossen.lands.api.nation.Nation;
+import me.angeschossen.lands.api.player.LandPlayer;
 import me.angeschossen.lands.api.war.War;
 import me.angeschossen.lands.api.war.captureflag.CaptureFlag;
 import me.angeschossen.lands.api.war.enums.WarResult;
+import me.angeschossen.lands.api.war.enums.WarTeam;
 import me.rauldoq.geoAnarchy.alerts.AlertKind;
 import me.rauldoq.geoAnarchy.alerts.AlertService;
 import me.rauldoq.geoAnarchy.alerts.AlertService.Alert;
@@ -25,14 +28,18 @@ import me.rauldoq.geoAnarchy.config.Messages;
 import me.rauldoq.geoAnarchy.config.Settings;
 import me.rauldoq.geoAnarchy.economy.Economy;
 import org.bukkit.Bukkit;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
+import org.bukkit.entity.Projectile;
 import org.bukkit.event.Event;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.plugin.Plugin;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -45,7 +52,7 @@ import java.util.function.Supplier;
 import java.util.logging.Level;
 
 /**
- * Everything that touches the Lands plugin: reading countries, and turning Lands' events into alerts.
+ * Everything that touches the Lands plugin: reading countries, turning Lands' events into alerts, and the war rules.
  * Every reference to the Lands API is in this file, so the plugin still loads on a server without Lands.
  * <p>
  * Written against the Lands API 7.25 and checked against Lands 9.3.0, which the server runs.
@@ -384,6 +391,109 @@ public final class LandsHook implements Countries, Listener {
             return value == null ? fallback : value;
         } catch (Throwable notInThisVersion) {
             return fallback;
+        }
+    }
+
+    // ---- War rules ----
+
+    /** How many of the players on the server belong to at least one of these countries. Each one counts once. */
+    static int membersOnline(Collection<Country> countries, Collection<UUID> online) {
+        int count = 0;
+        for (UUID player : online) {
+            if (countries.stream().anyMatch(country -> country.members().contains(player))) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    /**
+     * A war can only be declared on a country with enough of its own people online; for a nation, the people of
+     * all its countries count. Runs before onWarDeclare (MONITOR, ignoreCancelled), so a refused declaration
+     * sends no alert.
+     */
+    @EventHandler(priority = EventPriority.NORMAL, ignoreCancelled = true)
+    public void onWarDeclareCheck(WarDeclareEvent event) {
+        MemberHolder defender = event.getDefender();
+        List<Country> defenders = new ArrayList<>();
+        for (MemberHolder land : defender instanceof Nation nation ? nation.getLands() : List.of(defender)) {
+            defenders.add(country(land));
+        }
+        List<UUID> online = new ArrayList<>();
+        for (Player player : Bukkit.getOnlinePlayers()) {
+            online.add(player.getUniqueId());
+        }
+        int found = membersOnline(defenders, online);
+        int needed = settings.get().warDeclareMinOnline();
+        if (found < needed) {
+            event.setCancelled(true);
+            Player declarer = event.getLandPlayer().getPlayer();
+            if (declarer != null) {
+                messages.get().send(declarer, "war-needs-online", "country", defender.getName(),
+                        "needed", String.valueOf(needed), "online", String.valueOf(found));
+            }
+        }
+    }
+
+    /**
+     * The player behind a hit: whoever struck, or whoever shot the arrow, trident, snowball or firework rocket.
+     * The effects of splash and lingering potions, TNT, end crystals, tamed animals and fishing rods are left out:
+     * rare, and accepted.
+     */
+    static Player attacker(Entity damager) {
+        if (damager instanceof Projectile projectile) {
+            return projectile.getShooter() instanceof Player shooter ? shooter : null;
+        }
+        return damager instanceof Player player ? player : null;
+    }
+
+    /** Opposite sides of a war. Someone on neither side (NEUTRAL) is nobody's enemy. */
+    static boolean enemies(WarTeam one, WarTeam other) {
+        return one != WarTeam.NEUTRAL && other == one.getOpposite();
+    }
+
+    /** Lands keeps only started wars in getWars(): one still in its hour of preparation is not there. */
+    private boolean atWar(Player one, Player other) {
+        LandPlayer first = lands.getLandPlayer(one.getUniqueId());
+        LandPlayer second = lands.getLandPlayer(other.getUniqueId());
+        if (first != null && second != null) {
+            for (War war : first.getWars()) {
+                if (enemies(war.getTeam(first), war.getTeam(second))) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    /** Standing in a country, a camp or an admin land: anything Lands has claimed. */
+    private boolean inLand(Player player) {
+        org.bukkit.Location at = player.getLocation();
+        return lands.getLandByChunk(at.getWorld(), at.getBlockX() >> 4, at.getBlockZ() >> 4) != null;
+    }
+
+    /**
+     * Inside a country players only fight in war: a hit is stopped when the attacker or the victim stands in one,
+     * unless the two are enemies in a war that has started. A fight that began outside stops at the border too,
+     * whatever Lands' combat tag says.
+     * <p>
+     * LOW comes before Lands (NORMAL) and CombatLogX (MONITOR), and both skip cancelled hits, so a stopped hit
+     * never tags anyone as in combat. It only ever cancels.
+     */
+    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
+    public void onPlayerHit(EntityDamageByEntityEvent event) {
+        if (!(event.getEntity() instanceof Player victim)) {
+            return;
+        }
+        Player attacker = attacker(event.getDamager());
+        if (attacker == null || attacker.equals(victim) || !settings.get().pvpOnlyInWar()) {
+            return;
+        }
+        if (quietly(() -> (inLand(victim) || inLand(attacker)) && !atWar(attacker, victim), false)) {
+            event.setCancelled(true);
+            if (alerts.allow("pvp:" + attacker.getUniqueId(), 3_000)) {
+                attacker.sendActionBar(messages.get().game("pvp-only-in-war"));
+            }
         }
     }
 
