@@ -43,3 +43,22 @@ Dois livros **iguais**, do **mesmo encantamento e mesmo nível**, viram um livro
 | Raro I + Raro I | 4.335 de XP |
 | Raro II + Raro II | 8.670 de XP |
 | Divino I + Divino I | 15.485 de XP |
+
+## Encantamentos normais do Minecraft
+
+Quatro encantamentos normais do Minecraft vão **um nível além** no GeoAnarchy. Os outros continuam iguais.
+
+| Encantamento | No Minecraft | No GeoAnarchy |
+|---|---|---|
+| Afiação | V | **VI** |
+| Proteção | IV | **V** |
+| Inquebrável | III | **IV** |
+| Eficiência | V | **VI** |
+
+Como conseguir o nível novo:
+
+- **Bigorna:** junte dois livros do nível máximo antigo. **Proteção IV + Proteção IV** vira **Proteção V**.
+- **Bibliotecários** podem vender os livros do nível novo, e eles também podem aparecer em baús.
+- A **mesa de encantamento** às vezes já dá **Inquebrável IV**. Afiação VI e Eficiência VI não saem dela, e Proteção V só muito raramente, em armadura de ouro.
+
+> **Exemplo:** com Eficiência VI, uma picareta de diamante ou de netherite quebra pedra na hora, como se fosse netherrack.
