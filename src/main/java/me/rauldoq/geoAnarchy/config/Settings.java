@@ -14,7 +14,7 @@ public record Settings(
         int codeMinutes, int maxAttempts, int lockMinutes, String linkRole, boolean syncNickname,
         int warPreparationMinutes, int flagCooldownMinutes, int upkeepCooldownHours,
         boolean actionsEnabled, double payDailyLimit, int confirmSeconds,
-        int ranksRefreshMinutes, List<VipPlan> vipPlans, int vipDaysPerMonth, Coffee coffee) {
+        int ranksRefreshMinutes, List<VipPlan> vipPlans, int vipDaysPerMonth, Coffee coffee, Drunk drunk) {
 
     /**
      * Coffee from BreweryX: Haste, and hunger going down slower, for longer the better it was made.
@@ -23,6 +23,22 @@ public record Settings(
      * @param hungerMultiplier how fast hunger drains while it lasts: 0.5 is half as fast
      */
     public record Coffee(int worstSeconds, int bestSeconds, double hungerMultiplier) {
+    }
+
+    /**
+     * The drunk look of BreweryX drinks: a warped screen, falls and hiccups, following how drunk the player is.
+     * @param nausea           false takes away the Nausea BreweryX gives by itself to anyone past 30
+     * @param startLevel       BreweryX's drunkenness (0 to 100) up to which there are no falls or hiccups
+     * @param fullLevel        the drunkenness from which falls and hiccups come as often as they can
+     * @param warpLevel        the drunkenness from which the screen warps (0 or less = never)
+     * @param fallsPerMinute   falls and sits a minute, on average, at the full level
+     * @param hiccupMinSeconds seconds between hiccups at the full level
+     * @param hiccupMaxSeconds seconds between hiccups when barely drunk (0 = no hiccups)
+     * @param hop              the upward push of a hiccup (0 = none)
+     */
+    public record Drunk(boolean enabled, boolean nausea, int startLevel, int fullLevel, int warpLevel,
+                        double fallsPerMinute, int fallMinSeconds, int fallMaxSeconds,
+                        int hiccupMinSeconds, int hiccupMaxSeconds, double hop) {
     }
 
     public static Settings load(ConfigurationSection c) {
@@ -49,7 +65,8 @@ public record Settings(
                 Math.max(1, c.getInt("ranks.refresh-minutes", 5)),
                 vipPlans(c.getConfigurationSection("vip.plans")),
                 Math.max(1, c.getInt("vip.days-per-month", 30)),
-                coffee(c));
+                coffee(c),
+                drunk(c));
     }
 
     private static Coffee coffee(ConfigurationSection c) {
@@ -57,6 +74,25 @@ public record Settings(
         int best = Math.max(worst, Math.min(1638, c.getInt("coffee.best-seconds", 1200)));
         double multiplier = Math.max(0, Math.min(1, c.getDouble("coffee.hunger-multiplier", 0.5)));
         return new Coffee(worst, best, multiplier);
+    }
+
+    private static Drunk drunk(ConfigurationSection c) {
+        int start = Math.max(0, c.getInt("drunk.start-level", 3));
+        int fallMin = Math.max(1, c.getInt("drunk.falls.min-seconds", 3));
+        int hiccupMin = Math.max(1, c.getInt("drunk.hiccups.min-seconds", 10));
+        int hiccupMax = c.getInt("drunk.hiccups.max-seconds", 40);
+        return new Drunk(
+                c.getBoolean("drunk.enabled", true),
+                c.getBoolean("drunk.nausea", false),
+                start,
+                Math.max(start + 1, c.getInt("drunk.full-level", 40)),
+                c.getInt("drunk.warp-level", 10),
+                Math.max(0, Math.min(20, c.getDouble("drunk.falls.per-minute", 3))),
+                fallMin,
+                Math.max(fallMin, c.getInt("drunk.falls.max-seconds", 6)),
+                hiccupMin,
+                hiccupMax <= 0 ? 0 : Math.max(hiccupMin, hiccupMax),
+                Math.max(0, Math.min(0.42, c.getDouble("drunk.hiccups.hop", 0.12))));
     }
 
     /** The plans of config.yml, or GeoUltra's three when the file has none. Groups with odd names are left out. */

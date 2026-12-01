@@ -85,6 +85,37 @@ coffee:
   # Quão rápido a fome cai enquanto dura: 0.5 = metade da velocidade normal.
   hunger-multiplier: 0.5
 
+drunk:
+  # O visual de bêbado das bebidas do BreweryX: a tela fica distorcida, o jogador cai ou senta no chão de vez em
+  # quando e soluça. Tudo segue a embriaguez que o BreweryX marca (0 a 100): começa depois de beber, cresce a cada
+  # bebida e some conforme ela passa. Quem está perto vê as quedas e os soluços.
+  # Precisa do BreweryX, e as quedas precisam do GSit. No Criativo e no Espectador nada acontece.
+  enabled: true
+  # O BreweryX dá Náusea sozinho, a cada bebida, a quem passa de 30 de embriaguez (lá não tem como desligar).
+  # false = este plugin tira essa Náusea (a tela distorcida vem do warp-level, logo abaixo), true = deixa.
+  nausea: false
+  # A partir desta embriaguez a tela fica distorcida (a Náusea do jogo, sem o ícone; quem deixa
+  # "Efeitos de distorção" em 100% só vê a distorção). 0 = nunca.
+  warp-level: 10
+  # Quedas e soluços: até start-level nada acontece; de full-level em diante ficam no máximo.
+  # Para comparar: uma cerveja soma 5, uma vodca 20, um absinto 42.
+  start-level: 3
+  full-level: 40
+  falls:
+    # Quantas vezes por minuto, em média, o jogador cai ou senta com a embriaguez no máximo. 0 = nunca.
+    # Só acontece em pé no chão firme: nunca em combate, agachado, na água, voando, montado ou dormindo.
+    per-minute: 3
+    # Quantos segundos fica no chão antes de levantar sozinho (um número sorteado entre os dois).
+    min-seconds: 3
+    max-seconds: 6
+  hiccups:
+    # Segundos entre um soluço e outro, em média: max-seconds para quem mal começou a ficar bêbado,
+    # min-seconds com a embriaguez no máximo. max-seconds: 0 = sem soluços.
+    min-seconds: 10
+    max-seconds: 40
+    # A força do pulinho do soluço (um pulo normal é 0.42). 0 = sem pulinho.
+    hop: 0.12
+
 # A primeira entrada de um jogador: logo depois do login, ele escolhe o continente onde começa, chega num
 # lugar seguro de lá e ganha o livro "Guia do GeoAnarchy". É o único teleporte do servidor, uma vez só.
 onboarding:
@@ -134,7 +165,7 @@ newcomers:
 recruiting:
   # Além do fundador, quem tem estes cargos do Lands conta como líder (pode usar /recrutar e recebe os pedidos).
   leader-roles:
-    - Admin
+    - Ministro
   # Por quantos dias um pedido para entrar fica guardado.
   request-days: 3
   # Um jogador pode pedir para entrar no mesmo país uma vez a cada tantas horas.

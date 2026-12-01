@@ -21,6 +21,7 @@ import me.rauldoq.geoAnarchy.economy.Payments;
 import me.rauldoq.geoAnarchy.chat.ChatTags;
 import me.rauldoq.geoAnarchy.chat.GeoPlaceholders;
 import me.rauldoq.geoAnarchy.game.Coffee;
+import me.rauldoq.geoAnarchy.game.Drunk;
 import me.rauldoq.geoAnarchy.game.GameCommands;
 import me.rauldoq.geoAnarchy.game.JoinListener;
 import me.rauldoq.geoAnarchy.game.Ranks;
@@ -137,6 +138,8 @@ public final class GeoAnarchy extends JavaPlugin {
         getServer().getPluginManager().registerEvents(ranks, this);
         coffee = new Coffee(this);
         getServer().getPluginManager().registerEvents(coffee, this);
+        // the drunk look of BreweryX drinks: a warped screen, falls and hiccups
+        Drunk.start(this);
 
         // Chat placeholders (%geoanarchy_country% and the rest), read by VentureChat.
         ChatTags chatTags = new ChatTags(this, () -> countries);

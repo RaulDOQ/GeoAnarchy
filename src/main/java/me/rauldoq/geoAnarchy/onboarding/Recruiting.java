@@ -40,7 +40,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * invite. Nothing here makes anyone a citizen: the leader still decides and invites through Lands. Leaders of
  * recruiting countries also hear when a new player lands.
  * <p>
- * "Leaders" are a country's founder and its citizens with one of the roles in recruiting.leader-roles (Admin).
+ * "Leaders" are a country's founder and its citizens with one of the roles in recruiting.leader-roles (Ministro).
  */
 public final class Recruiting implements Listener, TabExecutor {
 
@@ -71,7 +71,7 @@ public final class Recruiting implements Listener, TabExecutor {
     }
 
     private List<String> leaderRoles() {
-        return config().isList("leader-roles") ? config().getStringList("leader-roles") : List.of("Admin");
+        return config().isList("leader-roles") ? config().getStringList("leader-roles") : List.of("Ministro");
     }
 
     private long requestMillis() {

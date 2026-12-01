@@ -61,6 +61,11 @@ game:
   # ---- Café (bebida do BreweryX) ----
   coffee-usage: "<prefix><gray>Uso: /geoanarchy cafe <jogador online> <qualidade de 1 a 10>. O BreweryX usa isso quando alguém bebe café."
   coffee-drunk: "<prefix><gold>O café bateu!</gold> <gray>Mais rapidez e menos fome por <white><time></white>.</gray>"
+
+  # ---- Bêbado (as outras bebidas do BreweryX) ----
+  # Aparecem em cima da barra de itens quando o jogador cai ou senta de bêbado.
+  drunk-fell: "<gold>Você tropeçou e caiu…</gold>"
+  drunk-sat: "<gold>Você sentou no chão sem querer…</gold>"
   reloaded: "<prefix><green>config.yml e messages.yml recarregados.</green> <gray>Trocar o token ou os canais do Discord pede um restart."
   status: "<prefix><gold>GeoAnarchy</gold><newline><gray>Bot do Discord: <white><bot></white><newline>Contas vinculadas: <white><links></white><newline>Lands: <white><lands></white><newline>GeoEconomy: <white><economy></white>"
 
@@ -94,7 +99,7 @@ game:
   guide-page-2: "<bold>Primeiros passos</bold><newline><newline>No painel da direita estão os seus primeiros passos. Cada um vale Geos: veja todos com <dark_aqua>/passos</dark_aqua>.<newline><newline>Nos seus primeiros 20 minutos de jogo nenhum jogador pode te machucar: <dark_aqua>/protecao</dark_aqua>."
   guide-page-3: "<bold>Países</bold><newline><newline>Um país protege as suas terras e tem banco próprio.<newline><newline>Veja quem procura gente com <dark_aqua>/recrutando</dark_aqua> e peça para entrar, ou funde o seu.<newline><newline>Um país pode declarar guerra a outro a qualquer hora."
   guide-page-4: "<bold>Sem teleporte</bold><newline><newline>Não existe /tpa nem /home: aqui você anda, navega ou cavalga.<newline><newline>O Nether e o End estão fechados por enquanto."
-  guide-page-5: "<bold>Dinheiro</bold><newline><newline>Venda o que tiver com <dark_aqua>/vender</dark_aqua>, de onde estiver (menos em combate).<newline><newline>Veja quanto cada coisa vale com <dark_aqua>/mercado</dark_aqua>.<newline><newline>Itens do Nether e do End se compram no <dark_aqua>/shop</dark_aqua>."
+  guide-page-5: "<bold>Dinheiro</bold><newline><newline>Venda o que tiver com <dark_aqua>/vender</dark_aqua>, de onde estiver. As <bold>plantações</bold> pagam mais.<newline><newline>Preços: <dark_aqua>/mercado</dark_aqua>, ou passe o mouse num item.<newline><newline>Itens do Nether e do End: <dark_aqua>/shop</dark_aqua>."
   guide-page-6: "<bold>Lojinhas</bold><newline><newline>Jogadores vendem e compram nas lojinhas, nas terras dos países.<newline><newline>Veja o que cada uma vende com <dark_aqua>/lojinhas</dark_aqua> e vá até lá.<newline><newline>É de um país? Peça a sua com <dark_aqua>/lojinha criar</dark_aqua>."
   guide-page-7: "<bold>Discord</bold><newline><newline>Vincule a sua conta com <dark_aqua>/vincular</dark_aqua> e receba os avisos do seu país.<newline><newline><click:open_url:'https://discord.gg/nXdhtMD8Cx'><blue><underlined>discord.gg/nXdhtMD8Cx</underlined></blue></click>"
   guide-page-8: "<bold>Mais</bold><newline><newline><dark_aqua>/geomenu</dark_aqua>: tags, skins e mais.<newline><newline>A wiki explica tudo:<newline><click:open_url:'https://geoanarchy.net/wiki'><blue><underlined>geoanarchy.net/wiki</underlined></blue></click><newline><newline>Mapa ao vivo:<newline><click:open_url:'https://mapa.geoanarchy.net'><blue><underlined>mapa.geoanarchy.net</underlined></blue></click>"
@@ -147,10 +152,10 @@ game:
 
   # ---- Dicas (cada uma aparece uma vez, na hora certa) ----
   tip-noite: "<prefix><aqua>Dica:</aqua> <gray>a noite chegou e os monstros aparecem no escuro. Uma cama pula a noite e vira o lugar onde você renasce."
-  tip-morte: "<prefix><aqua>Dica:</aqua> <gray>seus itens ficaram num túmulo onde você morreu, por 2 dias. Volte rápido: qualquer jogador pode abrir."
+  tip-morte: "<prefix><aqua>Dica:</aqua> <gray>seus itens ficaram num túmulo onde você morreu, por 24 horas. Volte rápido: qualquer jogador pode abrir."
   tip-pais: "<prefix><aqua>Dica:</aqua> <gray>você entrou em <white><country></white>. Aqui você não pode quebrar nem abrir nada, e dentro dos países o PvP sempre vale."
   tip-teleporte: "<prefix><aqua>Dica:</aqua> <gray>aqui não existe teleporte. Tudo é a pé, a cavalo ou de barco: o mundo é a Terra, então planeje a viagem."
-  tip-minerio: "<prefix><aqua>Dica:</aqua> <gray>minérios valem Geos. Venda com <white>/vender</white>, de onde você estiver, e veja os preços em <white>/mercado</white>."
+  tip-minerio: "<prefix><aqua>Dica:</aqua> <gray>minérios valem Geos, mas as <white>plantações</white> pagam mais. Venda com <white>/vender</white>, de onde você estiver, e veja os preços em <white>/mercado</white>."
   tip-chat: "<prefix><aqua>Dica:</aqua> <gray>no chat Global todos te veem. <white>/l</white> fala só com quem está a até 230 blocos, e <white>/g</white> volta para o Global."
   tip-recrutar: "<prefix><aqua>Dica:</aqua> <gray>sozinho é difícil. Veja os países que procuram gente com <white>/recrutando</white>."
   tips-off: "<prefix><gray>Dicas desligadas. <white>/dicas</white> liga de novo."
