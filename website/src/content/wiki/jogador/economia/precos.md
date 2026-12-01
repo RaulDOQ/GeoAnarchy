@@ -24,7 +24,7 @@ Todas as plantações pagam mais ou menos o mesmo por planta e por hora. Por iss
 
 > **Exemplo: cana-de-açúcar.** O preço normal é **₲ 0,65** e o estoque normal é de 660.000 canas. Um inventário cheio (2.304 canas) paga cerca de **₲ 1.500**.
 
-| Inventários de cana vendidos pelo servidor | O mercado paga por 1 cana | Um inventário cheio paga |
+| Inventários vendidos (servidor todo) | Por 1 cana | Um inventário cheio |
 |---|---|---|
 | O primeiro | ₲ 0,65 | cerca de ₲ 1.500 |
 | 100 | ₲ 0,53 | cerca de ₲ 1.215 |

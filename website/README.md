@@ -17,6 +17,7 @@ JavaScript that any static host can serve.
 | `/wiki/pais/` | `src/pages/wiki/pais/index.astro` | The country founders' wiki: who it is for, and its lists of country and economy articles |
 | `/wiki/ferramentas/` | `src/pages/wiki/ferramentas/index.astro` | The wiki's tools tab: the colour tool (`src/components/wiki/ColorTool.astro`, with its formatting in `src/scripts/mc-text.ts`), which writes coloured text as MiniMessage for country names, `&` and `&#RRGGBB` codes for chat and /nick, or `&x` codes for other plugins |
 | `/wiki/<section>/<article>/`, `/wiki/pais/<section>/<article>/` | `src/pages/wiki/[...path].astro` | One page per wiki article (see "The GeoWiki" below) |
+| `/wiki/busca.json` | `src/pages/wiki/busca.json.ts` | Not a page: the text of every wiki article, which the wiki's search field reads (see "The search" below) |
 | any other | `src/pages/404.astro` | Page not found |
 
 The header tabs are the list `common.nav` in `src/content/pt.ts`: add a page there and it
@@ -44,12 +45,12 @@ Run these inside `website/` (Node 22.12 or newer):
 | `src/content/pt.ts` | Every text on the site, except the wiki's long articles. |
 | `src/content/wiki/` | The GeoWiki's articles, as Markdown files (see "The GeoWiki" below). |
 | `src/config/wiki.ts`, `src/content.config.ts` | How the articles become addresses, the side menu and the "previous / next" links. |
-| `src/components/wiki/`, `src/styles/wiki.css` | The wiki's frame (the switch between the two wikis, the side menu, the lists of articles) and the look of an article's text. |
+| `src/components/wiki/`, `src/styles/wiki.css` | The wiki's frame (the switch between the two wikis, the search field, the side menu, the lists of articles, an article's "Nesta página") and the look of an article's text. |
 | `src/styles/tokens.css` | Colours, type, spacing and motion values (smooth dark-grey theme with blue and green accents). A few colours that only make sense in one place are written in that component; they are dark-theme colours too. |
 | `src/components/Logo.astro`, `Wordmark.astro` | The logo with the block Earth (home page hero) and the name on its own (the top bar, closing section, footer, 404 page). |
 | `src/components/PageHead.astro`, `Editions.astro` | The top of every page other than the home page, and the Java and Bedrock join cards (home page and GeoWiki). |
 | `src/components/home/` | The home page's sections: hero, the live map, anarchy, realism and its journey map, vanilla (no tanks, planes or guns), how to join, questions. `Closing.astro` ends every page. |
-| `src/scripts/` | Browser scripts: the live map (zoom and move), the tile painter it shares with the still map picture, the site's copy of the map as the pages read it, scroll entrances, copy buttons. |
+| `src/scripts/` | Browser scripts: the live map (zoom and move), the tile painter it shares with the still map picture, the site's copy of the map as the pages read it, scroll entrances, copy buttons, the wiki's search. |
 | `worker/` | The Worker: every 30 minutes a map snapshot and a few sheets of the site's own copy of the map, the journey picture once a day, and the addresses that serve them. |
 | `scripts/detect-map.mjs` | Finds and checks the live map's tiles before each build. |
 | `src/assets/home-background.webp` | The server picture behind the home page's first screen. It is darkened, stays put while the page scrolls and fades out over the first screen (`Hero.astro`). Replace the file to change it. |
@@ -67,7 +68,7 @@ There are two wikis and a tools tab, and a switch at the top of every wiki page 
 
 Each wiki has a side menu with its sections. Each section is a group that opens to show its
 articles: the one being read starts open, the others closed (`open` in `wikiMenu`). The
-players' wiki has five sections, in this order
+players' wiki has six sections, in this order
 (`sectionOrder` in `src/config/wiki.ts`):
 
 | Folder | Section | What it covers |
@@ -75,6 +76,7 @@ players' wiki has five sections, in this order
 | `geral` | Mundo e regras | The closed Nether and End, and the banned items |
 | `economia` | Economia | The GeoEconomy plugin: money, markets, prices, currencies, exchange, Nether and End items |
 | `paises` | Países | Countries (the Lands plugin) for players: what a country is, joining one, what members, allies and foreigners can do |
+| `itens` | Itens e bebidas | What only exists on this server: the heavy weapons and the 20 drinks (the BreweryX plugin) |
 | `encantamentos` | Encantamentos | The GeoEnchantments plugin: tomes, applying, essences, merging, all 40 enchantments |
 | `vip` | VIP e skins | The GeoUltra plugin: the three plans, /geomenu, skins, tags and kill/join messages (lists mirror GeoUltra's presets.yml) |
 
@@ -116,11 +118,33 @@ Text, lists, tables and `commands`.
 ```
 
 - **To add an article**, add a file. It appears in the side menu, in the list on the
-  wiki's front page and in the "previous / next" links, in the place its `order` gives it.
+  wiki's front page, in the "previous / next" links (in the place its `order` gives it)
+  and in the search.
 - **To add a section**, add a folder, give it a name in `src/content/pt.ts`
   (`wiki.sections`) and a position in `src/config/wiki.ts` (`sectionOrder`).
 - Links between articles are written in full: `[Câmbio](/wiki/economia/cambio/)`.
 - Inside a table, write `\|` for a `|` that belongs to a command.
+- **A note** is a quote that starts with a bold label, and the label picks its colour and
+  sign: `> **Exemplo:**` blue, `> **Dica:**` green, `> **Atenção:**` amber, any other
+  start grey.
+- **Headings.** An article with three or more `##` headings gets "Nesta página", the list
+  of its headings: a column at the right on a wide screen, a block that opens over the text
+  on a narrower one. Every `##` and `###` heading also carries a link to itself, to share
+  that part of the article. The link is made from the heading's words, so rewording a
+  heading changes its address.
+
+The notes' kinds, the headings' links and the box that lets a wide table scroll sideways on
+a phone are added by three small plugins for Astro's Markdown processor, at the top of
+`astro.config.mjs`.
+
+**The search.** The field is over the side menu of an article and in the head of a front
+page; `/` or Ctrl+K goes to it. It looks in both wikis at once. The build writes its index,
+`/wiki/busca.json`: every article as plain text, cut at its headings, plus the articles
+written on the front pages (`pt.ts`). The page fetches that file the first time the field
+is used and does the searching itself (`src/scripts/wiki-search.ts`): accents and capitals
+do not count ("pais" finds "país"), every typed word has to start a word of the article,
+and a word found in the title counts more than one in a heading, the summary or the text.
+A result leads to the article, or to the heading the words were found under.
 
 The numbers in the articles (fees, limits, prices) are the plugin's settings at the time of
 writing. If `config.yml` or `items.yml` of GeoEconomy changes on the server, the articles

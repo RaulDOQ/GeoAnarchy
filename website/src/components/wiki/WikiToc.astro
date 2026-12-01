@@ -1,0 +1,158 @@
+---
+// "Nesta página": the headings of the article being read, as links, with the one being
+// read marked as the page scrolls. On a wide screen it is a column at the right of the
+// article that stays in place; on a narrower one it is a block over the article's text,
+// closed until tapped (the same way as the side menu).
+import type { MarkdownHeading } from 'astro';
+import { pt } from '../../content/pt';
+
+interface Props {
+  /** The ## and ### headings to list, in the article's order. */
+  headings: MarkdownHeading[];
+}
+
+const { headings } = Astro.props;
+const label = pt.wiki.tocLabel;
+---
+
+<details class="toc" open data-wiki-toc>
+  <summary>
+    <span class="label">{label}</span>
+    <span class="pm" aria-hidden="true"></span>
+  </summary>
+  <nav aria-label={label}>
+    {
+      headings.map((heading) => (
+        <a href={`#${heading.slug}`} class:list={{ sub: heading.depth > 2 }}>
+          {heading.text}
+        </a>
+      ))
+    }
+  </nav>
+</details>
+{/* Runs at once, before the page paints: where the list is a block over the text, it starts closed. */}
+<script is:inline>
+  (() => {
+    const toc = document.querySelector('[data-wiki-toc]');
+    const narrow = matchMedia('(width <= 1200px)');
+    if (!toc) return;
+    if (narrow.matches) toc.removeAttribute('open');
+    narrow.addEventListener('change', (event) => {
+      if (!event.matches) toc.setAttribute('open', '');
+    });
+  })();
+</script>
+
+<script>
+  // Marks the heading being read: the last one that has gone up past the site's header.
+  const toc = document.querySelector<HTMLElement>('[data-wiki-toc]');
+  if (toc) {
+    const links = [...toc.querySelectorAll<HTMLAnchorElement>('a')];
+    const headings = links.map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))));
+    let frame = 0;
+    const mark = () => {
+      frame = 0;
+      // The same line a click on a link scrolls its heading to (scroll-padding-top, base.css), and a little more.
+      const line = (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 88) + 12;
+      let current = -1;
+      headings.forEach((heading, i) => {
+        if (heading && heading.getBoundingClientRect().top <= line) current = i;
+      });
+      links.forEach((link, i) => (i === current ? link.setAttribute('aria-current', 'true') : link.removeAttribute('aria-current')));
+    };
+    window.addEventListener('scroll', () => (frame ||= requestAnimationFrame(mark)), { passive: true });
+    window.addEventListener('resize', mark);
+    mark();
+  }
+</script>
+
+<style>
+  summary {
+    cursor: pointer;
+    justify-content: space-between;
+    align-items: center;
+    list-style: none;
+    display: flex;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  nav {
+    display: grid;
+  }
+  a {
+    color: var(--color-text-muted);
+    line-height: 1.35;
+    transition: color .2s, border-color .2s;
+  }
+  a:hover {
+    color: var(--color-text);
+  }
+  a[aria-current] {
+    color: var(--color-blue-strong);
+  }
+
+  /* Wide screens: a quiet column at the right of the text, always open, with a rule down
+     its left side that turns blue beside the heading being read. */
+  @media (width > 1200px) {
+    .toc {
+      top: calc(var(--nav-offset) + 1.5rem);
+      max-height: calc(100vh - var(--nav-offset) - 3rem);
+      grid-area: 1 / 2 / span 2;
+      position: sticky;
+      overflow-y: auto;
+    }
+    summary {
+      pointer-events: none;
+      padding: 0 0 .7rem .9rem;
+    }
+    .pm {
+      display: none;
+    }
+    nav {
+      border-left: 1px solid var(--color-hairline-strong);
+    }
+    /* Each link's own edge lies over the rule, so the blue piece replaces it. */
+    a {
+      border-left: 2px solid #0000;
+      margin-left: -1px;
+      padding: .32rem 0 .32rem .8rem;
+      font-size: .8125rem;
+    }
+    a.sub {
+      padding-left: 1.55rem;
+    }
+    a[aria-current] {
+      border-left-color: var(--color-blue);
+    }
+  }
+
+  /* Narrower screens: a card over the text that opens to show the list. */
+  @media (width <= 1200px) {
+    .toc {
+      background: var(--grad-surface);
+      box-shadow: var(--edge), var(--shadow-card);
+      border-radius: var(--radius-lg);
+      max-width: 44rem;
+      margin-top: 1.5rem;
+    }
+    summary {
+      padding: .85rem 1rem;
+    }
+    nav {
+      padding: 0 .5rem .6rem;
+    }
+    a {
+      border-radius: .55rem;
+      padding: .45rem .5rem;
+      font-size: .9rem;
+      font-weight: 500;
+    }
+    a.sub {
+      padding-left: 1.4rem;
+    }
+    a:hover {
+      background: var(--color-surface-hover);
+    }
+  }
+</style>

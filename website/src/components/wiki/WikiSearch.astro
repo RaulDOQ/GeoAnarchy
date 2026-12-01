@@ -1,0 +1,209 @@
+---
+// The wiki's search field. It looks in both wikis at once: titles, summaries, headings and
+// the text under each heading. The results open in a list under the field as the reader
+// types; "/" or Ctrl+K goes to the field, the arrows and Enter choose a result, Esc closes.
+// The searching itself is in src/scripts/wiki-search.ts; the index it reads is
+// /wiki/busca.json (src/pages/wiki/busca.json.ts). One field per page.
+import Icon from '../Icon.astro';
+import { pt } from '../../content/pt';
+
+const c = pt.wiki.search;
+---
+
+<div
+  class="wiki-search"
+  data-wiki-search
+  data-index="/wiki/busca.json"
+  data-hint={c.hint}
+  data-loading={c.loading}
+  data-failed={c.failed}
+  data-none={c.none}
+  data-none-hint={c.noneHint}
+>
+  <label class="visually-hidden" for="wiki-search">{c.label}</label>
+  <Icon name="search" />
+  <input
+    id="wiki-search"
+    type="search"
+    role="combobox"
+    aria-expanded="false"
+    aria-controls="wiki-search-list"
+    aria-autocomplete="list"
+    autocomplete="off"
+    autocapitalize="off"
+    spellcheck="false"
+    enterkeyhint="search"
+    placeholder={c.placeholder}
+  />
+  <kbd aria-hidden="true">/</kbd>
+  <div class="panel" data-panel hidden>
+    <p class="status" data-status role="status"></p>
+    <ul id="wiki-search-list" role="listbox" aria-label={c.results}></ul>
+  </div>
+</div>
+
+<script>
+  import { initWikiSearch } from '../../scripts/wiki-search';
+  initWikiSearch();
+</script>
+
+<style>
+  .wiki-search {
+    /* The results open over whatever comes after the field. */
+    z-index: 5;
+    position: relative;
+  }
+  /* The searching is done by a script: without JavaScript there is no field to show. */
+  :global(html:not(.js)) .wiki-search {
+    display: none;
+  }
+  .wiki-search > :global(svg) {
+    color: var(--color-text-faint);
+    pointer-events: none;
+    width: 1.05rem;
+    height: 1.05rem;
+    position: absolute;
+    top: .9125rem;
+    left: .9rem;
+  }
+  input {
+    appearance: none;
+    width: 100%;
+    height: 2.875rem;
+    font: inherit;
+    color: var(--color-text);
+    letter-spacing: -.005em;
+    box-shadow: var(--edge-strong);
+    background: var(--color-surface);
+    border: 0;
+    border-radius: .85rem;
+    padding: 0 2.75rem 0 2.6rem;
+    font-size: .9375rem;
+    transition: background-color .2s, box-shadow .2s;
+  }
+  input::placeholder {
+    color: var(--color-text-faint);
+    opacity: 1;
+  }
+  input:hover {
+    background: var(--color-surface-2);
+  }
+  input:focus {
+    box-shadow: inset 0 0 0 1px var(--color-blue-ring), 0 0 0 3px var(--color-blue-soft);
+    background: var(--color-surface-2);
+    outline: 0;
+  }
+  /* The key that goes to the field. It makes way for the browser's own "clear" cross once something is typed. */
+  kbd {
+    min-width: 1.4rem;
+    height: 1.4rem;
+    font: 500 .75rem/1 var(--font-mono);
+    color: var(--color-text-faint);
+    pointer-events: none;
+    box-shadow: inset 0 0 0 1px var(--color-hairline-strong);
+    border-radius: .4rem;
+    place-items: center;
+    display: grid;
+    position: absolute;
+    top: .7375rem;
+    right: .75rem;
+  }
+  input:not(:placeholder-shown) ~ kbd {
+    display: none;
+  }
+
+  .panel {
+    width: min(34rem, 100vw - 2 * var(--page-gutter));
+    min-width: 100%;
+    max-height: min(31rem, 70vh);
+    box-shadow: var(--edge-strong), 0 24px 48px -18px #000000cc;
+    background: var(--color-surface);
+    border-radius: var(--radius-lg);
+    padding: .4rem;
+    position: absolute;
+    top: calc(100% + .5rem);
+    left: 0;
+    overflow-y: auto;
+  }
+  .status {
+    color: var(--color-text-soft);
+    gap: .25rem;
+    padding: .7rem .8rem;
+    font-size: .875rem;
+    line-height: 1.45;
+    display: grid;
+  }
+  .status :global(span) {
+    color: var(--color-text-faint);
+    font-size: .8125rem;
+  }
+  ul {
+    gap: .1rem;
+    list-style: none;
+    display: grid;
+  }
+  /* The results are written by the script, so their rules reach past this component. */
+  ul :global(a) {
+    border-radius: .7rem;
+    gap: .25rem;
+    padding: .65rem .8rem .7rem;
+    display: grid;
+  }
+  ul :global([aria-selected="true"] a) {
+    background: var(--color-surface-hover);
+  }
+  ul :global(.top) {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: .1rem .8rem;
+    display: flex;
+  }
+  ul :global(.title) {
+    color: var(--color-text);
+    letter-spacing: -.01em;
+    font-size: .9375rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  ul :global(.where) {
+    color: var(--color-text-faint);
+    font-size: .75rem;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+  ul :global(.heading) {
+    color: var(--color-blue-strong);
+    font-size: .8125rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  ul :global(.heading:before) {
+    content: "# ";
+    opacity: .6;
+  }
+  ul :global(.snippet) {
+    color: var(--color-text-muted);
+    overflow-wrap: anywhere;
+    font-size: .84375rem;
+    line-height: 1.5;
+  }
+  ul :global(mark) {
+    color: var(--color-text);
+    background: #4a8cf738;
+    border-radius: .2rem;
+  }
+
+  @media (width <= 900px) {
+    /* On a phone a field with smaller type makes the browser zoom in on it. */
+    input {
+      font-size: 1rem;
+    }
+    kbd {
+      display: none;
+    }
+    .panel {
+      width: 100%;
+    }
+  }
+</style>

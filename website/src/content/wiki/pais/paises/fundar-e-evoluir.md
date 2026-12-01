@@ -8,7 +8,9 @@ order: 3
 
 Fundar um país custa **2.000 Geos**. Use:
 
-**/pais create <nome>**
+```text
+/pais create <nome>
+```
 
 - O nome pode ter de **3 a 32 letras**, com espaços.
 - Você vira o **Fundador**.

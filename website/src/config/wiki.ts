@@ -22,7 +22,7 @@ export const tools = [
 
 /** The order of the sections in each wiki's side menu. A new folder also needs a name in pt.ts (`wiki.sections`). */
 const sectionOrder: Record<WikiId, readonly string[]> = {
-  jogador: ['geral', 'economia', 'paises', 'encantamentos', 'vip'],
+  jogador: ['geral', 'economia', 'paises', 'itens', 'encantamentos', 'vip'],
   pais: ['paises', 'economia'],
   ferramentas: [],
 };
@@ -48,6 +48,13 @@ export function sectionTitle(section: string): string {
 }
 
 export const articleSectionTitle = (article: WikiArticle): string => sectionTitle(place(article).section);
+
+/** Where the article's section is listed: that part of its wiki's front page. */
+export function articleSectionHref(article: WikiArticle): string {
+  const { wiki, section } = place(article);
+  // A front page lists each section under its folder's name; "Mundo e regras" is under how the server works.
+  return `${wikiBase[wiki]}#${section === 'geral' ? pt.wiki.rules.id : section}`;
+}
 
 /** The part of the address after /wiki/: "economia/dinheiro", or "pais/economia/imposto". */
 export function articlePath(article: WikiArticle): string {

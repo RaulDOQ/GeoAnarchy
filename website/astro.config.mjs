@@ -1,5 +1,66 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+// Astro's own Markdown processor. The package comes with Astro (it is not in package.json),
+// so this is always the version Astro itself uses.
+import { satteri, satteriHeadingIdsPlugin } from '@astrojs/markdown-satteri';
+
+// A note in a wiki article is a Markdown quote that starts with a bold label
+// ("> **Dica:** ..."). The label picks the note's look (src/styles/wiki.css): a tip, a
+// warning or an example; a quote with any other start is a plain note.
+const noteKinds = /** @type {const} */ ([
+  [/^Dica/, 'tip'],
+  [/^Atenção/, 'warning'],
+  [/^Exemplo/, 'example'],
+]);
+
+/** @type {import('satteri').HastPluginDefinition} */
+const wikiNotes = {
+  name: 'wiki-notes',
+  element: {
+    filter: ['blockquote'],
+    visit(node, ctx) {
+      const paragraph = node.children.find((child) => child.type === 'element');
+      const first = paragraph?.type === 'element' ? paragraph.children[0] : undefined;
+      const label = first?.type === 'element' && first.tagName === 'strong' ? ctx.textContent(first) : '';
+      const kind = noteKinds.find(([start]) => start.test(label))?.[1];
+      ctx.setProperty(node, 'className', kind ? ['note', kind] : ['note']);
+    },
+  },
+};
+
+// Every ## and ### heading of an article ends with a link to itself, shown when the heading
+// is pointed at, so a reader can share that part of the article. The link is named after its
+// heading and holds no text of its own, so the heading's text stays as written.
+/** @type {import('satteri').HastPluginDefinition} */
+const wikiHeadingLinks = {
+  name: 'wiki-heading-links',
+  element: {
+    filter: ['h2', 'h3'],
+    visit(node, ctx) {
+      const id = node.properties.id;
+      if (typeof id !== 'string') return;
+      ctx.appendChild(node, {
+        type: 'element',
+        tagName: 'a',
+        properties: { className: ['anchor'], href: `#${id}`, ariaLabelledBy: [id] },
+        children: [],
+      });
+    },
+  },
+};
+
+// Every table sits in a box of its own, so one wider than a phone's screen scrolls sideways
+// inside that box instead of running off the page.
+/** @type {import('satteri').HastPluginDefinition} */
+const wikiTables = {
+  name: 'wiki-tables',
+  element: {
+    filter: ['table'],
+    visit(node, ctx) {
+      ctx.wrapNode(node, { type: 'element', tagName: 'div', properties: { className: ['table-box'] }, children: [] });
+    },
+  },
+};
 
 // Static site: every page is prerendered to plain HTML, CSS and JS in dist/.
 export default defineConfig({
@@ -32,10 +93,14 @@ export default defineConfig({
     '/wiki/pais/economia/o-que-o-pais-ganha': '/wiki/pais/economia/visao-geral/',
     '/wiki/pais/economia/precos-do-mercado': '/wiki/pais/economia/visao-geral/',
     '/wiki/pais/economia/valor-da-moeda': '/wiki/pais/economia/visao-geral/',
+    // The heavy weapons moved to the new "Itens e bebidas" section (2026-11-30).
+    '/wiki/geral/armas-pesadas': '/wiki/itens/armas-pesadas/',
   },
   // The wiki's articles are Markdown. Their code blocks are commands a player types, so
   // they are left as plain text for the site's own styles (src/styles/wiki.css).
   markdown: {
     syntaxHighlight: false,
+    // The headings get their ids first, so the links to them can be written.
+    processor: satteri({ hastPlugins: [satteriHeadingIdsPlugin(), wikiNotes, wikiHeadingLinks, wikiTables] }),
   },
 });

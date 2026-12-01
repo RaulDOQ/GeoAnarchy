@@ -1,7 +1,7 @@
 ---
 title: Armas pesadas
 summary: A Espada Pesada e o Machado Pesado, armas de netherita que batem mais forte e mais devagar. Como fazer, quanto batem e como encantar.
-order: 5
+order: 1
 ---
 
 ## O que são

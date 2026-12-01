@@ -14,6 +14,9 @@
 .prose > * + * {
   margin-top: 1.05rem;
 }
+.prose > :first-child {
+  margin-top: 0;
+}
 .prose h2 {
   color: var(--color-text);
   letter-spacing: -.03em;
@@ -31,6 +34,32 @@
 .prose h2 + *,
 .prose h3 + * {
   margin-top: .8rem;
+}
+/* Each heading ends with a link to itself (astro.config.mjs), to share that part of the
+   article. It shows when the heading is pointed at or the link has the focus; a touch
+   screen has no pointer, so there it is always there, faint. */
+.prose .anchor {
+  color: var(--color-text-faint);
+  opacity: 0;
+  margin-left: .45rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: opacity .2s, color .2s;
+}
+.prose .anchor:before {
+  content: "#";
+}
+.prose :is(h2, h3):hover .anchor,
+.prose .anchor:focus-visible {
+  opacity: 1;
+}
+.prose .anchor:hover {
+  color: var(--color-blue-strong);
+}
+@media (hover: none) {
+  .prose .anchor {
+    opacity: .5;
+  }
 }
 .prose strong {
   color: var(--color-text);
@@ -132,22 +161,25 @@
   font-size: .875rem;
 }
 
-/* Tables: a card with striped rows. Long commands wrap, so a table never runs off the screen. */
+/* Tables: a card with striped rows. The card is the box each table is put in
+   (astro.config.mjs). Long commands wrap; a table that still does not fit, such as one
+   with six columns on a phone, scrolls sideways inside its card. */
+.prose .table-box {
+  border: 1px solid var(--color-hairline);
+  background: var(--grad-surface);
+  border-radius: var(--radius-lg);
+  overflow-x: auto;
+}
 .prose table {
   border-collapse: separate;
   border-spacing: 0;
-  box-shadow: var(--edge), var(--shadow-card);
-  background: var(--grad-surface);
-  border-radius: var(--radius-lg);
   width: 100%;
   font-size: .9375rem;
   line-height: 1.45;
 }
-.prose tbody tr:last-child td:first-child {
-  border-bottom-left-radius: var(--radius-lg);
-}
-.prose tbody tr:last-child td:last-child {
-  border-bottom-right-radius: var(--radius-lg);
+/* With five columns or more, squeezing every cell to one word a line reads worse than scrolling. */
+.prose table:has(th:nth-child(5)) {
+  min-width: 36rem;
 }
 .prose th {
   color: var(--color-text-faint);
@@ -170,15 +202,54 @@
   font-weight: 500;
 }
 
-/* A note or an example: a tinted card. In Markdown it is a quote ("> **Exemplo:** ..."). */
+/* A note: a tinted card with a small sign before its first words. In Markdown it is a
+   quote that starts with a bold label; the label picks the kind (astro.config.mjs):
+   "> **Exemplo:**" blue, "> **Dica:**" green, "> **Atenção:**" amber, any other grey. */
 .prose blockquote {
-  box-shadow: inset 0 0 0 1px var(--color-blue-ring);
-  background: var(--color-blue-soft);
+  --note: var(--color-text);
+  --note-bg: var(--color-surface-2);
+  --note-ring: var(--color-hairline-strong);
+  --note-sign: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><circle cx='8' cy='8' r='6.25'/><path d='M8 7.25v3.5M8 5v.01'/></svg>");
+  box-shadow: inset 0 0 0 1px var(--note-ring);
+  background: var(--note-bg);
   border-radius: var(--radius-lg);
   margin-inline: 0;
   padding: 1rem 1.2rem;
   font-size: .96875rem;
   line-height: 1.6;
+}
+.prose blockquote.example {
+  --note: var(--color-blue-strong);
+  --note-bg: var(--color-blue-soft);
+  --note-ring: var(--color-blue-ring);
+  --note-sign: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><path d='M2.75 3.5h10.5a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H8.5l-3 2.25V11.5H2.75a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1Z'/></svg>");
+}
+.prose blockquote.tip {
+  --note: var(--color-green-strong);
+  --note-bg: var(--color-green-soft);
+  --note-ring: var(--color-green-ring);
+  --note-sign: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><path d='M6 11.25h4M6.75 13.75h2.5M8 2.25a4 4 0 0 0-2.4 7.2c.25.2.4.5.4.8v1h4v-1c0-.3.15-.6.4-.8A4 4 0 0 0 8 2.25Z'/></svg>");
+}
+.prose blockquote.warning {
+  --note: var(--color-warning);
+  --note-bg: #f0b54a1a;
+  --note-ring: #f0b54a57;
+  --note-sign: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><path d='M8 2.5 14.25 13.25H1.75L8 2.5ZM8 6.75v3M8 11.5v.01'/></svg>");
+}
+.prose blockquote > p:first-child:before {
+  content: "";
+  background: var(--note);
+  vertical-align: -.16em;
+  width: 1.05em;
+  height: 1.05em;
+  margin-right: .45em;
+  display: inline-block;
+  -webkit-mask: var(--note-sign) 50% / contain no-repeat;
+  mask: var(--note-sign) 50% / contain no-repeat;
+}
+/* The label takes the note's colour. */
+.prose blockquote > p:first-child > strong:first-child {
+  color: var(--note);
 }
 .prose blockquote > * + * {
   margin-top: .6rem;

@@ -1,15 +1,20 @@
 ---
 // One page per wiki article (the Markdown files in src/content/wiki). A players' article
 // lives at /wiki/<section>/<article>/, a founders' one at /wiki/pais/<section>/<article>/.
+// Over the title, the wiki and the section it belongs to, as links back to where they are
+// listed; from three headings up, the list of its headings ("Nesta página").
 import { render } from 'astro:content';
 import WikiLayout from '../../components/wiki/WikiLayout.astro';
+import WikiToc from '../../components/wiki/WikiToc.astro';
 import Icon from '../../components/Icon.astro';
 import {
   allWikiArticles,
   articleHref,
   articlePath,
+  articleSectionHref,
   articleSectionTitle,
   articleWiki,
+  wikiBase,
   wikiNeighbours,
   type WikiArticle,
 } from '../../config/wiki';
@@ -29,7 +34,12 @@ interface Props {
 const { article } = Astro.props;
 const c = pt.wiki;
 const wiki = articleWiki(article);
-const { Content } = await render(article);
+const { Content, headings } = await render(article);
+// "Nesta página" is worth its room from three ## headings up. The ### ones are listed too,
+// unless that would make the list long.
+const sections = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
+const main = sections.filter((heading) => heading.depth === 2);
+const toc = main.length < 3 ? [] : sections.length <= 14 ? sections : main;
 const { previous, next } = await wikiNeighbours(article);
 ---
 
@@ -40,11 +50,18 @@ const { previous, next } = await wikiNeighbours(article);
   current={articleHref(article)}
   article
 >
-  <article class="prose">
-    <p class="kicker">{c.wikis[wiki].label} · {articleSectionTitle(article)}</p>
-    <h1>{article.data.title}</h1>
-    <p class="summary">{article.data.summary}</p>
-    <Content />
+  <article class:list={['article', { 'has-toc': toc.length > 0 }]}>
+    <header>
+      <p class="kicker">
+        <a href={wikiBase[wiki]}>{c.wikis[wiki].label}</a> · <a href={articleSectionHref(article)}>{articleSectionTitle(article)}</a>
+      </p>
+      <h1>{article.data.title}</h1>
+      <p class="summary">{article.data.summary}</p>
+    </header>
+    {toc.length > 0 && <WikiToc headings={toc} />}
+    <div class="prose">
+      <Content />
+    </div>
   </article>
 
   <nav class="pager" aria-label={`${c.previous} / ${c.next}`}>
@@ -82,6 +99,10 @@ const { previous, next } = await wikiNeighbours(article);
     font-weight: 600;
     line-height: 1.2;
   }
+  .kicker a:hover {
+    text-underline-offset: .2em;
+    text-decoration: underline;
+  }
   h1 {
     color: var(--color-text);
     letter-spacing: -.04em;
@@ -96,8 +117,29 @@ const { previous, next } = await wikiNeighbours(article);
     font-size: 1.15rem;
     line-height: 1.55;
   }
-  .summary + :global(*) {
+  header {
+    max-width: 44rem;
+  }
+  .prose {
     margin-top: 2rem;
+  }
+  /* On a wide screen an article with "Nesta página" has two columns: the text, and that
+     list at its right (WikiToc.astro places itself in the second one). */
+  @media (width > 1200px) {
+    .has-toc {
+      grid-template-columns: minmax(0, 1fr) 12rem;
+      column-gap: 2.5rem;
+      align-items: start;
+      display: grid;
+    }
+    .has-toc > header,
+    .has-toc > .prose {
+      grid-column: 1;
+    }
+    /* The links under the article end where its text does. */
+    .has-toc + .pager {
+      max-width: calc(100% - 14.5rem);
+    }
   }
   .pager {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);

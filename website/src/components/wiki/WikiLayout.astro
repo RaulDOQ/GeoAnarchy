@@ -1,11 +1,13 @@
 ---
 // The frame of every wiki page: the head with the switch between the two wikis, then the
 // side menu beside whatever the page puts inside. A wiki's front page gets the site's
-// large page head; an article gets a small one, so the text starts near the top.
+// large page head; an article gets a small one, so the text starts near the top. The search
+// field is in the head of a front page and over the side menu of an article.
 import Base from '../../layouts/Base.astro';
 import PageHead from '../PageHead.astro';
 import Closing from '../home/Closing.astro';
 import WikiSwitch from './WikiSwitch.astro';
+import WikiSearch from './WikiSearch.astro';
 import WikiSidebar from './WikiSidebar.astro';
 import { wikiMenu, type WikiId } from '../../config/wiki';
 import { pt } from '../../content/pt';
@@ -40,12 +42,18 @@ const groups = await wikiMenu(wiki, current);
     ) : (
       <PageHead chapter={c.chapter} title={head.title} lead={head.lead}>
         <WikiSwitch wiki={wiki} />
+        <div class="head-search">
+          <WikiSearch />
+        </div>
       </PageHead>
     )
   }
 
   <div class="container wiki">
-    <WikiSidebar groups={groups} />
+    <div class="wiki-side">
+      {article && <WikiSearch />}
+      <WikiSidebar groups={groups} />
+    </div>
     <div class="wiki-main">
       <slot />
     </div>
@@ -93,8 +101,27 @@ const groups = await wikiMenu(wiki, current);
   .wiki-top + .wiki {
     padding-top: 2.25rem;
   }
+  /* The side column stays beside the article while it scrolls: the search field, then the
+     menu, which scrolls inside itself when it is taller than the screen. */
+  .wiki-side {
+    top: calc(var(--nav-offset) + 1.5rem);
+    max-height: calc(100vh - var(--nav-offset) - 3rem);
+    /* Over the article, so the search results can open across it. */
+    z-index: 2;
+    flex-direction: column;
+    gap: .75rem;
+    min-width: 0;
+    display: flex;
+    position: sticky;
+  }
   .wiki-main {
     min-width: 0;
+  }
+  /* In a front page's head the field sits beside the switch, or under it when there is no room. */
+  .head-search {
+    flex: 1 1 17rem;
+    align-self: center;
+    max-width: 26rem;
   }
   @media (width <= 900px) {
     .wiki {
@@ -103,6 +130,14 @@ const groups = await wikiMenu(wiki, current);
     }
     .wiki-top + .wiki {
       padding-top: 1.5rem;
+    }
+    .wiki-side {
+      max-height: none;
+      position: static;
+    }
+    .head-search {
+      flex-basis: 100%;
+      max-width: none;
     }
   }
 </style>

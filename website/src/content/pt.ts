@@ -542,6 +542,18 @@ export const pt = {
     indexLabel: 'Nesta wiki',
     // The number beside each section of the side menu, read aloud as "12 artigos".
     groupCount: '{n} artigos',
+    // The search field, which looks in both wikis: over the side menu of an article, in the
+    // head of a front page. {query} is what was typed.
+    search: {
+      label: 'Buscar na GeoWiki',
+      placeholder: 'Buscar na wiki',
+      results: 'Resultados da busca',
+      hint: 'Procura nas duas wikis: um comando, um item, uma regra…',
+      loading: 'Carregando a busca…',
+      failed: 'Não deu para carregar a busca. Tente de novo.',
+      none: 'Nenhum resultado para “{query}”',
+      noneHint: 'Tente outra palavra, ou menos palavras.',
+    },
     // The switch between the two wikis and the tools, at the top of every wiki page.
     switchLabel: 'Escolha a wiki',
     wikis: {
@@ -556,11 +568,13 @@ export const pt = {
       geral: 'Mundo e regras',
       economia: 'Economia',
       paises: 'Países',
+      itens: 'Itens e bebidas',
       encantamentos: 'Encantamentos',
       vip: 'VIP e skins',
     },
-    // An article page: its browser title, and the links at its end.
+    // An article page: its browser title, the list of its headings, and the links at its end.
     articleTitle: '{title} | GeoWiki',
+    tocLabel: 'Nesta página',
     previous: 'Anterior',
     next: 'Próximo',
     // The list of economy articles on each wiki's front page.
@@ -574,6 +588,11 @@ export const pt = {
       id: 'paises',
       title: 'Países',
       intro: 'O que é um país, como entrar num, e o que você pode e não pode fazer no seu país, no dos aliados e no dos outros. Para fundar um país, veja a Wiki do País.',
+    },
+    items: {
+      id: 'itens',
+      title: 'Itens e bebidas',
+      intro: 'O que só existe no GeoAnarchy: as armas pesadas, que batem mais forte e mais devagar, e as 20 bebidas do BreweryX, do café brasileiro à vodka russa.',
     },
     enchantments: {
       id: 'encantamentos',
@@ -623,7 +642,7 @@ export const pt = {
           { id: 'bukkit', label: 'Outros plugins', note: 'Para plugins que só aceitam &x&R&R&G&G&B&B' },
         ],
         tips: [
-          'Renomear um país custa 10.000 Geos e só pode ser feito uma vez por dia: confira a prévia antes.',
+          'Renomear um país custa 1.000 Geos e só pode ser feito uma vez por dia: confira a prévia antes.',
           'O /nome é dos planos VIP e só aceita o seu próprio nome: as cores mudam, as letras (e as maiúsculas) não.',
           'Quem joga pelo Bedrock (celular e console) vê as cores RGB um pouco diferentes.',
         ],
@@ -642,7 +661,7 @@ export const pt = {
         body: 'Esta wiki é para quem quer fundar um país e para quem ajuda a governar um. Se você só quer entrar num país, comprar e vender, a Wiki do Jogador tem tudo o que você precisa.',
         needsLabel: 'Antes de começar',
         needs: [
-          'Fundar um país custa 20.000 Geos. O Tutorial mostra cada passo, de /pais create até a primeira guerra.',
+          'Fundar um país custa 2.000 Geos. O Tutorial mostra cada passo, de /pais create até a primeira guerra.',
           'Muita coisa fica só com o Fundador até ele liberar para um cargo, no menu de cargos do país: comprar território, mexer no banco, subir de nível e a economia (a permissão aparece como “Manage economy”).',
           'O Geo do país fica no banco do país. Use /pais bank deposit para guardar dinheiro lá.',
         ],

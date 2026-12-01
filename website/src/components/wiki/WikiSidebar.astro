@@ -1,8 +1,9 @@
 ---
 // The wiki's side menu: its sections, each a group that opens to show its articles. The
 // section being read starts open and the others closed, so the menu stays short; a click on
-// a section's name opens or closes it. The menu stays beside the article on a wide screen;
-// on a phone it sits above the article, closed until tapped.
+// a section's name opens or closes it. The menu stays beside the article on a wide screen
+// (WikiLayout.astro keeps its column in place); on a phone it sits above the article, closed
+// until tapped.
 import type { WikiGroup } from '../../config/wiki';
 import { pt } from '../../content/pt';
 
@@ -62,11 +63,10 @@ const number = (i: number) => String(i + 1).padStart(2, '0');
 </script>
 
 <style>
+  /* Taller than its column allows (WikiLayout.astro), the menu scrolls inside itself. */
   .index {
-    top: calc(var(--nav-offset) + 1.5rem);
-    max-height: calc(100vh - var(--nav-offset) - 3rem);
+    min-height: 0;
     padding: .5rem .6rem .9rem;
-    position: sticky;
     overflow-y: auto;
   }
   summary {
@@ -204,10 +204,6 @@ const number = (i: number) => String(i + 1).padStart(2, '0');
     }
   }
   @media (width <= 900px) {
-    .index {
-      max-height: none;
-      position: static;
-    }
     .index:not([open]) {
       padding-bottom: .5rem;
     }
