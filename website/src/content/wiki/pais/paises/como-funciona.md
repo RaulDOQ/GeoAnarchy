@@ -20,7 +20,7 @@ O que cada cargo pode fazer quando o país é criado:
 | Cargo | Quem é | O que pode |
 |---|---|---|
 | **Fundador** | Quem criou o país | Tudo: território, banco, níveis, guerras e as regras de cada cargo |
-| **Admin** | Quem ajuda a governar | O mesmo que um Civil, e também convidar, expulsar, banir, mudar cargos e mudar as configurações do país |
+| **Ministro** | Quem ajuda a governar | O mesmo que um Civil, e também convidar, expulsar, banir, mudar cargos e mudar as configurações do país |
 | **Civil** | Membro comum | Construir, quebrar, abrir baús, usar portas e mecanismos, plantar, colher e negociar com aldeões |
 | **Inquilino** | Quem aluga um terreno no país | O mesmo que um Civil, só no terreno alugado |
 | **Aliado** | Membro de um país aliado | Entrar, usar portas e mecanismos, negociar com aldeões. Não constrói nem abre baús |
@@ -28,7 +28,7 @@ O que cada cargo pode fazer quando o país é criado:
 
 Algumas coisas ficam só com o Fundador até ele liberar para um cargo: **comprar território**, **depositar e sacar do banco**, **subir de nível** e **cuidar das guerras**. O Fundador muda tudo isso no menu de cargos, dentro de **/pais**. Aprovar as lojinhas e escolher o imposto delas fica sempre com o Fundador (veja [Lojinhas no país](/wiki/pais/economia/lojinhas-do-pais/)).
 
-> **Exemplo:** o Pedro, Fundador de Portugal, quer que a Ana cuide do território enquanto ele viaja. Ele dá a ela o cargo de Admin e, no menu de cargos, libera para os Admins a compra de chunks e o depósito no banco.
+> **Exemplo:** o Pedro, Fundador de Portugal, quer que a Ana cuide do território enquanto ele viaja. Ele dá a ela o cargo de Ministro e, no menu de cargos, libera para os Ministros a compra de chunks e o depósito no banco.
 
 ## Membros
 

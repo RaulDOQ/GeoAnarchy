@@ -14,7 +14,7 @@ Como **Civil**, o cargo de quem acabou de entrar, você pode:
 - Plantar, colher e cuidar dos animais.
 - Negociar com aldeões e usar barcos e carrinhos.
 
-O que um Civil **não** pode: convidar ou expulsar gente, comprar território, mexer no banco do país, mudar as regras do país ou declarar guerra. Isso é para o **Admin** e o **Fundador**. O Fundador pode mudar o que cada cargo pode fazer, então alguns países dão mais ou menos poder aos seus membros.
+O que um Civil **não** pode: convidar ou expulsar gente, comprar território, mexer no banco do país, mudar as regras do país ou declarar guerra. Isso é para o **Ministro** e o **Fundador**. O Fundador pode mudar o que cada cargo pode fazer, então alguns países dão mais ou menos poder aos seus membros.
 
 ## No país dos outros
 

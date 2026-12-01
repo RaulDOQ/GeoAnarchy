@@ -16,7 +16,7 @@ Para ver de quem é o lugar onde você está, ande por ele: o nome do país apar
 
 ## 2. Peça para entrar
 
-Fale com o **Fundador** ou com um **Admin** do país. Só eles podem convidar.
+Fale com o **Fundador** ou com um **Ministro** do país. Só eles podem convidar.
 
 ## 3. Aceite o convite
 

@@ -9,7 +9,7 @@ order: 1
 No GeoAnarchy, um **país** é um pedaço do mapa da Terra que um grupo de jogadores comprou e protege. Ele tem:
 
 - **Um território**, feito de chunks (quadrados de 16 × 16 blocos).
-- **Membros**, cada um com um cargo, como Civil ou Admin.
+- **Membros**, cada um com um cargo, como Civil ou Ministro.
 - **Um banco**, com o dinheiro do país. É dele que sai a manutenção do território.
 - **Um nível**, de Tribo até Superpotência. Quanto maior o nível, maior o país pode ficar.
 

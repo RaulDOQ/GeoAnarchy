@@ -12,17 +12,31 @@ As bebidas são feitas em **quatro passos**. Nem toda bebida usa todos: a tabela
 2. **Destilar.** Coloque as garrafas num **suporte de poções** com **pó de pedra luminosa** no lugar do ingrediente. Cada destilação leva uns 40 segundos. Repita quantas vezes a receita pede.
 3. **Envelhecer no barril.** Guarde as garrafas num barril e espere. **Um ano no barril são 20 minutos de verdade.**
    - O **barril comum** do Minecraft conta como barril de **carvalho** e cabe 6 bebidas.
-   - Para outra madeira, monte um **barril do BreweryX** com escadas e tábuas dessa madeira e uma placa com a palavra `barrel`.
+   - Para outra madeira, monte um **barril do BreweryX** com escadas e tábuas dessa madeira e uma placa escrita `barril` (ou `barrel`).
 4. **Beber.** Clique com o botão direito segurando a garrafa.
 
 > **Dica:** quanto mais certinho você seguir a receita (quantidade, tempo no caldeirão, número de destilações, anos e madeira do barril), melhor a **qualidade**, de 1 a 10 estrelas. Cada bebida tem três nomes: o da qualidade ruim, o normal e o da melhor.
 
-## Cuidado com o álcool
+## Bêbado de verdade
 
-- Cada gole soma álcool. Bêbado, você anda torto e fica com **náusea**. Algumas bebidas também dão lentidão, fraqueza, fome, cegueira ou cansaço por um tempo.
-- Com álcool demais você **vomita** e pode **desmaiar**. No dia seguinte vem a **ressaca**.
-- Muito bêbado, o jogo pode **não deixar você entrar de volta** no servidor por um tempo.
-- O **café** tira álcool: ajuda a ficar sóbrio.
+Cada gole soma álcool. Quanto mais você bebe, mais bêbado fica, e todo mundo em volta percebe:
+
+- **A tela fica distorcida.** Tudo ondula e se estica, sem mexer na sua mira.
+- **Você cai.** De vez em quando você tropeça e cai estatelado no chão, ou senta no chão sem querer, e levanta depois de alguns segundos. Quanto mais bêbado, mais vezes.
+- **Soluços.** Um "hic!" que os outros ouvem, com um pulinho.
+- **A sua escrita no chat sai embolada.**
+
+Com o tempo o álcool vai saindo e tudo isso passa aos poucos. O **café** tira álcool: ajuda a ficar sóbrio mais rápido.
+
+> **Dica:** a distorção aparece com "Efeitos de distorção" em 100% (Opções → Acessibilidade), que já é o normal do jogo.
+
+### As bebidas fortes
+
+As nove bebidas com **18 de álcool ou mais** (Cachaça, Vodka, Tequila, Pisco, Rum, Uísque, Vinho do Porto, Grappa e Baijiu) também deixam você **lento e fraco** por muito tempo: **30 minutos** se a bebida for perfeita, **45 minutos** se for malfeita.
+
+### Cuidado
+
+Com álcool demais você **vomita** e pode **desmaiar**. No dia seguinte vem a **ressaca**.
 
 > **Atenção:** beber no meio de uma guerra é pedir para morrer.
 

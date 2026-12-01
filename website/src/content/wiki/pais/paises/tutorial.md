@@ -87,7 +87,7 @@ A Maria recebe um convite no chat. Para aceitar, ela clica no convite ou digita:
 | `/pais invites decline <país>` | Recusa um convite |
 | `/pais leave` | Sai do país |
 
-Para mudar o cargo de alguém (Civil, Admin), abra o menu do país com `/pais` e vá em membros. Os cargos estão explicados em [Como um país funciona](/wiki/pais/paises/como-funciona/).
+Para mudar o cargo de alguém (Civil, Ministro), abra o menu do país com `/pais` e vá em membros. Os cargos estão explicados em [Como um país funciona](/wiki/pais/paises/como-funciona/).
 
 ## 6. Subir de nível
 
