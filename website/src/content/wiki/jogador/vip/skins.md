@@ -16,11 +16,12 @@ Cada pacote tem uma skin para os 9 tipos de item: espada, picareta, machado, pá
 
 | Pacote | Visual | Plano |
 |---|---|---|
-| **Silvestre** | Madeira viva com folhas e seiva verde | Geo+ |
+| **Natura** | Madeira e folhas verdes, com detalhes dourados | Geo+ |
 | **Glacial** | Gelo azul que clareia até o branco | Geo+ |
-| **Dracônico** | Lava, do vermelho escuro ao laranja | Geo Ultra |
-| **Abissal** | Cristal do índigo ao magenta | Geo Ultra |
-| **Celestial** | Branco e dourado com detalhes azuis | Geo Ultra+ |
+| **Caos** | Lava e brasa, do vermelho escuro ao laranja | Geo Ultra |
+| **Void** | Preto com brilho ciano | Geo Ultra |
+| **Angelical** | Dourado com pedras azuis | Geo Ultra+ |
+| **Cristal** | Cristal roxo com detalhes rosa | Geo Ultra+ |
 
 ## Aplicar e remover
 
@@ -55,7 +56,7 @@ Uma skin também pode ser **comprada separada**, na [loja](/loja/skins/), sem pr
 
 Para aplicar: em **/geomenu**, abra **Skins** e depois **Skins compradas**, segure o item de netherite na mão e clique na skin. Quem não tem plano abre as skins compradas direto pelo botão **Skins**.
 
-> **Exemplo:** você compra a espada Dracônica e aplica na sua espada de netherite. Você morre e quem te matou pega a espada: ela continua com a skin Dracônica, agora dele.
+> **Exemplo:** você compra a espada Caos e aplica na sua espada de netherite. Você morre e quem te matou pega a espada: ela continua com a skin Caos, agora dele.
 
 ## Para ver as skins
 

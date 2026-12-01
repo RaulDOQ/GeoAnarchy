@@ -112,13 +112,17 @@ export interface SkinPack {
   prices?: Partial<Record<SkinOptionId, number>>;
 }
 
-/** Every pack, cheapest plan first. */
+/**
+ * Every pack, cheapest plan first. The ids are the old names (silvestre is Natura, draconico
+ * Caos, abissal Void, celestial Angelical): GeoUltra and CentralCart know the packs by them.
+ */
 export const skinPacks: readonly SkinPack[] = [
-  { id: 'silvestre', name: 'Silvestre', plan: 'geo-plus', color: '#69d37a' },
+  { id: 'silvestre', name: 'Natura', plan: 'geo-plus', color: '#69d37a' },
   { id: 'glacial', name: 'Glacial', plan: 'geo-plus', color: '#5fd6f0' },
-  { id: 'draconico', name: 'Dracônico', plan: 'geo-ultra', color: '#ff8150' },
-  { id: 'abissal', name: 'Abissal', plan: 'geo-ultra', color: '#c897ff' },
-  { id: 'celestial', name: 'Celestial', plan: 'geo-ultra-plus', color: '#f5c542' },
+  { id: 'draconico', name: 'Caos', plan: 'geo-ultra', color: '#ff8150' },
+  { id: 'abissal', name: 'Void', plan: 'geo-ultra', color: '#19b8c4' },
+  { id: 'celestial', name: 'Angelical', plan: 'geo-ultra-plus', color: '#f5c542' },
+  { id: 'cristal', name: 'Cristal', plan: 'geo-ultra-plus', color: '#b98cff' },
 ];
 
 /** Every tag, cheapest plan first. Geo+ one colour, Geo Ultra bold, Geo Ultra+ bold gradients. */

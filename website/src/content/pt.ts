@@ -328,13 +328,13 @@ export const pt = {
     // {style|words} paints some words (src/pages/loja/index.astro, "Painted words"):
     // accent is the plan's own colour; geo-plus and geo-ultra are those plans' colours;
     // nome is a coloured-name gradient; xp is the colour of experience orbs; the skin
-    // packs (silvestre, glacial, draconico, abissal, celestial) have their own colours.
+    // packs (silvestre, glacial, draconico, abissal, celestial, cristal) have their own colours.
     // Keep it to a few words per plan: the better the plan, the more colour it gets.
     benefits: {
       'geo-plus': [
         'Sentar, deitar e rastejar onde quiser (/sit, /lay, /crawl)',
         'Brilho colorido em volta do personagem, com arco-íris (/glow)',
-        '{accent|Skins de itens}: até 5 em uso, pacotes {silvestre|Silvestre} e {glacial|Glacial}',
+        '{accent|Skins de itens}: até 5 em uso, pacotes {silvestre|Natura} e {glacial|Glacial}',
         'Mensagens de kill: escolha entre 6',
         'Tags no lugar da tag do plano: escolha entre 9, na cor que quiser',
       ],
@@ -342,7 +342,7 @@ export const pt = {
         'Tudo do {geo-plus|Geo+}',
         '{nome|Nome colorido}, com degradês e cores RGB (/nome)',
         '{accent|Partículas} em volta do personagem (/pp)',
-        '{accent|Skins de itens}: até 10 em uso, mais os pacotes {draconico|Dracônico} e {abissal|Abissal}',
+        '{accent|Skins de itens}: até 10 em uso, mais os pacotes {draconico|Caos} e {abissal|Void}',
         'Mensagens de kill: escolha entre 10',
         'Mensagens de entrada coloridas: escolha entre 6',
         'Efeitos de morte: escolha entre 4',
@@ -353,7 +353,7 @@ export const pt = {
         'Nomes coloridos nos itens (/nomeitem)',
         '{xp|20% a mais de XP}',
         '{xp|20% a mais de XP} de habilidades',
-        '{accent|Skins de itens}: até 18 em uso, mais o pacote {celestial|Celestial}',
+        '{accent|Skins de itens}: até 18 em uso, mais os pacotes {celestial|Angelical} e {cristal|Cristal}',
         'Mensagens de kill coloridas: escolha entre 20',
         'Mensagens de morte coloridas: escolha entre 5',
         'Efeitos de kill: escolha entre 10, com raio, fogos de artifício e coroa. Efeitos de morte: escolha entre 10',
@@ -451,13 +451,13 @@ export const pt = {
     skins: {
       meta: {
         title: 'Skins | Loja | GeoAnarchy',
-        description: 'As skins de itens do GeoAnarchy: os pacotes Silvestre, Glacial, Dracônico, Abissal e Celestial, que vêm com os planos VIP e, em breve, à venda separados.',
+        description: 'As skins de itens do GeoAnarchy: os pacotes Natura, Glacial, Caos, Void, Angelical e Cristal, que vêm com os planos VIP e, em breve, à venda separados.',
         // Once skins can be bought (src/config/store.ts, checkout).
-        descriptionOpen: 'As skins de itens do GeoAnarchy: os pacotes Silvestre, Glacial, Dracônico, Abissal e Celestial, que vêm com os planos VIP ou podem ser comprados separados, por Pix.',
+        descriptionOpen: 'As skins de itens do GeoAnarchy: os pacotes Natura, Glacial, Caos, Void, Angelical e Cristal, que vêm com os planos VIP ou podem ser comprados separados, por Pix.',
       },
       lead: 'Skins mudam a aparência das suas espadas, ferramentas e armaduras de netherite. Só o visual: o item continua igual em tudo o resto.',
       intro: {
-        title: 'Cinco pacotes, nove itens cada',
+        title: 'Seis pacotes, nove itens cada',
         body: [
           'Hoje as skins vêm com os planos: cada plano libera os seus pacotes e os dos planos abaixo dele.',
           'Em breve, as skins também poderão ser compradas separadas, de quatro jeitos:',

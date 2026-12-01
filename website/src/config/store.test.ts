@@ -26,9 +26,10 @@ test('the store has VIP, Skins and Tags categories, each a page under /loja/', (
   assert.ok(store.categories.every((category) => category.path.startsWith('/loja/') && category.path.endsWith('/')));
 });
 
-test('five skin packs, nine items each, sold four ways', () => {
-  assert.deepEqual(skinPacks.map((pack) => pack.id), ['silvestre', 'glacial', 'draconico', 'abissal', 'celestial']);
-  assert.deepEqual(skinPacks.map((pack) => pack.plan), ['geo-plus', 'geo-plus', 'geo-ultra', 'geo-ultra', 'geo-ultra-plus']);
+test('six skin packs, nine items each, sold four ways', () => {
+  assert.deepEqual(skinPacks.map((pack) => pack.id), ['silvestre', 'glacial', 'draconico', 'abissal', 'celestial', 'cristal']);
+  assert.deepEqual(skinPacks.map((pack) => pack.name), ['Natura', 'Glacial', 'Caos', 'Void', 'Angelical', 'Cristal']);
+  assert.deepEqual(skinPacks.map((pack) => pack.plan), ['geo-plus', 'geo-plus', 'geo-ultra', 'geo-ultra', 'geo-ultra-plus', 'geo-ultra-plus']);
   assert.equal(skinItems.tools.length + skinItems.armour.length, 9);
   assert.deepEqual(skinOptions.map((option) => [option.id, option.items]), [['single', 1], ['tools', 5], ['armour', 4], ['pack', 9]]);
 });
