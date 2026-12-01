@@ -12,7 +12,7 @@ Os nomes de itens são os do Minecraft em inglês (`diamond`, `iron_ingot`, `oak
 |---|---|
 | `/saldo` | O seu saldo |
 | `/saldo Nome` | O saldo de outro jogador |
-| `/pagar Nome 250` | Paga 250 Geos a outro jogador |
+| `/pagar Nome 250` | Paga ₲ 250 a outro jogador |
 | `/ricos` | Os jogadores mais ricos (`/ricos 2` para a página 2) |
 | `/economia` | O menu da economia |
 

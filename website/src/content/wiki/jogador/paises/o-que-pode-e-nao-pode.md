@@ -1,7 +1,7 @@
 ---
 title: O que você pode e não pode
-summary: O que cada um pode fazer dentro de um país, seja membro, aliado ou estrangeiro, o que muda durante uma guerra, e o que um membro paga.
-order: 3
+summary: O que cada um pode fazer dentro de um país, seja membro, aliado ou estrangeiro, onde vale PvP, o que muda durante uma guerra, e o que um membro paga.
+order: 4
 ---
 
 ## No seu país
@@ -12,9 +12,9 @@ Como **Civil**, o cargo de quem acabou de entrar, você pode:
 - Abrir baús, barris, fornalhas e outros blocos com inventário.
 - Usar portas, alçapões, botões e alavancas.
 - Plantar, colher e cuidar dos animais.
-- Negociar com aldeões e usar barcos e carrinhos.
+- Negociar com aldeões, usar barcos e carrinhos e jogar pérolas do End.
 
-O que um Civil **não** pode: convidar ou expulsar gente, comprar território, mexer no banco do país, mudar as regras do país ou declarar guerra. Isso é para o **Ministro** e o **Fundador**. O Fundador pode mudar o que cada cargo pode fazer, então alguns países dão mais ou menos poder aos seus membros.
+O que um Civil **não** pode: convidar ou expulsar gente, anexar território, depositar ou sacar do banco do país, mudar as regras do país, subir de nível ou cuidar das guerras. Isso é para o **Ministro** e o **Fundador**. O Fundador pode mudar o que cada cargo faz, então alguns países dão mais ou menos poder aos seus membros. Os cargos estão explicados em [Como um país funciona](/wiki/pais/paises/como-funciona/), na Wiki do País.
 
 ## No país dos outros
 
@@ -22,37 +22,59 @@ O que um Civil **não** pode: convidar ou expulsar gente, comprar território, m
 |---|---|---|
 | Entrar e andar pelo território | Sim | Sim |
 | Pegar itens do chão | Sim | Sim |
-| Atacar jogadores e monstros | Sim | Sim |
+| Atacar monstros | Sim | Sim |
+| Atacar animais | Sim | Não |
 | Usar portas, alçapões, botões e alavancas | Sim | Não |
 | Negociar com aldeões e usar barcos e carrinhos | Sim | Não |
 | Usar pérolas do End | Sim | Não |
 | Construir, quebrar blocos ou abrir baús | Não | Não |
+| Comprar e vender nas lojinhas | Sim | Sim |
+| Atacar jogadores | Só numa guerra | Só numa guerra |
 
 Você é **Aliado** num país quando o seu país e ele fizeram uma aliança. Em qualquer outro país, você é **Estrangeiro**.
 
 > **Exemplo:** Portugal e Espanha são aliados. A Ana, de Portugal, passa por Madri: ela pode abrir as portas e negociar com os aldeões de lá, mas não consegue abrir os baús nem quebrar nada. Na França, que não é aliada, ela nem abre as portas.
 
+Um país também pode **banir** um jogador com `/pais ban`. Quem é banido não entra no território desse país.
+
+## PvP: onde dá para lutar
+
+- **Dentro de qualquer país** (o seu, o de um aliado ou o de um estranho), **ninguém ataca jogadores**. A única exceção é uma guerra: aí os dois lados podem lutar nos territórios dos dois países.
+- **Na Terra de ninguém**, fora dos países, **vale tudo**.
+
+Tudo sobre luta, o tempo "em combate" e sair do jogo no meio de uma briga está em [Combate e PvP](/wiki/geral/combate/).
+
 ## Fora dos países
 
-Fora de qualquer país, **não há proteção nenhuma**: qualquer um pode construir, quebrar e abrir baús. Se for guardar algo valioso, guarde dentro de um país.
+Fora de qualquer país, **não há proteção nenhuma**: qualquer um pode construir, quebrar, abrir baús e te atacar. Se for guardar algo valioso, guarde dentro de um país.
 
 ## Durante uma guerra
 
-Numa guerra, as regras mudam nos territórios dos dois países em guerra:
+Uma guerra é entre **dois países**. Ela só pode ser declarada contra um país que existe há **mais de 24 horas** e que tem **2 ou mais jogadores online** na hora da declaração. Depois de declarada, ela começa **1 hora** depois.
 
-- Os inimigos **podem quebrar blocos e abrir baús**.
-- **TNT e explosões** destroem blocos.
-- Cada inimigo que você mata vale **1 ponto** para o seu país. Colocar **bandeiras de captura** no território inimigo vale mais.
-- Não precisa ter ninguém online para ser atacado.
+Enquanto a guerra acontece, nos territórios dos dois países, os inimigos podem:
 
-Quem ganha leva **30% do banco** do perdedor. Os detalhes estão em [Guerras](/wiki/pais/paises/guerras/), na Wiki do País.
+- **atacar** os jogadores do outro lado;
+- **quebrar qualquer bloco** e **abrir baús**, inclusive os das lojinhas;
+- **pegar itens** do chão e **pôr fogo**;
+- colocar só **escadas, trepadeiras, andaimes e TNT**;
+- usar **TNT**: explosões de TNT e de creeper destroem blocos;
+- colocar **bandeiras de captura**, que tiram chunks do território do inimigo.
+
+Os territórios dos aliados de cada lado **não** viram campo de batalha.
+
+Cada inimigo que você mata vale **1 ponto** para o seu país. Quem ganha pode levar **30% do banco** do perdedor, ou deixar todo o território dele sem dono, dependendo do objetivo escolhido ao declarar. Os detalhes estão em [Guerras](/wiki/pais/paises/guerras/), na Wiki do País.
+
+> **Dica:** quando o seu país receber uma declaração de guerra, vocês têm 1 hora. Guardem os itens valiosos longe das bordas e avisem quem está offline.
 
 ## O que um membro paga
 
-O país pode cobrar de cada membro um **imposto diário de até 50 Geos**, que vai para o banco do país. Cada país decide se cobra e quanto. O jogo avisa quando você não tem dinheiro para pagar.
+O país pode cobrar de cada membro um **imposto diário de até ₲ 50**, que vai para o banco do país. Cada país decide se cobra e quanto. A cobrança é todo dia às **15:00**.
+
+> **Atenção:** se você não tiver o dinheiro na hora da cobrança, você é **removido do país**. O jogo avisa antes, a cada 2 horas, quando falta dinheiro.
 
 ## O que ninguém pode
 
-- **Teleportar.** Não existe teleporte no servidor, nem para o seu país. Tudo é a pé, a cavalo ou de barco.
+- **Teleportar.** Não existe teleporte no servidor, nem para o seu país. Tudo é a pé, a cavalo ou de barco. O único teleporte é o pouso da [primeira entrada](/wiki/geral/primeira-entrada/), uma vez só.
 - **Ir ao Nether ou ao End.** Os dois estão fechados. Veja [Nether e End](/wiki/geral/nether-e-end/).
 - **Estar em dois países ao mesmo tempo.**

@@ -21,8 +21,8 @@ A tag que você escolhe aparece **no lugar da tag do plano**: no chat, no /msg, 
 
 | Tag escolhida | No chat |
 |---|---|
-| Nenhuma (ou **Tag do plano**) | [Brasil] [Geo+] Astrum: oi |
-| EGO | [Brasil] [EGO] Astrum: oi |
+| Nenhuma (ou **Tag do plano**) | [Brasil] [Geo+] Pedro: oi |
+| EGO | [Brasil] [EGO] Pedro: oi |
 
 Quanto melhor o plano, mais cor: as do Geo+ têm uma cor, as do Geo Ultra uma cor forte em negrito, e as do Geo Ultra+ um degradê em negrito.
 
@@ -59,7 +59,7 @@ Com **/tagcor** você pinta uma tag sua com as suas cores, como no /nome: por ex
 
 **/tagcor limpar** volta ao estilo Original. Para montar as cores, use o [Gerador de cores](/wiki/ferramentas/).
 
-A equipe do servidor continua com a tag da equipe, e a tag escolhida vem depois dela: [Brasil] [Admin] [EGO] Astrum.
+A equipe do servidor continua com a tag da equipe, e a tag escolhida vem depois dela: [Brasil] [Admin] [EGO] Pedro.
 
 ### Tags exclusivas
 
@@ -74,30 +74,30 @@ Quem ganha uma fica com ela para sempre, com ou sem plano.
 
 ## Mensagens de kill
 
-Trocam a mensagem de morte que todos leem quando **você mata alguém**. Por exemplo, se Astrum escolheu “jantou” e mata Drew, o chat mostra **Astrum jantou Drew**.
+Trocam a mensagem de morte que todos leem quando **você mata alguém**. Por exemplo, se Pedro escolheu “jantou” e mata Ana, o chat mostra **Pedro jantou Ana**.
 
 Só vale quando quem mata é um jogador. Se você bate em alguém e ele cai de um penhasco ou na lava logo depois, a kill é sua e a mensagem aparece. Quem morre sozinho, de queda ou para um monstro, mostra a mensagem normal.
 
 No fim, a mensagem diz **como foi**, como a mensagem normal do jogo: a arma, do jeito que um item aparece no chat (com o nome que ela tiver, inclusive o do /nomeitem, e os detalhes ao passar o mouse); "no soco", sem arma; ou a causa, se a vítima morreu de outro jeito depois do seu ataque.
 
-> **Exemplo:** Astrum jantou Drew · **[Excalibur]** · ou · Astrum jantou Drew · na lava
+> **Exemplo:** Pedro jantou Ana · **[Excalibur]** · ou · Pedro jantou Ana · na lava
 
-| Plano | Mensagens (Astrum matou Drew) |
+| Plano | Mensagens (Pedro matou Ana) |
 |---|---|
-| Geo+ (6) | Astrum deu uma surra em Drew · Astrum aplicou um 7 a 1 em Drew · Astrum fez Drew de saco de pancada · Astrum colocou Drew no modo espectador · Drew pediu arrego pra Astrum · Drew virou NPC na mão de Astrum |
-| Geo Ultra (mais 4, 10 no total) | Astrum amassou Drew · Astrum deu um baile em Drew · Astrum mostrou pra Drew quem manda no mapa · Astrum anexou Drew ao seu território |
-| Geo Ultra+ (mais 10, 20 no total, coloridas) | Astrum humilhou Drew · Astrum mandou Drew de volta pro spawn · Astrum botou Drew pra dormir · Astrum sambou na cara de Drew · Astrum jantou Drew · Drew foi de base. Culpa de Astrum. · Astrum moggou Drew sem esforço · Astrum farmou aura em cima de Drew · Astrum deixou Drew no chinelo · Astrum deu aula de PvP pra Drew |
+| Geo+ (6) | Pedro deu uma surra em Ana · Pedro aplicou um 7 a 1 em Ana · Pedro fez Ana de saco de pancada · Pedro colocou Ana no modo espectador · Ana pediu arrego pra Pedro · Ana virou NPC na mão de Pedro |
+| Geo Ultra (mais 4, 10 no total) | Pedro amassou Ana · Pedro deu um baile em Ana · Pedro mostrou pra Ana quem manda no mapa · Pedro anexou Ana ao seu território |
+| Geo Ultra+ (mais 10, 20 no total, coloridas) | Pedro humilhou Ana · Pedro mandou Ana de volta pro spawn · Pedro botou Ana pra dormir · Pedro sambou na cara de Ana · Pedro jantou Ana · Ana foi de base. Culpa de Pedro. · Pedro moggou Ana sem esforço · Pedro farmou aura em cima de Ana · Pedro deixou Ana no chinelo · Pedro deu aula de PvP pra Ana |
 
 ## Mensagens de entrada
 
 Trocam o “entrou no jogo” que todos leem quando você entra. São do **Geo Ultra** e do **Geo Ultra+**, todas coloridas:
 
-- Astrum chegou chegando!
-- Escondam os baús: Astrum chegou.
-- Abram alas, Astrum chegou!
-- Cuidado: Astrum está online.
-- Astrum entrou. Que comece a guerra.
-- Astrum voltou pra farmar aura.
+- Pedro chegou chegando!
+- Escondam os baús: Pedro chegou.
+- Abram alas, Pedro chegou!
+- Cuidado: Pedro está online.
+- Pedro entrou. Que comece a guerra.
+- Pedro voltou pra farmar aura.
 
 Para não encher o chat, a sua mensagem aparece **no máximo uma vez a cada 10 minutos**. Se você sair e entrar de novo antes disso, aparece a mensagem normal.
 
@@ -105,15 +105,15 @@ Para não encher o chat, a sua mensagem aparece **no máximo uma vez a cada 10 m
 
 Do **Geo Ultra+**: trocam a mensagem que todos leem quando **você morre**, de qualquer jeito (queda, lava, monstro ou outro jogador). Se quem te matou tem uma mensagem de kill escolhida, **a dele vence**. Todas coloridas:
 
-- Astrum morreu, mas foi lag
-- Astrum tava AFK, juro
-- Astrum tropeçou no cabo da internet
-- Astrum foi pro beleléu
-- Astrum deu um rolê no além e já volta
+- Pedro morreu, mas foi lag
+- Pedro tava AFK, juro
+- Pedro tropeçou no cabo da internet
+- Pedro foi pro beleléu
+- Pedro deu um rolê no além e já volta
 
 No fim, a mensagem diz **quem matou e com o quê**, ou do que você morreu:
 
-> **Exemplo:** Astrum tava AFK, juro · morto por Drew com **[Excalibur]** · ou · morto por Zumbi · ou · caiu de muito alto
+> **Exemplo:** Pedro tava AFK, juro · morto por Ana com **[Excalibur]** · ou · morto por Zumbi · ou · caiu de muito alto
 
 ## Efeitos de kill e de morte
 

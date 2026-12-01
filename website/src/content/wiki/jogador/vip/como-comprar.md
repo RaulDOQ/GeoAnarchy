@@ -7,7 +7,7 @@ order: 4
 ## Na loja do site
 
 1. Abra a [Loja](/loja/) e escolha: um **plano VIP** (1, 3 ou 6 meses), **skins** (uma avulsa, espada e ferramentas, armadura ou o pacote inteiro) ou uma **tag**.
-2. Clique em **Comprar** e escreva o seu **nick exatamente como no jogo**. No Bedrock, com o ponto na frente: `.Drew`. Depois o seu nome e o seu e-mail.
+2. Clique em **Comprar** e escreva o seu **nick exatamente como no jogo**. No Bedrock, com o ponto na frente: `.Ana`. Depois o seu nome e o seu e-mail.
 3. Pague o **Pix** ali mesmo na página, pelo QR code ou pelo Pix copia e cola.
 4. Quando o pagamento é aprovado, a página avisa. Se você estiver online, recebe na hora; se não, recebe assim que entrar no servidor.
 

@@ -8,7 +8,7 @@ order: 2
 
 O **Geo** é a única moeda do servidor. É com ele que o mercado paga, que o `/shop` cobra, que as lojinhas negociam e que os outros plugins do servidor funcionam.
 
-Todo jogador começa com **0 Geos**. O seu dinheiro fica na sua carteira, não no inventário: ele não cai no chão quando você morre e ninguém pode roubá-lo.
+Todo jogador começa com **₲ 0**. O seu dinheiro fica na sua carteira, não no inventário: ele não cai no chão quando você morre e ninguém pode roubá-lo.
 
 ## A sua carteira
 
@@ -24,14 +24,14 @@ Mostra quanto você tem, por exemplo `Saldo: ₲ 1.234,50`. Para ver o dinheiro 
 /pagar Maria 250
 ```
 
-Isso envia 250 Geos para a Maria.
+Isso envia ₲ 250 para a Maria.
 
 - Não tem taxa: a Maria recebe exatamente o que você enviou.
 - O jogador precisa já ter entrado no servidor alguma vez. Ele não precisa estar online.
 - O valor mínimo é 0,01.
 - **Não dá para desfazer.** Confira o nome e o valor antes de apertar Enter.
 
-Pelo Discord também dá para pagar, até 10.000 Geos por dia (veja [O Discord](/wiki/geral/discord/)).
+Pelo Discord também dá para pagar, até ₲ 10.000 por dia (veja [O Discord](/wiki/geral/discord/)).
 
 ## Como escrever valores
 
@@ -55,7 +55,7 @@ O jogo mostra os valores do jeito brasileiro, com o símbolo do Geo, **₲**: `�
 - **Vendendo itens ao mercado**, com `/vender`. Veja [Vender ao mercado](/wiki/economia/vender/).
 - **Vendendo para outros jogadores**, na sua [lojinha](/wiki/economia/ter-uma-lojinha/) ou para as ordens de compra das lojinhas deles.
 - **Recebendo de outros jogadores**, por serviços, trocas ou salário do seu país.
-- **Cumprindo os primeiros passos** do servidor, que valem Geos.
+- **Cumprindo os primeiros passos** do servidor, que valem ₲ 100 no total. Veja [Primeiros passos e proteção](/wiki/geral/primeiros-passos/).
 
 ## Quem tem mais
 

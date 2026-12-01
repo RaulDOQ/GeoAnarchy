@@ -52,7 +52,7 @@ export const articleSectionTitle = (article: WikiArticle): string => sectionTitl
 /** Where the article's section is listed: that part of its wiki's front page. */
 export function articleSectionHref(article: WikiArticle): string {
   const { wiki, section } = place(article);
-  // A front page lists each section under its folder's name; "Mundo e regras" is under how the server works.
+  // A front page lists each section under its folder's name; "O básico" is under how the server works.
   return `${wikiBase[wiki]}#${section === 'geral' ? pt.wiki.rules.id : section}`;
 }
 

@@ -35,15 +35,15 @@ O GeoMenu também vai ganhar botões para todos os jogadores, não só para quem
 
 A partir do **Geo Ultra**, você pode pintar o seu nome com cores, degradês, negrito, itálico, sublinhado e riscado. Só as cores mudam: as letras precisam ser exatamente as do seu nome, com as mesmas maiúsculas e minúsculas.
 
-Exemplo para o jogador **Raul**:
+Exemplo para o jogador **Pedro**:
 
 | Comando | Resultado |
 |---|---|
-| `/nome &6Raul` | Raul em dourado |
-| `/nome &a&lRa&bul` | “Ra” verde e em negrito, “ul” azul-claro |
-| `/nome <gradient:green:aqua>Raul` | Raul em degradê de verde para azul-claro |
-| `/nome &aRaul123` | Não vale: as letras mudaram |
-| `/nome &araul` | Não vale: o R era maiúsculo |
+| `/nome &6Pedro` | Pedro em dourado |
+| `/nome &a&lPe&bdro` | “Pe” verde e em negrito, “dro” azul-claro |
+| `/nome <gradient:green:aqua>Pedro` | Pedro em degradê de verde para azul-claro |
+| `/nome &aPedro123` | Não vale: as letras mudaram |
+| `/nome &apedro` | Não vale: o P era maiúsculo |
 
 **/nome limpar** volta ao nome normal. **/nome** sozinho explica tudo no chat.
 

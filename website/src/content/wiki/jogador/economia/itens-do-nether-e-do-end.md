@@ -20,7 +20,7 @@ Abre o menu da loja.
 
 A compra é tudo ou nada: se faltar dinheiro ou espaço no inventário, nada é comprado e o jogo diz o que faltou. `/comprar` é o mesmo que `/shop`.
 
-> **Compras grandes:** acima de **10.000 Geos**, o jogo pergunta antes. Clique em **[Confirmar]** no chat ou repita a mesma compra em até 30 segundos. O botão só confirma a compra que ele mostra.
+> **Compras grandes:** acima de **₲ 10.000**, o jogo pergunta antes. Clique em **[Confirmar]** no chat ou repita a mesma compra em até 30 segundos. O botão só confirma a compra que ele mostra.
 
 ## Os preços
 

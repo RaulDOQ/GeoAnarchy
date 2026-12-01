@@ -1,0 +1,64 @@
+---
+title: Morrer e túmulos
+summary: Para onde vão os seus itens e o seu XP quando você morre, quanto tempo o túmulo dura, quem pode abrir, onde você renasce e a limpeza dos itens no chão.
+order: 5
+---
+
+## O túmulo
+
+Quando você morre, os seus itens **não caem no chão**. Eles vão para um **túmulo**: uma cabeça com o seu rosto, no lugar onde você morreu. Em cima dela aparece:
+
+- o seu nome;
+- quanto tempo falta para o túmulo sumir;
+- quantos itens e quanto XP ele guarda.
+
+O túmulo guarda **todos os seus itens** e **todo o seu XP**. O seu dinheiro não vai para o túmulo: ele fica na carteira, e ninguém pode roubá-lo.
+
+## Quanto tempo ele dura
+
+O túmulo dura **24 horas**. Depois disso, os itens que sobraram caem no chão, e a [limpeza do chão](#a-limpeza-do-chão) pode apagá-los.
+
+O túmulo continua lá mesmo se o servidor reiniciar.
+
+> **Exemplo:** a Ana morre para um creeper às 14:00, longe de casa. O túmulo dela fica lá até as 14:00 do dia seguinte. Ela volta no mesmo dia, pega tudo e o túmulo some.
+
+## Abrir o túmulo
+
+- **Botão direito** no túmulo abre e mostra os itens.
+- **Agachado (Shift) + botão direito** pega tudo de uma vez, e a armadura já volta vestida.
+- Quando o túmulo fica vazio, ele some.
+
+> **Atenção:** **qualquer jogador pode abrir o seu túmulo.** Se você morreu longe de casa, volte rápido, antes que alguém passe por lá.
+
+## No máximo 5 túmulos
+
+Cada jogador pode ter até **5 túmulos** ao mesmo tempo. Se você morrer uma sexta vez, o túmulo **mais antigo** é removido.
+
+## Onde você renasce
+
+1. Na sua **cama**, se dormiu numa.
+2. Senão, no lugar onde você **pousou** na [primeira entrada](/wiki/geral/primeira-entrada/).
+
+O **Fundador** de um país que não tem cama renasce no spawn do próprio país.
+
+> **Dica:** antes de sair para explorar, durma numa cama perto da sua base. Assim, se morrer, você volta para perto de casa. No Java, aperte **F3** para ver as suas coordenadas e anote onde fica a base.
+
+## Mortes que pedem cuidado
+
+- **Sair do jogo em combate mata você.** Depois de bater ou apanhar de um jogador, espere 60 segundos antes de sair. Veja [Combate e PvP](/wiki/geral/combate/).
+- **Numa guerra, você também perde os itens.** Eles vão para um túmulo como em qualquer morte.
+- **O encantamento Memória**, no capacete, guarda uma parte do seu XP quando você morre, uma vez só. Veja [Todos os encantamentos](/wiki/encantamentos/lista/).
+
+## A limpeza do chão
+
+A cada **10 minutos**, o servidor apaga os itens e as bolinhas de XP que estão soltos no chão, para o jogo não ficar lento. Um minuto antes, aparece um aviso no chat.
+
+Alguns itens valiosos **nunca** são apagados do chão:
+
+- caixas de shulker (de todas as cores) e cascos de shulker;
+- lingotes, blocos, molde de melhoria, ferramentas e armaduras de netherita;
+- blocos de diamante;
+- livros encantados;
+- totens da imortalidade.
+
+> **Dica:** não deixe itens no chão de propósito. Guarde num baú dentro de um país.

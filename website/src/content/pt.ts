@@ -64,7 +64,7 @@ export const pt = {
   anarchy: {
     chapter: 'Anarquia',
     title: ['Uma verdadeira', 'anarquia política'],
-    lead: 'Um país pode atacar o outro quando quiser. Cada país pode ter o nome que quiser, onde quiser, ter suas próprias leis e filosofias. O servidor não impõe nenhuma regra de roleplay.',
+    lead: 'Um país pode declarar guerra a outro: basta o alvo ter 1 dia de vida e 2 jogadores online. Cada país pode ter o nome que quiser, onde quiser, ter suas próprias leis e filosofias. O servidor não impõe nenhuma regra de roleplay.',
     paths: [
       {
         question: 'Quer um país focado em guerra e caos?',
@@ -171,7 +171,7 @@ export const pt = {
       },
       {
         q: 'Preciso de permissão para declarar guerra?',
-        a: 'Não. Um país pode atacar o outro quando quiser, e o servidor não impõe nenhuma regra de roleplay.',
+        a: 'Não. Um país pode declarar guerra a outro (basta o alvo ter 1 dia de vida e 2 jogadores online), e o servidor não impõe nenhuma regra de roleplay.',
       },
       {
         q: 'Tem teleporte ou loja do servidor?',
@@ -215,7 +215,7 @@ export const pt = {
       },
       {
         title: 'Uma verdadeira anarquia política',
-        body: 'Um país pode atacar o outro quando quiser. Cada país pode ter o nome que quiser, onde quiser, ter suas próprias leis e filosofias.',
+        body: 'Um país pode declarar guerra a outro: basta o alvo ter 1 dia de vida e 2 jogadores online. Cada país pode ter o nome que quiser, onde quiser, ter suas próprias leis e filosofias.',
         href: '/#anarquia',
       },
       {
@@ -565,7 +565,7 @@ export const pt = {
     // folders in src/content/wiki/<wiki>/.
     sections: {
       start: 'Começando',
-      geral: 'Mundo e regras',
+      geral: 'O básico',
       economia: 'Economia',
       paises: 'Países',
       itens: 'Itens e bebidas',
@@ -587,7 +587,7 @@ export const pt = {
     countries: {
       id: 'paises',
       title: 'Países',
-      intro: 'O que é um país, como entrar num, e o que você pode e não pode fazer no seu país, no dos aliados e no dos outros. Para fundar um país, veja a Wiki do País.',
+      intro: 'O que é um país, como achar um que esteja recrutando e entrar nele, e o que você pode e não pode fazer no seu país, no dos aliados e no dos outros. Para fundar um país, veja a Wiki do País.',
     },
     items: {
       id: 'itens',
@@ -661,15 +661,15 @@ export const pt = {
         body: 'Esta wiki é para quem quer fundar um país e para quem ajuda a governar um. Se você só quer entrar num país, comprar e vender, a Wiki do Jogador tem tudo o que você precisa.',
         needsLabel: 'Antes de começar',
         needs: [
-          'Fundar um país custa 2.000 Geos. O Tutorial mostra cada passo, de /pais create até a primeira guerra.',
-          'Muita coisa fica só com o Fundador até ele liberar para um cargo, no menu de cargos do país: comprar território, mexer no banco, subir de nível e a economia (a permissão aparece como “Manage economy”).',
+          'Fundar um país custa ₲ 2.000. O Tutorial mostra cada passo, de /pais create até a primeira guerra.',
+          'Muita coisa fica só com o Fundador até ele liberar para um cargo, no menu de cargos do país: anexar território, depositar e sacar do banco, subir de nível e cuidar das guerras. Aprovar as lojinhas e escolher o imposto delas fica sempre com ele.',
           'O Geo do país fica no banco do país. Use /pais bank deposit para guardar dinheiro lá.',
         ],
       },
       countries: {
         id: 'paises',
         title: 'Seu país',
-        intro: 'Fundar, os cargos, os 10 níveis, território e manutenção, e como funcionam as guerras.',
+        intro: 'Fundar, os cargos, os 10 níveis, território e manutenção, aliados e inimigos, e como funcionam as guerras.',
       },
       economy: {
         id: 'economia',
@@ -699,7 +699,9 @@ export const pt = {
       title: 'Como o servidor funciona',
       intro: 'No GeoAnarchy, quem controla são os jogadores.',
       items: [
-        'Um país pode atacar o outro quando quiser.',
+        'Fora dos países vale tudo: nada é protegido e qualquer um pode te atacar.',
+        'Dentro dos países, ninguém ataca jogadores, a não ser numa guerra entre os dois lados.',
+        'Um país pode declarar guerra a outro que exista há mais de 24 horas e tenha 2 ou mais jogadores online.',
         'O servidor não impõe nenhuma regra de roleplay.',
         'Cada país pode ter o nome que quiser, onde quiser, e ter suas próprias leis e filosofias.',
         'O comércio é dos jogadores: o servidor só compra itens comuns e vende os do Nether e do End.',

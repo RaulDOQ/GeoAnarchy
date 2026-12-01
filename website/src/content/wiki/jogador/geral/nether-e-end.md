@@ -1,7 +1,7 @@
 ---
 title: O Nether e o End
 summary: As duas dimensões estão fechadas. Como conseguir os itens que só existiam nelas, e quais não existem mais.
-order: 2
+order: 11
 ---
 
 ## Fechados de vez
@@ -14,7 +14,7 @@ Isso muda de onde vêm vários itens. Eles se dividem em dois grupos.
 
 O servidor vende os itens do Nether e do End no **`/shop`**, a **preço fixo**:
 
-- **Netherita e afins:** lingote de netherita (50.000 Geos), molde de melhoria de netherita (200) e casco de shulker (1.200).
+- **Netherita e afins:** lingote de netherita (₲ 50.000), molde de melhoria de netherita (₲ 200) e casco de shulker (₲ 1.200).
 - **Poções:** fungo do Nether, areia das almas, vara de blaze, pó de pedra luminosa, creme de magma e lágrima de ghast.
 - **Redstone:** quartzo do Nether.
 - **Construção:** netherrack, pedra-negra, basalto, solo das almas, caules carmesim e distorcido, blocos de fungo, cogumeluz, pedra do End, fruta do coro estourada, bloco de purpúr e barra do End.

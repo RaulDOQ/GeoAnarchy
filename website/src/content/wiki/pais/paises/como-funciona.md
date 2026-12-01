@@ -1,14 +1,14 @@
 ---
 title: Como um país funciona
-summary: As partes de um país, o que cada cargo pode fazer quando o país nasce, e o que o Fundador pode mudar.
+summary: As partes de um país, os seis cargos (Fundador, Ministro, Civil, Inquilino, Aliado e Estrangeiro) e o que cada um pode fazer, o que fica só com o Fundador, membros e PvP.
 order: 2
 ---
 
 ## As partes de um país
 
-- **Território:** os chunks (quadrados de 16 × 16 blocos) que o país comprou. Dentro dele, quem é de fora não constrói, não quebra e não abre baús, a não ser durante uma guerra.
+- **Território:** os chunks (quadrados de 16 × 16 blocos) que o país anexou. Dentro dele, quem é de fora não constrói, não quebra e não abre baús, a não ser durante uma guerra.
 - **Membros:** cada um com um cargo. Um jogador só pode estar em **um país por vez**.
-- **Banco:** o Geo do país. Dele sai a manutenção do território, a compra de chunks e a subida de nível. Nele entram aluguéis e impostos.
+- **Banco:** o dinheiro do país. Dele sai a manutenção do território, os chunks novos e a subida de nível. Nele entram os depósitos, os impostos, os aluguéis e o imposto das lojinhas.
 - **Nível:** de Tribo até Superpotência. Cada nível aumenta o limite de chunks e de membros, e alguns dão bônus. Veja [Fundar e evoluir](/wiki/pais/paises/fundar-e-evoluir/).
 
 Todos os comandos de país começam com **/pais**, e **/pais** sozinho abre o menu do seu país. Para começar do zero, siga o [Tutorial](/wiki/pais/paises/tutorial/).
@@ -19,27 +19,58 @@ O que cada cargo pode fazer quando o país é criado:
 
 | Cargo | Quem é | O que pode |
 |---|---|---|
-| **Fundador** | Quem criou o país | Tudo: território, banco, níveis, guerras e as regras de cada cargo |
-| **Ministro** | Quem ajuda a governar | O mesmo que um Civil, e também convidar, expulsar, banir, mudar cargos e mudar as configurações do país |
-| **Civil** | Membro comum | Construir, quebrar, abrir baús, usar portas e mecanismos, plantar, colher e negociar com aldeões |
-| **Inquilino** | Quem aluga um terreno no país | O mesmo que um Civil, só no terreno alugado |
-| **Aliado** | Membro de um país aliado | Entrar, usar portas e mecanismos, negociar com aldeões. Não constrói nem abre baús |
-| **Estrangeiro** | Qualquer outra pessoa | Só entrar, pegar itens do chão e lutar |
+| **Fundador** | Quem criou o país | Tudo. Ninguém pode tirá-lo do país |
+| **Ministro** | Quem ajuda a governar | Tudo o que um Civil faz, e também convidar, remover e banir jogadores, mudar o cargo dos membros e mudar as configurações do país e dos cargos |
+| **Civil** | Membro comum, o cargo de quem acabou de entrar | Construir, quebrar, abrir baús, usar portas e mecanismos, plantar, colher, cuidar dos animais, negociar com aldeões, usar barcos e pérolas do End |
+| **Inquilino** | Quem aluga um terreno no país | O mesmo que um Civil, mas só no terreno alugado. Também pode chamar outras pessoas para o terreno dele |
+| **Aliado** | Membro de um país aliado | Entrar, usar portas e mecanismos, negociar com aldeões, usar barcos e pérolas do End. Não constrói nem abre baús |
+| **Estrangeiro** | Qualquer outra pessoa | Só entrar, pegar itens do chão e atacar monstros |
 
-Algumas coisas ficam só com o Fundador até ele liberar para um cargo: **comprar território**, **depositar e sacar do banco**, **subir de nível** e **cuidar das guerras**. O Fundador muda tudo isso no menu de cargos, dentro de **/pais**. Aprovar as lojinhas e escolher o imposto delas fica sempre com o Fundador (veja [Lojinhas no país](/wiki/pais/economia/lojinhas-do-pais/)).
+Nenhum cargo ataca jogadores dentro do país fora de uma guerra. Veja [Combate](#combate) abaixo.
 
-> **Exemplo:** o Pedro, Fundador de Portugal, quer que a Ana cuide do território enquanto ele viaja. Ele dá a ela o cargo de Ministro e, no menu de cargos, libera para os Ministros a compra de chunks e o depósito no banco.
+### O que fica só com o Fundador
+
+Estas permissões começam **só com o Fundador**. Ele pode liberar cada uma para um cargo, no menu de cargos dentro de **/pais**. No menu, elas aparecem com estes nomes:
+
+| Permissão no menu | O que deixa fazer |
+|---|---|
+| **Anexar e liberar** | Anexar chunks novos e liberar chunks do país |
+| **Depositar dinheiro** | Guardar dinheiro no banco do país (também pelo `/depositar` do Discord) |
+| **Sacar dinheiro** | Tirar dinheiro do banco do país |
+| **Subir de nível** | Pagar a subida para o próximo nível |
+| **Gerenciar guerra** | Declarar guerra, se render e cuidar das guerras |
+
+Duas coisas ficam **sempre** com o Fundador e não podem ser passadas: **aprovar as lojinhas** e **escolher o imposto** delas (veja [Lojinhas no país](/wiki/pais/economia/lojinhas-do-pais/)).
+
+> **Exemplo:** o Pedro, Fundador de Portugal, quer que a Ana cuide do território enquanto ele viaja. Ele dá a ela o cargo de Ministro e, no menu de cargos, libera para os Ministros "Anexar e liberar" e "Depositar dinheiro". Ele não libera "Sacar dinheiro": assim ninguém esvazia o banco.
+
+> **Atenção:** só dê permissões de banco e de guerra a quem você confia muito. Um Ministro com "Sacar dinheiro" pode esvaziar o banco, e um com "Gerenciar guerra" pode declarar uma guerra em nome do país.
 
 ## Membros
 
-Para convidar, use **/pais trust <jogador>**. O jogador aceita clicando no convite ou com **/pais invites accept <país>**. Para tirar alguém, use **/pais untrust <jogador>**.
+| Comando | O que faz |
+|---|---|
+| `/pais trust <jogador>` | Convida um jogador. Ele aceita clicando no convite ou com `/pais invites accept <país>` |
+| `/pais untrust <jogador>` | Tira um jogador do país |
+| `/pais ban <jogador>` | Bane um jogador: ele não pode entrar no território |
+| `/pais unban <jogador>` | Tira o banimento |
 
-O país começa com até **20 membros**, e o limite sobe com o nível.
+Para mudar o cargo de alguém, abra `/pais` e vá em membros.
+
+- O país começa com até **20 membros**, e o limite sobe com o nível.
+- Para achar gente, ponha o país na lista do `/recrutar`. Veja [Países recrutando](/wiki/paises/recrutamento/).
+- Durante uma **guerra**, o país não pode aceitar membros novos.
+
+### Passar o país para outra pessoa
+
+O Fundador pode passar o cargo de Fundador para outro membro com `/pais setowner <jogador>`. Custa **₲ 500**, pagos pelo banco do país.
 
 ## Combate
 
-Não existe área segura. Qualquer um pode ser atacado em qualquer lugar, até dentro do próprio país e fora de guerra. A proteção do país vale para os blocos e os baús, não para as pessoas.
+Dentro de um país, **ninguém pode atacar jogadores**: nem os membros, nem os aliados, nem os estrangeiros. A única exceção é uma **guerra**: os dois países em guerra podem lutar nos territórios um do outro.
 
-## Sem nações
+Isso vale para todos os países, e o Fundador não pode mudar. Na Terra de ninguém, fora dos países, o PvP vale sempre. Veja [Combate e PvP](/wiki/geral/combate/) e [Guerras](/wiki/pais/paises/guerras/).
 
-As alianças grandes entre países (nações) estão **desligadas** por enquanto. Países podem ser aliados, mas cada um é independente.
+## Aliados, inimigos e nações
+
+Países podem ser **aliados** ou **inimigos**. As nações (grupos de países) estão **desligadas**. Veja [Aliados, inimigos e nações](/wiki/pais/paises/diplomacia/).

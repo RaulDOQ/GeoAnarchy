@@ -1,0 +1,155 @@
+---
+title: Perguntas frequentes
+summary: As dúvidas que todo jogador novo tem, com respostas curtas. Entrar, senha, morte, PvP, países, guerras, teleporte, dinheiro, Bedrock e mais.
+order: 13
+---
+
+## Entrar e conta
+
+### Qual é o IP do servidor?
+
+`jogar.geoanarchy.net`. No Bedrock, a porta é `10109`. Veja [Como entrar](/wiki/geral/como-entrar/).
+
+### Preciso ter o Minecraft original?
+
+Não. Quem não tem conta original cria uma senha com `/register <senha> <senha>` na primeira entrada e usa `/login <senha>` nas próximas. Quem tem conta original entra direto.
+
+### Esqueci a minha senha. E agora?
+
+Fale com a equipe no [Discord](/wiki/geral/discord/), dizendo o nick da conta. Não dá para recuperar sozinho.
+
+### Por que o jogo me desconectou logo que entrei?
+
+Os motivos mais comuns:
+
+- você **recusou o pacote de recursos**: ele é obrigatório no Java 1.21.4 ou mais novo;
+- você **demorou mais de 30 segundos** para digitar o `/register` ou o `/login`;
+- a sua versão do Minecraft é **mais antiga que a 1.12**.
+
+### Posso ter mais de uma conta?
+
+Sim. Cada conexão de internet pode criar até **5 contas**, e até 5 pessoas da mesma casa podem jogar ao mesmo tempo.
+
+### Por que o meu amigo tem um ponto antes do nome?
+
+Ele joga no **Bedrock** (celular, tablet ou Windows). Para pagar, convidar ou falar com ele, use o nome com o ponto: `.Nome`. Veja [Jogar no Bedrock](/wiki/geral/bedrock/).
+
+## Começo
+
+### Fechei o menu dos continentes sem querer.
+
+Digite `/comecar`. Isso só funciona nos seus primeiros **30 minutos** de jogo e uma vez só. Veja [A primeira entrada](/wiki/geral/primeira-entrada/).
+
+### Por que não consigo pegar itens nem abrir baús?
+
+Porque você ainda não escolheu o seu continente. Use `/comecar` e escolha. Depois do pouso, tudo funciona.
+
+### O que eu faço primeiro?
+
+Siga os [primeiros passos](/wiki/geral/primeiros-passos/): abrir o guia, dormir numa cama, passar uma noite, ver os países recrutando, vender algo e entrar num país. Eles valem ₲ 100 no total. O painel da direita mostra o que falta.
+
+### Para que serve a fogueira que eu ganhei?
+
+É um **acampamento**: coloque no chão e ele protege um pedaço de terra por 1 dia. Veja [O acampamento](/wiki/geral/primeira-entrada/#o-acampamento).
+
+## Viagem
+
+### Tem /tpa, /home, /spawn ou /warp?
+
+Não. **Não existe teleporte** no servidor. Tudo é a pé, a cavalo ou de barco. O único teleporte é o pouso da primeira entrada, uma vez só.
+
+### O mundo é muito grande. Como eu me acho?
+
+O mundo é o mapa da Terra. Use o [mapa ao vivo](https://mapa.geoanarchy.net/) para ver onde você está e onde ficam os países. No Java, **F3** mostra as suas coordenadas. Leve um barco: o mar é o caminho mais rápido entre continentes.
+
+### Os outros me veem no mapa ao vivo?
+
+Sim. Todos os jogadores online aparecem no mapa ao vivo, com a vida, e ninguém pode se esconder dele.
+
+### Dá para ir ao Nether ou ao End?
+
+Não, os dois estão fechados. Os itens deles são vendidos no `/shop`. Veja [O Nether e o End](/wiki/geral/nether-e-end/).
+
+## Morte e itens
+
+### Morri. Perdi tudo?
+
+Não. Os seus itens e o seu XP ficam num **túmulo** onde você morreu, por **24 horas**. Mas qualquer jogador pode abrir: volte rápido. O seu dinheiro nunca se perde. Veja [Morrer e túmulos](/wiki/geral/morte-e-tumulos/).
+
+### Onde eu renasço?
+
+Na sua cama, se dormiu numa. Senão, no lugar onde você pousou no primeiro dia.
+
+### Os itens que eu deixei no chão sumiram.
+
+A cada 10 minutos, o servidor limpa os itens soltos no chão. Um minuto antes aparece um aviso. Guarde as coisas em baús.
+
+### Saí do jogo e morri. Por quê?
+
+Você estava **em combate**: bateu ou apanhou de um jogador nos últimos 60 segundos. Sair do jogo em combate mata você. Veja [Combate e PvP](/wiki/geral/combate/).
+
+## PvP e países
+
+### Me atacaram fora de qualquer país. Pode isso?
+
+Pode. Na **Terra de ninguém**, fora dos países, vale tudo. Dentro dos países, ninguém ataca jogadores, a não ser numa guerra.
+
+### Como eu protejo a minha casa?
+
+Construa **dentro de um país**: lá, só os membros constroem, quebram e abrem baús. Para entrar num, use `/recrutando` (veja [Países recrutando](/wiki/paises/recrutamento/)). Ou junte ₲ 2.000 e funde o seu (veja a [Wiki do País](/wiki/pais/)).
+
+### Alguém pode atacar o meu país quando eu estou offline?
+
+Uma guerra só pode ser declarada contra um país que existe há mais de 24 horas e que tem **2 ou mais jogadores online** na hora. Mas, depois de declarada, a guerra segue mesmo que vocês saiam do jogo. Veja [Guerras](/wiki/pais/paises/guerras/).
+
+### Fui removido do meu país sem ninguém me expulsar.
+
+O seu país cobra um **imposto diário**, e você não tinha o dinheiro na hora da cobrança (15:00). Quem não paga é removido. Peça um convite de novo e deixe uns Geos na carteira.
+
+### Posso estar em dois países?
+
+Não. Um país por vez. Para trocar, saia com `/pais leave`.
+
+## Dinheiro
+
+### Como eu ganho dinheiro?
+
+Venda itens com `/vender`, de onde estiver. As **plantações** são o que mais paga. Veja [Visão geral da economia](/wiki/economia/visao-geral/).
+
+### Onde eu compro diamantes, ferro ou comida?
+
+Nas **lojinhas** de outros jogadores: `/lojinhas` mostra o que cada uma vende e onde fica. O servidor só vende itens do Nether e do End, no `/shop`.
+
+### Dá para pagar outro jogador?
+
+Sim: `/pagar <jogador> <valor>`. Não tem taxa e não dá para desfazer. Pelo Discord também dá, até ₲ 10.000 por dia.
+
+## Outras dúvidas
+
+### Por que o servidor caiu de manhã cedo?
+
+Todo dia, às **06:05**, o servidor reinicia. Em poucos minutos ele volta, e nada se perde. Veja [Reinício e horários](/wiki/geral/reinicio-e-horarios/).
+
+### Como eu falo só com quem está perto?
+
+Digite `/l` para o chat Local (até 230 blocos) e `/g` para voltar ao Global. Para mensagem privada: `/msg <jogador> <mensagem>`. Veja [Chat e mensagens](/wiki/geral/chat/).
+
+### Como eu troco a minha skin?
+
+No Java, `/skin <nome>` usa a skin de uma conta original com esse nome. Você pode trocar a cada 30 segundos.
+
+### Como eu caso com alguém?
+
+Fiquem perto e use `/marry <jogador>`. Veja [Casamento](/wiki/geral/casamento/).
+
+### Como eu peço ajuda ou denuncio alguém?
+
+`/helpop <mensagem>` manda a mensagem para a equipe online. Se ninguém responder, fale no [Discord](/wiki/geral/discord/).
+
+### Dá para ficar AFK?
+
+Dá. Depois de 5 minutos parado, você aparece como AFK, mas não é desconectado. Só lembre que fora dos países qualquer um pode te atacar.
+
+### Onde eu vejo tudo o que o VIP dá?
+
+Em [Planos e o GeoMenu](/wiki/vip/planos-e-menu/) e na [Loja](/loja/). O `/geomenu` abre para todos, com ou sem plano.

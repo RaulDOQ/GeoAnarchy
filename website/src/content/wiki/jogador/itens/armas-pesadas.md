@@ -35,7 +35,7 @@ G N N
 G . .
 ```
 
-As receitas aparecem no livro de receitas. As barras de netherita são vendidas no [/shop](/wiki/economia/itens-do-nether-e-do-end/), a 50.000 Geos cada.
+As receitas aparecem no livro de receitas. As barras de netherita são vendidas no [/shop](/wiki/economia/itens-do-nether-e-do-end/), a ₲ 50.000 cada.
 
 ## Encantar e consertar
 
@@ -44,4 +44,4 @@ As receitas aparecem no livro de receitas. As barras de netherita são vendidas 
 - **Na bancada não dá** para juntar duas armas pesadas (isso faria uma arma de netherita comum).
 - O machado continua desarmando escudos, como qualquer machado.
 
-> **Bedrock:** no celular e no console, as armas aparecem com a cara das de netherita, mas batem igual.
+> **Bedrock:** no celular e no tablet, as armas também têm a aparência própria delas, com os nomes Espada Pesada e Machado Pesado, e batem igual. Veja [Jogar no Bedrock](/wiki/geral/bedrock/).

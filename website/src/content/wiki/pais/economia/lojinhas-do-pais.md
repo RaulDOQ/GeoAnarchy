@@ -20,7 +20,7 @@ O menu mostra quem pediu, o nome, o tamanho, as coordenadas, o preço e há quan
 
 ## Quanto custa e quem paga
 
-Quem paga é **o membro que pediu**, só quando você aprova: 500 Geos por uma lojinha nova, 500 para ir a 15×15 e 1.000 para ir a 20×20. Se ele não tiver o dinheiro na hora, o pedido é apagado. O país não paga nem recebe nada por isso.
+Quem paga é **o membro que pediu**, só quando você aprova: ₲ 500 por uma lojinha nova, ₲ 500 para ir a 15×15 e ₲ 1.000 para ir a 20×20. Se ele não tiver o dinheiro na hora, o pedido é apagado. O país não paga nem recebe nada por isso.
 
 Os seus próprios pedidos são aprovados na hora.
 

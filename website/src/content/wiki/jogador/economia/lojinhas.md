@@ -43,7 +43,7 @@ O menu mostra os itens à venda, com o preço e o estoque. Um botão leva às or
 
 - **Clique** compra 1. **Shift + clique** compra uma pilha.
 - Se faltar estoque, espaço ou dinheiro para tudo, o jogo compra o que der e avisa quantos foram.
-- Acima de **10.000 Geos**, o jogo pergunta antes, como no [/shop](/wiki/economia/itens-do-nether-e-do-end/).
+- Acima de **₲ 10.000**, o jogo pergunta antes, como no [/shop](/wiki/economia/itens-do-nether-e-do-end/).
 - Se o dono mudou o preço enquanto o seu menu estava aberto, aparece `Esta oferta mudou` e o menu mostra o preço novo. Você nunca paga um preço que não viu.
 
 Itens encantados ou com nome são vendidos exatamente como o dono os colocou: confira o item no menu.
@@ -61,7 +61,7 @@ Na página das ordens de compra do menu:
 
 O Fundador de cada país pode cobrar um imposto de **0 a 20%** nas lojinhas das terras dele. Quem **recebe** o dinheiro paga o imposto, e ele vai para o banco do país. O menu da lojinha mostra a taxa.
 
-> **Exemplo, com 10%:** você compra um diamante por 30 Geos. Você paga 30; o dono recebe 27 e o país 3. Se você vende um diamante para uma ordem de 30, o dono paga 30, você recebe 27 e o país 3.
+> **Exemplo, com 10%:** você compra um diamante por ₲ 30. Você paga ₲ 30; o dono recebe 27 e o país 3. Se você vende um diamante para uma ordem de 30, o dono paga 30, você recebe 27 e o país 3.
 
 ## Regras
 

@@ -1,6 +1,6 @@
 ---
 title: Como entrar
-summary: O endereço do servidor no Java e no Bedrock, a senha e o pacote de recursos na primeira entrada, e quantas contas cada conexão pode ter.
+summary: O endereço do servidor no Java e no Bedrock, as versões aceitas, a senha, o pacote de recursos e quantas contas cada conexão pode ter.
 order: 1
 ---
 
@@ -9,16 +9,46 @@ order: 1
 | | Endereço | Porta |
 |---|---|---|
 | **Java Edition** | `jogar.geoanarchy.net` | não precisa |
-| **Bedrock Edition** (celular, console, Windows) | `jogar.geoanarchy.net` | `10109` |
+| **Bedrock Edition** (celular, tablet, Windows) | `jogar.geoanarchy.net` | `10109` |
 
-No Java, o servidor roda a versão **1.21.11**. Versões a partir da 1.12 também entram, mas as skins dos itens só aparecem a partir da 1.21.4.
+No Java, o servidor roda a versão **1.21.11**. Versões a partir da **1.12** também entram. Abaixo da 1.12 o jogo recusa a entrada. As skins dos itens e os visuais do servidor só aparecem a partir da **1.21.4**.
+
+Quem joga no celular, no tablet ou no Minecraft do Windows usa o Bedrock. O que muda para eles está em [Jogar no Bedrock](/wiki/geral/bedrock/).
 
 ## A primeira vez
 
-1. **Crie uma senha.** Na primeira entrada, digite `/register <senha> <senha>` (a mesma senha duas vezes, com pelo menos 8 caracteres). Das próximas vezes, `/login <senha>`. Quem joga com uma conta original (comprada) do Minecraft entra direto, sem senha.
-2. **Aceite o pacote de recursos.** O jogo pergunta ao entrar. É ele que mostra as skins dos itens e os visuais do servidor, e só baixa uma vez.
-3. **No Bedrock**, o seu nick aparece com um ponto na frente: `.SeuNome`. Use esse nome com o ponto quando alguém precisar do seu nick (numa compra na [Loja](/loja/), por exemplo).
+1. **Aceite o pacote de recursos.** O jogo pergunta enquanto conecta. É ele que mostra a lista de jogadores, o painel da direita, o GeoMenu e as skins dos itens. Ele só baixa uma vez.
+2. **Crie uma senha.** Na primeira entrada, digite `/register <senha> <senha>` (a mesma senha duas vezes). A senha precisa ter de **8 a 64** caracteres, e senhas fáceis demais, como `12345678`, são recusadas.
+3. **Entre com a senha.** Das próximas vezes, digite `/login <senha>`. O servidor não lembra de você: a senha é pedida em toda entrada.
+4. **Escolha o seu continente.** Logo depois do login, abre um mapa para você escolher onde começar. Tudo sobre isso está em [A primeira entrada](/wiki/geral/primeira-entrada/).
+
+> **Atenção:** você tem **30 segundos** para digitar o `/register` ou o `/login`. Depois disso, o jogo te desconecta e você precisa entrar de novo.
+
+### Quem não precisa de senha
+
+- **Conta original do Java** (comprada): você entra direto, sem `/register` nem `/login`.
+- **Bedrock**: você entra direto com a sua conta da Microsoft (Xbox).
+
+### O pacote de recursos é obrigatório
+
+No Java 1.21.4 ou mais novo, quem **recusa** o pacote do GeoAnarchy é desconectado. Se recusou sem querer, entre de novo e aceite. Se o pacote só falhar ao baixar (internet ruim), você entra mesmo assim, e a lista de jogadores e o painel aparecem em texto simples.
+
+## A sua senha
+
+| Comando | O que faz |
+|---|---|
+| `/register <senha> <senha>` | Cria a senha na primeira entrada |
+| `/login <senha>` | Entra com a senha |
+| `/changepassword <senha antiga> <senha nova>` | Troca a senha |
+
+- **Errou a senha 10 vezes?** A sua conexão fica bloqueada por **30 minutos**.
+- **Esqueceu a senha?** Não dá para recuperar sozinho. Fale com a equipe no [Discord](/wiki/geral/discord/), pelo nick da conta.
+- **Não use a mesma senha** de outros jogos ou do seu e-mail.
+
+## O seu nick
+
+O nick precisa ter de **3 a 17** caracteres: letras sem acento, números e `_`. No Bedrock, o nick aparece com um ponto na frente: `.SeuNome`. Use esse nome com o ponto quando alguém precisar do seu nick (numa compra na [Loja](/loja/), por exemplo).
 
 ## Contas por conexão
 
-Cada conexão de internet pode criar até **5 contas**. Irmãos ou amigos na mesma casa podem jogar juntos, cada um com a sua.
+Cada conexão de internet pode criar até **5 contas**, e até **5 pessoas** da mesma conexão podem jogar ao mesmo tempo. Irmãos ou amigos na mesma casa podem jogar juntos, cada um com a sua conta.

@@ -23,7 +23,7 @@ A área é de **10×10 blocos à sua volta**, do fundo do mundo até o céu. Ela
 - não pode haver **nenhum baú ou barril** dentro dela. Uma lojinha nunca fica com baús que já existiam: os baús da loja você coloca depois;
 - o nome tem de 1 a 24 caracteres.
 
-O pedido vai para o **Fundador** do país, que aprova ou recusa. Ele tem **7 dias** para responder. Quando ele aprova, você paga **500 Geos** na hora, mesmo que esteja offline. Se não tiver o dinheiro nesse momento, o pedido é apagado.
+O pedido vai para o **Fundador** do país, que aprova ou recusa. Ele tem **7 dias** para responder. Quando ele aprova, você paga **₲ 500** na hora, mesmo que esteja offline. Se não tiver o dinheiro nesse momento, o pedido é apagado.
 
 ## O estoque
 
@@ -48,10 +48,10 @@ Pode ser qualquer item, até encantado ou com nome: o cliente recebe exatamente 
 Uma **ordem de compra** diz que item você quer, quanto paga por unidade e até quantos:
 
 ```text
-/lojinha comprar iron_ingot 9 640
+/lojinha comprar iron_ingot 3 640
 ```
 
-Isso compra até 640 lingotes de ferro, a 2 Geos cada. No menu também dá para escolher o item numa lista. Só itens comuns, sem nome, encantamento ou dano.
+Isso compra até 640 lingotes de ferro, a ₲ 3 cada. No menu também dá para escolher o item numa lista. Só itens comuns, sem nome, encantamento ou dano.
 
 - O pagamento sai do **seu saldo**, na hora de cada venda. Se você ficar sem dinheiro, ninguém consegue vender e você recebe um aviso.
 - O limite diminui a cada venda. Quando chega a zero, a ordem para até você dar um novo limite.
@@ -77,8 +77,8 @@ Dentro da sua lojinha:
 
 | Tamanho | Custo |
 |---|---|
-| 10×10 → 15×15 | 500 Geos |
-| 15×15 → 20×20 (o máximo) | 1.000 Geos |
+| 10×10 → 15×15 | ₲ 500 |
+| 15×15 → 20×20 (o máximo) | ₲ 1.000 |
 
 A área cresce em volta do mesmo centro. O Fundador também precisa aprovar, e a parte nova não pode ter baús nem barris.
 
