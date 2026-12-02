@@ -75,7 +75,7 @@ O menu mostra o próximo nível, o preço, o que falta e o que ele dá. Quando t
 
 Os bônus valem **dentro do território** do país e se somam: um país no nível 9 paga **30% menos** de manutenção. O XP e os drops a mais valem para os mobs que os **membros** matam.
 
-Um nível **nunca é perdido**, nem se o país perder membros ou chunks depois.
+Um nível só se perde numa **guerra**: perder uma guerra tira **1 nível**, e render-se tira **2** (veja [Guerras](/wiki/pais/paises/guerras/)). Perder membros ou chunks não tira nível.
 
 > **Exemplo:** Portugal tem 4 membros e ₲ 6.000 no banco. Já pode subir para Território (2 membros, ₲ 3.000). Um dia depois, pode ir para Microestado (3 membros, ₲ 5.000), se tiver o dinheiro. Para Estado, vai precisar de 5 membros, 3 deles no país há pelo menos 3 dias.
 

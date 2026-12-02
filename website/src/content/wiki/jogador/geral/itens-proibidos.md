@@ -22,3 +22,5 @@ Os dois são explosivos fortíssimos no combate. Sem o Nether e o End, eles tamb
 ## Os ingredientes continuam
 
 A **lágrima de ghast**, a **pedra luminosa** e a **obsidiana chorona** continuam existindo e servindo para todo o resto: poções de regeneração, iluminação, construção.
+
+O que é proibido **fazer** no servidor (ter mais de uma conta, usar hacks, duplicar itens e mais) está nas [Regras](/wiki/geral/regras/).

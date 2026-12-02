@@ -60,6 +60,7 @@ Quer avisar alguém que não está online? Deixe um recado:
 - **Nada de spam.** Quem manda **5 mensagens em 10 segundos** fica sem poder falar por **10 minutos**.
 - **Endereços de IP são escondidos** automaticamente.
 - A equipe pode silenciar quem passar dos limites.
+- Xingar e provocar sobre o jogo pode. Racismo e qualquer discriminação, ameaças na vida real, expor dados pessoais, conteúdo sexual e divulgar outros servidores são proibidos. Veja as [Regras](/wiki/geral/regras/).
 
 ## Quem está online
 

@@ -49,7 +49,7 @@ Quase tudo do país é pago pelo **banco do país**, não pelo seu bolso: territ
 
 - `deposit` guarda o seu dinheiro no banco, `balance` mostra quanto tem e `withdraw` saca.
 - No começo, só o Fundador deposita e saca. Ele libera para outros cargos no menu de cargos.
-- Se o banco não tiver o bastante para anexar um chunk, o jogo tira o que falta do seu dinheiro.
+- Se o banco não tiver o bastante para anexar um chunk, o chunk não é anexado: o seu dinheiro não cobre a falta. Deposite antes.
 
 ## 4. Anexar território
 
@@ -144,7 +144,7 @@ Aí ele digita:
 | `/pais war info captureflag` | Mostra a receita da bandeira de captura |
 | `/pais war menu` | Abre o menu da guerra, onde também dá para se render |
 
-A luta começa **1 hora** depois de declarada e dura no máximo 3 dias. Como se ganha e o que o vencedor leva está em [Guerras](/wiki/pais/paises/guerras/).
+A luta começa **1 hora** depois de declarada e dura **3 dias**. Como se ganha e o que cada lado perde está em [Guerras](/wiki/pais/paises/guerras/). **Render-se é pior do que perder:** custa 50% do banco e 2 níveis; perder custa 20% e 1 nível.
 
 ## 9. A economia do país
 

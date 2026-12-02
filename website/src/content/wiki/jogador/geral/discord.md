@@ -10,6 +10,8 @@ O link é [discord.gg/nXdhtMD8Cx](https://discord.gg/nXdhtMD8Cx). No jogo, **/di
 
 No Discord ficam os anúncios do servidor, o canal das guerras, o comércio entre jogadores e a equipe, para quando você precisar de ajuda.
 
+Quem levou uma punição pede revisão no canal de recursos. Veja as [Regras](/wiki/geral/regras/).
+
 ## Vincular a sua conta
 
 1. No jogo, digite **/vincular**. Aparece um código de 6 números, que vale por **10 minutos**. Clique nele para copiar.

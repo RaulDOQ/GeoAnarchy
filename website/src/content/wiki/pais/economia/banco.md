@@ -20,7 +20,7 @@ No Discord, `/depositar` também deposita no banco do seu país, e `/pais` mostr
 
 No começo, só o Fundador deposita e saca. Ele pode liberar **Depositar dinheiro** e **Sacar dinheiro** para um cargo, no menu de cargos (veja [Como um país funciona](/wiki/pais/paises/como-funciona/)).
 
-> **Atenção:** durante uma guerra, **ninguém saca** do banco do país. Se o país perder, o vencedor pode levar até 30% do que estiver lá (veja [Guerras](/wiki/pais/paises/guerras/)).
+> **Atenção:** da declaração até o fim de uma guerra, **ninguém saca** do banco do país. Se o país perder a guerra, o vencedor leva **20%** do que estiver lá; se o país se render, **50%** (veja [Guerras](/wiki/pais/paises/guerras/)).
 
 ## O que entra
 
@@ -28,7 +28,7 @@ No começo, só o Fundador deposita e saca. Ele pode liberar **Depositar dinheir
 - Os **impostos** que os membros pagam todo dia, se o país cobrar (até ₲ 50 por membro).
 - Os **aluguéis** de terrenos.
 - O **imposto das lojinhas**, se o Fundador cobrar um (veja [O imposto das lojinhas](/wiki/pais/economia/imposto/)).
-- O que o país ganha vencendo uma guerra.
+- O que o país ganha vencendo uma guerra: 20% do banco do perdedor, ou 50% se ele se render.
 
 ## O que sai
 
@@ -36,7 +36,7 @@ No começo, só o Fundador deposita e saca. Ele pode liberar **Depositar dinheir
 - Os chunks novos.
 - A subida de nível, a troca de nome e a troca de Fundador.
 - Os saques.
-- O que o país perde numa guerra.
+- O que o país perde numa guerra: 20% do banco, ou 50% se ele se render.
 
 ### Quanto custa ter um país
 

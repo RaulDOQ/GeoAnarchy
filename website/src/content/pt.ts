@@ -597,7 +597,7 @@ export const pt = {
     enchantments: {
       id: 'encantamentos',
       title: 'Encantamentos',
-      intro: '40 encantamentos novos, comprados com XP em Tomos Selados: como abrir, aplicar e juntar.',
+      intro: '45 encantamentos novos, comprados com XP em Tomos Selados: como abrir, aplicar e juntar.',
     },
     vip: {
       id: 'vip',

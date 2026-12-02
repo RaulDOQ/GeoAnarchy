@@ -1,7 +1,7 @@
 ---
 title: Perguntas frequentes
-summary: As dúvidas que todo jogador novo tem, com respostas curtas. Entrar, senha, morte, PvP, países, guerras, teleporte, dinheiro, Bedrock e mais.
-order: 13
+summary: As dúvidas que todo jogador novo tem, com respostas curtas. Entrar, senha, regras, morte, PvP, países, guerras, teleporte, dinheiro, Bedrock e mais.
+order: 14
 ---
 
 ## Entrar e conta
@@ -28,7 +28,11 @@ Os motivos mais comuns:
 
 ### Posso ter mais de uma conta?
 
-Sim. Cada conexão de internet pode criar até **5 contas**, e até 5 pessoas da mesma casa podem jogar ao mesmo tempo.
+Não. **Uma pessoa, uma conta:** ter mais de uma é proibido. Irmãos ou amigos na mesma casa podem jogar, cada um com a sua conta: cada conexão de internet pode criar até **5 contas**, e até 5 pessoas da mesma casa podem jogar ao mesmo tempo. Veja as [Regras](/wiki/geral/regras/).
+
+### Posso usar mods?
+
+Mods de desempenho e visual podem: Sodium, Iris, OptiFine e minimapa sem radar de jogadores. Hacks e mods com vantagem (fly, x-ray, inclusive pacotes de textura, killaura, autoclick, macros de combate) são proibidos. Veja as [Regras](/wiki/geral/regras/).
 
 ### Por que o meu amigo tem um ponto antes do nome?
 
@@ -90,6 +94,10 @@ Você estava **em combate**: bateu ou apanhou de um jogador nos últimos 60 segu
 
 ## PvP e países
 
+### Quais são as regras?
+
+Quase tudo vale: atacar, invadir, roubar, mentir e trair fazem parte do jogo. O que é proibido (contas a mais, hacks, duplicar itens, máquinas de lag, racismo, ameaças e mais) e as punições estão nas [Regras](/wiki/geral/regras/).
+
 ### Me atacaram fora de qualquer país. Pode isso?
 
 Pode. Na **Terra de ninguém**, fora dos países, vale tudo. Dentro dos países, ninguém ataca jogadores, a não ser numa guerra.
@@ -149,6 +157,10 @@ Fiquem perto e use `/marry <jogador>`. Veja [Casamento](/wiki/geral/casamento/).
 ### Dá para ficar AFK?
 
 Dá. Depois de 5 minutos parado, você aparece como AFK, mas não é desconectado. Só lembre que fora dos países qualquer um pode te atacar.
+
+### Onde eu vejo os rankings?
+
+`/ranks` (quem mais jogou e quem mais matou), `/ricos`, `/skills top` e `/pais top`. Veja [Rankings](/wiki/geral/rankings/).
 
 ### Onde eu vejo tudo o que o VIP dá?
 

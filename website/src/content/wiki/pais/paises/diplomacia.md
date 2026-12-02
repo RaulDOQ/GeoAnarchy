@@ -49,6 +49,9 @@ Cada país pode ter até **20 inimigos**.
 
 Isso manda uma **proposta de neutralidade**. Se o outro país aceitar, vocês voltam a ser neutros.
 
+Isso muda só a relação: não acaba uma guerra que já foi declarada. Para isso, os dois países precisam aceitar a paz com `/paz <país>` (veja [Guerras](/wiki/pais/paises/guerras/#a-paz)).
+
+
 ## Resumo dos comandos
 
 | Comando | O que faz |

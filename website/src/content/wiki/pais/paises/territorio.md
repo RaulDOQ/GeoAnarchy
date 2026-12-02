@@ -20,9 +20,9 @@ Cada chunk novo custa **₲ 100**, pago pelo banco do país. Fique no chunk e us
 | `/pais claim list` | Lista os chunks do país |
 | `/pais unclaim` | Libera o chunk onde você está |
 
-- Se o banco não tiver o bastante, o jogo tira o que falta do seu dinheiro.
+- Se o banco não tiver o bastante, o chunk **não é anexado**. O seu dinheiro não cobre a falta: deposite antes com `/pais bank deposit <valor>`.
 - **Liberar um chunk não devolve dinheiro.**
-- Durante uma guerra, o país não pode anexar nem liberar chunks.
+- Da declaração até o fim de uma guerra, o país não pode anexar nem liberar chunks.
 - O tamanho máximo depende do nível: **100 chunks** na Tribo, até **1.500** na Superpotência (veja [Fundar e evoluir](/wiki/pais/paises/fundar-e-evoluir/)).
 
 ### A distância entre países
@@ -49,7 +49,7 @@ Todo dia, às **15:00** (horário de Brasília), o banco do país paga **₲ 20 
 
 ### Se faltar dinheiro
 
-O país **perde os chunks mais novos**, quantos forem precisos para a conta fechar. Isso se repete todo dia enquanto faltar dinheiro. O país em si não é apagado.
+O país **perde os chunks mais novos**, quantos forem precisos para a conta fechar. Só o banco paga: o dinheiro do Fundador não cobre a falta. Isso se repete todo dia enquanto faltar dinheiro. O país em si não é apagado.
 
 > **Atenção:** se um chunk perdido tinha uma lojinha, ela fecha. Deixe sempre uma reserva no banco com `/pais bank deposit <valor>`.
 

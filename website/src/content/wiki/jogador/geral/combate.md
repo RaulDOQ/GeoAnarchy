@@ -41,10 +41,10 @@ O reinício diário do servidor e a manutenção não contam: ser desconectado p
 
 ## Numa guerra
 
-Numa guerra entre dois países, os inimigos podem lutar dentro dos territórios desses dois países. Os aliados de cada lado **não** viram campo de batalha. Cada inimigo morto vale **1 ponto** para o país de quem matou.
+Numa guerra entre dois países, os inimigos podem lutar dentro dos territórios desses dois países. Os aliados de cada lado **não** viram campo de batalha. Matar um inimigo **não dá pontos**: a guerra se ganha tomando chunks com as bandeiras de captura.
 
 Morrer numa guerra é igual a morrer em qualquer outro lugar: os itens vão para um túmulo. Como funciona uma guerra inteira está em [Guerras](/wiki/pais/paises/guerras/), na Wiki do País.
 
 ## Quem mais matou
 
-`/ranks` mostra quem mais jogou e quem mais matou jogadores no servidor.
+`/ranks` mostra quem mais jogou e quem mais matou jogadores no servidor. Os outros rankings estão em [Rankings](/wiki/geral/rankings/).

@@ -63,7 +63,7 @@ Enquanto a guerra acontece, nos territórios dos dois países, os inimigos podem
 
 Os territórios dos aliados de cada lado **não** viram campo de batalha.
 
-Cada inimigo que você mata vale **1 ponto** para o seu país. Quem ganha pode levar **30% do banco** do perdedor, ou deixar todo o território dele sem dono, dependendo do objetivo escolhido ao declarar. Os detalhes estão em [Guerras](/wiki/pais/paises/guerras/), na Wiki do País.
+Matar um inimigo **não dá pontos**: os pontos vêm das bandeiras de captura, e cada chunk capturado passa a ser do país que o capturou. A guerra dura **3 dias**. No fim, quem tem menos pontos entrega **20% do banco** do país ao vencedor e cai **1 nível**; com 10 pontos ou menos de diferença, é empate. **Render-se é pior do que perder:** custa **50% do banco** e **2 níveis**. Os detalhes estão em [Guerras](/wiki/pais/paises/guerras/), na Wiki do País.
 
 > **Dica:** quando o seu país receber uma declaração de guerra, vocês têm 1 hora. Guardem os itens valiosos longe das bordas e avisem quem está offline.
 
@@ -78,3 +78,4 @@ O país pode cobrar de cada membro um **imposto diário de até ₲ 50**, que va
 - **Teleportar.** Não existe teleporte no servidor, nem para o seu país. Tudo é a pé, a cavalo ou de barco. O único teleporte é o pouso da [primeira entrada](/wiki/geral/primeira-entrada/), uma vez só.
 - **Ir ao Nether ou ao End.** Os dois estão fechados. Veja [Nether e End](/wiki/geral/nether-e-end/).
 - **Estar em dois países ao mesmo tempo.**
+- **Quebrar as [Regras](/wiki/geral/regras/)** do servidor: ter mais de uma conta, usar hacks, duplicar itens, montar máquinas de lag e mais. Elas dão aviso, ban temporário ou ban.

@@ -1,6 +1,6 @@
 ---
 title: Todos os encantamentos
-summary: Os 40 encantamentos, categoria por categoria, com os itens em que servem e o que cada nível faz.
+summary: Os 45 encantamentos, categoria por categoria, com os itens em que servem e o que cada nível faz.
 order: 3
 ---
 
@@ -31,6 +31,7 @@ Os números separados por barra são os de cada nível: I / II / III / IV. No jo
 | **Pescador** | Vara de pesca | 15 / 30 / 45% de chance de pescar dois em vez de um |
 | **Fome** | Espada, machado | 8 / 12 / 16% de chance de dar Fome III por 5 / 7 / 9 segundos |
 | **Firmeza** | Calça, botas | Você é empurrado 15 / 25 / 35% menos. Com as duas peças, soma (até 80%) |
+| **Casca Grossa** | Peitoral | O sangramento tira 20 / 35 / 50% menos vida de você |
 
 ## Raro
 
@@ -44,6 +45,10 @@ Os números separados por barra são os de cada nível: I / II / III / IV. No jo
 | **Decomposição** | Espada, machado, arco | 5 / 8 / 10% de chance de dar Wither II por 3 / 4 / 5 segundos |
 | **Fraqueza** | Espada, machado | 5 / 8 / 10% de chance de dar Fraqueza por 3 / 4 / 5 segundos |
 | **Franco-atirador** | Arco, besta | 5% a mais de dano a cada 10 blocos de distância, até 15 / 30 / 45% |
+| **Sanguinário** | Espada | 5 / 8 / 12% a mais de dano em quem está sangrando (pela Sangria, a habilidade da skill Espadas) |
+| **Caçador** | Arco, besta | Flechas dão 8 / 14 / 20% a mais de dano em quem está ferido pela Flecha Farpada, a habilidade da skill Arquearia |
+| **Contragolpe** | Espada | Enquanto você está em guarda (Postura de Guarda, a habilidade da skill Defesa), seus golpes dão 10 / 15 / 20% a mais de dano |
+| **Veio Rico** | Picareta | Com a Britadeira ativa (a habilidade da skill Mineração), 10 / 20 / 30% de chance de um minério soltar um item a mais. Não vale com Toque de Seda |
 
 ## Mítico
 
@@ -72,3 +77,5 @@ Os números separados por barra são os de cada nível: I / II / III / IV. No jo
 | **Vitalidade** | Peitoral | 1 / 2 / 3 corações de vida a mais enquanto usa |
 
 “Ferramentas” são picareta, machado, pá e enxada. “Arco” inclui a besta.
+
+Casca Grossa, Sanguinário, Caçador, Contragolpe e Veio Rico funcionam junto com as habilidades das skills (`/skills`). E quem está ferido pela Flecha Farpada cura só a metade com o Vampiro e o Ceifador.

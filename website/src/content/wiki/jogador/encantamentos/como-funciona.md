@@ -6,7 +6,7 @@ order: 1
 
 ## A loja
 
-O GeoAnarchy tem **40 encantamentos novos**, além dos do Minecraft. Eles são comprados com **XP**, numa loja que abre em qualquer lugar:
+O GeoAnarchy tem **45 encantamentos novos**, além dos do Minecraft. Eles são comprados com **XP**, numa loja que abre em qualquer lugar:
 
 **/encantamentos** (ou /encantos, /tomos)
 
@@ -24,7 +24,7 @@ Cada encantamento pertence a uma **categoria**. A loja vende um **Tomo Selado** 
 | Mítico | XP de 80 níveis (18.020) | 20% a 70% |
 | Divino | XP de 100 níveis (30.970) | 10% a 60% |
 
-Cada categoria tem **8 encantamentos**.
+Comum, Mítico e Divino têm **8 encantamentos** cada; Incomum tem **9** e Raro tem **12**.
 
 ## “XP de N níveis”
 
@@ -38,7 +38,7 @@ Como cada nível vale mais XP que o anterior, quem está num nível alto perde p
 
 Segure o tomo e **clique com o botão direito**. Ele vira um **livro de encantamento** com três coisas sorteadas:
 
-- **Qual encantamento**, entre os 8 da categoria.
+- **Qual encantamento**, entre os da categoria.
 - **O nível.** Níveis altos são mais raros: 60% de chance de nível I, 25% de II, 12% de III e 3% de IV (num encantamento com menos níveis, as chances se ajustam).
 - **A chance de sucesso**, dentro da faixa da categoria.
 

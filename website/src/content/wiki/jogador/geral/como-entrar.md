@@ -52,3 +52,5 @@ O nick precisa ter de **3 a 17** caracteres: letras sem acento, números e `_`. 
 ## Contas por conexão
 
 Cada conexão de internet pode criar até **5 contas**, e até **5 pessoas** da mesma conexão podem jogar ao mesmo tempo. Irmãos ou amigos na mesma casa podem jogar juntos, cada um com a sua conta.
+
+> **Atenção:** é **uma conta por pessoa**. Ter mais de uma conta é proibido. Veja as [Regras](/wiki/geral/regras/).
