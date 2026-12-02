@@ -154,7 +154,8 @@ public final class GameCommands implements TabExecutor {
 
     /**
      * /darvip <jogador> <plano> <meses>: adds months of a VIP plan (Geo+, Geo Ultra, Geo Ultra+) to a player who
-     * has joined before. The plan is a LuckPerms group given for that many days on top of what is left.
+     * has joined before. The plan is a LuckPerms group given for that many days on top of what is left. A 4th word is
+     * a store delivery's ID (StoreDelivery adds it): the same ID a second time gives nothing.
      */
     private void darVip(CommandSender sender, String[] args) {
         Messages texts = plugin.messages();
@@ -163,7 +164,8 @@ public final class GameCommands implements TabExecutor {
             return;
         }
         String plans = String.join(", ", plugin.settings().vipPlans().stream().map(VipPlan::id).toList());
-        if (args.length != 3) {
+        String order = args.length == 4 ? args[3] : null;
+        if (args.length != 3 && !VipOrders.validId(order)) {
             texts.send(sender, "vip-usage", "plans", plans);
             return;
         }
@@ -190,6 +192,19 @@ public final class GameCommands implements TabExecutor {
         if (Bukkit.getPluginManager().getPlugin("LuckPerms") == null) {
             texts.send(sender, "vip-no-luckperms");
             return;
+        }
+        if (order != null) {
+            try {
+                if (!plugin.vipOrders().claim(order, target.getUniqueId() + " " + plan.get().id() + " " + months
+                        + " " + java.time.Instant.now())) {
+                    texts.send(sender, "vip-order-done", "order", order);
+                    return;
+                }
+            } catch (java.io.IOException error) {
+                plugin.getLogger().log(java.util.logging.Level.WARNING, "Could not note down VIP delivery " + order + "; nothing was given.", error);
+                texts.send(sender, "vip-order-error", "order", order);
+                return;
+            }
         }
         int days = plugin.vips().give(target.getUniqueId(), plan.get(), months, plugin.settings().vipDaysPerMonth());
         texts.send(sender, "vip-given", "player", target.getName(), "plan", plan.get().name(),

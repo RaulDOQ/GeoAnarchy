@@ -5,7 +5,7 @@ api-version: '1.21'
 author: RaulDOQ
 description: Discord, alertas e utilidades do servidor GeoAnarchy.
 # None of these is required. Each part of the plugin switches itself on when its plugin is present.
-softdepend: [Vault, Lands, GeoEconomy, LuckPerms, Essentials, PlaceholderAPI, AuthMe, BreweryX, GSit]
+softdepend: [Vault, Lands, GeoEconomy, LuckPerms, Essentials, PlaceholderAPI, AuthMe, BreweryX, GSit, CentralCart]
 
 commands:
   vincular:
@@ -25,7 +25,7 @@ commands:
     usage: /<command> [geral]
   darvip:
     description: Dá meses de um plano VIP (Geo+, Geo Ultra, Geo Ultra+) a um jogador.
-    usage: /<command> <jogador> <plano> <meses>
+    usage: /<command> <jogador> <plano> <meses> [id da entrega]
     permission: geoanarchy.darvip
   vanishcomaura:
     description: Some com estilo.

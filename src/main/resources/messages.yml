@@ -61,13 +61,16 @@ game:
   week-ending: "<prefix><gray>A semana vai ser fechada agora: o resultado sai em instantes."
 
   # ---- VIP ----
-  vip-usage: "<prefix><gray>Uso: /darvip <jogador> <plano> <meses>. Planos: <white><plans></white>"
+  vip-usage: "<prefix><gray>Uso: /darvip <jogador> <plano> <meses> [id da entrega]. Planos: <white><plans></white>"
   vip-unknown-plan: "<prefix><red>Plano desconhecido: <white><plan></white>. Os planos são: <white><plans></white>.</red>"
   vip-no-luckperms: "<prefix><red>O LuckPerms não está no servidor, e é ele que guarda os planos.</red>"
   vip-bad-months: "<prefix><red>Os meses precisam ser um número de 1 a 120.</red>"
   vip-unknown-player: "<prefix><red><white><player></white> nunca entrou no servidor.</red>"
   vip-given: "<prefix><green><white><player></white> recebeu <months> mês(es) de <white><plan></white> (<days> dias, somados ao que já tinha).</green>"
   vip-received: "<prefix><gold>Você recebeu <white><days></white> dias de <white><plan></white>! Abra o menu com <white>/geomenu</white>.</gold>"
+  # Uma entrega da loja que chega de novo com o mesmo id (o "cc..." no fim do comando).
+  vip-order-done: "<prefix><gray>A entrega <white><order></white> já foi feita, nada foi dado.</gray>"
+  vip-order-error: "<prefix><red>Não deu para anotar a entrega <white><order></white>, então nada foi dado. Veja o console.</red>"
 
   # ---- Administração ----
   admin-usage: "<prefix><gray>Uso: /geoanarchy reload, /geoanarchy status, /geoanarchy cafe <jogador> <qualidade>, /geoanarchy rebaixar <país> <níveis>, /geoanarchy semana (fecha a semana dos rankings agora) ou /geoanarchy marco <jogador> <tag>"
