@@ -3,6 +3,7 @@ package me.rauldoq.geoAnarchy.country;
 import me.angeschossen.lands.api.war.enums.WarTeam;
 import me.rauldoq.geoAnarchy.config.Settings;
 import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.entity.AreaEffectCloud;
 import org.bukkit.entity.Arrow;
 import org.bukkit.entity.Firework;
 import org.bukkit.entity.Player;
@@ -39,7 +40,8 @@ class WarRulesTest {
     /** A stand-in for a Bukkit entity: it only knows who shot it. */
     private static <T> T fake(Class<T> type, Object shooter) {
         return type.cast(Proxy.newProxyInstance(type.getClassLoader(), new Class<?>[]{type},
-                (proxy, method, args) -> method.getName().equals("getShooter") ? shooter : null));
+                (proxy, method, args) -> method.getName().equals("getShooter") || method.getName().equals("getSource")
+                        ? shooter : null));
     }
 
     @Test
@@ -64,6 +66,8 @@ class WarRulesTest {
         assertNull(LandsHook.attacker(fake(Arrow.class, fake(Skeleton.class, null))), "a skeleton's arrow");
         assertNull(LandsHook.attacker(fake(Arrow.class, null)), "a dispenser's arrow");
         assertNull(LandsHook.attacker(fake(Zombie.class, null)));
+        assertSame(player, LandsHook.attacker(fake(AreaEffectCloud.class, player)), "a lingering potion's cloud");
+        assertNull(LandsHook.attacker(fake(AreaEffectCloud.class, null)), "a cloud nobody threw");
     }
 
     @Test

@@ -28,6 +28,7 @@ import me.rauldoq.geoAnarchy.config.Messages;
 import me.rauldoq.geoAnarchy.config.Settings;
 import me.rauldoq.geoAnarchy.economy.Economy;
 import org.bukkit.Bukkit;
+import org.bukkit.entity.AreaEffectCloud;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Projectile;
@@ -436,13 +437,17 @@ public final class LandsHook implements Countries, Listener {
     }
 
     /**
-     * The player behind a hit: whoever struck, or whoever shot the arrow, trident, snowball or firework rocket.
-     * The effects of splash and lingering potions, TNT, end crystals, tamed animals and fishing rods are left out:
-     * rare, and accepted.
+     * The player behind a hit: whoever struck, or whoever shot the arrow, trident, snowball, firework rocket or
+     * splash potion, or threw the lingering potion whose cloud does the harm. Potion effects that do no damage
+     * themselves (poison, slowness), TNT, end crystals, tamed animals and fishing rods are left out: rare, and
+     * accepted.
      */
     static Player attacker(Entity damager) {
         if (damager instanceof Projectile projectile) {
             return projectile.getShooter() instanceof Player shooter ? shooter : null;
+        }
+        if (damager instanceof AreaEffectCloud cloud) {
+            return cloud.getSource() instanceof Player thrower ? thrower : null;
         }
         return damager instanceof Player player ? player : null;
     }
