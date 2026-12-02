@@ -55,6 +55,9 @@ wars:
   # Vale quando quem ataca OU quem apanha está dentro de um país, com espada, flecha ou outro projétil.
   # Fora dos países nada muda. false = o PvP segue só as regras do Lands.
   pvp-only-in-war: true
+  # No fim do prazo da guerra, uma diferença de pontos deste tamanho ou menor é empate: ninguém paga nem perde
+  # nível. 0 = só o placar igual empata. (Fica aqui porque o Lands apaga essa opção do modes.yml da Escaramuça.)
+  draw-margin: 10
 
 # Coisas que mexem em dinheiro pelo Discord: /depositar e /pagar.
 actions:

@@ -81,10 +81,21 @@ class WarRulesTest {
     }
 
     @Test
+    void aLeadOfTheMarginOrLessIsADraw() {
+        assertTrue(LandsHook.drawByMargin(5, 0, 10), "one capture");
+        assertTrue(LandsHook.drawByMargin(0, 10, 10), "the defender's 10 points");
+        assertFalse(LandsHook.drawByMargin(11, 0, 10), "11 points win");
+        assertFalse(LandsHook.drawByMargin(15, 15, 10), "equal scores are left to Lands, which calls them a draw");
+        assertFalse(LandsHook.drawByMargin(5, 0, 0), "margin 0: any lead wins");
+    }
+
+    @Test
     void aFileWithoutTheWarsSectionUsesTheShippedValues() throws Exception {
         Settings shipped = Settings.load(YamlConfiguration.loadConfiguration(new File("src/main/resources/config.yml")));
         assertEquals(2, shipped.warDeclareMinOnline());
         assertTrue(shipped.pvpOnlyInWar());
+        assertEquals(10, shipped.warDrawMargin());
+        assertEquals(10, Settings.load(new YamlConfiguration()).warDrawMargin(), "an old config.yml gets 10");
 
         YamlConfiguration old = new YamlConfiguration();
         old.loadFromString("alerts:\n  war-preparation-minutes: 60\n");

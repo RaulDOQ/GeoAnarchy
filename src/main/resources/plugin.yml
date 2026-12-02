@@ -53,9 +53,13 @@ commands:
   recrutando:
     description: Os países que procuram gente, para pedir para entrar.
     usage: /<command>
+  paz:
+    description: Propõe a paz ao país em guerra com o seu, ou aceita a proposta dele (os dois lados precisam querer).
+    usage: /<command> <país>
+    aliases: [peace]
   geoanarchy:
     description: Administração do plugin GeoAnarchy.
-    usage: /<command> <reload|status|cafe>
+    usage: /<command> <reload|status|cafe|rebaixar>
     permission: geoanarchy.admin
 
 permissions:

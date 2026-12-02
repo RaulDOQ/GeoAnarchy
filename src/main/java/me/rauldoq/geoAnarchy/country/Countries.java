@@ -12,7 +12,7 @@ import java.util.UUID;
 public interface Countries {
 
     /** A war a country is in, or one that was declared and has not started. */
-    record WarInfo(String enemy, boolean attacking, boolean started, long startsAt, int points, int enemyPoints, int pointsToWin) {
+    record WarInfo(String enemy, boolean attacking, boolean started, long startsAt, int points, int enemyPoints) {
     }
 
     /** A country's numbers, for the /pais and /guerra commands. */
@@ -73,6 +73,14 @@ public interface Countries {
      */
     default Optional<int[]> home(String countryId, org.bukkit.World world) {
         return Optional.empty();
+    }
+
+    /** /paz: offers a white peace to a country at war with one of the player's, or accepts its offer. */
+    default void peace(org.bukkit.entity.Player player, String enemy) {
+    }
+
+    /** Lowers a country this many levels: Lands runs it when a country loses or surrenders a war to the winner. */
+    default void lowerLevel(String country, int levels, String winner) {
     }
 
     Countries NONE = new Countries() {

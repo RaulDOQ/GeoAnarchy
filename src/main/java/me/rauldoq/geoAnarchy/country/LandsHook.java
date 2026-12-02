@@ -18,6 +18,7 @@ import me.angeschossen.lands.api.memberholder.MemberHolder;
 import me.angeschossen.lands.api.nation.Nation;
 import me.angeschossen.lands.api.player.LandPlayer;
 import me.angeschossen.lands.api.war.War;
+import me.angeschossen.lands.api.war.WarState;
 import me.angeschossen.lands.api.war.captureflag.CaptureFlag;
 import me.angeschossen.lands.api.war.enums.WarResult;
 import me.angeschossen.lands.api.war.enums.WarTeam;
@@ -187,6 +188,7 @@ public final class LandsHook implements Countries, Listener {
         // Two events are newer than the API this is compiled against, so they are looked up by name.
         listenByName("me.angeschossen.lands.api.events.memberholder.MemberHolderUpkeepReminderEvent", this::onUpkeepReminder);
         listenByName("me.angeschossen.lands.api.events.memberholder.MemberHolderRelationRequestEvent", this::onRelationRequest);
+        Bukkit.getScheduler().runTaskTimer(plugin, () -> guarded(this::finishCloseWars), 20L, 20L);
     }
 
     private void listenByName(String className, Consumer<Event> handler) {
@@ -312,18 +314,10 @@ public final class LandsHook implements Countries, Listener {
         if (war != null) {
             boolean attacking = id.equals(war.getAttacker().getULID().toString());
             MemberHolder enemy = attacking ? war.getDefender() : war.getAttacker();
-            int attackerPoints = quietly(() -> war.getAttackerStats().getPoints(), 0);
-            int defenderPoints = quietly(() -> war.getDefenderStats().getPoints(), 0);
-            // The target score changed its type between Lands versions, so it is read by name.
-            int toWin = quietly(() -> {
-                try {
-                    return ((Number) War.class.getMethod("getPointsToWin").invoke(war)).intValue();
-                } catch (ReflectiveOperationException different) {
-                    return 0;
-                }
-            }, 0);
+            int attackerPoints = score(war, WarTeam.ATTACKER);
+            int defenderPoints = score(war, WarTeam.DEFENDER);
             return new WarInfo(enemy.getName(), attacking, true, 0,
-                    attacking ? attackerPoints : defenderPoints, attacking ? defenderPoints : attackerPoints, toWin);
+                    attacking ? attackerPoints : defenderPoints, attacking ? defenderPoints : attackerPoints);
         }
         for (Map.Entry<String, Long> entry : declared.entrySet()) {
             String[] sides = entry.getKey().split(">");
@@ -331,11 +325,27 @@ public final class LandsHook implements Countries, Listener {
                 boolean attacking = sides[0].equals(id);
                 Land enemy = find(attacking ? sides[1] : sides[0]);
                 if (enemy != null) {
-                    return new WarInfo(enemy.getName(), attacking, false, entry.getValue(), 0, 0, 0);
+                    return new WarInfo(enemy.getName(), attacking, false, entry.getValue(), 0, 0);
                 }
             }
         }
         return null;
+    }
+
+    /**
+     * A side's score as Lands counts it: captures and flags (and kills, worth 0 here). getPoints() alone leaves the
+     * captures out. getWarMode() is newer than the API this is compiled against, so it is called by name.
+     */
+    private static int score(War war, WarTeam team) {
+        return quietly(() -> {
+            try {
+                java.lang.reflect.Method mode = War.class.getMethod("getWarMode");
+                return ((Number) mode.getReturnType().getMethod("getScore", War.class, WarTeam.class)
+                        .invoke(mode.invoke(war), war, team)).intValue();
+            } catch (ReflectiveOperationException older) {
+                return (team == WarTeam.ATTACKER ? war.getAttackerStats() : war.getDefenderStats()).getPoints();
+            }
+        }, 0);
     }
 
     @Override
@@ -500,6 +510,164 @@ public final class LandsHook implements Countries, Listener {
                 attacker.sendActionBar(messages.get().game("pvp-only-in-war"));
             }
         }
+    }
+
+    // ---- How a war ends: white peace, and the loser's level ----
+
+    /** How long an offer of peace waits for the other side's answer. */
+    private static final int PEACE_MINUTES = 5;
+    private final PeaceOffers peaceOffers = new PeaceOffers(PEACE_MINUTES * 60_000L);
+
+    /**
+     * /paz <país>: white peace, only if both sides want it. Someone who may manage the war (Lands' war_manage; the
+     * founder always) offers it, and someone who may manage it on the other side accepts with the same command
+     * within the offer's minutes. Lands then ends the war with no winner, its own draw: no robbery, no level lost.
+     * In the hour of preparation the declared war is simply called off.
+     */
+    @Override
+    public void peace(Player player, String enemyName) {
+        Messages texts = messages.get();
+        UUID id = player.getUniqueId();
+        for (Land own : lands.getLands()) {
+            if (!isCountry(own) || !(id.equals(own.getOwnerUID()) || own.isTrusted(id))) {
+                continue;
+            }
+            War started = warOf(own);
+            // getWarDeclaration() is newer than the API this is compiled against, so it is called by name.
+            WarState war = started != null ? started : quietly(() -> (WarState) call(MemberHolder.class, own, "getWarDeclaration"), null);
+            MemberHolder enemy = war == null ? null : war.getEnemy(own);
+            if (enemy == null || enemy.equals(own)
+                    || !(enemy.getName().equalsIgnoreCase(enemyName) || enemy.getCMDName().equalsIgnoreCase(enemyName))) {
+                continue;
+            }
+            if (!id.equals(own.getOwnerUID()) && !own.getDefaultArea().hasRoleFlag(id, Flags.WAR_MANAGE)) {
+                texts.send(player, "peace-not-allowed", "country", own.getName());
+                return;
+            }
+            if (!peaceOffers.want(own.getULID().toString(), enemy.getULID().toString(), System.currentTimeMillis())) {
+                String minutes = String.valueOf(PEACE_MINUTES);
+                texts.send(player, "peace-offered", "enemy", enemy.getName(), "country", own.getName(), "minutes", minutes);
+                for (Player other : enemy.getOnlinePlayers()) {
+                    texts.send(other, "peace-offer", "country", own.getName(), "minutes", minutes);
+                }
+                return;
+            }
+            if (!endAsDraw(war)) {
+                texts.send(player, "peace-failed");
+                return;
+            }
+            declared.remove(war.getAttacker().getULID() + ">" + war.getDefender().getULID());
+            for (MemberHolder side : List.of(own, enemy)) {
+                for (Player other : side.getOnlinePlayers()) {
+                    texts.send(other, "peace-made", "attacker", war.getAttacker().getName(), "defender", war.getDefender().getName());
+                }
+            }
+            plugin.getLogger().info("White peace: the war between " + war.getAttacker().getName() + " and "
+                    + war.getDefender().getName() + " ended as a draw.");
+            return;
+        }
+        texts.send(player, "peace-no-war", "country", enemyName);
+    }
+
+    /**
+     * Ends a war (or calls off a declared one) with no winner: Lands' own draw, so nobody is robbed or loses a level.
+     * end(winner, surrendered) is newer than the API this is compiled against, so it is called by name.
+     */
+    private static boolean endAsDraw(WarState war) {
+        return quietly(() -> call(war.getClass(), war, "end", new Class<?>[]{MemberHolder.class, boolean.class},
+                null, false), null) != null;
+    }
+
+    /**
+     * Once a second: the last seconds of each war, before Lands ends it at the time limit (Lands checks once a
+     * second too). Lands has no draw margin for Escaramuça (it deletes the setting from modes.yml), and it calls a
+     * war a draw when the defender leads but killed nobody. So, with 5 seconds left:
+     * <ul>
+     *   <li>a lead of wars.draw-margin points or less is ended here as a draw;</li>
+     *   <li>a defender ahead by more, with no kills, gets one kill in the war's stats (kills are worth 0 points),
+     *       so Lands lets the side with more points win.</li>
+     * </ul>
+     */
+    private void finishCloseWars() {
+        int margin = settings.get().warDrawMargin();
+        Set<War> seen = new HashSet<>();
+        for (Land land : lands.getLands()) {
+            War war = warOf(land);
+            if (war == null || !seen.add(war) || quietly(war::getTimeLeft, Long.MAX_VALUE) > 5) { // seconds
+                continue;
+            }
+            int attacker = score(war, WarTeam.ATTACKER);
+            int defender = score(war, WarTeam.DEFENDER);
+            if (drawByMargin(attacker, defender, margin) && endAsDraw(war)) {
+                plugin.getLogger().info("The war between " + war.getAttacker().getName() + " and "
+                        + war.getDefender().getName() + " ended " + attacker + " x " + defender + ": a draw (margin " + margin + ").");
+            } else if (defender > attacker + margin && war.getDefenderStats().getKills() == 0) {
+                war.getDefenderStats().setKills(1);
+            }
+        }
+    }
+
+    /** A lead of 1 to margin points at the time limit is a draw; equal scores are already Lands' own draw. */
+    static boolean drawByMargin(int attacker, int defender, int margin) {
+        return attacker != defender && Math.abs(attacker - defender) <= margin;
+    }
+
+    /** A country by the name Lands puts in its commands ({loser}: spaces become _), or by its own name. */
+    private Land named(String name) {
+        for (Land land : lands.getLands()) {
+            if (isCountry(land) && (land.getCMDName().equalsIgnoreCase(name) || land.getName().equalsIgnoreCase(name))) {
+                return land;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * /geoanarchy rebaixar <país> <níveis> [vencedor]: run by Lands from the console when a country loses or
+     * surrenders a war (modes.yml: the skirmish goal's cmds.loser). Lowers it through Lands' own admin command, which
+     * also shows the new level to its players, and tells both countries in chat. Chunks above the lower level's
+     * limit stay, but it can't claim more. The first level is the floor.
+     */
+    @Override
+    public void lowerLevel(String name, int levels, String winnerName) {
+        Land land = named(name);
+        if (land == null) {
+            plugin.getLogger().warning("rebaixar: no country called " + name + ".");
+            return;
+        }
+        me.angeschossen.lands.api.levels.Level to = land.getLevel();
+        int dropped = 0;
+        while (dropped < levels && to.getPrevious() != null) {
+            to = to.getPrevious();
+            dropped++;
+        }
+        // Level.getId() is newer than the API this is compiled against.
+        Object level = dropped == 0 ? null : call(me.angeschossen.lands.api.levels.Level.class, to, "getId");
+        if (level == null) {
+            plugin.getLogger().info(land.getName() + " lost a war and keeps its level (the first level, or no level ids).");
+            return;
+        }
+        Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "lands admin land " + land.getCMDName() + " level " + level + " true");
+        Land winner = named(winnerName);
+        String[] values = {"country", land.getName(), "levels", String.valueOf(dropped), "level", stripColors(to.getName())};
+        land.getOnlinePlayers().forEach(player -> messages.get().send(player, "level-lost", values));
+        if (winner != null) {
+            winner.getOnlinePlayers().forEach(player -> messages.get().send(player, "level-lost-enemy", values));
+        }
+        plugin.getLogger().info(land.getName() + " lost a war: " + dropped + " level(s) down, to " + level + ".");
+    }
+
+    /** Calls a public method by name; null when this Lands version has no such method or it fails. */
+    private static Object call(Class<?> type, Object target, String method, Class<?>[] types, Object... args) {
+        try {
+            return type.getMethod(method, types).invoke(target, args);
+        } catch (ReflectiveOperationException missing) {
+            return null;
+        }
+    }
+
+    private static Object call(Class<?> type, Object target, String method) {
+        return call(type, target, method, new Class<?>[0]);
     }
 
     // ---- Alerts ----

@@ -13,7 +13,7 @@ public record Settings(
         String invite, String map, String site,
         int codeMinutes, int maxAttempts, int lockMinutes, String linkRole, boolean syncNickname,
         int warPreparationMinutes, int flagCooldownMinutes, int upkeepCooldownHours,
-        int warDeclareMinOnline, boolean pvpOnlyInWar,
+        int warDeclareMinOnline, boolean pvpOnlyInWar, int warDrawMargin,
         boolean actionsEnabled, double payDailyLimit, int confirmSeconds,
         int ranksRefreshMinutes, List<VipPlan> vipPlans, int vipDaysPerMonth, Coffee coffee, Drunk drunk) {
 
@@ -62,6 +62,7 @@ public record Settings(
                 Math.max(0, c.getInt("alerts.upkeep-cooldown-hours", 12)),
                 Math.max(0, c.getInt("wars.declare-min-online", 2)),
                 c.getBoolean("wars.pvp-only-in-war", true),
+                Math.max(0, c.getInt("wars.draw-margin", 10)),
                 c.getBoolean("actions.enabled", true),
                 Math.max(0, c.getDouble("actions.pay-daily-limit", 10_000)),
                 Math.max(10, c.getInt("actions.confirm-seconds", 60)),

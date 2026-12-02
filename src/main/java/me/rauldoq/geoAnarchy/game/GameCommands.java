@@ -37,6 +37,7 @@ public final class GameCommands implements TabExecutor {
             case "ranks" -> ranks(sender);
             case "darvip" -> darVip(sender, args);
             case "vanishcomaura" -> vanishComAura(sender);
+            case "paz" -> paz(sender, args);
             case "geoanarchy" -> admin(sender, args);
             default -> {
                 return false;
@@ -207,6 +208,21 @@ public final class GameCommands implements TabExecutor {
         Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "vanish " + player.getName());
     }
 
+    /** /paz <país>: offers a white peace to the country at war with yours, or accepts its offer. */
+    private void paz(CommandSender sender, String[] args) {
+        Player player = player(sender);
+        if (player == null) {
+            return;
+        }
+        if (args.length == 0) {
+            plugin.messages().send(player, "peace-usage");
+        } else if (!plugin.countries().available()) {
+            plugin.messages().send(player, "peace-no-war", "country", String.join(" ", args));
+        } else {
+            plugin.countries().peace(player, String.join(" ", args));
+        }
+    }
+
     private void admin(CommandSender sender, String[] args) {
         Messages texts = plugin.messages();
         if (!sender.hasPermission("geoanarchy.admin")) {
@@ -225,6 +241,15 @@ public final class GameCommands implements TabExecutor {
                     "lands", plugin.countries().available() ? "conectado" : "não instalado",
                     "economy", plugin.economy().available() ? "conectado" : "não instalado");
             case "cafe" -> coffee(sender, args);
+            // /geoanarchy rebaixar <país> <níveis> [vencedor]: Lands runs it when a country loses or surrenders a war
+            case "rebaixar" -> {
+                int levels = args.length >= 3 && args[2].matches("[1-9]") ? Integer.parseInt(args[2]) : 0;
+                if (levels == 0) {
+                    texts.send(sender, "admin-usage");
+                } else {
+                    plugin.countries().lowerLevel(args[1], levels, args.length > 3 ? args[3] : "");
+                }
+            }
             default -> texts.send(sender, "admin-usage");
         }
     }
@@ -264,7 +289,7 @@ public final class GameCommands implements TabExecutor {
         } else if (name.equals("discord") && args.length == 2 && args[0].equalsIgnoreCase("acoes")) {
             options.addAll(List.of("on", "off"));
         } else if (name.equals("geoanarchy") && args.length == 1 && sender.hasPermission("geoanarchy.admin")) {
-            options.addAll(List.of("reload", "status", "cafe"));
+            options.addAll(List.of("reload", "status", "cafe", "rebaixar"));
         } else if (name.equals("darvip") && sender.hasPermission("geoanarchy.darvip")) {
             if (args.length == 1) {
                 for (Player online : Bukkit.getOnlinePlayers()) {

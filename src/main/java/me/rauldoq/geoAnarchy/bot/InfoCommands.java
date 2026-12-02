@@ -156,9 +156,8 @@ public final class InfoCommands {
             return texts.text(war.attacking() ? "guerra.declared-by-us" : "guerra.declared-on-us",
                     "enemy", war.enemy(), "when", "<t:" + seconds + ":R> (<t:" + seconds + ":t>)");
         }
-        String line = texts.text("guerra.running", "enemy", war.enemy(),
+        return texts.text("guerra.running", "enemy", war.enemy(),
                 "points", String.valueOf(war.points()), "enemy-points", String.valueOf(war.enemyPoints()));
-        return war.pointsToWin() > 0 ? line + " " + texts.text("guerra.to-win", "points", String.valueOf(war.pointsToWin())) : line;
     }
 
     private void preco(SlashCommandInteractionEvent event) {

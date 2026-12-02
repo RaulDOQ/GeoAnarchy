@@ -56,7 +56,7 @@ game:
   vip-received: "<prefix><gold>Você recebeu <white><days></white> dias de <white><plan></white>! Abra o menu com <white>/geomenu</white>.</gold>"
 
   # ---- Administração ----
-  admin-usage: "<prefix><gray>Uso: /geoanarchy reload, /geoanarchy status ou /geoanarchy cafe <jogador> <qualidade>"
+  admin-usage: "<prefix><gray>Uso: /geoanarchy reload, /geoanarchy status, /geoanarchy cafe <jogador> <qualidade> ou /geoanarchy rebaixar <país> <níveis>"
 
   # ---- Café (bebida do BreweryX) ----
   coffee-usage: "<prefix><gray>Uso: /geoanarchy cafe <jogador online> <qualidade de 1 a 10>. O BreweryX usa isso quando alguém bebe café."
@@ -109,6 +109,17 @@ game:
   war-needs-online: "<prefix><red>Só dá para declarar guerra contra <white><country></white> com pelo menos <needed> jogadores dele online (agora: <online>).</red>"
   # Na barra de ação de quem tenta atacar um jogador dentro de um país, fora de guerra.
   pvp-only-in-war: "<red>Dentro de um país só se luta em guerra."
+  # /paz: paz branca, só se os dois países quiserem. <country> é o país de quem propôs, <enemy> o outro.
+  peace-usage: "<prefix><gray>Uso: <white>/paz <país></white>. Propõe a paz ao país em guerra com o seu, ou aceita a proposta dele. A guerra só acaba se os dois lados quiserem: termina empatada, sem perdas para ninguém."
+  peace-no-war: "<prefix><red>Nenhum país seu está em guerra contra <white><country></white>.</red>"
+  peace-not-allowed: "<prefix><red>Só quem pode gerenciar as guerras de <white><country></white> pode propor ou aceitar a paz.</red>"
+  peace-offered: "<prefix><gray>Você propôs a paz a <white><enemy></white>. Se alguém que gerencia as guerras de lá aceitar com <white>/paz <country></white> em até <minutes> minutos, a guerra acaba empatada, sem perdas para ninguém."
+  peace-offer: "<prefix><gold><country> propõe a paz.</gold> <gray>A guerra acabaria empatada: ninguém paga nada nem perde nível. Quem gerencia as guerras do seu país aceita com <white>/paz <country></white> (vale por <minutes> minutos)."
+  peace-made: "<prefix><green>Paz feita entre <white><attacker></white> e <white><defender></white>: a guerra acabou empatada, sem perdas para ninguém.</green>"
+  peace-failed: "<prefix><red>Não deu para terminar a guerra agora. Avise a administração.</red>"
+  # Quando um país perde ou se rende numa guerra (o Lands roda /geoanarchy rebaixar): para ele e para o vencedor.
+  level-lost: "<prefix><red>Pela derrota na guerra, <white><country></white> caiu <levels> nível(is): agora é <white><level></white>.</red>"
+  level-lost-enemy: "<prefix><gold>Pela derrota na guerra, <white><country></white> caiu <levels> nível(is): agora é <white><level></white>.</gold>"
 
   # ---- Quem acabou de chegar: proteção contra jogadores ----
   protection-start: "<prefix><gray>Por <white><minutes> minutos</white> de jogo nenhum jogador pode te machucar, e você também não pode atacar jogadores. Veja quanto falta com <white>/protecao</white>."
@@ -256,8 +267,7 @@ discord:
     none: "Nenhum país seu está em guerra."
     declared-on-us: "**{enemy}** declarou guerra. A luta começa {when}."
     declared-by-us: "Guerra declarada contra **{enemy}**. A luta começa {when}."
-    running: "Em guerra contra **{enemy}**. Placar: {points} a {enemy-points}."
-    to-win: "Vence antes do fim quem chegar a {points} pontos."
+    running: "Em guerra contra **{enemy}**. Placar: {points} a {enemy-points}. A guerra vai até o fim do prazo: vence quem tiver mais pontos, e uma diferença de 10 pontos ou menos é empate."
   preco:
     title: "🏷️ Preço de {item}"
     none: "O servidor não compra nem vende `{item}`.\nUse o nome do item como no Minecraft em inglês: `diamond`, `iron_ingot`, `oak_log`."
