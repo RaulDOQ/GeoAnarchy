@@ -35,7 +35,7 @@ Você é **Aliado** num país quando o seu país e ele fizeram uma aliança. Em 
 
 > **Exemplo:** Portugal e Espanha são aliados. A Ana, de Portugal, passa por Madri: ela pode abrir as portas e negociar com os aldeões de lá, mas não consegue abrir os baús nem quebrar nada. Na França, que não é aliada, ela nem abre as portas.
 
-Um país também pode **banir** um jogador com `/pais ban`. Quem é banido não entra no território desse país.
+Um país também pode **banir** um jogador com `/pais member ban <jogador>`. Quem é banido não entra no território desse país.
 
 ## PvP: onde dá para lutar
 

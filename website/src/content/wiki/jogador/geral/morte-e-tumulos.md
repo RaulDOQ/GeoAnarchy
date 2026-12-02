@@ -32,7 +32,9 @@ O túmulo continua lá mesmo se o servidor reiniciar.
 
 ## No máximo 5 túmulos
 
-Cada jogador pode ter até **5 túmulos** ao mesmo tempo. Se você morrer uma sexta vez, o túmulo **mais antigo** é removido.
+Cada jogador pode ter até **5 túmulos** ao mesmo tempo. Se você morrer uma sexta vez, o túmulo **mais antigo** some na hora, como se o tempo dele tivesse acabado: os itens e o XP que estavam nele **caem no chão**, onde ele estava, e a [limpeza do chão](#a-limpeza-do-chão) pode apagá-los.
+
+> **Exemplo:** a Ana morre cinco vezes numa tarde e não volta a nenhum túmulo. Na sexta morte, o primeiro túmulo dela some, e os itens dele ficam soltos no chão, lá longe.
 
 ## Onde você renasce
 

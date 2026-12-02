@@ -21,7 +21,7 @@ O chat e a barra acima dos itens avisam quanto falta:
 ### O que acontece com as suas coisas
 
 - **Nada se perde.** O mundo, os baús, o seu inventário, o seu dinheiro e os países são salvos antes de desligar.
-- **Os túmulos continuam** onde estavam, com o mesmo tempo restante.
+- **Os túmulos continuam** onde estavam. As 24 horas de cada túmulo continuam contando enquanto o servidor está desligado (são só alguns minutos).
 - **Estar em combate não importa:** ser desconectado pelo reinício não conta como sair em combate. Ninguém morre por isso.
 
 > **Dica:** quando o aviso de 1 minuto aparecer, pare num lugar seguro. Não comece uma viagem de barco ou uma luta.

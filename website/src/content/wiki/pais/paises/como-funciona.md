@@ -52,8 +52,8 @@ Duas coisas ficam **sempre** com o Fundador e não podem ser passadas: **aprovar
 |---|---|
 | `/pais trust <jogador>` | Convida um jogador. Ele aceita clicando no convite ou com `/pais invites accept <país>` |
 | `/pais untrust <jogador>` | Tira um jogador do país |
-| `/pais ban <jogador>` | Bane um jogador: ele não pode entrar no território |
-| `/pais unban <jogador>` | Tira o banimento |
+| `/pais member ban <jogador>` | Bane um jogador: ele não pode entrar no território |
+| `/pais member unban <jogador>` | Tira o banimento |
 
 Para mudar o cargo de alguém, abra `/pais` e vá em membros.
 
@@ -63,7 +63,16 @@ Para mudar o cargo de alguém, abra `/pais` e vá em membros.
 
 ### Passar o país para outra pessoa
 
-O Fundador pode passar o cargo de Fundador para outro membro com `/pais setowner <jogador>`. Custa **₲ 500**, pagos pelo banco do país.
+O Fundador pode passar o cargo de Fundador para outro **membro** do país:
+
+```text
+/pais member setowner <jogador>
+```
+
+1. O jogo pede para você confirmar.
+2. O jogador recebe um **convite** para ser o novo Fundador. Ele aceita clicando no convite ou com `/pais invites accept <país>`. Até ele aceitar, nada muda.
+
+Custa **₲ 500**, pagos pelo banco do país.
 
 ## Combate
 
