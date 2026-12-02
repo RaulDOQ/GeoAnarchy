@@ -10,7 +10,7 @@ Os números separados por barra são os de cada nível: I / II / III / IV. No jo
 
 | Encantamento | Serve em | O que faz |
 |---|---|---|
-| **Replantio** | Enxada | 40 / 70 / 100% de chance de replantar sozinho o que você colhe |
+| **Semeador** | Enxada | 40 / 70 / 100% de chance de replantar sozinho o que você colhe |
 | **Sabedoria** | Espada, machado, picareta | 15 / 30 / 50% a mais de XP de mobs e minérios |
 | **Fundição** | Picareta | 30 / 60 / 100% de chance de ferro, ouro e cobre já saírem em lingote |
 | **Visão Noturna** | Capacete | Visão noturna enquanto usa (1 nível) |
@@ -23,14 +23,14 @@ Os números separados por barra são os de cada nível: I / II / III / IV. No jo
 
 | Encantamento | Serve em | O que faz |
 |---|---|---|
-| **Lenhador** | Machado | Derruba a árvore inteira, até 8 / 16 / 32 troncos. Agachado, corta só um |
+| **Derrubador** | Machado | Derruba a árvore inteira, até 8 / 16 / 32 troncos. Agachado, corta só um |
 | **Veneno** | Espada, machado | 6 / 10 / 14% de chance de envenenar o alvo por 3 segundos |
 | **Gelo** | Espada, arco | 6 / 10 / 14% de chance de deixar o alvo lento por 2 / 3 / 4 segundos |
 | **Mola** | Botas | Salto I / II |
 | **Saciedade** | Capacete | 20 / 35 / 50% de chance de não perder um ponto de fome |
-| **Pescador** | Vara de pesca | 15 / 30 / 45% de chance de pescar dois em vez de um |
+| **Pesca Dupla** | Vara de pesca | 15 / 30 / 45% de chance de pescar dois em vez de um |
 | **Fome** | Espada, machado | 8 / 12 / 16% de chance de dar Fome III por 5 / 7 / 9 segundos |
-| **Firmeza** | Calça, botas | Você é empurrado 15 / 25 / 35% menos. Com as duas peças, soma (até 80%) |
+| **Inabalável** | Calça, botas | Você é empurrado 15 / 25 / 35% menos. Com as duas peças, soma (até 80%) |
 | **Casca Grossa** | Peitoral | O sangramento tira 20 / 35 / 50% menos vida de você |
 
 ## Raro
@@ -39,10 +39,10 @@ Os números separados por barra são os de cada nível: I / II / III / IV. No jo
 |---|---|---|
 | **Vampiro** | Espada, machado | 5 / 8 / 10 / 12% de chance de roubar 0,5 / 0,5 / 1 / 1 coração |
 | **Ligeiro** | Botas | Velocidade I / II |
-| **Escavador** | Picareta | 30 / 60 / 100% de chance de quebrar uma área de 3 × 3. Agachado, quebra só um |
+| **Escavadeira** | Picareta | 30 / 60 / 100% de chance de quebrar uma área de 3 × 3. Agachado, quebra só um |
 | **Incendiário** | Peitoral | 10 / 20 / 30% de chance de pôr fogo em quem te bate, por 3 segundos |
 | **Ímã** | Espada, machado, arco | O que os mobs que você mata soltam, e o XP deles, vai direto para você (1 nível) |
-| **Decomposição** | Espada, machado, arco | 5 / 8 / 10% de chance de dar Wither II por 3 / 4 / 5 segundos |
+| **Decomposição** | Espada, machado, arco | 5 / 8 / 10% de chance de dar Decomposição II por 3 / 4 / 5 segundos |
 | **Fraqueza** | Espada, machado | 5 / 8 / 10% de chance de dar Fraqueza por 3 / 4 / 5 segundos |
 | **Franco-atirador** | Arco, besta | 5% a mais de dano a cada 10 blocos de distância, até 15 / 30 / 45% |
 | **Sanguinário** | Espada | 5 / 8 / 12% a mais de dano em quem está sangrando (pela Sangria, a habilidade da skill Espadas) |
