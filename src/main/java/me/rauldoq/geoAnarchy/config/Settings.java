@@ -9,7 +9,7 @@ import java.util.Optional;
 
 /** Everything in config.yml, read once. A reload builds a new one. */
 public record Settings(
-        String token, long guildId, String activity, long warChannel, long statusChannel,
+        String token, long guildId, String activity, long warChannel, long statusChannel, long rankingsChannel,
         String invite, String map, String site,
         int codeMinutes, int maxAttempts, int lockMinutes, String linkRole, boolean syncNickname,
         int warPreparationMinutes, int flagCooldownMinutes, int upkeepCooldownHours,
@@ -49,6 +49,7 @@ public record Settings(
                 c.getString("discord.activity", "GeoAnarchy.net"),
                 c.getLong("discord.channels.war", 0),
                 c.getLong("discord.channels.status", 0),
+                channel(c.get("discord.channels.rankings")),
                 c.getString("links.invite", ""),
                 c.getString("links.map", "https://mapa.geoanarchy.net/"),
                 c.getString("links.site", "https://geoanarchy.net"),
@@ -71,6 +72,18 @@ public record Settings(
                 Math.max(1, c.getInt("vip.days-per-month", 30)),
                 coffee(c),
                 drunk(c));
+    }
+
+    /**
+     * A Discord channel id, written as a number or in quotes; 0 or "" = none. It is read with c.get(path) and no
+     * fallback of its own, so a server whose config.yml lacks the key gets the one in the plugin's own config.yml.
+     */
+    private static long channel(Object value) {
+        try {
+            return value == null ? 0 : Math.max(0, Long.parseLong(value.toString().trim()));
+        } catch (NumberFormatException notANumber) {
+            return 0;
+        }
     }
 
     private static Coffee coffee(ConfigurationSection c) {

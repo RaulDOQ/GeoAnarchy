@@ -27,6 +27,7 @@ import me.rauldoq.geoAnarchy.game.JoinListener;
 import me.rauldoq.geoAnarchy.game.Ranks;
 import me.rauldoq.geoAnarchy.game.RunOnce;
 import me.rauldoq.geoAnarchy.game.VipService;
+import me.rauldoq.geoAnarchy.game.Weekly;
 import me.rauldoq.geoAnarchy.link.LinkService;
 import me.rauldoq.geoAnarchy.storage.Database;
 import org.bukkit.Bukkit;
@@ -70,6 +71,7 @@ public final class GeoAnarchy extends JavaPlugin {
     private AlertService alerts;
     private Bot bot;
     private Ranks ranks;
+    private Weekly weekly;
     private VipService vips;
     private Coffee coffee;
     private Payments payments;
@@ -136,6 +138,9 @@ public final class GeoAnarchy extends JavaPlugin {
             newcomers = me.rauldoq.geoAnarchy.onboarding.Onboarding.startNewcomers(this, onboarding);
         }
         getServer().getPluginManager().registerEvents(ranks, this);
+        // The weekly rankings: worked out every few minutes, and the week ends on Monday at 00:00 (São Paulo).
+        weekly = new Weekly(this, ranks, System::currentTimeMillis);
+        Bukkit.getScheduler().runTaskTimer(this, weekly::tick, 20L * 30, 20L * 60);
         coffee = new Coffee(this);
         getServer().getPluginManager().registerEvents(coffee, this);
         // the drunk look of BreweryX drinks: a warped screen, falls and hiccups
@@ -298,6 +303,10 @@ public final class GeoAnarchy extends JavaPlugin {
 
     public Ranks ranks() {
         return ranks;
+    }
+
+    public Weekly weekly() {
+        return weekly;
     }
 
     public VipService vips() {

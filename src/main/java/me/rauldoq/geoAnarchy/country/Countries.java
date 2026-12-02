@@ -20,7 +20,20 @@ public interface Countries {
                   List<String> online, WarInfo war) {
     }
 
+    /**
+     * A country's place in the weekly rankings.
+     * @param level   its level as a number, 1 for the first
+     * @param warsWon wars won since it was founded
+     */
+    record Standing(String id, String name, int level, String levelName, int chunks, int warsWon) {
+    }
+
     boolean available();
+
+    /** Every country's level, chunks and wars won. */
+    default List<Standing> standings() {
+        return List.of();
+    }
 
     /** The countries a player founded or is a citizen of, founded ones first. */
     List<Country> of(UUID player);

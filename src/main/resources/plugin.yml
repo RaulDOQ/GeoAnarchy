@@ -21,8 +21,8 @@ commands:
     description: Mostra o link do mapa ao vivo.
     usage: /<command>
   ranks:
-    description: Mostra quem mais jogou e quem mais matou.
-    usage: /<command>
+    description: Os rankings da semana (zeram toda segunda); os de sempre com /ranks geral.
+    usage: /<command> [geral]
   darvip:
     description: Dá meses de um plano VIP (Geo+, Geo Ultra, Geo Ultra+) a um jogador.
     usage: /<command> <jogador> <plano> <meses>
@@ -59,7 +59,7 @@ commands:
     aliases: [peace]
   geoanarchy:
     description: Administração do plugin GeoAnarchy.
-    usage: /<command> <reload|status|cafe|rebaixar>
+    usage: /<command> <reload|status|cafe|rebaixar|semana|marco>
     permission: geoanarchy.admin
 
 permissions:

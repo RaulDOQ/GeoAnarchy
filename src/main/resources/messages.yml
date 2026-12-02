@@ -46,6 +46,20 @@ game:
   ranks-empty: "<dark_gray> -</dark_gray> <gray>Ninguém ainda."
   ranks-loading: "<prefix><gray>Os ranks ainda estão sendo calculados (<percent>%). A lista abaixo pode estar incompleta."
 
+  # ---- /ranks: os rankings da semana (zeram toda segunda às 00:00) ----
+  # Os nomes dos rankings ficam em discord.rankings.name, no fim do arquivo (valem no jogo e no Discord).
+  week-header: "<prefix><gold>Rankings da semana</gold> <gray>· zeram em <white><left></white>, na segunda às 00:00"
+  week-line: "<yellow><ranking>:</yellow> "
+  week-first: "<gray><rank>º</gray> <white><who></white> <dark_gray>(<value>)</dark_gray>"
+  week-place: "<dark_gray> · </dark_gray><gray><rank>º</gray> <white><who></white> <dark_gray>(<value>)</dark_gray>"
+  week-nobody: "<gray>ninguém ainda"
+  week-countries: "<gold>Países</gold>"
+  week-footer: "<gray>Os 3 primeiros de cada ranking de jogador ganham uma tag até a outra segunda. Os de sempre: <white>/ranks geral</white>"
+  week-loading: "<prefix><gray>Os rankings da semana ainda estão sendo calculados. Tente de novo em um minuto."
+  week-ended: "<prefix><gold>Os rankings da semana zeraram!</gold> <gray>Os 3 primeiros de cada um ganharam uma tag até a próxima segunda. O resultado está no Discord, e a nova semana no <white>/ranks</white>."
+  week-won: "<prefix><gold>Você ficou em <rank>º em <ranking> na semana!</gold> <gray>A tag é sua até a próxima segunda-feira."
+  week-ending: "<prefix><gray>A semana vai ser fechada agora: o resultado sai em instantes."
+
   # ---- VIP ----
   vip-usage: "<prefix><gray>Uso: /darvip <jogador> <plano> <meses>. Planos: <white><plans></white>"
   vip-unknown-plan: "<prefix><red>Plano desconhecido: <white><plan></white>. Os planos são: <white><plans></white>.</red>"
@@ -56,7 +70,7 @@ game:
   vip-received: "<prefix><gold>Você recebeu <white><days></white> dias de <white><plan></white>! Abra o menu com <white>/geomenu</white>.</gold>"
 
   # ---- Administração ----
-  admin-usage: "<prefix><gray>Uso: /geoanarchy reload, /geoanarchy status, /geoanarchy cafe <jogador> <qualidade> ou /geoanarchy rebaixar <país> <níveis>"
+  admin-usage: "<prefix><gray>Uso: /geoanarchy reload, /geoanarchy status, /geoanarchy cafe <jogador> <qualidade>, /geoanarchy rebaixar <país> <níveis>, /geoanarchy semana (fecha a semana dos rankings agora) ou /geoanarchy marco <jogador> <tag>"
 
   # ---- Café (bebida do BreweryX) ----
   coffee-usage: "<prefix><gray>Uso: /geoanarchy cafe <jogador online> <qualidade de 1 a 10>. O BreweryX usa isso quando alguém bebe café."
@@ -367,3 +381,36 @@ discord:
       ally: "**{sender}** pediu uma aliança com **{country}**.\nResponda no jogo, no menu do país."
       enemy: "**{sender}** quer mudar a relação com **{country}** para inimigo."
       neutral: "**{sender}** propôs neutralidade a **{country}**.\nResponda no jogo, no menu do país."
+
+  # ---- Rankings da semana e marcos de skill, no canal discord.channels.rankings do config.yml ----
+  rankings:
+    # Os nomes dos rankings, no Discord e no /ranks do jogo.
+    name:
+      xp: "XP de skills"
+      vendas: "Vendas ao mercado"
+      tempo: "Tempo de jogo"
+      kills: "Kills"
+      nivel: "Nível"
+      chunks: "Chunks"
+      guerras: "Guerras vencidas"
+    # O resultado da semana, postado toda segunda às 00:00. {from} e {to} são os dias (dd/mm).
+    title: "🏆 **Rankings da semana** ({from} a {to})"
+    line: "**{ranking}:** {places}"
+    # {medal} é 🥇, 🥈 ou 🥉. Empates dividem o lugar.
+    place: "{medal} {who} ({value})"
+    separator: " · "
+    nobody: "ninguém"
+    countries: "🏳️ **Países**"
+    footer: "Os 3 primeiros de cada ranking de jogador ganharam uma tag no jogo, que fica até a próxima segunda. A nova semana já começou: veja com `/ranks` no jogo."
+    # O GeoSkills avisa quando alguém chega ao nível 500, 1000 ou 1500 de uma skill.
+    milestone: "🎖️ **{player}** chegou ao nível **{level}** em **{skill}**!"
+    skill:
+      mineracao: "Mineração"
+      lenhador: "Lenhador"
+      escavacao: "Escavação"
+      agricultura: "Agricultura"
+      pesca: "Pesca"
+      espadas: "Espadas"
+      machados: "Machados"
+      arquearia: "Arquearia"
+      defesa: "Defesa"

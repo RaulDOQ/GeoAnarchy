@@ -115,6 +115,24 @@ public final class LandsHook implements Countries, Listener {
     }
 
     @Override
+    public List<Standing> standings() {
+        List<Standing> out = new ArrayList<>();
+        for (Land land : lands.getLands()) {
+            if (quietly(land::exists, true) && isCountry(land)) {
+                me.angeschossen.lands.api.levels.Level level = quietly(land::getLevel, null);
+                int number = 0;
+                for (var at = level; at != null && number < 1000; at = at.getPrevious()) {
+                    number++;
+                }
+                String levelName = level == null ? "" : quietly(() -> stripColors(level.getName()), "");
+                out.add(new Standing(land.getULID().toString(), land.getName(), number, levelName,
+                        land.getChunksAmount(), quietly(() -> land.getStats().getWon(), 0)));
+            }
+        }
+        return out;
+    }
+
+    @Override
     public List<Country> led(UUID player, java.util.Collection<String> leaderRoles) {
         List<Country> out = new ArrayList<>();
         for (Land land : lands.getLands()) {

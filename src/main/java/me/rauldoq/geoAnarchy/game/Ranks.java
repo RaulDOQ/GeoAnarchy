@@ -88,7 +88,12 @@ public final class Ranks implements Listener {
             .thenComparing(Entry::name, String.CASE_INSENSITIVE_ORDER)
             .thenComparing(Entry::name);
 
-    private record Row(String name, long hours, long kills) {
+    private record Row(String name, long ticks, long kills) {
+
+        long hours() {
+            // PLAY_ONE_MINUTE counts ticks, despite its name: 20 a second.
+            return ticks / 20L / 3600L;
+        }
     }
 
     private final Source source;
@@ -213,9 +218,24 @@ public final class Ranks implements Listener {
         }
         Row row = rows.get(player);
         if (row != null && row.kills() != kills) {
-            store(player, new Row(row.name(), row.hours(), kills));
+            store(player, new Row(row.name(), row.ticks(), kills));
         }
         publish();
+    }
+
+    /** Reads everyone online now (their numbers are in memory): for the weekly rankings. */
+    public void readOnline() {
+        for (UUID player : source.online()) {
+            read(player);
+        }
+        publish();
+    }
+
+    /** Everyone read so far, with their numbers: for the weekly rankings. */
+    public Map<UUID, Stats> snapshot() {
+        Map<UUID, Stats> out = new HashMap<>();
+        rows.forEach((player, row) -> out.put(player, new Stats(row.name(), row.ticks(), row.kills())));
+        return out;
     }
 
     private void read(UUID player) {
@@ -226,8 +246,7 @@ public final class Ranks implements Listener {
             stats = null;
         }
         if (stats != null && stats.name() != null) {
-            // PLAY_ONE_MINUTE counts ticks, despite its name: 20 a second.
-            store(player, new Row(stats.name(), stats.playTicks() / 20L / 3600L, stats.kills()));
+            store(player, new Row(stats.name(), stats.playTicks(), stats.kills()));
         }
         // a player without a name, or whose files can't be read, is left out
     }
@@ -239,7 +258,8 @@ public final class Ranks implements Listener {
             offer(topTime, new Entry(row.name(), row.hours()));
             offer(topKills, new Entry(row.name(), row.kills()));
             changed = true;
-        } else if (!old.equals(row)) {
+        } else if (!old.name().equals(row.name()) || old.hours() != row.hours() || old.kills() != row.kills()) {
+            // only what the board shows: a few more ticks of the same hour change nothing there
             rebuild = true;
             changed = true;
         }

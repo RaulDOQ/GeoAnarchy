@@ -34,7 +34,13 @@ public final class GameCommands implements TabExecutor {
             case "desvincular" -> desvincular(sender);
             case "discord" -> discord(sender, args);
             case "mapa" -> link(sender, "map", plugin.settings().map());
-            case "ranks" -> ranks(sender);
+            case "ranks" -> {
+                if (args.length > 0 && args[0].equalsIgnoreCase("geral")) {
+                    ranks(sender);
+                } else {
+                    plugin.weekly().show(sender);
+                }
+            }
             case "darvip" -> darVip(sender, args);
             case "vanishcomaura" -> vanishComAura(sender);
             case "paz" -> paz(sender, args);
@@ -250,6 +256,17 @@ public final class GameCommands implements TabExecutor {
                     plugin.countries().lowerLevel(args[1], levels, args.length > 3 ? args[3] : "");
                 }
             }
+            // /geoanarchy semana: ends the week now (results, Discord post, tags), as on Monday at 00:00
+            case "semana" -> {
+                plugin.weekly().endNow();
+                texts.send(sender, "week-ending");
+            }
+            // /geoanarchy marco <jogador> <tag>: GeoSkills runs it at a skill milestone; posted in the rankings channel
+            case "marco" -> {
+                if (args.length != 3 || !plugin.weekly().milestone(args[1], args[2])) {
+                    texts.send(sender, "admin-usage");
+                }
+            }
             default -> texts.send(sender, "admin-usage");
         }
     }
@@ -289,7 +306,9 @@ public final class GameCommands implements TabExecutor {
         } else if (name.equals("discord") && args.length == 2 && args[0].equalsIgnoreCase("acoes")) {
             options.addAll(List.of("on", "off"));
         } else if (name.equals("geoanarchy") && args.length == 1 && sender.hasPermission("geoanarchy.admin")) {
-            options.addAll(List.of("reload", "status", "cafe", "rebaixar"));
+            options.addAll(List.of("reload", "status", "cafe", "rebaixar", "semana", "marco"));
+        } else if (name.equals("ranks") && args.length == 1) {
+            options.add("geral");
         } else if (name.equals("darvip") && sender.hasPermission("geoanarchy.darvip")) {
             if (args.length == 1) {
                 for (Player online : Bukkit.getOnlinePlayers()) {

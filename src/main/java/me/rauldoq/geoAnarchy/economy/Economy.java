@@ -84,6 +84,11 @@ public interface Economy {
 
     default void listenForSales(org.bukkit.plugin.Plugin plugin, java.util.function.Consumer<UUID> sale) {}
 
+    /** What each player has sold to the market since this moment, in cents. Read in the background, like {@link #soldAtMarket}. */
+    default java.util.concurrent.CompletableFuture<java.util.Map<UUID, Long>> soldSince(long millis) {
+        return java.util.concurrent.CompletableFuture.completedFuture(java.util.Map.of());
+    }
+
     Economy NONE = new Economy() {
         @Override
         public boolean available() {

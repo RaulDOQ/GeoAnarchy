@@ -16,6 +16,9 @@ discord:
     war: 1333077790072901653
     # Canal onde o bot avisa que o servidor ligou. 0 = não avisar.
     status: 1254199563888099448
+    # Canal dos rankings da semana (o resultado toda segunda às 00:00) e dos marcos de skill (níveis 500, 1000 e 1500).
+    # 0 = não postar. Sem esta linha no arquivo vale o canal 🏆・rankings, que vem dentro do plugin.
+    rankings: 1577744135840858152
 
 links:
   invite: "https://discord.gg/nXdhtMD8Cx"
