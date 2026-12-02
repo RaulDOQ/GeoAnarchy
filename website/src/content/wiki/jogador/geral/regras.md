@@ -10,7 +10,7 @@ pessoas fora do jogo.
 
 **Como o combate funciona** (não são regras da equipe, o próprio servidor garante):
 
-- Em terra livre, qualquer um pode atacar qualquer um.
+- Em terra de ninguém (fora dos países), qualquer um pode atacar qualquer um.
 - Dentro de um país, ninguém se machuca, a não ser que os dois países estejam em uma guerra já começada.
 - Não existe teleporte.
 
