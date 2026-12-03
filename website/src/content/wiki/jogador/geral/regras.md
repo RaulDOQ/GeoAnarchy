@@ -30,6 +30,11 @@ pessoas fora do jogo.
 7. **Se passar pela equipe.**
 8. **Vender itens, Geos ou contas por dinheiro real** entre jogadores. VIP, skins e tags só na loja oficial.
 
+**Como denunciar:** no jogo, use `/reportar <jogador> <motivo>`, por exemplo `/reportar Fulano voando`. A denúncia
+chega na hora para a equipe online e também no canal da equipe no Discord, com o seu nome, o motivo e o lugar onde
+você está. Para um bug ou outro problema, escreva só o que aconteceu: `/reportar achei um bug nas lojinhas`. Para o
+Discord vai uma denúncia por minuto.
+
 **Punições:** aviso → ban temporário → ban. Casos graves (alts para segundo país, dupe, máquinas de lag, ameaças,
 dados pessoais) podem ir direto para o ban. Recursos (pedir revisão de um ban) no canal de recursos do Discord.
 

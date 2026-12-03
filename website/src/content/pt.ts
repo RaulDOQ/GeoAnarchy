@@ -409,8 +409,8 @@ export const pt = {
       paying: 'Gerando o Pix…',
       notes: {
         vip: 'Se você já tem este plano, os dias se somam aos que faltam.',
-        skin: 'A skin comprada fica no item para sempre. Para aplicar: /geomenu, Skins, Skins compradas, com o item de netherite na mão.',
-        tag: 'A tag comprada fica sua para sempre. Se você já tem esta tag para sempre, não precisa comprar de novo: veja em /geomenu, Tags.',
+        skin: 'A skin comprada fica no item para sempre. Para aplicar: /vip, Skins, Skins compradas, com o item de netherite na mão.',
+        tag: 'A tag comprada fica sua para sempre. Se você já tem esta tag para sempre, não precisa comprar de novo: veja em /vip, Tags.',
       } as Record<string, string>,
       pixTitle: 'Pague com Pix',
       pixSteps: [
@@ -602,7 +602,7 @@ export const pt = {
     vip: {
       id: 'vip',
       title: 'VIP e skins',
-      intro: 'Os planos Geo+, Geo Ultra e Geo Ultra+, o GeoMenu (/geomenu), o nome colorido, as skins de itens, as tags e as mensagens de kill e de entrada.',
+      intro: 'Os planos Geo+, Geo Ultra e Geo Ultra+, o Menu VIP (/vip), o nome colorido, as skins de itens, as tags e as mensagens de kill e de entrada.',
     },
     // The founders' wiki.
     // The tools tab (src/pages/wiki/ferramentas). Each tool is a page of its own.

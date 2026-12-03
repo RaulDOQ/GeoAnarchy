@@ -39,7 +39,7 @@ Você pode ser membro de **um país por vez**. Para entrar em outro, precisa sai
 
 ## Ainda sem país?
 
-Todo jogador novo ganha um **acampamento**: uma fogueira que protege um pedaço de terra por **1 dia**. Dá tempo de guardar as suas coisas enquanto procura um país. Veja [A primeira entrada](/wiki/geral/primeira-entrada/#o-acampamento).
+Fora dos países, nada protege as suas coisas. O que todo jogador novo ganha é a **proteção de novato**: por **20 minutos** de jogo, nenhum jogador pode te machucar. Ela não protege os seus blocos nem os seus baús, e acaba quando você entra num país. Use esse tempo para achar um país com `/recrutando`. Veja [A proteção de novato](/wiki/geral/primeiros-passos/#a-proteção-de-novato).
 
 ## Quer fundar um país?
 

@@ -6,7 +6,7 @@ order: 3
 
 ## Como escolher
 
-Abra o **/geomenu** e clique em **Tags**, **Mensagens de kill**, **Mensagens de entrada**, **Mensagens de morte**, **Efeitos de kill** ou **Efeitos de morte**. Cada botão mostra o texto com o seu nome, do jeito que os outros vão ler. Clique em um para usar. O que você está usando brilha.
+Abra o **/vip** e clique em **Tags**, **Mensagens de kill**, **Mensagens de entrada**, **Mensagens de morte**, **Efeitos de kill** ou **Efeitos de morte**. Cada botão mostra o texto com o seu nome, do jeito que os outros vão ler. Clique em um para usar. O que você está usando brilha.
 
 As opções de um plano que você não tem continuam aparecendo, com o plano que elas precisam. Quem tem um plano pode escolher também tudo o que os planos de baixo dão.
 

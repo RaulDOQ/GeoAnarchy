@@ -52,9 +52,9 @@ Porque você ainda não escolheu o seu continente. Use `/comecar` e escolha. Dep
 
 Siga os [primeiros passos](/wiki/geral/primeiros-passos/): abrir o guia, dormir numa cama, passar uma noite, ver os países recrutando, vender algo e entrar num país. Eles valem ₲ 100 no total. O painel da direita mostra o que falta.
 
-### Para que serve a fogueira que eu ganhei?
+### Tenho alguma proteção no começo?
 
-É um **acampamento**: coloque no chão e ele protege um pedaço de terra por 1 dia. Veja [O acampamento](/wiki/geral/primeira-entrada/#o-acampamento).
+Contra jogadores, sim: depois do pouso, por **20 minutos** de jogo, ninguém pode te machucar, e você também não pode atacar ninguém. Os seus blocos e baús, não: fora dos países, qualquer um quebra e abre tudo. Para guardar as suas coisas em segurança, entre num país. Veja [A proteção de novato](/wiki/geral/primeiros-passos/#a-proteção-de-novato).
 
 ## Viagem
 
@@ -78,7 +78,7 @@ Não, os dois estão fechados. Os itens deles são vendidos no `/shop`. Veja [O 
 
 ### Morri. Perdi tudo?
 
-Não. Os seus itens e o seu XP ficam num **túmulo** onde você morreu, por **24 horas**. Mas qualquer jogador pode abrir: volte rápido. O seu dinheiro nunca se perde. Veja [Morrer e túmulos](/wiki/geral/morte-e-tumulos/).
+Não. Os seus itens e **10% do seu XP** ficam num **túmulo** onde você morreu, por **24 horas**; o resto do XP se perde. Mas qualquer jogador pode abrir: volte rápido. O seu dinheiro nunca se perde. Veja [Morrer e túmulos](/wiki/geral/morte-e-tumulos/).
 
 ### Onde eu renasço?
 
@@ -109,6 +109,10 @@ Construa **dentro de um país**: lá, só os membros constroem, quebram e abrem 
 ### Alguém pode atacar o meu país quando eu estou offline?
 
 Uma guerra só pode ser declarada contra um país que existe há mais de 24 horas e que tem **2 ou mais jogadores online** na hora. Mas, depois de declarada, a guerra segue mesmo que vocês saiam do jogo. Veja [Guerras](/wiki/pais/paises/guerras/).
+
+### Uma guerra pode acabar com o meu país?
+
+Não de uma vez. Toda guerra é uma **Escaramuça**: o inimigo só toma os chunks onde vence uma bandeira de captura, um de cada vez, e eles passam a ser dele. No fim, quem perde entrega **20% do banco** do país e cai **1 nível**; quem se rende, **50%** e **2 níveis**. O dinheiro na carteira dos jogadores nunca é tocado. Veja [Guerras](/wiki/pais/paises/guerras/).
 
 ### Fui removido do meu país sem ninguém me expulsar.
 
@@ -152,7 +156,7 @@ Fiquem perto e use `/marry <jogador>`. Veja [Casamento](/wiki/geral/casamento/).
 
 ### Como eu peço ajuda ou denuncio alguém?
 
-`/helpop <mensagem>` manda a mensagem para a equipe online. Se ninguém responder, fale no [Discord](/wiki/geral/discord/).
+Use `/reportar`. Para denunciar, escreva o nome do jogador e o motivo: `/reportar Fulano voando`. Para pedir ajuda ou contar um bug, escreva só a mensagem: `/reportar achei um bug nas lojinhas`. A mensagem chega para a equipe online e também no canal da equipe no [Discord](/wiki/geral/discord/). Veja as [Regras](/wiki/geral/regras/).
 
 ### Dá para ficar AFK?
 
@@ -162,6 +166,14 @@ Dá. Depois de 5 minutos parado, você aparece como AFK, mas não é desconectad
 
 `/ranks` (quem mais jogou e quem mais matou), `/ricos`, `/skills top` e `/pais top`. Veja [Rankings](/wiki/geral/rankings/).
 
+### O que são as conquistas?
+
+Uma aba **GeoAnarchy** na tela de Progressos (tecla **L**): pisar nos continentes, visitar as 62 capitais, horas de jogo, barco, bebidas e skills. Cada uma paga Geos uma vez só, e as maiores dão uma tag. Veja [Conquistas](/wiki/geral/conquistas/).
+
+### Como eu faço as bebidas?
+
+No caldeirão com água e fogo embaixo; algumas também vão ao suporte de poções e ao barril. As 20 receitas estão em [Bebidas](/wiki/itens/bebidas/).
+
 ### Onde eu vejo tudo o que o VIP dá?
 
-Em [Planos e o GeoMenu](/wiki/vip/planos-e-menu/) e na [Loja](/loja/). O `/geomenu` abre para todos, com ou sem plano.
+Em [Planos e o Menu VIP](/wiki/vip/planos-e-menu/) e na [Loja](/loja/). O `/vip` abre para todos, com ou sem plano.

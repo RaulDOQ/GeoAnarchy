@@ -25,7 +25,7 @@ Cada pacote tem uma skin para os 9 tipos de item: espada, picareta, machado, pá
 
 ## Aplicar e remover
 
-Em **/geomenu**, abra **Skins**:
+Em **/vip**, abra **Skins**:
 
 - **Clique** num pacote para aplicar a skin no item da sua mão.
 - **Shift + clique** aplica em tudo o que você segura e veste.
@@ -54,7 +54,7 @@ Uma skin também pode ser **comprada separada**, na [loja](/loja/skins/), sem pr
 - **Não pode ser trocada nem removida.** Escolha bem o item antes de aplicar.
 - **Cada skin comprada vale para um item**, do tipo dela: a espada vai numa espada de netherite, o capacete num capacete.
 
-Para aplicar: em **/geomenu**, abra **Skins** e depois **Skins compradas**, segure o item de netherite na mão e clique na skin. Quem não tem plano abre as skins compradas direto pelo botão **Skins**.
+Para aplicar: em **/vip**, abra **Skins** e depois **Skins compradas**, segure o item de netherite na mão e clique na skin. Quem não tem plano abre as skins compradas direto pelo botão **Skins**.
 
 > **Exemplo:** você compra a espada Caos e aplica na sua espada de netherite. Você morre e quem te matou pega a espada: ela continua com a skin Caos, agora dele.
 

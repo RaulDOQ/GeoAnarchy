@@ -36,7 +36,7 @@ Muitos menus aparecem como **janelas do Bedrock**, com botões, em vez de um ba�
 
 - o mapa para escolher o continente na primeira entrada;
 - o menu do país (`/pais`);
-- o GeoMenu (`/geomenu`);
+- o menu do servidor (`/menu`) e o Menu VIP (`/vip`);
 - o `/shop`, o `/lojinhas` e o menu das lojinhas.
 
 No Java, algumas ações usam **Shift + clique**. No Bedrock, essas ações aparecem como um **segundo botão** na janela. Numa lojinha, por exemplo, você aperta a oferta e a janela pergunta quantos quer.

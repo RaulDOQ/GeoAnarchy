@@ -17,7 +17,7 @@ Quem joga no celular, no tablet ou no Minecraft do Windows usa o Bedrock. O que 
 
 ## A primeira vez
 
-1. **Aceite o pacote de recursos.** O jogo pergunta enquanto conecta. É ele que mostra a lista de jogadores, o painel da direita, o GeoMenu e as skins dos itens. Ele só baixa uma vez.
+1. **Aceite o pacote de recursos.** O jogo pergunta enquanto conecta. É ele que mostra a lista de jogadores, o painel da direita, os menus desenhados e as skins dos itens. Ele só baixa uma vez.
 2. **Crie uma senha.** Na primeira entrada, digite `/register <senha> <senha>` (a mesma senha duas vezes). A senha precisa ter de **8 a 64** caracteres, e senhas fáceis demais, como `12345678`, são recusadas.
 3. **Entre com a senha.** Das próximas vezes, digite `/login <senha>`. O servidor não lembra de você: a senha é pedida em toda entrada.
 4. **Escolha o seu continente.** Logo depois do login, abre um mapa para você escolher onde começar. Tudo sobre isso está em [A primeira entrada](/wiki/geral/primeira-entrada/).

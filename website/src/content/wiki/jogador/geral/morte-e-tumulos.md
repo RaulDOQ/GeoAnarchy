@@ -12,7 +12,7 @@ Quando você morre, os seus itens **não caem no chão**. Eles vão para um **t�
 - quanto tempo falta para o túmulo sumir;
 - quantos itens e quanto XP ele guarda.
 
-O túmulo guarda **todos os seus itens** e **todo o seu XP**. O seu dinheiro não vai para o túmulo: ele fica na carteira, e ninguém pode roubá-lo.
+O túmulo guarda **todos os seus itens**, mas só **10% do seu XP**: o resto do XP se perde. O seu dinheiro não vai para o túmulo: ele fica na carteira, e ninguém pode roubá-lo.
 
 ## Quanto tempo ele dura
 

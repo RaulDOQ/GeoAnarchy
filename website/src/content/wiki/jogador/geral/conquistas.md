@@ -140,4 +140,4 @@ As skills são as do `/skills`.
 | **[SOMMELIER]** | Sommelier |
 | **[FAZ-TUDO]** | Faz-Tudo |
 
-São **tags exclusivas**: não estão à venda e não vêm com nenhum plano. Ficam suas para sempre, com ou sem plano, e só aparecem na sua lista de tags depois que você ganha. Para usar uma, abra o **/geomenu** e clique em **Tags**. Veja [Tags e mensagens](/wiki/vip/tags-e-mensagens/#tags-exclusivas).
+São **tags exclusivas**: não estão à venda e não vêm com nenhum plano. Ficam suas para sempre, com ou sem plano, e só aparecem na sua lista de tags depois que você ganha. Para usar uma, abra o **/vip** e clique em **Tags**. Veja [Tags e mensagens](/wiki/vip/tags-e-mensagens/#tags-exclusivas).

@@ -15,9 +15,9 @@ order: 4
 
 ## Depois da compra
 
-- **Plano VIP:** os dias se somam aos que você já tem. Por exemplo, quem tem 10 dias de Geo+ e compra mais 1 mês fica com 40 dias. Veja quantos faltam no [/geomenu](/wiki/vip/planos-e-menu/).
-- **Skins:** ficam esperando em **/geomenu → Skins → Skins compradas**. Segure um item de netherite do tipo certo e clique na skin. Uma skin comprada fica no item para sempre. Veja [Skins](/wiki/vip/skins/).
-- **Tag:** é sua para sempre, mesmo sem plano. Use em **/geomenu → Tags**. Veja [Tags e mensagens](/wiki/vip/tags-e-mensagens/).
+- **Plano VIP:** os dias se somam aos que você já tem. Por exemplo, quem tem 10 dias de Geo+ e compra mais 1 mês fica com 40 dias. Veja quantos faltam no [/vip](/wiki/vip/planos-e-menu/).
+- **Skins:** ficam esperando em **/vip → Skins → Skins compradas**. Segure um item de netherite do tipo certo e clique na skin. Uma skin comprada fica no item para sempre. Veja [Skins](/wiki/vip/skins/).
+- **Tag:** é sua para sempre, mesmo sem plano. Use em **/vip → Tags**. Veja [Tags e mensagens](/wiki/vip/tags-e-mensagens/).
 
 ## Pagou e não recebeu?
 

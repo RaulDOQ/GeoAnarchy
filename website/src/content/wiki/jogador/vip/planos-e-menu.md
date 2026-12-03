@@ -1,6 +1,6 @@
 ---
-title: Planos e o GeoMenu
-summary: Os três planos VIP, o GeoMenu (/geomenu), o nome colorido, o nome de item, o XP a mais, o impulso de XP e o que cada plano libera.
+title: Planos e o Menu VIP
+summary: Os três planos VIP, o Menu VIP (/vip), o nome colorido, o nome de item, o XP a mais, o impulso de XP e o que cada plano libera.
 order: 1
 ---
 
@@ -10,9 +10,9 @@ Existem três planos VIP, do mais simples ao mais completo: **Geo+**, **Geo Ultr
 
 Quase tudo o que os planos liberam é visual e de conforto; o Geo Ultra+ também ganha XP a mais. A lista completa de cada plano está na [Loja](/loja/).
 
-## O GeoMenu
+## O Menu VIP
 
-**/geomenu** (ou /vip) abre o menu. Ele abre para qualquer jogador, com ou sem plano.
+**/vip** (ou /menuvip) abre o Menu VIP. Ele abre para qualquer jogador, com ou sem plano. Ele também é o botão **VIP** do menu do servidor (**/menu**).
 
 No menu:
 
@@ -29,7 +29,7 @@ No menu:
 
 Um botão que é de um plano que você não tem continua aparecendo, com a indicação do plano que ele precisa. Clicar nele avisa: *“Essa funcionalidade é apenas para Geo+.”*
 
-O GeoMenu também vai ganhar botões para todos os jogadores, não só para quem tem plano.
+O resto (skills, país, mercado, encantamentos, rankings, primeiros passos, guia, regras e links) fica no menu do servidor: **/menu** (ou /geomenu).
 
 ## Nome colorido
 
@@ -87,7 +87,7 @@ O **Geo Ultra+** ganha **20% a mais de XP** das bolinhas de experiência e **20%
 
 ## Impulso de XP
 
-Uma vez por mês, quem tem o **Geo Ultra+** pode dar **30% a mais de XP para todo mundo online, por 30 minutos**. Use **/impulso** (ou o botão no /geomenu) para ver se o seu está disponível, e clique em **Ativar agora**. Todos veem o aviso no chat e uma barra no topo da tela com o tempo que falta.
+Uma vez por mês, quem tem o **Geo Ultra+** pode dar **30% a mais de XP para todo mundo online, por 30 minutos**. Use **/impulso** (ou o botão no /vip) para ver se o seu está disponível, e clique em **Ativar agora**. Todos veem o aviso no chat e uma barra no topo da tela com o tempo que falta.
 
 - Só um impulso por vez no servidor: se já tem um rodando, o seu fica guardado para depois.
 - O mês é o do calendário (horário de Brasília): o impulso de novembro libera de novo no dia 1º de dezembro.
