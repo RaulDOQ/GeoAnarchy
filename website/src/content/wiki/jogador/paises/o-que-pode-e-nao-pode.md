@@ -61,7 +61,7 @@ Enquanto a guerra acontece, nos territórios dos dois países, os inimigos podem
 - usar **TNT**: explosões de TNT e de creeper destroem blocos;
 - colocar **bandeiras de captura**, que tiram chunks do território do inimigo.
 
-Os territórios dos aliados de cada lado **não** viram campo de batalha.
+Os **aliados** de cada lado também lutam: atacam os jogadores do outro lado e colocam bandeiras de captura, que contam para o amigo, mas só nos territórios dos dois países (e fora dos países). Os territórios dos aliados **não** viram campo de batalha. Um país aliado dos dois lados não luta por nenhum.
 
 Matar um inimigo **não dá pontos**: os pontos vêm das bandeiras de captura, e cada chunk capturado passa a ser do país que o capturou. A guerra dura **3 dias**. No fim, quem tem menos pontos entrega **20% do banco** do país ao vencedor e cai **1 nível**; com 10 pontos ou menos de diferença, é empate. **Render-se é pior do que perder:** custa **50% do banco** e **2 níveis**. Os detalhes estão em [Guerras](/wiki/pais/paises/guerras/), na Wiki do País.
 

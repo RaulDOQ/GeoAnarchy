@@ -83,7 +83,7 @@ O nome fica **no item**, para sempre, com quem estiver com ele: se outra pessoa 
 
 ## XP a mais
 
-O **Geo Ultra+** ganha **20% a mais de XP** das bolinhas de experiência e **20% a mais de XP de habilidades** (as do /frpg). Funciona sozinho: não precisa ativar nada.
+O **Geo Ultra+** ganha **20% a mais de XP** das bolinhas de experiência e **20% a mais de XP de habilidades** (as do /skills). Funciona sozinho: não precisa ativar nada.
 
 ## Impulso de XP
 

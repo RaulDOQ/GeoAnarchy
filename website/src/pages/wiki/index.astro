@@ -1,7 +1,7 @@
 ---
 // "GeoWiki", the players' wiki: its front page. The first three articles are here, on
 // one page (how to join, the world, how the server works and its rules), followed by the way
-// into the economy, countries, enchantments and VIP articles, which are pages of their own
+// into the economy, countries, items, skills, enchantments and VIP articles, which are pages of their own
 // (src/content/wiki/jogador).
 import WikiLayout from '../../components/wiki/WikiLayout.astro';
 import WikiTopics from '../../components/wiki/WikiTopics.astro';
@@ -54,7 +54,7 @@ const c = pt.wiki;
     </article>
 
     {
-      [c.countries, c.items, c.enchantments, c.vip].map((part) => (
+      [c.countries, c.items, c.skills, c.enchantments, c.vip].map((part) => (
         <article id={part.id}>
           <h2 data-in="settle">{part.title}</h2>
           <p class="intro" data-in="settle" style="--d: 60ms">{part.intro}</p>

@@ -75,7 +75,7 @@ A luta dura **3 dias** (72 horas), sempre até o fim. Nos territórios dos **doi
 - acender **TNT**: as explosões de TNT e de creeper destroem blocos;
 - colocar **bandeiras de captura**.
 
-O território dos **aliados** de cada lado **não** entra na guerra. Quem morre perde os itens para um túmulo, como em qualquer morte.
+Os **aliados** de cada lado também lutam: atacam os jogadores do outro lado e colocam bandeiras de captura, que contam para o amigo, mas só nos territórios dos dois países em guerra (e fora dos países). O território dos aliados **não** entra na guerra. Um país aliado dos dois lados não luta por nenhum. Quem morre perde os itens para um túmulo, como em qualquer morte.
 
 Durante a guerra, os jogadores dos dois lados veem **INIMIGO** em cima da cabeça uns dos outros, e o chat lembra da guerra a cada 15 minutos. `/pais war info` mostra o placar e o tempo que falta.
 

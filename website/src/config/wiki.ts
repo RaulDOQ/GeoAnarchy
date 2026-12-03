@@ -22,7 +22,7 @@ export const tools = [
 
 /** The order of the sections in each wiki's side menu. A new folder also needs a name in pt.ts (`wiki.sections`). */
 const sectionOrder: Record<WikiId, readonly string[]> = {
-  jogador: ['geral', 'economia', 'paises', 'itens', 'encantamentos', 'vip'],
+  jogador: ['geral', 'economia', 'paises', 'itens', 'skills', 'encantamentos', 'vip'],
   pais: ['paises', 'economia'],
   ferramentas: [],
 };

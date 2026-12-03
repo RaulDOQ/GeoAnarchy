@@ -1,6 +1,6 @@
 ---
 title: Rankings
-summary: Quem mais jogou e quem mais matou (/ranks), os mais ricos (/ricos), os melhores nas skills (/skills top) e o ranking dos países (/pais top).
+summary: Os rankings da semana e os de sempre (/ranks), os mais ricos (/ricos), os melhores nas skills (/skills top) e o ranking dos países (/pais top).
 order: 13
 ---
 
@@ -8,15 +8,25 @@ order: 13
 
 | Comando | O que mostra |
 |---|---|
-| `/ranks` | Os **5** jogadores que mais jogaram e os **5** que mais mataram jogadores |
+| `/ranks` | Os rankings **da semana**: os **3** primeiros de cada um, de jogadores e de países |
+| `/ranks geral` | Os **5** jogadores que mais jogaram e os **5** que mais mataram jogadores, desde sempre |
 | `/ricos` | Os jogadores com mais Geos, **10** por página (`/ricos 2` para a página 2) |
 | `/skills top` | Os **10** melhores somando o nível de todas as skills |
 | `/skills top <skill>` | Os **10** melhores numa skill só |
 | `/pais top` | O ranking dos países |
 
-## Quem mais jogou e quem mais matou
+## Os rankings da semana
 
-`/ranks` mostra duas listas:
+`/ranks` mostra os **3** primeiros da semana em cada ranking:
+
+- **Jogadores:** XP de skills, vendas ao mercado, tempo de jogo e kills. Só conta o que cada um fez nesta semana.
+- **Países:** nível e chunks (como estão agora) e guerras vencidas nesta semana.
+
+Empates dividem o lugar. A semana zera toda **segunda-feira às 00:00**. Nessa hora, os 3 primeiros de cada ranking de jogador ganham uma tag até a outra segunda: **[TOP SKILLS]**, **[TOP MERCADO]**, **[TOP ONLINE]** e **[TOP KILLS]**. O resultado sai no [Discord](/wiki/geral/discord/).
+
+## Quem mais jogou e quem mais matou, desde sempre
+
+`/ranks geral` mostra duas listas:
 
 - **Quem mais jogou:** as horas de jogo de cada um, desde a primeira entrada. O tempo de quem está online é atualizado de poucos em poucos minutos.
 - **Quem mais matou jogadores:** as kills contra outros jogadores, em qualquer lugar. Cada kill conta na hora.

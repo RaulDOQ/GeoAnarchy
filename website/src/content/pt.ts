@@ -233,7 +233,7 @@ export const pt = {
       stats: [
         { value: '2024', label: 'O ano em que tudo começou' },
         { value: '150', label: 'Jogadores online ao mesmo tempo' },
-        { value: '1.500+', label: 'Membros no Discord' },
+        { value: '1.500+', label: 'Membros no Discord (em 2024)' },
       ],
       // Each part of the story: a year (or a short tag), a title and its paragraphs.
       parts: [
@@ -569,6 +569,7 @@ export const pt = {
       economia: 'Economia',
       paises: 'Países',
       itens: 'Itens e bebidas',
+      skills: 'Skills',
       encantamentos: 'Encantamentos',
       vip: 'VIP e skins',
     },
@@ -593,6 +594,11 @@ export const pt = {
       id: 'itens',
       title: 'Itens e bebidas',
       intro: 'O que só existe no GeoAnarchy: as armas pesadas, que batem mais forte e mais devagar, e as 20 bebidas do BreweryX, do café brasileiro à vodka russa.',
+    },
+    skills: {
+      id: 'skills',
+      title: 'Skills',
+      intro: 'Nove skills do nível 0 ao 1500, cada uma com a sua trilha de recompensas e uma habilidade para usar.',
     },
     enchantments: {
       id: 'encantamentos',

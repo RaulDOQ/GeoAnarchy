@@ -164,7 +164,7 @@ Dá. Depois de 5 minutos parado, você aparece como AFK, mas não é desconectad
 
 ### Onde eu vejo os rankings?
 
-`/ranks` (quem mais jogou e quem mais matou), `/ricos`, `/skills top` e `/pais top`. Veja [Rankings](/wiki/geral/rankings/).
+`/ranks` (os da semana; `/ranks geral` mostra os de sempre), `/ricos`, `/skills top` e `/pais top`. Veja [Rankings](/wiki/geral/rankings/).
 
 ### O que são as conquistas?
 

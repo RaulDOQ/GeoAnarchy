@@ -43,7 +43,7 @@ No Java, algumas ações usam **Shift + clique**. No Bedrock, essas ações apar
 
 ### O que aparece diferente
 
-- **Skins de itens dos planos VIP:** não aparecem no Bedrock. Os itens aparecem com a cara normal. Veja [Skins](/wiki/vip/skins/).
+- **Skins de itens dos planos VIP:** aparecem no ícone do item (espada, ferramentas e armadura). Veja [Skins](/wiki/vip/skins/).
 - **Armas pesadas:** a Espada Pesada e o Machado Pesado têm uma aparência própria também no Bedrock, e batem igual. Veja [Armas pesadas](/wiki/itens/armas-pesadas/).
 - **Lista de jogadores e painel da direita:** aparecem em texto, sem as imagens do Java.
 - **Cores RGB** (nomes coloridos, tags em degradê) aparecem um pouco diferentes.
