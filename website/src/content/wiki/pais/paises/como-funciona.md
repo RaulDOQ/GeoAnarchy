@@ -76,7 +76,7 @@ Custa **₲ 500**, pagos pelo banco do país.
 
 ## Combate
 
-Dentro de um país, **ninguém pode atacar jogadores**: nem os membros, nem os aliados, nem os estrangeiros. A única exceção é uma **guerra**: os dois países em guerra podem lutar nos territórios um do outro.
+Dentro de um país, **ninguém pode atacar jogadores**: nem os membros, nem os aliados, nem os estrangeiros. A única exceção é uma **guerra**: os dois países em guerra podem lutar nos territórios um do outro. Os **aliados** de cada lado também lutam: atacam os jogadores do outro lado e colocam bandeiras de captura, que contam para o amigo, mas só nos territórios dos dois países em guerra (e fora dos países). O território dos aliados **não** entra na guerra. Um país aliado dos dois lados não luta por nenhum.
 
 Isso vale para todos os países, e o Fundador não pode mudar. Na Terra de ninguém, fora dos países, o PvP vale sempre. Veja [Combate e PvP](/wiki/geral/combate/) e [Guerras](/wiki/pais/paises/guerras/).
 

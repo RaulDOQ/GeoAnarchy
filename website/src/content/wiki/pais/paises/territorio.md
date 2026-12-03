@@ -70,7 +70,7 @@ O país pode dividir partes do território em **áreas** e **alugar** ou **vende
 - Cada jogador pode alugar até **3 terrenos** ao mesmo tempo.
 - `/pais rental list` mostra todas as ofertas de aluguel do servidor.
 
-A área é marcada com a **Ferramenta de seleção** (a enxada de ouro que todo jogador novo ganha).
+A área é marcada com a **Ferramenta de seleção** (a enxada de ouro do Lands).
 
 ## Países abandonados
 

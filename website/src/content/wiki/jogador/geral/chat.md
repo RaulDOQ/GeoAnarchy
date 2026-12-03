@@ -53,7 +53,7 @@ Quer avisar alguém que não está online? Deixe um recado:
 
 ## Chamar a equipe
 
-`/helpop <mensagem>` manda a sua mensagem só para a equipe do servidor online. Use para pedir ajuda ou denunciar algo. Se ninguém da equipe estiver online, fale no [Discord](/wiki/geral/discord/).
+`/helpop <mensagem>` manda a sua mensagem só para a equipe do servidor: para quem está online e para o canal da equipe no Discord. Use para pedir ajuda ou denunciar algo. Se ninguém da equipe estiver online, fale no [Discord](/wiki/geral/discord/).
 
 ## Regras do chat
 

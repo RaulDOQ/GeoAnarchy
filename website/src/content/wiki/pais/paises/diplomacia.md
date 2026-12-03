@@ -19,7 +19,7 @@ Isso manda um **pedido de aliança**. O outro país precisa aceitar, no menu do 
 - Os membros de um país aliado viram **Aliados** no seu território: abrem portas, usam botões e alavancas, negociam com aldeões, usam barcos e pérolas do End. **Não** constroem, não quebram e não abrem baús.
 - Os aliados podem anexar chunks **colados** no território um do outro. Entre países que não são aliados, sempre fica pelo menos **1 chunk livre** no meio.
 - Um país **não pode declarar guerra** a um aliado.
-- Numa guerra, o território dos aliados **não** vira campo de batalha.
+- Numa guerra, os **aliados** de cada lado também lutam: atacam os jogadores do outro lado e colocam bandeiras de captura, que contam para o amigo, mas só nos territórios dos dois países em guerra (e fora dos países). O território dos aliados **não** entra na guerra. Um país aliado dos dois lados não luta por nenhum.
 
 Cada país pode ter até **10 aliados**.
 

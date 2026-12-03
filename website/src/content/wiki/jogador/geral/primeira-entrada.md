@@ -44,9 +44,9 @@ Depois que você escolhe, o servidor procura um lugar seguro no continente: em t
 
 ### Mãos vazias até o pouso
 
-Até escolher o continente, você **não pode pegar itens** do chão, abrir baús, barris, fornalhas e o baú do End, nem negociar com aldeões. E você só pode pousar levando as **ferramentas do Lands** (veja abaixo).
+Até escolher o continente, você **não pode pegar itens** do chão, abrir baús, barris, fornalhas e o baú do End, nem negociar com aldeões. Você entra **de mãos vazias**, e só pode pousar assim.
 
-Se você estiver carregando qualquer outro item, o pouso é recusado. Largue o item com a tecla **Q** e use `/comecar` de novo.
+Se você estiver carregando algum item, o pouso é recusado. Largue o item com a tecla **Q** e use `/comecar` de novo.
 
 Isso existe para ninguém usar uma conta nova para levar um inventário cheio para o outro lado do mundo.
 
@@ -60,11 +60,11 @@ Quando você pousa, ganha:
 | No corpo | Armadura de couro completa (já vestida) |
 | No último espaço da barra | O livro **Guia do GeoAnarchy** |
 
-As ferramentas do Lands vão para o inventário. O guia também abre a qualquer hora com `/guia`.
+O guia também abre a qualquer hora com `/guia`.
 
 ## As ferramentas do Lands
 
-Todo jogador novo recebe dois itens do Lands, o plugin dos países:
+O Lands, o plugin dos países, tem duas ferramentas (o jogador novo **não** ganha essas ferramentas na entrada):
 
 | Item | Parece com | Para que serve |
 |---|---|---|
