@@ -19,6 +19,10 @@ discord:
     # Canal dos rankings da semana (o resultado toda segunda às 00:00) e dos marcos de skill (níveis 500, 1000 e 1500).
     # 0 = não postar. Sem esta linha no arquivo vale o canal 🏆・rankings, que vem dentro do plugin.
     rankings: 1577744135840858152
+    # Canal da equipe onde chegam as denúncias do /reportar: quem denunciou, quem foi denunciado, o motivo e onde.
+    # Uma por jogador por minuto. O bot precisa poder ver e escrever nele. "" ou 0 = não repassar (o /reportar
+    # continua avisando só a equipe online no jogo).
+    reports: ""
 
 links:
   invite: "https://discord.gg/nXdhtMD8Cx"
@@ -61,6 +65,12 @@ wars:
   # No fim do prazo da guerra, uma diferença de pontos deste tamanho ou menor é empate: ninguém paga nem perde
   # nível. 0 = só o placar igual empata. (Fica aqui porque o Lands apaga essa opção do modes.yml da Escaramuça.)
   draw-margin: 10
+  # Na guerra, dentro de países só se luta nos dois países em guerra (no mundo selvagem, em qualquer lugar). Vale para
+  # todos: dois inimigos dentro de um país neutro não se acertam lá.
+  # Aliados: o Lands põe os países aliados de cada lado no time desse lado (e não deixa mudar alianças até a guerra
+  # acabar). true = quem é de um país aliado luta pelo seu lado, com a mesma regra de lugar; um país aliado dos dois
+  # lados não luta por nenhum. false = os aliados não lutam, só os dois países em guerra.
+  allies-fight: true
 
 # Coisas que mexem em dinheiro pelo Discord: /depositar e /pagar.
 actions:

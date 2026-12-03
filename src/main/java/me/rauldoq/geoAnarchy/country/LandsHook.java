@@ -491,7 +491,7 @@ public final class LandsHook implements Countries, Listener {
         LandPlayer second = lands.getLandPlayer(other.getUniqueId());
         if (first != null && second != null) {
             for (War war : first.getWars()) {
-                if (enemies(war.getTeam(first), war.getTeam(second))) {
+                if (enemies(war.getTeam(first), war.getTeam(second)) && mayFightHere(war, one, first, other, second)) {
                     return true;
                 }
             }
@@ -499,10 +499,62 @@ public final class LandsHook implements Countries, Listener {
         return false;
     }
 
+    /**
+     * Where a war fight counts (t76). Inside countries, only inside the two countries at war; the wild always.
+     * This holds for everyone, so two enemies meeting in a neutral country don't fight there. Allies: Lands itself
+     * puts the countries allied to a side into that side's team (they can also place capture flags for it), and
+     * freezes every relation of those countries until the war ends. A country allied to both sides, which Lands puts
+     * with the attacker, fights for neither. wars.allies-fight: false = allies don't fight at all.
+     */
+    private boolean mayFightHere(War war, Player one, LandPlayer first, Player other, LandPlayer second) {
+        boolean firstAlly = !member(war, first);
+        boolean secondAlly = !member(war, second);
+        if ((firstAlly || secondAlly) && (!settings.get().warAllies()
+                || firstAlly && alliedToBoth(war, first) || secondAlly && alliedToBoth(war, second))) {
+            return false;
+        }
+        Land here = landAt(one);
+        Land there = landAt(other);
+        return (here == null || side(war, here)) && (there == null || side(war, there));
+    }
+
+    /** One side of the war: the attacker or defender itself, or a country of a nation that is. */
+    private static boolean side(WarState war, Land land) {
+        Nation nation = land.getNation();
+        for (MemberHolder holder : List.of(war.getAttacker(), war.getDefender())) {
+            if (holder.getULID().equals(land.getULID()) || nation != null && holder.getULID().equals(nation.getULID())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static boolean member(War war, LandPlayer player) {
+        return player.getLands().stream().anyMatch(land -> side(war, land));
+    }
+
+    private static boolean alliedToBoth(War war, LandPlayer player) {
+        return alliedTo(war.getAttacker(), player) && alliedTo(war.getDefender(), player);
+    }
+
+    private static boolean alliedTo(MemberHolder side, LandPlayer player) {
+        for (Land land : player.getLands()) {
+            Nation nation = land.getNation();
+            if (side.isAlly(land) || nation != null && side.isAlly(nation)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     /** Standing in a country, a camp or an admin land: anything Lands has claimed. */
     private boolean inLand(Player player) {
+        return landAt(player) != null;
+    }
+
+    private Land landAt(Player player) {
         org.bukkit.Location at = player.getLocation();
-        return lands.getLandByChunk(at.getWorld(), at.getBlockX() >> 4, at.getBlockZ() >> 4) != null;
+        return lands.getLandByChunk(at.getWorld(), at.getBlockX() >> 4, at.getBlockZ() >> 4);
     }
 
     /**
@@ -553,7 +605,8 @@ public final class LandsHook implements Countries, Listener {
             War started = warOf(own);
             // getWarDeclaration() is newer than the API this is compiled against, so it is called by name.
             WarState war = started != null ? started : quietly(() -> (WarState) call(MemberHolder.class, own, "getWarDeclaration"), null);
-            MemberHolder enemy = war == null ? null : war.getEnemy(own);
+            // an ally is in its friend's war (t76) but makes no peace for it
+            MemberHolder enemy = war == null || !side(war, own) ? null : war.getEnemy(own);
             if (enemy == null || enemy.equals(own)
                     || !(enemy.getName().equalsIgnoreCase(enemyName) || enemy.getCMDName().equalsIgnoreCase(enemyName))) {
                 continue;

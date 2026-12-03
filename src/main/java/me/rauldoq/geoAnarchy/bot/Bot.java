@@ -275,8 +275,21 @@ public final class Bot extends ListenerAdapter implements AlertService.Sender {
             plugin.getLogger().warning("Discord channel " + channelId + " from config.yml was not found.");
             return;
         }
-        channel.sendMessage(text).setAllowedMentions(List.of()).queue(null, error ->
-                plugin.getLogger().log(Level.WARNING, "Could not post in channel " + channelId, error));
+        post(channel, text, plugin.getLogger());
+    }
+
+    /**
+     * Never throws. JDA refuses before sending when the bot may not see or write in the channel, and Discord can
+     * refuse after: either way one warning line.
+     */
+    static void post(TextChannel channel, String text, java.util.logging.Logger log) {
+        Consumer<Throwable> refused = error -> log.warning("Could not post in Discord channel " + channel.getId()
+                + " (does the bot have View Channel and Send Messages there?): " + error);
+        try {
+            channel.sendMessage(text).setAllowedMentions(List.of()).queue(null, refused);
+        } catch (RuntimeException error) {
+            refused.accept(error);
+        }
     }
 
     // ---- What linking changes on the Discord server: a role and the nickname ----

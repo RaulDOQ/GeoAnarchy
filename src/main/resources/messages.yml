@@ -126,6 +126,10 @@ game:
   war-needs-online: "<prefix><red>Só dá para declarar guerra contra <white><country></white> com pelo menos <needed> jogadores dele online (agora: <online>).</red>"
   # Na barra de ação de quem tenta atacar um jogador dentro de um país, fora de guerra.
   pvp-only-in-war: "<red>Dentro de um país só se luta em guerra."
+  # /reportar: a equipe online sempre recebe; para o Discord vai uma denúncia por jogador por minuto.
+  report-wait: "<prefix><yellow>A equipe online recebeu, mas para o Discord vai uma denúncia por minuto. Espere um pouco para mandar outra."
+  # Quem está silenciado (/emute do Essentials ou /mute do VentureChat) tentou falar no chat do país ou no /marry chat.
+  muted-chat: "<red>Você está silenciado e não pode falar neste chat."
   # /paz: paz branca, só se os dois países quiserem. <country> é o país de quem propôs, <enemy> o outro.
   peace-usage: "<prefix><gray>Uso: <white>/paz <país></white>. Propõe a paz ao país em guerra com o seu, ou aceita a proposta dele. A guerra só acaba se os dois lados quiserem: termina empatada, sem perdas para ninguém."
   peace-no-war: "<prefix><red>Nenhum país seu está em guerra contra <white><country></white>.</red>"
@@ -384,6 +388,10 @@ discord:
       ally: "**{sender}** pediu uma aliança com **{country}**.\nResponda no jogo, no menu do país."
       enemy: "**{sender}** quer mudar a relação com **{country}** para inimigo."
       neutral: "**{sender}** propôs neutralidade a **{country}**.\nResponda no jogo, no menu do país."
+
+  # ---- /reportar no jogo, no canal discord.channels.reports do config.yml ----
+  # {reported} é a primeira palavra do texto quando ela é o nome de um jogador; {world} {x} {y} {z} é onde quem denunciou está.
+  report: "🚨 **Denúncia** de **{reporter}**\nDenunciado: **{reported}**\nMotivo: {reason}\nOnde: {world} {x}, {y}, {z}"
 
   # ---- Rankings da semana e marcos de skill, no canal discord.channels.rankings do config.yml ----
   rankings:

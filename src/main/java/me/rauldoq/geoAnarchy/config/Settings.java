@@ -10,10 +10,11 @@ import java.util.Optional;
 /** Everything in config.yml, read once. A reload builds a new one. */
 public record Settings(
         String token, long guildId, String activity, long warChannel, long statusChannel, long rankingsChannel,
+        long reportsChannel,
         String invite, String map, String site,
         int codeMinutes, int maxAttempts, int lockMinutes, String linkRole, boolean syncNickname,
         int warPreparationMinutes, int flagCooldownMinutes, int upkeepCooldownHours,
-        int warDeclareMinOnline, boolean pvpOnlyInWar, int warDrawMargin,
+        int warDeclareMinOnline, boolean pvpOnlyInWar, int warDrawMargin, boolean warAllies,
         boolean actionsEnabled, double payDailyLimit, int confirmSeconds,
         int ranksRefreshMinutes, List<VipPlan> vipPlans, int vipDaysPerMonth, Coffee coffee, Drunk drunk) {
 
@@ -50,6 +51,7 @@ public record Settings(
                 c.getLong("discord.channels.war", 0),
                 c.getLong("discord.channels.status", 0),
                 channel(c.get("discord.channels.rankings")),
+                channel(c.get("discord.channels.reports")),
                 c.getString("links.invite", ""),
                 c.getString("links.map", "https://mapa.geoanarchy.net/"),
                 c.getString("links.site", "https://geoanarchy.net"),
@@ -64,6 +66,7 @@ public record Settings(
                 Math.max(0, c.getInt("wars.declare-min-online", 2)),
                 c.getBoolean("wars.pvp-only-in-war", true),
                 Math.max(0, c.getInt("wars.draw-margin", 10)),
+                c.getBoolean("wars.allies-fight", true),
                 c.getBoolean("actions.enabled", true),
                 Math.max(0, c.getDouble("actions.pay-daily-limit", 10_000)),
                 Math.max(10, c.getInt("actions.confirm-seconds", 60)),

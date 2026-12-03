@@ -106,5 +106,8 @@ class WarRulesTest {
         off.loadFromString("wars:\n  declare-min-online: -3\n  pvp-only-in-war: false\n");
         assertEquals(0, Settings.load(off).warDeclareMinOnline(), "below zero is zero: no minimum");
         assertFalse(Settings.load(off).pvpOnlyInWar());
+        assertTrue(shipped.warAllies(), "t76: allies fight by default");
+        assertTrue(Settings.load(new YamlConfiguration()).warAllies(), "an old config.yml gets allies on");
+        assertEquals(0, shipped.reportsChannel(), "t65: the relay is off until the channel is set");
     }
 }

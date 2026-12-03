@@ -205,6 +205,12 @@ public final class GeoAnarchy extends JavaPlugin {
                 getLogger().log(Level.WARNING, "Could not connect to GeoEconomy (it has to be 1.0.0 or newer). /saldo, /preco, /depositar and /pagar are off.", error);
             }
         }
+        // /reportar (Essentials' /helpop) to the staff's Discord channel, while discord.channels.reports is set.
+        if (getServer().getPluginManager().getPlugin("Essentials") != null) {
+            me.rauldoq.geoAnarchy.bot.ReportRelay.listen(this);
+        }
+        // Muted players (Essentials or VentureChat) can't use the country chat or /marry chat either (t48).
+        me.rauldoq.geoAnarchy.game.MutedChat.listen(this);
         // The store: each CentralCart delivery gets its ID, so a delivery sent again is not given twice.
         if (getServer().getPluginManager().getPlugin("CentralCart") != null) {
             try {
