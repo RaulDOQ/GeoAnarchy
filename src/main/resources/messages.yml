@@ -105,7 +105,7 @@ game:
   start-already: "<prefix><gray>Você já escolheu onde começar."
   start-too-late: "<prefix><gray>A escolha de onde começar é só para quem acabou de chegar."
   start-no-items: "<prefix><gray>Você só pode pegar itens e abrir baús depois de escolher seu continente. Use <white>/comecar</white>."
-  start-carrying: "<prefix><gray>Você só pode pousar levando as ferramentas do Lands. Largue os outros itens (tecla Q) e escolha de novo com <white>/comecar</white>."
+  start-carrying: "<prefix><gray>Você só pode pousar de mãos vazias, largue os itens (tecla Q) e escolha de novo com <white>/comecar</white>."
   start-reset: "<prefix><gray>A escolha de <white><player></white> foi zerada. O menu aparece de novo com <white>/comecar</white>."
   start-not-online: "<prefix><red><player> não está online."
 

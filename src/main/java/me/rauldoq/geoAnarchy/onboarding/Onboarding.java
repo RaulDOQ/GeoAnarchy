@@ -19,9 +19,11 @@ import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.block.BlockDispenseArmorEvent;
+import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.EntityPickupItemEvent;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryCloseEvent;
@@ -72,6 +74,8 @@ public final class Onboarding implements Listener, TabExecutor {
     private final NamespacedKey guideItemKey;
     /** Set once the starter kit was given, so it is never given twice. */
     private final NamespacedKey kitKey;
+    /** Set by /comecar reiniciar: the play time (ticks) at the reset, so a tester counts as just arrived. */
+    private final NamespacedKey resetKey;
     /** Lands' own tag on every item it makes (selection tool, info tool, camp...): how Lands itself knows them. */
     private final NamespacedKey landsItem = new NamespacedKey("lands", "type");
     private Newcomers newcomers;
@@ -83,6 +87,8 @@ public final class Onboarding implements Listener, TabExecutor {
     private final Map<UUID, BukkitTask> waiting = new ConcurrentHashMap<>();
     /** When each player was last told they can't take items yet: picking up is tried again every tick. */
     private final Map<UUID, Long> toldNoItems = new HashMap<>();
+    /** While the selector is open: no damage of any kind, until this time (ms), a choice or closing it. */
+    private final Map<UUID, Long> shielded = new HashMap<>();
     private Method authMeCheck;
     private Object authMeApi;
 
@@ -95,6 +101,7 @@ public final class Onboarding implements Listener, TabExecutor {
         this.bookKey = new NamespacedKey(plugin, "guide");
         this.guideItemKey = new NamespacedKey(plugin, "guide_book");
         this.kitKey = new NamespacedKey(plugin, "starter_kit");
+        this.resetKey = new NamespacedKey(plugin, "start_reset");
     }
 
     /** The first hours after landing (steps, protection, tips) and recruiting. */
@@ -173,8 +180,10 @@ public final class Onboarding implements Listener, TabExecutor {
 
     // ---- who gets it ---------------------------------------------------------------------------------------------
 
+    /** Minutes played since they arrived, or since /comecar reiniciar. */
     private int playedMinutes(Player player) {
-        return player.getStatistic(Statistic.PLAY_ONE_MINUTE) / 1200;
+        Integer from = player.getPersistentDataContainer().get(resetKey, PersistentDataType.INTEGER);
+        return Math.max(0, player.getStatistic(Statistic.PLAY_ONE_MINUTE) - (from == null ? 0 : from)) / 1200;
     }
 
     /** Never chose a continent, and still in their first minutes of play. */
@@ -241,6 +250,7 @@ public final class Onboarding implements Listener, TabExecutor {
 
     void open(Player player) {
         pressed.remove(player.getUniqueId());
+        shielded.put(player.getUniqueId(), System.currentTimeMillis() + 1000L * config().getInt("menu-shield-seconds", 120));
         if (forms != null && forms.bedrock(player)) {
             forms.show(this, player);
             return;
@@ -257,6 +267,9 @@ public final class Onboarding implements Listener, TabExecutor {
             return counts;
         }
         for (Player p : world.getPlayers()) {
+            if (!p.getPersistentDataContainer().has(chosenKey)) {
+                continue;
+            }
             double lon = Continent.lon(p.getLocation().getX());
             double lat = Continent.lat(p.getLocation().getZ());
             for (Continent c : ui.continents()) {
@@ -316,6 +329,7 @@ public final class Onboarding implements Listener, TabExecutor {
     }
 
     void closedWithoutChoosing(Player player) {
+        shielded.remove(player.getUniqueId());
         if (player.isOnline() && eligible(player) && !searching.contains(player.getUniqueId())) {
             player.sendMessage(game("start-closed", "minutes", String.valueOf(config().getInt("first-minutes", 30))));
         }
@@ -324,6 +338,7 @@ public final class Onboarding implements Listener, TabExecutor {
     // ---- landing -------------------------------------------------------------------------------------------------
 
     void choose(Player player, Continent continent) {
+        shielded.remove(player.getUniqueId());
         if (!eligible(player)) {
             player.sendMessage(game("start-already"));
             return;
@@ -528,9 +543,21 @@ public final class Onboarding implements Listener, TabExecutor {
         }
     }
 
+    /** No damage while choosing (the selector open), so nobody dies at the spawn before landing. */
+    @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
+    public void onDamage(EntityDamageEvent event) {
+        if (event.getEntity() instanceof Player player && event.getCause() != EntityDamageEvent.DamageCause.KILL) {
+            Long until = shielded.get(player.getUniqueId());
+            if (until != null && System.currentTimeMillis() < until) {
+                event.setCancelled(true);
+            }
+        }
+    }
+
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
         toldNoItems.remove(event.getPlayer().getUniqueId());
+        shielded.remove(event.getPlayer().getUniqueId());
     }
 
     // ---- /comecar ------------------------------------------------------------------------------------------------
@@ -546,6 +573,8 @@ public final class Onboarding implements Listener, TabExecutor {
             target.getPersistentDataContainer().remove(chosenKey);
             target.getPersistentDataContainer().remove(bookKey);
             target.getPersistentDataContainer().remove(kitKey);
+            target.getPersistentDataContainer().set(resetKey, PersistentDataType.INTEGER,
+                    target.getStatistic(Statistic.PLAY_ONE_MINUTE));
             if (newcomers != null) {
                 newcomers.reset(target);
             }

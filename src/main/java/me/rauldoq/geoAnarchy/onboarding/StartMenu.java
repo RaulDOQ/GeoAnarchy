@@ -25,8 +25,8 @@ final class StartMenu implements InventoryHolder {
     private static final NamespacedKey TOOLTIP = new NamespacedKey("geoanarchy", "geo");
     /** Without the pack: a wool in roughly each continent's colour. */
     private static final Map<String, Material> PLAIN = Map.of(
-            "america-do-norte", Material.BLUE_WOOL, "america-do-sul", Material.LIME_WOOL, "europa", Material.PURPLE_WOOL,
-            "africa", Material.ORANGE_WOOL, "asia", Material.RED_WOOL, "oceania", Material.CYAN_WOOL);
+            "america-do-norte", Material.BLUE_WOOL, "america-do-sul", Material.YELLOW_WOOL, "europa", Material.PURPLE_WOOL,
+            "africa", Material.ORANGE_WOOL, "asia", Material.RED_WOOL, "oceania", Material.PINK_WOOL);
 
     private final Inventory inventory;
     private final Map<Integer, Continent> buttons = new HashMap<>();
@@ -35,7 +35,8 @@ final class StartMenu implements InventoryHolder {
     StartMenu(Onboarding onboarding, Player player, boolean art) {
         StartUi ui = onboarding.ui();
         Component heading = onboarding.game("start-title");
-        Component title = art ? ui.title(heading, List.of(onboarding.game("start-line-1"), onboarding.game("start-line-2"))) : heading;
+        Component title = art ? ui.title(heading, List.of(onboarding.game("start-line-1"), onboarding.game("start-line-2")),
+                player.locale().getLanguage()) : heading;
         this.inventory = Bukkit.createInventory(this, ui.rows() * 9, title);
         this.randomSlot = ui.randomSlot();
         if (!art) {

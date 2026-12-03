@@ -155,6 +155,8 @@ onboarding:
   # Até chegar no continente o jogador não pega itens nem abre baús, para o teleporte não levar um inventário cheio.
   # E só pousa levando as ferramentas do Lands: com qualquer outro item (de um túmulo, de uma compra) o pouso é recusado.
   empty-handed-landing: true
+  # Segundos sem levar dano de nada enquanto o menu de escolha está aberto. Acaba ao escolher ou fechar o menu.
+  menu-shield-seconds: 120
   # O lugar de chegada fica pelo menos a esta distância (em chunks) de qualquer país.
   distance-from-countries-chunks: 8
   # Quantos lugares tentar antes de desistir (água, país perto...).

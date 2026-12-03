@@ -8,6 +8,8 @@ import org.bukkit.entity.Arrow;
 import org.bukkit.entity.Firework;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Skeleton;
+import org.bukkit.entity.TNTPrimed;
+import org.bukkit.entity.Wolf;
 import org.bukkit.entity.Zombie;
 import org.junit.jupiter.api.Test;
 
@@ -68,6 +70,19 @@ class WarRulesTest {
         assertNull(LandsHook.attacker(fake(Zombie.class, null)));
         assertSame(player, LandsHook.attacker(fake(AreaEffectCloud.class, player)), "a lingering potion's cloud");
         assertNull(LandsHook.attacker(fake(AreaEffectCloud.class, null)), "a cloud nobody threw");
+        assertSame(player, LandsHook.attacker(fake(TNTPrimed.class, player)), "TNT belongs to whoever lit it");
+        assertNull(LandsHook.attacker(fake(TNTPrimed.class, null)), "TNT a dispenser or redstone lit");
+        assertSame(player, LandsHook.attacker(wolf(true, player)), "a tamed wolf's bite is its owner's");
+        assertNull(LandsHook.attacker(wolf(false, null)), "a wild wolf");
+    }
+
+    private static Wolf wolf(boolean tamed, Player owner) {
+        return (Wolf) Proxy.newProxyInstance(Wolf.class.getClassLoader(), new Class<?>[]{Wolf.class},
+                (proxy, method, args) -> switch (method.getName()) {
+                    case "isTamed" -> tamed;
+                    case "getOwner" -> owner;
+                    default -> null;
+                });
     }
 
     @Test

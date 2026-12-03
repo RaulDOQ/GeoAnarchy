@@ -28,7 +28,9 @@ public final class StartUi {
 
     static final Key FONT = Key.key("geoanarchy", "menu");
     static final TextColor TEXT = TextColor.color(0xEEF0F3);
-    static final TextColor MUTED = TextColor.color(0xA8B0BB);
+    /** The selector's own inks: its heading on the wooden sign, its two lines on the parchment. */
+    static final TextColor SIGN = TextColor.color(0xF5E9DA);
+    static final TextColor MUTED = TextColor.color(0x63412D);
 
     private final Map<String, String> glyphs = new HashMap<>();
     private final Map<String, Integer> advances = new HashMap<>();
@@ -36,6 +38,7 @@ public final class StartUi {
     private final Map<Integer, Integer> widths = new HashMap<>();
     private final List<Continent> continents = new ArrayList<>();
     private final List<Key> textFonts = new ArrayList<>();
+    private final Map<String, JsonObject> tabs = new HashMap<>();
     private final int rows;
     private final int randomSlot;
 
@@ -48,6 +51,7 @@ public final class StartUi {
         rows = start.get("rows").getAsInt();
         randomSlot = start.get("random_slot").getAsInt();
         start.getAsJsonArray("text_fonts").forEach(e -> textFonts.add(Key.key(e.getAsString())));
+        start.getAsJsonObject("tabs").entrySet().forEach(e -> tabs.put(e.getKey(), e.getValue().getAsJsonObject()));
         for (var element : start.getAsJsonArray("continents")) {
             JsonObject c = element.getAsJsonObject();
             List<double[][]> polygons = new ArrayList<>();
@@ -156,32 +160,34 @@ public final class StartUi {
     }
 
     /**
-     * The menu title that draws the whole selector: the frame, the title, the map (two halves, drawn at double
-     * resolution) and the explanation under it. The game writes a chest title 8 px in, so the pen starts there.
+     * The menu title that draws the whole selector: its page with the map (as big as the main menu's: it starts
+     * 12 px left of the window), the heading on its sign, the explanation under the map and, like the main menu, the
+     * tab under the game's own inventory word in the player's game language (other languages get none). The game
+     * writes a chest title 8 px in, so the pen starts there.
      */
-    Component title(Component heading, List<Component> lines) {
+    Component title(Component heading, List<Component> lines, String language) {
         TextComponent.Builder out = Component.text();
         int[] pen = {8};
         java.util.function.IntConsumer to = x -> {
             out.append(space(x - pen[0]));
             pen[0] = x;
         };
-        to.accept(0);
+        to.accept(-12);
         out.append(Component.text(glyphs.get("start_bg"), NamedTextColor.WHITE).font(FONT));
         pen[0] += advances.get("start_bg");
-        to.accept(22);
-        out.append(Component.text().color(TEXT).append(heading).build());
+        to.accept(23);
+        out.append(Component.text().color(SIGN).append(heading).build());
         pen[0] += width(heading);
-        to.accept(7);
-        out.append(Component.text(glyphs.get("start_map_l"), NamedTextColor.WHITE).font(FONT));
-        pen[0] += advances.get("start_map_l");
-        to.accept(7 + advances.get("start_map_l") - 1);
-        out.append(Component.text(glyphs.get("start_map_r"), NamedTextColor.WHITE).font(FONT));
-        pen[0] += advances.get("start_map_r");
         for (int i = 0; i < lines.size() && i < textFonts.size(); i++) {
             to.accept(8);
             out.append(Component.text().color(MUTED).font(textFonts.get(i)).append(lines.get(i)).build());
             pen[0] += width(lines.get(i));
+        }
+        JsonObject tab = tabs.get(language);
+        if (tab != null) {
+            String picture = tab.get("char").getAsString();
+            to.accept(tab.get("x").getAsInt());
+            out.append(Component.text(picture, NamedTextColor.WHITE).font(FONT));
         }
         return out.build();
     }

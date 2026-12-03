@@ -13,22 +13,35 @@
   "icon_site": "\uea2a",
   "icon_lock": "\uea2b",
   "icon_check": "\uea2c",
-  "tab_logo": "\uea2d",
-  "tab_card_l": "\uea2e",
-  "tab_card_r": "\uea2f",
-  "tab_foot": "\uea30",
-  "tab_divider": "\uea31",
-  "side_panel_124": "\uea32",
-  "side_panel_132": "\uea33",
-  "side_panel_140": "\uea34",
-  "side_panel_148": "\uea35",
-  "side_panel_156": "\uea36",
-  "side_panel_164": "\uea37",
-  "side_panel_172": "\uea38",
-  "side_panel_180": "\uea39",
-  "side_panel_188": "\uea3a",
-  "side_panel_196": "\uea3b",
-  "side_panel_204": "\uea3c"
+  "icon_treasury": "\uea2d",
+  "tab_logo": "\uea2e",
+  "tab_card_l": "\uea2f",
+  "tab_card_r": "\uea30",
+  "tab_foot": "\uea31",
+  "tab_divider": "\uea32",
+  "side_panel_124": "\uea33",
+  "side_panel_132": "\uea34",
+  "side_panel_140": "\uea35",
+  "side_panel_148": "\uea36",
+  "side_panel_156": "\uea37",
+  "side_panel_164": "\uea38",
+  "side_panel_172": "\uea39",
+  "side_panel_180": "\uea3a",
+  "side_panel_188": "\uea3b",
+  "side_panel_196": "\uea3c",
+  "side_panel_204": "\uea3d",
+  "side_main_124": "\uea3e",
+  "side_main_132": "\uea3f",
+  "side_main_140": "\uea40",
+  "side_logo": "\uea41",
+  "ink_country": "\uea42",
+  "ink_treasury": "\uea43",
+  "ink_bank": "\uea44",
+  "ink_kills": "\uea45",
+  "ink_deaths": "\uea46",
+  "ink_time": "\uea47",
+  "ink_lock": "\uea48",
+  "ink_check": "\uea49"
  },
  "hud_space": {
   "-1": "\uea00",
@@ -68,8 +81,27 @@
   "chosen_r4": "\ue00e",
   "chosen_r5": "\ue00f",
   "start_bg": "\ue010",
-  "start_map_l": "\ue011",
-  "start_map_r": "\ue012"
+  "tab_pt": "\ue013",
+  "tab_en": "\ue014",
+  "skills_1": "\ue015",
+  "skills_2": "\ue016",
+  "economia": "\ue017",
+  "encantamentos": "\ue018",
+  "pais": "\ue019",
+  "plaque_l": "\ue01a",
+  "plaque_r": "\ue01b",
+  "plaque_m1": "\ue01c",
+  "plaque_m2": "\ue01d",
+  "plaque_m4": "\ue01e",
+  "plaque_m8": "\ue01f",
+  "plaque_m16": "\ue020",
+  "plaque_m32": "\ue021",
+  "plaque_m64": "\ue022",
+  "plaque_m128": "\ue023",
+  "menu": "\ue024",
+  "menu_logo": "\ue025",
+  "menu_tab_pt": "\ue026",
+  "menu_tab_en": "\ue027"
  },
  "menu_space": {
   "-1": "\uf000",
@@ -96,7 +128,52 @@
   "messages": "geoanarchy:menu_d53",
   "plan": "geoanarchy:menu_d89"
  },
- "sha1": "6b6dbd15b1f3e6630ecacede3859aaf71f991762",
+ "sha1": "10bc156f1de94358562c38cbdbd450f43b777cf2",
+ "main_menus": {
+  "skills_1": {
+   "": "\uf003\uf001\ue015",
+   "pt": "\uf003\uf001\ue015\uf007\uf005\uf003\uf002\uf001\ue013",
+   "en": "\uf003\uf001\ue015\uf007\uf005\uf003\uf002\uf001\ue014"
+  },
+  "skills_2": {
+   "": "\uf003\uf001\ue016",
+   "pt": "\uf003\uf001\ue016\uf007\uf005\uf003\uf002\uf001\ue013",
+   "en": "\uf003\uf001\ue016\uf007\uf005\uf003\uf002\uf001\ue014"
+  },
+  "economia": {
+   "": "\uf004\uf002\ue017",
+   "pt": "\uf004\uf002\ue017\uf007\uf005\uf004\uf003\ue026",
+   "en": "\uf004\uf002\ue017\uf007\uf005\uf004\uf003\ue027"
+  },
+  "encantamentos": {
+   "": "\uf003\uf001\ue018",
+   "pt": "\uf003\uf001\ue018\uf007\uf005\uf003\uf002\uf001\ue013",
+   "en": "\uf003\uf001\ue018\uf007\uf005\uf003\uf002\uf001\ue014"
+  },
+  "menu": {
+   "": "\uf004\uf002\ue024\uf007\uf003\ue025",
+   "pt": "\uf004\uf002\ue024\uf007\uf003\ue025\uf006\uf005\uf004\uf002\uf001\ue026",
+   "en": "\uf004\uf002\ue024\uf007\uf003\ue025\uf006\uf005\uf004\uf002\uf001\ue027"
+  }
+ },
+ "country": {
+  "head": "\uf004\uf002\uf001\uf000\ue019",
+  "pen": 192,
+  "end": 8,
+  "tabs": {
+   "pt": {
+    "char": "\ue013",
+    "x": 5
+   },
+   "en": {
+    "char": "\ue014",
+    "x": 5
+   }
+  }
+ },
+ "main_layouts": {
+  "menu": "SSSPPPMMMSSSPPPMMMEEERRRVVVEEERRRVVVEEERRRVVVFG.....XL"
+ },
  "hud_adv": {
   "icon_online": 8,
   "icon_ping": 8,
@@ -111,22 +188,35 @@
   "icon_site": 8,
   "icon_lock": 8,
   "icon_check": 8,
+  "icon_treasury": 8,
   "tab_logo": 99,
   "tab_card_l": 112,
   "tab_card_r": 112,
   "tab_foot": 223,
   "tab_divider": 133,
-  "side_panel_124": 129,
-  "side_panel_132": 137,
-  "side_panel_140": 145,
-  "side_panel_148": 153,
-  "side_panel_156": 161,
-  "side_panel_164": 169,
-  "side_panel_172": 177,
-  "side_panel_180": 185,
-  "side_panel_188": 193,
-  "side_panel_196": 201,
-  "side_panel_204": 209
+  "side_panel_124": 147,
+  "side_panel_132": 155,
+  "side_panel_140": 163,
+  "side_panel_148": 171,
+  "side_panel_156": 179,
+  "side_panel_164": 187,
+  "side_panel_172": 195,
+  "side_panel_180": 203,
+  "side_panel_188": 211,
+  "side_panel_196": 219,
+  "side_panel_204": 227,
+  "side_main_124": 147,
+  "side_main_132": 155,
+  "side_main_140": 163,
+  "side_logo": 60,
+  "ink_country": 7,
+  "ink_treasury": 8,
+  "ink_bank": 8,
+  "ink_kills": 8,
+  "ink_deaths": 8,
+  "ink_time": 8,
+  "ink_lock": 8,
+  "ink_check": 8
  },
  "menu_adv": {
   "geomenu": 177,
@@ -145,9 +235,28 @@
   "chosen_r3": 19,
   "chosen_r4": 19,
   "chosen_r5": 19,
-  "start_bg": 177,
-  "start_map_l": 82,
-  "start_map_r": 82
+  "start_bg": 201,
+  "tab_pt": 58,
+  "tab_en": 56,
+  "skills_1": 181,
+  "skills_2": 181,
+  "economia": 201,
+  "encantamentos": 181,
+  "pais": 207,
+  "plaque_l": 9,
+  "plaque_r": 9,
+  "plaque_m1": 2,
+  "plaque_m2": 3,
+  "plaque_m4": 5,
+  "plaque_m8": 9,
+  "plaque_m16": 17,
+  "plaque_m32": 33,
+  "plaque_m64": 65,
+  "plaque_m128": 129,
+  "menu": 201,
+  "menu_logo": 70,
+  "menu_tab_pt": 58,
+  "menu_tab_en": 56
  },
  "widths": {
   "\u00a1": 2,
@@ -2579,14 +2688,28 @@
    196,
    204
   ],
-  "lines": 6,
-  "gap_line": 2
+  "main_widths": [
+   124,
+   132,
+   140
+  ],
+  "lines": 7,
+  "label_x": 16,
+  "logo_total": 75,
+  "logo_at": 16,
+  "x": 19,
+  "right": 3,
+  "icon_x": 5,
+  "paper_x": 18
  },
  "tab": {
   "inner": 222,
   "margin": 4,
   "columns": 3,
-  "logo_rows": 5
+  "logo_rows": 5,
+  "stats_from": 11,
+  "stats_to": 211,
+  "foot_inset": 10
  },
  "start": {
   "rows": 6,
@@ -2596,7 +2719,7 @@
     "id": "america-do-norte",
     "name": "Am\u00e9rica do Norte",
     "slot": 11,
-    "colour": "5b9cf0",
+    "colour": "4a7cf0",
     "lon": [
      -170,
      -52
@@ -2784,7 +2907,7 @@
     "id": "america-do-sul",
     "name": "Am\u00e9rica do Sul",
     "slot": 30,
-    "colour": "4fd08f",
+    "colour": "f0d23a",
     "lon": [
      -82,
      -34
@@ -2890,7 +3013,7 @@
     "id": "europa",
     "name": "Europa",
     "slot": 14,
-    "colour": "b48cff",
+    "colour": "a77af5",
     "lon": [
      -25,
      45
@@ -3314,7 +3437,7 @@
     "id": "africa",
     "name": "\u00c1frica",
     "slot": 23,
-    "colour": "f0b54a",
+    "colour": "ee8a2a",
     "lon": [
      -18,
      52
@@ -3470,7 +3593,7 @@
     "id": "asia",
     "name": "\u00c1sia",
     "slot": 16,
-    "colour": "ef6464",
+    "colour": "ec4a4a",
     "lon": [
      45,
      150
@@ -3912,7 +4035,7 @@
     "id": "oceania",
     "name": "Oceania",
     "slot": 35,
-    "colour": "4cc7ee",
+    "colour": "f06aa8",
     "lon": [
      112,
      180
@@ -4052,8 +4175,8 @@
    }
   ],
   "text_fonts": [
-   "geoanarchy:menu_d90",
-   "geoanarchy:menu_d100"
+   "geoanarchy:menu_d98",
+   "geoanarchy:menu_d108"
   ],
   "item_models": [
    "start_africa",
@@ -4063,7 +4186,17 @@
    "start_europa",
    "start_oceania",
    "start_random"
-  ]
+  ],
+  "tabs": {
+   "pt": {
+    "char": "\ue026",
+    "x": 5
+   },
+   "en": {
+    "char": "\ue027",
+    "x": 5
+   }
+  }
  },
  "menu_layout": {
   "rows": 6,

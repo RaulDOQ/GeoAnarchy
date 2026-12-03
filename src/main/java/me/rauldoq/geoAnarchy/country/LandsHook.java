@@ -33,6 +33,8 @@ import org.bukkit.entity.AreaEffectCloud;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Projectile;
+import org.bukkit.entity.TNTPrimed;
+import org.bukkit.entity.Tameable;
 import org.bukkit.event.Event;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -466,9 +468,9 @@ public final class LandsHook implements Countries, Listener {
 
     /**
      * The player behind a hit: whoever struck, or whoever shot the arrow, trident, snowball, firework rocket or
-     * splash potion, or threw the lingering potion whose cloud does the harm. Potion effects that do no damage
-     * themselves (poison, slowness), TNT, end crystals, tamed animals and fishing rods are left out: rare, and
-     * accepted.
+     * splash potion, threw the lingering potion whose cloud does the harm, lit the TNT, or owns the tamed wolf (any
+     * tamed pet). Potion effects that do no damage themselves (poison, slowness), end crystals, TNT minecarts and
+     * fishing rods are left out: rare, and accepted.
      */
     static Player attacker(Entity damager) {
         if (damager instanceof Projectile projectile) {
@@ -476,6 +478,12 @@ public final class LandsHook implements Countries, Listener {
         }
         if (damager instanceof AreaEffectCloud cloud) {
             return cloud.getSource() instanceof Player thrower ? thrower : null;
+        }
+        if (damager instanceof TNTPrimed tnt) {
+            return tnt.getSource() instanceof Player lighter ? lighter : null;
+        }
+        if (damager instanceof Tameable pet && pet.isTamed()) {
+            return pet.getOwner() instanceof Player owner ? owner : null;
         }
         return damager instanceof Player player ? player : null;
     }
@@ -888,7 +896,8 @@ public final class LandsHook implements Countries, Listener {
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onInvite(LandInvitePlayerEvent event) {
         guarded(() -> {
-            if (event.getTargetUUID() != null && event.getLand() != null) {
+            if (event.getTargetUUID() != null && event.getLand() != null
+                    && alerts.allow("invite:" + event.getLand().getULID() + ":" + event.getTargetUUID(), 600_000)) {
                 alerts.toPlayer(event.getTargetUUID(), AlertKind.INVITES,
                         alert("invite.text", "country", event.getLand().getName()));
             }
@@ -909,7 +918,8 @@ public final class LandsHook implements Countries, Listener {
                 case "enemy" -> "relation.enemy";
                 default -> "relation.neutral";
             };
-            if (sender != null && target != null) {
+            if (sender != null && target != null
+                    && alerts.allow("relation:" + sender.getULID() + ":" + target.getULID() + ":" + key, 600_000)) {
                 alerts.toCountry(country(target), AlertKind.DIPLOMACY,
                         alert(key, "sender", sender.getName(), "country", target.getName()));
             }
