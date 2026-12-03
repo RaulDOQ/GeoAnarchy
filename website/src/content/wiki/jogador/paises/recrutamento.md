@@ -29,7 +29,7 @@ Os países do **seu continente** aparecem primeiro, depois os que têm líder on
 
 > **Exemplo:** a Ana acabou de pousar na Europa. Ela digita `/recrutando` e vê Portugal no topo, com a mensagem "Procuramos fazendeiros!" e 1 líder online. Ela clica. O Pedro, Fundador de Portugal, recebe o pedido no chat, clica em **[Convidar]** e aperta Enter. A Ana aceita o convite.
 
-Abrir o `/recrutando` pela primeira vez vale **₲ 5** nos [primeiros passos](/wiki/geral/primeiros-passos/).
+Abrir o `/recrutando` pela primeira vez vale **₲ 5** nas [missões](/wiki/geral/primeiros-passos/).
 
 ## Para quem lidera um país
 

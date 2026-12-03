@@ -55,7 +55,7 @@ O jogo mostra os valores do jeito brasileiro, com o símbolo do Geo, **₲**: `�
 - **Vendendo itens ao mercado**, com `/vender`. Veja [Vender ao mercado](/wiki/economia/vender/).
 - **Vendendo para outros jogadores**, na sua [lojinha](/wiki/economia/ter-uma-lojinha/) ou para as ordens de compra das lojinhas deles.
 - **Recebendo de outros jogadores**, por serviços, trocas ou salário do seu país.
-- **Cumprindo os primeiros passos** do servidor, que valem ₲ 100 no total. Veja [Primeiros passos e proteção](/wiki/geral/primeiros-passos/).
+- **Cumprindo as missões** de quem acabou de chegar, que pagam ₲ 100 no total. Veja [Missões e proteção](/wiki/geral/primeiros-passos/).
 
 ## Quem tem mais
 

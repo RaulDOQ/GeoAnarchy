@@ -10,7 +10,7 @@ order: 2
 2. Abre um mapa do mundo. Você escolhe o **continente** onde quer começar.
 3. O servidor procura um lugar seguro nesse continente e te leva até lá. Esse é o **pouso**, e só acontece uma vez.
 4. Você ganha o **kit inicial** e o livro **Guia do GeoAnarchy**.
-5. Começam os seus [primeiros passos](/wiki/geral/primeiros-passos/), que valem Geos, e os **20 minutos de proteção** contra outros jogadores.
+5. Começam as suas [missões](/wiki/geral/primeiros-passos/), que pagam Geos, e os **20 minutos de proteção** contra outros jogadores.
 
 ## Escolher o continente
 
@@ -32,7 +32,7 @@ Digite `/comecar` para abrir de novo. Mas atenção:
 - A escolha só vale nos seus **primeiros 30 minutos de jogo**.
 - Ela só pode ser feita **uma vez**.
 
-> **Atenção:** se você não escolher nos primeiros 30 minutos, a chance acaba. Você continua no lugar onde entrou, **sem** o kit inicial, sem o guia e sem os primeiros passos.
+> **Atenção:** se você não escolher nos primeiros 30 minutos, a chance acaba. Você continua no lugar onde entrou, **sem** o kit inicial, sem o guia e sem as missões.
 
 ## O pouso
 

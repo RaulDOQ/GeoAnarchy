@@ -26,7 +26,7 @@ Quando te convidam, aparece um aviso no chat. Clique nele, ou digite:
 /pais invites accept <país>
 ```
 
-> **Exemplo:** a Ana quer entrar em Portugal. Ela abre o `/recrutando`, clica em Portugal e pede para entrar. O Pedro, que é o Fundador, recebe o pedido e digita `/pais trust Ana`. A Ana aceita com `/pais invites accept Portugal`. Pronto: agora ela é Civil de Portugal, e ganha ₲ 40 nos primeiros passos.
+> **Exemplo:** a Ana quer entrar em Portugal. Ela abre o `/recrutando`, clica em Portugal e pede para entrar. O Pedro, que é o Fundador, recebe o pedido e digita `/pais trust Ana`. A Ana aceita com `/pais invites accept Portugal`. Pronto: agora ela é Civil de Portugal, e ganha ₲ 40 nas missões.
 
 Para recusar um convite, use `/pais invites decline <país>`.
 

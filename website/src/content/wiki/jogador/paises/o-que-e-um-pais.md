@@ -31,7 +31,7 @@ Dentro de qualquer país, **ninguém pode atacar jogadores**, a não ser numa gu
 
 ### Um país é mais forte
 
-Um país tem membros para lutar junto, um banco para anexar território e lojinhas onde os membros vendem e compram (veja [Ter uma lojinha](/wiki/economia/ter-uma-lojinha/)). Entrar num país também vale **₲ 40** nos [primeiros passos](/wiki/geral/primeiros-passos/).
+Um país tem membros para lutar junto, um banco para anexar território e lojinhas onde os membros vendem e compram (veja [Ter uma lojinha](/wiki/economia/ter-uma-lojinha/)). Entrar num país também vale **₲ 40** nas [missões](/wiki/geral/primeiros-passos/).
 
 ## Cada jogador, um país
 

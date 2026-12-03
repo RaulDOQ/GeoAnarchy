@@ -29,7 +29,7 @@ No menu:
 
 Um botão que é de um plano que você não tem continua aparecendo, com a indicação do plano que ele precisa. Clicar nele avisa: *“Essa funcionalidade é apenas para Geo+.”*
 
-O resto (skills, país, mercado, encantamentos, rankings, primeiros passos, guia, regras e links) fica no menu do servidor: **/menu** (ou /geomenu).
+O resto (skills, país, mercado, encantamentos, rankings, missões, guia, regras e links) fica no menu do servidor: **/menu** (ou /geomenu).
 
 ## Nome colorido
 

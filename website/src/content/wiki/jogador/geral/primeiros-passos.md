@@ -1,33 +1,33 @@
 ---
-title: Primeiros passos e proteção
-summary: Os seis primeiros passos que valem Geos (/passos), os 20 minutos de proteção contra jogadores (/protecao), o Guia (/guia) e as dicas (/dicas).
+title: Missões e proteção
+summary: As seis missões que pagam Geos (/passos), os 20 minutos de proteção contra jogadores (/protecao), o Guia (/guia) e as dicas (/dicas).
 order: 3
 ---
 
 Tudo nesta página é para quem acabou de chegar e escolheu o continente no [primeiro login](/wiki/geral/primeira-entrada/).
 
-## Os primeiros passos
+## As missões
 
 São seis tarefas simples. Cada uma paga Geos **uma vez**, na hora em que você termina. Juntas, valem **₲ 100**.
 
-| Passo | Como fazer | Recompensa |
+| Missão | Como fazer | Recompensa |
 |---|---|---|
-| **Abrir o guia** | Digite `/guia` ou abra o livro Guia do GeoAnarchy | ₲ 5 |
-| **Dormir numa cama** | Faça uma cama (3 lãs e 3 tábuas) e deite nela. De dia, só clicar nela já vale | ₲ 15 |
-| **Passar uma noite** | Fique online uma noite inteira sem morrer. Dormir até o dia nascer também vale | ₲ 15 |
-| **Ver países recrutando** | Digite `/recrutando` | ₲ 5 |
-| **Vender ao mercado** | Venda qualquer item com `/vender` | ₲ 20 |
-| **Entrar num país** | Peça para entrar num país e aceite o convite | ₲ 40 |
+| **Abra o /guia** | Digite `/guia` ou abra o livro Guia do GeoAnarchy | ₲ 5 |
+| **Durma numa cama** | Faça uma cama (3 lãs e 3 tábuas) e deite nela. De dia, só clicar nela já vale | ₲ 15 |
+| **Sobreviva à noite** | Fique online uma noite inteira sem morrer. Dormir até o dia nascer também vale | ₲ 15 |
+| **Use /recrutando** | Digite `/recrutando` | ₲ 5 |
+| **Venda algo: /vender** | Venda qualquer item com `/vender` | ₲ 20 |
+| **Entre num país** | Peça para entrar num país e aceite o convite | ₲ 40 |
 
-> **Atenção:** se você morrer ou sair do jogo no meio da noite, o passo "Passar uma noite" começa de novo na próxima noite.
+> **Atenção:** se você morrer ou sair do jogo no meio da noite, a missão "Sobreviva à noite" começa de novo na próxima noite.
 
 ### Onde ver
 
-- **No painel da direita** da tela aparecem os passos que faltam. Eles ficam lá nas suas primeiras **5 horas** de jogo.
-- **`/passos`** abre um menu com todos os passos, o que falta e quanto cada um paga. Ele funciona sempre, mesmo depois das 5 horas.
-- **`/passos esconder`** tira os passos do painel, e **`/passos mostrar`** traz de volta. O botão do menu faz o mesmo.
+- **No painel da direita** da tela aparecem as suas missões: um quadradinho vazio em cada uma que falta e um ✔ nas que você já fez. Elas ficam lá nas suas primeiras **5 horas** de jogo.
+- **`/passos`** abre um menu com todas as missões, o que falta e quanto cada uma paga. Ele funciona sempre, mesmo depois das 5 horas.
+- **`/passos esconder`** tira as missões do painel, e **`/passos mostrar`** traz de volta. O botão do menu faz o mesmo.
 
-> **Exemplo:** o Pedro abre o guia (₲ 5), vende um monte de cana com `/vender` (₲ 20 mais o valor da cana), dorme numa cama (₲ 15), olha o `/recrutando` (₲ 5) e entra num país (₲ 40). Só falta passar uma noite.
+> **Exemplo:** o Pedro abre o guia (₲ 5), vende um monte de cana com `/vender` (₲ 20 mais o valor da cana), dorme numa cama (₲ 15), olha o `/recrutando` (₲ 5) e entra num país (₲ 40). Só falta sobreviver à noite.
 
 ## A proteção de novato
 
@@ -53,7 +53,7 @@ O jogo avisa quando faltam **5 minutos** e **1 minuto**. O tempo também aparece
 
 ## O Guia do GeoAnarchy
 
-O livro que você ganha no pouso explica o servidor em 8 páginas curtas: o mundo, os primeiros passos, os países, a falta de teleporte, o dinheiro, as lojinhas, o Discord e onde achar mais ajuda.
+O livro que você ganha no pouso explica o servidor em 8 páginas curtas: o mundo, as missões, os países, a falta de teleporte, o dinheiro, as lojinhas, o Discord e onde achar mais ajuda.
 
 Perdeu o livro? Digite **`/guia`**: ele abre na tela, sem precisar do item.
 

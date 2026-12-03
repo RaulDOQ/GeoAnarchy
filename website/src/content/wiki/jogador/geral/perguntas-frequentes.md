@@ -52,7 +52,7 @@ Porque você ainda não escolheu o seu continente. Use `/comecar` e escolha. Dep
 
 ### O que eu faço primeiro?
 
-Siga os [primeiros passos](/wiki/geral/primeiros-passos/): abrir o guia, dormir numa cama, passar uma noite, ver os países recrutando, vender algo e entrar num país. Eles valem ₲ 100 no total. O painel da direita mostra o que falta.
+Cumpra as [missões](/wiki/geral/primeiros-passos/): abrir o guia, dormir numa cama, sobreviver à noite, ver os países recrutando, vender algo e entrar num país. Elas pagam ₲ 100 no total. O painel da direita mostra o que falta.
 
 ### Tenho alguma proteção no começo?
 

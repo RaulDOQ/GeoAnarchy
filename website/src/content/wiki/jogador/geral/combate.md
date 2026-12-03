@@ -20,7 +20,7 @@ Os países e os seus limites aparecem no [mapa ao vivo](https://mapa.geoanarchy.
 
 ## Proteção de novato
 
-Nos seus primeiros **20 minutos** de jogo depois do pouso, ninguém pode te atacar e você não pode atacar ninguém. Veja [Primeiros passos e proteção](/wiki/geral/primeiros-passos/).
+Nos seus primeiros **20 minutos** de jogo depois do pouso, ninguém pode te atacar e você não pode atacar ninguém. Veja [Missões e proteção](/wiki/geral/primeiros-passos/).
 
 ## Em combate
 
