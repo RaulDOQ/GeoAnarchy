@@ -39,7 +39,7 @@ commands:
     description: Abre o Guia do GeoAnarchy.
     usage: /<command>
   passos:
-    description: Os seus primeiros passos no servidor, cada um vale Geos.
+    description: As suas missões de quem chegou, cada uma paga Geos.
     usage: /<command> [esconder|mostrar]
   dicas:
     description: Liga ou desliga as dicas para quem acabou de chegar.

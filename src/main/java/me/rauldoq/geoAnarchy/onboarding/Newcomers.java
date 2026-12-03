@@ -346,8 +346,10 @@ public final class Newcomers implements Listener, TabExecutor {
     // ---- the sidebar ---------------------------------------------------------------------------------------------
 
     /**
-     * Rows for GeoRoster's sidebar while the steps are still worth showing (row 2 stays empty: the panel draws its
-     * divider there). Empty when the player is not new, hid the steps, finished them, or has played long enough.
+     * Rows for GeoRoster's sidebar while the steps are still worth showing: the protection and an empty row while it
+     * lasts, then the title right on top of its list, so the rows read as a quest list (t112). Six rows at most (the
+     * paper is painted for six). Empty when the player is not new, hid the steps, finished them, or has played long
+     * enough.
      */
     List<String> sidebarRows(Player player) {
         if (!isNew(player) || hidden(player) || doneCount(player) == Step.values().length
@@ -358,17 +360,9 @@ public final class Newcomers implements Listener, TabExecutor {
         int left = shieldLeft(player);
         if (left > 0) {
             rows.add(row("shield", plain(game("side-protection")), timeText(left)));
-        } else {
-            long missing = 0;
-            for (Step step : Step.values()) {
-                if (!done(player, step)) {
-                    missing += cents(step);
-                }
-            }
-            rows.add(row("hint", plain(game("side-reward", "geos", whole(missing))), ""));
+            rows.add(row("gap", "", ""));
         }
         rows.add(row("head", plain(game("side-steps")), doneCount(player) + "/" + Step.values().length));
-        rows.add(row("gap", "", ""));
         List<Step> order = new ArrayList<>();
         for (Step step : Step.values()) {
             if (!done(player, step)) {
@@ -380,9 +374,9 @@ public final class Newcomers implements Listener, TabExecutor {
                 order.add(step);
             }
         }
-        for (int i = 0; i < 3 && i < order.size(); i++) {
+        for (int i = 0; rows.size() < 6 && i < order.size(); i++) {
             Step step = order.get(i);
-            rows.add(row(done(player, step) ? "done" : "todo", stepName(step), "+" + whole(cents(step))));
+            rows.add(row(done(player, step) ? "done" : "todo", stepName(step), "₲ " + whole(cents(step))));
         }
         return rows;
     }
