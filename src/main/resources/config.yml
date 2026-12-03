@@ -71,6 +71,9 @@ wars:
   # acabar). true = quem é de um país aliado luta pelo seu lado, com a mesma regra de lugar; um país aliado dos dois
   # lados não luta por nenhum. false = os aliados não lutam, só os dois países em guerra.
   allies-fight: true
+  # Numa guerra, um país nunca perde os últimos chunks: com este número de chunks ou menos, a bandeira capturada
+  # ainda dá os pontos, mas o chunk continua do país. 9 = o tamanho de um país novo. 0 = desligado.
+  min-chunks-kept: 9
 
 # Coisas que mexem em dinheiro pelo Discord: /depositar e /pagar.
 actions:

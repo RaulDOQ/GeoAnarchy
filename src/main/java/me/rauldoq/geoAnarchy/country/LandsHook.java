@@ -871,6 +871,30 @@ public final class LandsHook implements Countries, Listener {
         }
     }
 
+    /**
+     * t83: a war never takes a country's last chunks. With wars.min-chunks-kept or fewer, a captured chunk stays the
+     * defender's; the capture still scores (Lands counts it before the unclaim and claims the chunk for the capturer
+     * only if the unclaim went through). The capturers standing in the chunk are told.
+     */
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onWarCapture(ChunkDeleteEvent event) {
+        guarded(() -> {
+            int keep = settings.get().warMinChunksKept();
+            Land land = event.getLand();
+            if (keep <= 0 || event.getReason() != DeleteReason.WAR_CAPTURED || land == null
+                    || event.getUnclaimType() != ChunkDeleteEvent.UnclaimType.DEFAULT || land.getChunksAmount() > keep) {
+                return;
+            }
+            event.setCancelled(true);
+            var line = messages.get().game("war-min-chunks", "country", land.getName(), "chunks", String.valueOf(keep));
+            for (Player player : event.getWorld().getPlayers()) {
+                if (player.getLocation().getBlockX() >> 4 == event.getX() && player.getLocation().getBlockZ() >> 4 == event.getZ()) {
+                    player.sendMessage(line);
+                }
+            }
+        });
+    }
+
     /** Chunks released for unpaid upkeep come one event at a time, so they are counted and reported together. */
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onChunkDelete(ChunkDeleteEvent event) {

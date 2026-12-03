@@ -126,6 +126,8 @@ game:
   war-needs-online: "<prefix><red>Só dá para declarar guerra contra <white><country></white> com pelo menos <needed> jogadores dele online (agora: <online>).</red>"
   # Na barra de ação de quem tenta atacar um jogador dentro de um país, fora de guerra.
   pvp-only-in-war: "<red>Dentro de um país só se luta em guerra."
+  # Guerra: o país já está no tamanho mínimo (wars.min-chunks-kept); a captura conta os pontos, o chunk fica.
+  war-min-chunks: "<prefix><yellow><country> está no tamanho mínimo (<chunks> chunks): a captura vale os pontos, mas o chunk continua de <country>."
   # /reportar: a equipe online sempre recebe; para o Discord vai uma denúncia por jogador por minuto.
   report-wait: "<prefix><yellow>A equipe online recebeu, mas para o Discord vai uma denúncia por minuto. Espere um pouco para mandar outra."
   # Quem está silenciado (/emute do Essentials ou /mute do VentureChat) tentou falar no chat do país ou no /marry chat.
