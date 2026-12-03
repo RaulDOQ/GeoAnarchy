@@ -14,6 +14,8 @@ order: 14
 
 Não. Quem não tem conta original cria uma senha com `/register <senha> <senha>` na primeira entrada e usa `/login <senha>` nas próximas. Quem tem conta original entra direto.
 
+Apareceu **"Invalid session"** (sessão inválida) ao entrar? O seu nick é de uma conta original de outra pessoa: entre com outro nick.
+
 ### Esqueci a minha senha. E agora?
 
 Fale com a equipe no [Discord](/wiki/geral/discord/), dizendo o nick da conta. Não dá para recuperar sozinho.
@@ -23,7 +25,7 @@ Fale com a equipe no [Discord](/wiki/geral/discord/), dizendo o nick da conta. N
 Os motivos mais comuns:
 
 - você **recusou o pacote de recursos**: ele é obrigatório no Java 1.21.4 ou mais novo;
-- você **demorou mais de 30 segundos** para digitar o `/register` ou o `/login`;
+- você **demorou mais de 60 segundos** para digitar o `/register` ou o `/login`;
 - a sua versão do Minecraft é **mais antiga que a 1.12**.
 
 ### Posso ter mais de uma conta?
@@ -112,7 +114,7 @@ Uma guerra só pode ser declarada contra um país que existe há mais de 24 hora
 
 ### Uma guerra pode acabar com o meu país?
 
-Não de uma vez. Toda guerra é uma **Escaramuça**: o inimigo só toma os chunks onde vence uma bandeira de captura, um de cada vez, e eles passam a ser dele. No fim, quem perde entrega **20% do banco** do país e cai **1 nível**; quem se rende, **50%** e **2 níveis**. O dinheiro na carteira dos jogadores nunca é tocado. Veja [Guerras](/wiki/pais/paises/guerras/).
+Não de uma vez. Toda guerra é uma **Escaramuça**: o inimigo só toma os chunks onde vence uma bandeira de captura, um de cada vez, e eles passam a ser dele. Um país nunca fica com menos de **9 chunks** por causa de uma guerra: a partir daí, a captura ainda vale os 5 pontos, mas o chunk continua do país. No fim, quem perde entrega **20% do banco** do país e cai **1 nível**; quem se rende, **50%** e **2 níveis**. O dinheiro na carteira dos jogadores nunca é tocado. Veja [Guerras](/wiki/pais/paises/guerras/).
 
 ### Fui removido do meu país sem ninguém me expulsar.
 

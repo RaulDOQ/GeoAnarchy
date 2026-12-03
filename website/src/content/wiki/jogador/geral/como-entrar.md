@@ -22,7 +22,9 @@ Quem joga no celular, no tablet ou no Minecraft do Windows usa o Bedrock. O que 
 3. **Entre com a senha.** Das próximas vezes, digite `/login <senha>`. O servidor não lembra de você: a senha é pedida em toda entrada.
 4. **Escolha o seu continente.** Logo depois do login, abre um mapa para você escolher onde começar. Tudo sobre isso está em [A primeira entrada](/wiki/geral/primeira-entrada/).
 
-> **Atenção:** você tem **30 segundos** para digitar o `/register` ou o `/login`. Depois disso, o jogo te desconecta e você precisa entrar de novo.
+> **Atenção:** você tem **60 segundos** para digitar o `/register` ou o `/login`. Depois disso, o jogo te desconecta e você precisa entrar de novo.
+
+> **Apareceu "Invalid session" (sessão inválida)?** O seu nick é de uma conta original de outra pessoa: entre com outro nick.
 
 ### Quem não precisa de senha
 

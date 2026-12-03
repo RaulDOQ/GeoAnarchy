@@ -11,7 +11,7 @@ order: 6
 1. Um país marca o outro como **inimigo**.
 2. O país **declara guerra**. Todo o servidor fica sabendo, e o Discord também.
 3. Começa **1 hora de preparação**. Ninguém luta ainda.
-4. A **luta** dura **3 dias**: os dois países podem atacar os jogadores, os blocos e os baús um do outro. Os pontos vêm das **bandeiras de captura**: cada chunk tomado do inimigo vale 5 pontos e passa a ser de quem o tomou. Matar não dá pontos.
+4. A **luta** dura **3 dias**: os dois países podem atacar os jogadores, os blocos e os baús um do outro. Os pontos vêm das **bandeiras de captura**: cada chunk tomado do inimigo vale 5 pontos e passa a ser de quem o tomou (mas um país nunca fica com menos de **9 chunks**). Matar não dá pontos.
 5. No fim dos 3 dias, vence quem tem **mais pontos**. Quem perde entrega **20% do banco** do país ao vencedor e cai **1 nível**. Com **10 pontos ou menos** de diferença, é empate, e ninguém perde nada.
 
 ## As regras
@@ -111,6 +111,8 @@ A bandeira captura **o chunk onde ela está**. Os atacantes precisam ficar **den
 - Mais defensores: a captura **volta**.
 
 Uma barra no topo da tela mostra a porcentagem. Quando chega a 100%, o chunk **passa a ser do país que o capturou**, e ele ganha **5 pontos**. Se havia uma lojinha nesse chunk, ela fecha. O chunk capturado **não volta** quando a guerra acaba.
+
+Um país nunca fica com menos de **9 chunks** por causa de uma guerra: a partir daí, a captura ainda vale os 5 pontos, mas o chunk continua do país. Assim, uma guerra pode tirar terra de um país, mas nunca o deixa sem nada.
 
 Os defensores podem **quebrar** a bandeira, mas só quando não há mais nenhum inimigo na área.
 

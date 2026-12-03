@@ -51,7 +51,7 @@ No começo, só o Fundador deposita e saca. Ele pode liberar **Depositar dinheir
 
 > **Exemplo:** um país com 30 chunks paga ₲ 600 por dia. Se o banco não tiver esse valor, o país perde os chunks mais novos até a conta fechar. O país em si não é apagado.
 
-Um país novo não paga manutenção nos primeiros 2 dias. Os níveis 5, 7 e 9 deixam a manutenção 10% mais barata cada um.
+Um país novo não paga manutenção nos primeiros 2 dias. **O banco começa vazio** (os ₲ 2.000 da fundação não ficam nele): deposite antes da primeira cobrança, porque com o banco a ₲ 0 o país perde **todos** os chunks. Os níveis 5, 7 e 9 deixam a manutenção 10% mais barata cada um.
 
 > **Atenção:** se uma lojinha fica num chunk que o país perde, ela fecha. Mantenha o banco em dia.
 

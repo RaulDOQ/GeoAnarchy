@@ -78,10 +78,10 @@ O servidor confere todo dia, às **04:00**, se o Fundador de cada país está su
 
 | Tempo de jogo do Fundador | Pode ficar sem entrar por |
 |---|---|
-| Menos de 5 horas | 14 dias |
-| 5 horas ou mais | 30 dias |
-| 2 dias ou mais | 90 dias |
-| 7 dias ou mais | Sem limite |
+| Menos de 5 horas | 7 dias |
+| 5 horas ou mais | 14 dias |
+| 2 dias ou mais | 30 dias |
+| 7 dias ou mais | 45 dias |
 
 Passado esse tempo:
 
