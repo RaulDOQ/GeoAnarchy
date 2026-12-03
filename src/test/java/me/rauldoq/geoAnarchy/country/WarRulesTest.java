@@ -3,6 +3,7 @@ package me.rauldoq.geoAnarchy.country;
 import me.angeschossen.lands.api.war.enums.WarTeam;
 import me.rauldoq.geoAnarchy.config.Settings;
 import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.entity.AreaEffectCloud;
 import org.bukkit.entity.Arrow;
 import org.bukkit.entity.Firework;
 import org.bukkit.entity.Player;
@@ -39,7 +40,8 @@ class WarRulesTest {
     /** A stand-in for a Bukkit entity: it only knows who shot it. */
     private static <T> T fake(Class<T> type, Object shooter) {
         return type.cast(Proxy.newProxyInstance(type.getClassLoader(), new Class<?>[]{type},
-                (proxy, method, args) -> method.getName().equals("getShooter") ? shooter : null));
+                (proxy, method, args) -> method.getName().equals("getShooter") || method.getName().equals("getSource")
+                        ? shooter : null));
     }
 
     @Test
@@ -64,6 +66,8 @@ class WarRulesTest {
         assertNull(LandsHook.attacker(fake(Arrow.class, fake(Skeleton.class, null))), "a skeleton's arrow");
         assertNull(LandsHook.attacker(fake(Arrow.class, null)), "a dispenser's arrow");
         assertNull(LandsHook.attacker(fake(Zombie.class, null)));
+        assertSame(player, LandsHook.attacker(fake(AreaEffectCloud.class, player)), "a lingering potion's cloud");
+        assertNull(LandsHook.attacker(fake(AreaEffectCloud.class, null)), "a cloud nobody threw");
     }
 
     @Test
@@ -77,10 +81,21 @@ class WarRulesTest {
     }
 
     @Test
+    void aLeadOfTheMarginOrLessIsADraw() {
+        assertTrue(LandsHook.drawByMargin(5, 0, 10), "one capture");
+        assertTrue(LandsHook.drawByMargin(0, 10, 10), "the defender's 10 points");
+        assertFalse(LandsHook.drawByMargin(11, 0, 10), "11 points win");
+        assertFalse(LandsHook.drawByMargin(15, 15, 10), "equal scores are left to Lands, which calls them a draw");
+        assertFalse(LandsHook.drawByMargin(5, 0, 0), "margin 0: any lead wins");
+    }
+
+    @Test
     void aFileWithoutTheWarsSectionUsesTheShippedValues() throws Exception {
         Settings shipped = Settings.load(YamlConfiguration.loadConfiguration(new File("src/main/resources/config.yml")));
         assertEquals(2, shipped.warDeclareMinOnline());
         assertTrue(shipped.pvpOnlyInWar());
+        assertEquals(10, shipped.warDrawMargin());
+        assertEquals(10, Settings.load(new YamlConfiguration()).warDrawMargin(), "an old config.yml gets 10");
 
         YamlConfiguration old = new YamlConfiguration();
         old.loadFromString("alerts:\n  war-preparation-minutes: 60\n");

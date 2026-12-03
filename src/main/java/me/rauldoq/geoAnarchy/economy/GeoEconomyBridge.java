@@ -155,6 +155,27 @@ public final class GeoEconomyBridge implements Economy {
         }, plugin);
     }
 
+    /** From GeoEconomy's record of every market sale (market_trades, the same table as {@link #soldAtMarket}). */
+    @Override
+    public java.util.concurrent.CompletableFuture<java.util.Map<UUID, Long>> soldSince(long millis) {
+        if (!available()) {
+            return java.util.concurrent.CompletableFuture.failedFuture(new IllegalStateException("GeoEconomy is not ready"));
+        }
+        return geo.database().query(connection -> {
+            java.util.Map<UUID, Long> sold = new java.util.HashMap<>();
+            try (var query = connection.prepareStatement(
+                    "SELECT player, SUM(total) FROM market_trades WHERE side = 'SELL' AND time >= ? GROUP BY player")) {
+                query.setLong(1, millis);
+                try (var rows = query.executeQuery()) {
+                    while (rows.next()) {
+                        sold.put(UUID.fromString(rows.getString(1)), rows.getLong(2));
+                    }
+                }
+            }
+            return sold;
+        });
+    }
+
     @Override
     public Optional<Price> price(String item) {
         Material material = Material.matchMaterial(item.trim().replace(' ', '_'));

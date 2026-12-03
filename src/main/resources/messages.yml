@@ -46,17 +46,34 @@ game:
   ranks-empty: "<dark_gray> -</dark_gray> <gray>Ninguém ainda."
   ranks-loading: "<prefix><gray>Os ranks ainda estão sendo calculados (<percent>%). A lista abaixo pode estar incompleta."
 
+  # ---- /ranks: os rankings da semana (zeram toda segunda às 00:00) ----
+  # Os nomes dos rankings ficam em discord.rankings.name, no fim do arquivo (valem no jogo e no Discord).
+  week-header: "<prefix><gold>Rankings da semana</gold> <gray>· zeram em <white><left></white>, na segunda às 00:00"
+  week-line: "<yellow><ranking>:</yellow> "
+  week-first: "<gray><rank>º</gray> <white><who></white> <dark_gray>(<value>)</dark_gray>"
+  week-place: "<dark_gray> · </dark_gray><gray><rank>º</gray> <white><who></white> <dark_gray>(<value>)</dark_gray>"
+  week-nobody: "<gray>ninguém ainda"
+  week-countries: "<gold>Países</gold>"
+  week-footer: "<gray>Os 3 primeiros de cada ranking de jogador ganham uma tag até a outra segunda. Os de sempre: <white>/ranks geral</white>"
+  week-loading: "<prefix><gray>Os rankings da semana ainda estão sendo calculados. Tente de novo em um minuto."
+  week-ended: "<prefix><gold>Os rankings da semana zeraram!</gold> <gray>Os 3 primeiros de cada um ganharam uma tag até a próxima segunda. O resultado está no Discord, e a nova semana no <white>/ranks</white>."
+  week-won: "<prefix><gold>Você ficou em <rank>º em <ranking> na semana!</gold> <gray>A tag é sua até a próxima segunda-feira."
+  week-ending: "<prefix><gray>A semana vai ser fechada agora: o resultado sai em instantes."
+
   # ---- VIP ----
-  vip-usage: "<prefix><gray>Uso: /darvip <jogador> <plano> <meses>. Planos: <white><plans></white>"
+  vip-usage: "<prefix><gray>Uso: /darvip <jogador> <plano> <meses> [id da entrega]. Planos: <white><plans></white>"
   vip-unknown-plan: "<prefix><red>Plano desconhecido: <white><plan></white>. Os planos são: <white><plans></white>.</red>"
   vip-no-luckperms: "<prefix><red>O LuckPerms não está no servidor, e é ele que guarda os planos.</red>"
   vip-bad-months: "<prefix><red>Os meses precisam ser um número de 1 a 120.</red>"
   vip-unknown-player: "<prefix><red><white><player></white> nunca entrou no servidor.</red>"
   vip-given: "<prefix><green><white><player></white> recebeu <months> mês(es) de <white><plan></white> (<days> dias, somados ao que já tinha).</green>"
   vip-received: "<prefix><gold>Você recebeu <white><days></white> dias de <white><plan></white>! Abra o menu com <white>/geomenu</white>.</gold>"
+  # Uma entrega da loja que chega de novo com o mesmo id (o "cc..." no fim do comando).
+  vip-order-done: "<prefix><gray>A entrega <white><order></white> já foi feita, nada foi dado.</gray>"
+  vip-order-error: "<prefix><red>Não deu para anotar a entrega <white><order></white>, então nada foi dado. Veja o console.</red>"
 
   # ---- Administração ----
-  admin-usage: "<prefix><gray>Uso: /geoanarchy reload, /geoanarchy status ou /geoanarchy cafe <jogador> <qualidade>"
+  admin-usage: "<prefix><gray>Uso: /geoanarchy reload, /geoanarchy status, /geoanarchy cafe <jogador> <qualidade>, /geoanarchy rebaixar <país> <níveis>, /geoanarchy semana (fecha a semana dos rankings agora) ou /geoanarchy marco <jogador> <tag>"
 
   # ---- Café (bebida do BreweryX) ----
   coffee-usage: "<prefix><gray>Uso: /geoanarchy cafe <jogador online> <qualidade de 1 a 10>. O BreweryX usa isso quando alguém bebe café."
@@ -109,6 +126,17 @@ game:
   war-needs-online: "<prefix><red>Só dá para declarar guerra contra <white><country></white> com pelo menos <needed> jogadores dele online (agora: <online>).</red>"
   # Na barra de ação de quem tenta atacar um jogador dentro de um país, fora de guerra.
   pvp-only-in-war: "<red>Dentro de um país só se luta em guerra."
+  # /paz: paz branca, só se os dois países quiserem. <country> é o país de quem propôs, <enemy> o outro.
+  peace-usage: "<prefix><gray>Uso: <white>/paz <país></white>. Propõe a paz ao país em guerra com o seu, ou aceita a proposta dele. A guerra só acaba se os dois lados quiserem: termina empatada, sem perdas para ninguém."
+  peace-no-war: "<prefix><red>Nenhum país seu está em guerra contra <white><country></white>.</red>"
+  peace-not-allowed: "<prefix><red>Só quem pode gerenciar as guerras de <white><country></white> pode propor ou aceitar a paz.</red>"
+  peace-offered: "<prefix><gray>Você propôs a paz a <white><enemy></white>. Se alguém que gerencia as guerras de lá aceitar com <white>/paz <country></white> em até <minutes> minutos, a guerra acaba empatada, sem perdas para ninguém."
+  peace-offer: "<prefix><gold><country> propõe a paz.</gold> <gray>A guerra acabaria empatada: ninguém paga nada nem perde nível. Quem gerencia as guerras do seu país aceita com <white>/paz <country></white> (vale por <minutes> minutos)."
+  peace-made: "<prefix><green>Paz feita entre <white><attacker></white> e <white><defender></white>: a guerra acabou empatada, sem perdas para ninguém.</green>"
+  peace-failed: "<prefix><red>Não deu para terminar a guerra agora. Avise a administração.</red>"
+  # Quando um país perde ou se rende numa guerra (o Lands roda /geoanarchy rebaixar): para ele e para o vencedor.
+  level-lost: "<prefix><red>Pela derrota na guerra, <white><country></white> caiu <levels> nível(is): agora é <white><level></white>.</red>"
+  level-lost-enemy: "<prefix><gold>Pela derrota na guerra, <white><country></white> caiu <levels> nível(is): agora é <white><level></white>.</gold>"
 
   # ---- Quem acabou de chegar: proteção contra jogadores ----
   protection-start: "<prefix><gray>Por <white><minutes> minutos</white> de jogo nenhum jogador pode te machucar, e você também não pode atacar jogadores. Veja quanto falta com <white>/protecao</white>."
@@ -256,8 +284,7 @@ discord:
     none: "Nenhum país seu está em guerra."
     declared-on-us: "**{enemy}** declarou guerra. A luta começa {when}."
     declared-by-us: "Guerra declarada contra **{enemy}**. A luta começa {when}."
-    running: "Em guerra contra **{enemy}**. Placar: {points} a {enemy-points}."
-    to-win: "Vence antes do fim quem chegar a {points} pontos."
+    running: "Em guerra contra **{enemy}**. Placar: {points} a {enemy-points}. A guerra vai até o fim do prazo: vence quem tiver mais pontos, e uma diferença de 10 pontos ou menos é empate."
   preco:
     title: "🏷️ Preço de {item}"
     none: "O servidor não compra nem vende `{item}`.\nUse o nome do item como no Minecraft em inglês: `diamond`, `iron_ingot`, `oak_log`."
@@ -357,3 +384,36 @@ discord:
       ally: "**{sender}** pediu uma aliança com **{country}**.\nResponda no jogo, no menu do país."
       enemy: "**{sender}** quer mudar a relação com **{country}** para inimigo."
       neutral: "**{sender}** propôs neutralidade a **{country}**.\nResponda no jogo, no menu do país."
+
+  # ---- Rankings da semana e marcos de skill, no canal discord.channels.rankings do config.yml ----
+  rankings:
+    # Os nomes dos rankings, no Discord e no /ranks do jogo.
+    name:
+      xp: "XP de skills"
+      vendas: "Vendas ao mercado"
+      tempo: "Tempo de jogo"
+      kills: "Kills"
+      nivel: "Nível"
+      chunks: "Chunks"
+      guerras: "Guerras vencidas"
+    # O resultado da semana, postado toda segunda às 00:00. {from} e {to} são os dias (dd/mm).
+    title: "🏆 **Rankings da semana** ({from} a {to})"
+    line: "**{ranking}:** {places}"
+    # {medal} é 🥇, 🥈 ou 🥉. Empates dividem o lugar.
+    place: "{medal} {who} ({value})"
+    separator: " · "
+    nobody: "ninguém"
+    countries: "🏳️ **Países**"
+    footer: "Os 3 primeiros de cada ranking de jogador ganharam uma tag no jogo, que fica até a próxima segunda. A nova semana já começou: veja com `/ranks` no jogo."
+    # O GeoSkills avisa quando alguém chega ao nível 500, 1000 ou 1500 de uma skill.
+    milestone: "🎖️ **{player}** chegou ao nível **{level}** em **{skill}**!"
+    skill:
+      mineracao: "Mineração"
+      lenhador: "Lenhador"
+      escavacao: "Escavação"
+      agricultura: "Agricultura"
+      pesca: "Pesca"
+      espadas: "Espadas"
+      machados: "Machados"
+      arquearia: "Arquearia"
+      defesa: "Defesa"

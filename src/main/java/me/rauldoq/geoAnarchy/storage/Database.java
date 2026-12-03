@@ -62,6 +62,49 @@ public final class Database implements AutoCloseable {
             // "I want to join": kept until the player joins a country, a leader dismisses it, or it gets old.
             statement.execute("CREATE TABLE IF NOT EXISTS join_requests (id INTEGER PRIMARY KEY AUTOINCREMENT, "
                     + "player TEXT NOT NULL, name TEXT NOT NULL, country TEXT NOT NULL, at INTEGER NOT NULL)");
+            // The weekly rankings (game/Weekly): when the week began, everyone's numbers then, the week's tags.
+            statement.execute("CREATE TABLE IF NOT EXISTS weekly (key TEXT PRIMARY KEY, value INTEGER NOT NULL)");
+        }
+    }
+
+    // ---- The weekly rankings ----
+
+    public synchronized java.util.Map<String, Long> weekly() {
+        java.util.Map<String, Long> out = new java.util.HashMap<>();
+        try (Statement statement = connection.createStatement();
+             ResultSet rows = statement.executeQuery("SELECT key, value FROM weekly")) {
+            while (rows.next()) {
+                out.put(rows.getString(1), rows.getLong(2));
+            }
+        } catch (SQLException error) {
+            throw new IllegalStateException(error);
+        }
+        return out;
+    }
+
+    /** Adds or changes these rows; with {@code replace}, everything else goes (a new week). All or nothing. */
+    public synchronized void saveWeekly(java.util.Map<String, Long> rows, boolean replace) {
+        try {
+            connection.setAutoCommit(false);
+            try (PreparedStatement put = connection.prepareStatement("INSERT OR REPLACE INTO weekly (key, value) VALUES (?, ?)")) {
+                if (replace) {
+                    update("DELETE FROM weekly");
+                }
+                for (java.util.Map.Entry<String, Long> row : rows.entrySet()) {
+                    put.setString(1, row.getKey());
+                    put.setLong(2, row.getValue());
+                    put.addBatch();
+                }
+                put.executeBatch();
+                connection.commit();
+            } catch (SQLException | RuntimeException error) {
+                connection.rollback();
+                throw error;
+            } finally {
+                connection.setAutoCommit(true);
+            }
+        } catch (SQLException error) {
+            throw new IllegalStateException(error);
         }
     }
 

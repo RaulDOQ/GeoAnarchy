@@ -12,7 +12,7 @@ import java.util.UUID;
 public interface Countries {
 
     /** A war a country is in, or one that was declared and has not started. */
-    record WarInfo(String enemy, boolean attacking, boolean started, long startsAt, int points, int enemyPoints, int pointsToWin) {
+    record WarInfo(String enemy, boolean attacking, boolean started, long startsAt, int points, int enemyPoints) {
     }
 
     /** A country's numbers, for the /pais and /guerra commands. */
@@ -20,7 +20,20 @@ public interface Countries {
                   List<String> online, WarInfo war) {
     }
 
+    /**
+     * A country's place in the weekly rankings.
+     * @param level   its level as a number, 1 for the first
+     * @param warsWon wars won since it was founded
+     */
+    record Standing(String id, String name, int level, String levelName, int chunks, int warsWon) {
+    }
+
     boolean available();
+
+    /** Every country's level, chunks and wars won. */
+    default List<Standing> standings() {
+        return List.of();
+    }
 
     /** The countries a player founded or is a citizen of, founded ones first. */
     List<Country> of(UUID player);
@@ -73,6 +86,14 @@ public interface Countries {
      */
     default Optional<int[]> home(String countryId, org.bukkit.World world) {
         return Optional.empty();
+    }
+
+    /** /paz: offers a white peace to a country at war with one of the player's, or accepts its offer. */
+    default void peace(org.bukkit.entity.Player player, String enemy) {
+    }
+
+    /** Lowers a country this many levels: Lands runs it when a country loses or surrenders a war to the winner. */
+    default void lowerLevel(String country, int levels, String winner) {
     }
 
     Countries NONE = new Countries() {

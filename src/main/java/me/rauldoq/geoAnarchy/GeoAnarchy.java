@@ -26,7 +26,10 @@ import me.rauldoq.geoAnarchy.game.GameCommands;
 import me.rauldoq.geoAnarchy.game.JoinListener;
 import me.rauldoq.geoAnarchy.game.Ranks;
 import me.rauldoq.geoAnarchy.game.RunOnce;
+import me.rauldoq.geoAnarchy.game.StoreDelivery;
+import me.rauldoq.geoAnarchy.game.VipOrders;
 import me.rauldoq.geoAnarchy.game.VipService;
+import me.rauldoq.geoAnarchy.game.Weekly;
 import me.rauldoq.geoAnarchy.link.LinkService;
 import me.rauldoq.geoAnarchy.storage.Database;
 import org.bukkit.Bukkit;
@@ -70,7 +73,9 @@ public final class GeoAnarchy extends JavaPlugin {
     private AlertService alerts;
     private Bot bot;
     private Ranks ranks;
+    private Weekly weekly;
     private VipService vips;
+    private VipOrders vipOrders;
     private Coffee coffee;
     private Payments payments;
     private volatile Countries countries = Countries.NONE;
@@ -96,6 +101,7 @@ public final class GeoAnarchy extends JavaPlugin {
         alerts = new AlertService(links, prefs, System::currentTimeMillis);
         ranks = new Ranks(Ranks.server(), System::currentTimeMillis, System::nanoTime, () -> settings.ranksRefreshMinutes());
         vips = new VipService(command -> Bukkit.dispatchCommand(Bukkit.getConsoleSender(), command));
+        vipOrders = new VipOrders(getDataFolder().toPath().resolve("vip-orders.yml"));
         payments = new Payments(database, this::economy, this::messages, System::currentTimeMillis,
                 () -> Math.round(settings.payDailyLimit() * 100), getLogger());
         owedRefunds = new OwedRefunds(database, this::economy, getLogger());
@@ -136,6 +142,9 @@ public final class GeoAnarchy extends JavaPlugin {
             newcomers = me.rauldoq.geoAnarchy.onboarding.Onboarding.startNewcomers(this, onboarding);
         }
         getServer().getPluginManager().registerEvents(ranks, this);
+        // The weekly rankings: worked out every few minutes, and the week ends on Monday at 00:00 (São Paulo).
+        weekly = new Weekly(this, ranks, System::currentTimeMillis);
+        Bukkit.getScheduler().runTaskTimer(this, weekly::tick, 20L * 30, 20L * 60);
         coffee = new Coffee(this);
         getServer().getPluginManager().registerEvents(coffee, this);
         // the drunk look of BreweryX drinks: a warped screen, falls and hiccups
@@ -194,6 +203,17 @@ public final class GeoAnarchy extends JavaPlugin {
                 economy = GeoEconomyBridge.connect(geoEconomy);
             } catch (Throwable error) {
                 getLogger().log(Level.WARNING, "Could not connect to GeoEconomy (it has to be 1.0.0 or newer). /saldo, /preco, /depositar and /pagar are off.", error);
+            }
+        }
+        // The store: each CentralCart delivery gets its ID, so a delivery sent again is not given twice.
+        if (getServer().getPluginManager().getPlugin("CentralCart") != null) {
+            try {
+                Class.forName(StoreDelivery.EVENT);
+                getServer().getPluginManager().registerEvents(new StoreDelivery(getLogger()), this);
+                getLogger().info("CentralCart: store deliveries get their ID (a delivery sent again is not given twice).");
+            } catch (Throwable error) {
+                getLogger().warning("CentralCart is here but its CommandPreExecuteEvent is not (a CentralCart update?): "
+                        + "store deliveries get no ID, so one sent again after a restart would be given twice.");
             }
         }
     }
@@ -300,8 +320,16 @@ public final class GeoAnarchy extends JavaPlugin {
         return ranks;
     }
 
+    public Weekly weekly() {
+        return weekly;
+    }
+
     public VipService vips() {
         return vips;
+    }
+
+    public VipOrders vipOrders() {
+        return vipOrders;
     }
 
     public Coffee coffee() {

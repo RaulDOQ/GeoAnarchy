@@ -34,9 +34,16 @@ public final class GameCommands implements TabExecutor {
             case "desvincular" -> desvincular(sender);
             case "discord" -> discord(sender, args);
             case "mapa" -> link(sender, "map", plugin.settings().map());
-            case "ranks" -> ranks(sender);
+            case "ranks" -> {
+                if (args.length > 0 && args[0].equalsIgnoreCase("geral")) {
+                    ranks(sender);
+                } else {
+                    plugin.weekly().show(sender);
+                }
+            }
             case "darvip" -> darVip(sender, args);
             case "vanishcomaura" -> vanishComAura(sender);
+            case "paz" -> paz(sender, args);
             case "geoanarchy" -> admin(sender, args);
             default -> {
                 return false;
@@ -147,7 +154,8 @@ public final class GameCommands implements TabExecutor {
 
     /**
      * /darvip <jogador> <plano> <meses>: adds months of a VIP plan (Geo+, Geo Ultra, Geo Ultra+) to a player who
-     * has joined before. The plan is a LuckPerms group given for that many days on top of what is left.
+     * has joined before. The plan is a LuckPerms group given for that many days on top of what is left. A 4th word is
+     * a store delivery's ID (StoreDelivery adds it): the same ID a second time gives nothing.
      */
     private void darVip(CommandSender sender, String[] args) {
         Messages texts = plugin.messages();
@@ -156,7 +164,8 @@ public final class GameCommands implements TabExecutor {
             return;
         }
         String plans = String.join(", ", plugin.settings().vipPlans().stream().map(VipPlan::id).toList());
-        if (args.length != 3) {
+        String order = args.length == 4 ? args[3] : null;
+        if (args.length != 3 && !VipOrders.validId(order)) {
             texts.send(sender, "vip-usage", "plans", plans);
             return;
         }
@@ -184,6 +193,19 @@ public final class GameCommands implements TabExecutor {
             texts.send(sender, "vip-no-luckperms");
             return;
         }
+        if (order != null) {
+            try {
+                if (!plugin.vipOrders().claim(order, target.getUniqueId() + " " + plan.get().id() + " " + months
+                        + " " + java.time.Instant.now())) {
+                    texts.send(sender, "vip-order-done", "order", order);
+                    return;
+                }
+            } catch (java.io.IOException error) {
+                plugin.getLogger().log(java.util.logging.Level.WARNING, "Could not note down VIP delivery " + order + "; nothing was given.", error);
+                texts.send(sender, "vip-order-error", "order", order);
+                return;
+            }
+        }
         int days = plugin.vips().give(target.getUniqueId(), plan.get(), months, plugin.settings().vipDaysPerMonth());
         texts.send(sender, "vip-given", "player", target.getName(), "plan", plan.get().name(),
                 "months", String.valueOf(months), "days", String.valueOf(days));
@@ -207,6 +229,21 @@ public final class GameCommands implements TabExecutor {
         Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "vanish " + player.getName());
     }
 
+    /** /paz <país>: offers a white peace to the country at war with yours, or accepts its offer. */
+    private void paz(CommandSender sender, String[] args) {
+        Player player = player(sender);
+        if (player == null) {
+            return;
+        }
+        if (args.length == 0) {
+            plugin.messages().send(player, "peace-usage");
+        } else if (!plugin.countries().available()) {
+            plugin.messages().send(player, "peace-no-war", "country", String.join(" ", args));
+        } else {
+            plugin.countries().peace(player, String.join(" ", args));
+        }
+    }
+
     private void admin(CommandSender sender, String[] args) {
         Messages texts = plugin.messages();
         if (!sender.hasPermission("geoanarchy.admin")) {
@@ -225,6 +262,26 @@ public final class GameCommands implements TabExecutor {
                     "lands", plugin.countries().available() ? "conectado" : "não instalado",
                     "economy", plugin.economy().available() ? "conectado" : "não instalado");
             case "cafe" -> coffee(sender, args);
+            // /geoanarchy rebaixar <país> <níveis> [vencedor]: Lands runs it when a country loses or surrenders a war
+            case "rebaixar" -> {
+                int levels = args.length >= 3 && args[2].matches("[1-9]") ? Integer.parseInt(args[2]) : 0;
+                if (levels == 0) {
+                    texts.send(sender, "admin-usage");
+                } else {
+                    plugin.countries().lowerLevel(args[1], levels, args.length > 3 ? args[3] : "");
+                }
+            }
+            // /geoanarchy semana: ends the week now (results, Discord post, tags), as on Monday at 00:00
+            case "semana" -> {
+                plugin.weekly().endNow();
+                texts.send(sender, "week-ending");
+            }
+            // /geoanarchy marco <jogador> <tag>: GeoSkills runs it at a skill milestone; posted in the rankings channel
+            case "marco" -> {
+                if (args.length != 3 || !plugin.weekly().milestone(args[1], args[2])) {
+                    texts.send(sender, "admin-usage");
+                }
+            }
             default -> texts.send(sender, "admin-usage");
         }
     }
@@ -264,7 +321,9 @@ public final class GameCommands implements TabExecutor {
         } else if (name.equals("discord") && args.length == 2 && args[0].equalsIgnoreCase("acoes")) {
             options.addAll(List.of("on", "off"));
         } else if (name.equals("geoanarchy") && args.length == 1 && sender.hasPermission("geoanarchy.admin")) {
-            options.addAll(List.of("reload", "status", "cafe"));
+            options.addAll(List.of("reload", "status", "cafe", "rebaixar", "semana", "marco"));
+        } else if (name.equals("ranks") && args.length == 1) {
+            options.add("geral");
         } else if (name.equals("darvip") && sender.hasPermission("geoanarchy.darvip")) {
             if (args.length == 1) {
                 for (Player online : Bukkit.getOnlinePlayers()) {
