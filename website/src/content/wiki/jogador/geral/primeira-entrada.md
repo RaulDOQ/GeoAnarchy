@@ -1,6 +1,6 @@
 ---
 title: A primeira entrada
-summary: O mapa para escolher o continente, o pouso (o único teleporte do servidor), o kit inicial, as ferramentas do Lands, o acampamento e onde você renasce.
+summary: O mapa para escolher o continente, o pouso (o único teleporte do servidor), o kit inicial, as ferramentas do Lands e onde você renasce.
 order: 2
 ---
 
@@ -64,25 +64,14 @@ As ferramentas do Lands vão para o inventário. O guia também abre a qualquer 
 
 ## As ferramentas do Lands
 
-Todo jogador novo recebe três itens do Lands, o plugin dos países:
+Todo jogador novo recebe dois itens do Lands, o plugin dos países:
 
 | Item | Parece com | Para que serve |
 |---|---|---|
 | **Ferramenta de seleção** | Enxada de ouro | Marca uma área. Serve para quem cuida de um país anexar e liberar terreno |
 | **Ferramenta de informações** | Pena | Clique num lugar para ver de quem ele é |
-| **Acampamento** | Fogueira | Cria um acampamento temporário onde você colocar |
 
-### O acampamento
-
-O acampamento é um mini país só seu, por **1 dia**.
-
-- Coloque a fogueira no chão. O jogo pergunta antes e mostra o tamanho e o tempo.
-- Ele protege um quadrado de **3 × 3 chunks** em volta (48 × 48 blocos). Lá dentro, só você constrói, quebra e abre baús.
-- É de graça, não paga manutenção e **não cresce**.
-- Depois de 1 dia ele some, e o terreno volta a não ter dono.
-- Você pode remover o acampamento no menu dele e pegar a fogueira de volta para colocar em outro lugar. O tempo continua contando.
-
-> **Dica:** use o acampamento para guardar as suas coisas na primeira noite, enquanto procura um país para entrar.
+> **Dica:** para guardar as suas coisas em segurança, entre num país (veja [Países recrutando](/wiki/paises/recrutamento/)). Fora dos países, qualquer um pode quebrar e abrir tudo.
 
 ## Onde você renasce
 
