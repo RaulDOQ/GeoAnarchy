@@ -268,6 +268,16 @@ public final class LandsHook implements Countries, Listener {
         });
     }
 
+    /** t127: a line for everyone online (a new country needs none: Lands announces it itself), from the server thread. An empty text in messages.yml turns that news off. */
+    private void news(String key, String... values) {
+        Bukkit.getScheduler().runTask(plugin, () -> {
+            var line = messages.get().game(key, values);
+            if (!net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer.plainText().serialize(line).isBlank()) {
+                Bukkit.broadcast(line);
+            }
+        });
+    }
+
     /**
      * The countries a player founded or lives in, in the order of Lands' list of every land. An online player's come
      * from Lands' own record of them, so the chat tags and the newcomer checks, every five seconds, don't walk every
@@ -939,6 +949,7 @@ public final class LandsHook implements Countries, Listener {
                     if (amount != null) {
                         alerts.toCountry(country, AlertKind.UPKEEP, alert("chunks-lost.text",
                                 "country", country.name(), "amount", String.valueOf(amount)));
+                        news("news-upkeep-lost", "country", country.name(), "amount", String.valueOf(amount));
                     }
                 }), 60L);
             }

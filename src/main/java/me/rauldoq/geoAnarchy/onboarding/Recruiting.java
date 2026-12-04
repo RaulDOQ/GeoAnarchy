@@ -167,7 +167,7 @@ public final class Recruiting implements Listener, TabExecutor {
     private Component buttons(String name, boolean dismiss) {
         Component reply = game("button-reply").clickEvent(ClickEvent.suggestCommand("/tell " + name + " "))
                 .hoverEvent(HoverEvent.showText(game("button-reply-hover", "player", name)));
-        Component invite = game("button-invite").clickEvent(ClickEvent.suggestCommand("/lands trust " + name))
+        Component invite = game("button-invite").clickEvent(ClickEvent.suggestCommand("/pais convidar " + name))
                 .hoverEvent(HoverEvent.showText(game("button-invite-hover", "player", name)));
         Component out = Component.text(" ").append(reply).append(Component.text(" ")).append(invite);
         if (dismiss) {

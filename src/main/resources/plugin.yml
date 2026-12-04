@@ -53,6 +53,43 @@ commands:
   recrutando:
     description: Os países que procuram gente, para pedir para entrar.
     usage: /<command>
+  # t127: os comandos do Lands em português (as palavras ficam no comandos.yml; /pais e /paises saíram dos aliases do Lands)
+  pais:
+    description: Os comandos do seu país em português. /pais ajuda mostra todos.
+    usage: /<command> [ajuda|criar|convites|aceitar|anexar|banco|aliado|guerra|...]
+  paises:
+    description: Todos os países do servidor.
+    usage: /<command> [página]
+  banco:
+    description: O banco do seu país.
+    usage: /<command> [saldo|depositar <valor>|sacar <valor>]
+  depositar:
+    description: Põe Geos no banco do seu país.
+    usage: /<command> <valor>
+  sacar:
+    description: Tira Geos do banco do seu país.
+    usage: /<command> <valor>
+  anexar:
+    description: Anexa ao seu país o chunk onde você está.
+    usage: /<command> [auto|raio <n>|lista]
+  desanexar:
+    description: Libera do seu país o chunk onde você está.
+    usage: /<command> [auto|raio <n>|tudo]
+  convidar:
+    description: Convida um jogador para o seu país.
+    usage: /<command> <nick>
+  expulsar:
+    description: Tira um jogador do seu país.
+    usage: /<command> <nick>
+  bordas:
+    description: Mostra as bordas dos chunks anexados em volta.
+    usage: /<command> [desligar]
+  impostos:
+    description: Os próximos impostos do seu país.
+    usage: /<command>
+  comandos:
+    description: Os principais comandos do servidor, por assunto.
+    usage: /<command>
   paz:
     description: Propõe a paz ao país em guerra com o seu, ou aceita a proposta dele (os dois lados precisam querer).
     usage: /<command> <país>

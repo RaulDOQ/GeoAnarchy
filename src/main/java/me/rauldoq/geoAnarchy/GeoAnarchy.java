@@ -82,6 +82,7 @@ public final class GeoAnarchy extends JavaPlugin {
     private me.rauldoq.geoAnarchy.onboarding.Onboarding onboarding;
     private me.rauldoq.geoAnarchy.onboarding.Newcomers newcomers;
     private volatile Economy economy = Economy.NONE;
+    private me.rauldoq.geoAnarchy.game.LoginSpot loginSpot;
 
     @Override
     public void onEnable() {
@@ -128,6 +129,8 @@ public final class GeoAnarchy extends JavaPlugin {
                 command.setTabCompleter(commands);
             }
         }
+        // t127: /pais, its shortcuts (/banco, /anexar...) and /comandos: Portuguese words for Lands' commands
+        me.rauldoq.geoAnarchy.country.PaisCommands.register(this);
         getServer().getPluginManager().registerEvents(new JoinListener(this), this);
         // a new player's first minutes: the continent they start on, then the guide book
         onboarding = me.rauldoq.geoAnarchy.onboarding.Onboarding.create(this);
@@ -209,6 +212,16 @@ public final class GeoAnarchy extends JavaPlugin {
         if (getServer().getPluginManager().getPlugin("Essentials") != null) {
             me.rauldoq.geoAnarchy.bot.ReportRelay.listen(this);
         }
+        // t121/t129: a player who leaves before logging in is saved at their own spot, not at AuthMe's spawn.
+        if (getServer().getPluginManager().getPlugin("AuthMe") != null) {
+            try {
+                loginSpot = new me.rauldoq.geoAnarchy.game.LoginSpot();
+                getServer().getPluginManager().registerEvents(loginSpot, this);
+            } catch (Throwable error) {
+                loginSpot = null;
+                getLogger().log(Level.WARNING, "Could not watch AuthMe logins: a player who leaves before logging in is saved at the spawn.", error);
+            }
+        }
         // Muted players (Essentials or VentureChat) can't use the country chat or /marry chat either (t48).
         me.rauldoq.geoAnarchy.game.MutedChat.listen(this);
         // The store: each CentralCart delivery gets its ID, so a delivery sent again is not given twice.
@@ -226,6 +239,9 @@ public final class GeoAnarchy extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        if (loginSpot != null) {
+            loginSpot.putBackAll();
+        }
         if (newcomers != null) {
             me.rauldoq.geoAnarchy.onboarding.Onboarding.stopNewcomers(newcomers);
         }
