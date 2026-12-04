@@ -351,6 +351,7 @@ export const pt = {
       'geo-ultra-plus': [
         'Tudo do {geo-ultra|Geo Ultra}',
         'Nomes coloridos nos itens (/nomeitem)',
+        'Mesa de trabalho em qualquer lugar, para craftar sem colocar uma (/craft)',
         '{xp|20% a mais de XP}',
         '{xp|20% a mais de XP} de habilidades',
         '{accent|Skins de itens}: até 18 em uso, mais os pacotes {celestial|Angelical} e {cristal|Cristal}',

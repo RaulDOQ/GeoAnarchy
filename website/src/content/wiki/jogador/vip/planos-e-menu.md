@@ -71,6 +71,7 @@ Letras embaralhadas (&k) não são aceitas: ninguém conseguiria ler o seu nome.
 | Efeitos de morte para escolher | Não | 4 | 10 |
 | Efeitos de kill para escolher | Não | Não | 10 |
 | Nome colorido em itens (/nomeitem) | Não | Não | Sim |
+| Mesa de trabalho em qualquer lugar (/craft) | Não | Não | Sim |
 | XP a mais | Não | Não | +20% |
 | XP de habilidades a mais | Não | Não | +20% |
 | Impulso de XP do mês (/impulso) | Não | Não | 1 por mês |
