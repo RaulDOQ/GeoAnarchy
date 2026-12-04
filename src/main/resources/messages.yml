@@ -374,7 +374,7 @@ discord:
       text: "**{enemy}** capturou uma bandeira no território de **{country}**."
     upkeep-short:
       title: "💰 Falta dinheiro para a manutenção"
-      text: "O banco de **{country}** tem {bank} e a próxima manutenção custa {upkeep}.\nFaltam **{missing}**. Use `/depositar` aqui ou `/lands deposit` no jogo antes da cobrança, ou o país perde os chunks mais novos."
+      text: "O banco de **{country}** tem {bank} e a próxima manutenção custa {upkeep}.\nFaltam **{missing}**. Use `/depositar` aqui ou `/pais bank deposit` no jogo antes da cobrança, ou o país perde os chunks mais novos."
     upkeep-unpaid:
       title: "💸 Manutenção não paga"
       text: "**{country}** não conseguiu pagar a manutenção de {upkeep}: o banco tinha {bank}.\nO país perde os chunks mais novos até a conta fechar."

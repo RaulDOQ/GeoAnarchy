@@ -6,7 +6,7 @@
 
     <groupId>me.rauldoq</groupId>
     <artifactId>geoanarchy</artifactId>
-    <version>3.13.7</version>
+    <version>3.13.8</version>
     <packaging>jar</packaging>
 
     <name>GeoAnarchy</name>
