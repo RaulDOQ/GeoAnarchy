@@ -268,19 +268,33 @@ public final class LandsHook implements Countries, Listener {
         });
     }
 
+    /**
+     * The countries a player founded or lives in, in the order of Lands' list of every land. An online player's come
+     * from Lands' own record of them, so the chat tags and the newcomer checks, every five seconds, don't walk every
+     * country (OPT-07). An offline player has no record: the walk, as before.
+     */
+    private List<Land> countriesOf(UUID player) {
+        LandPlayer record = lands.getLandPlayer(player);
+        List<Land> out = new ArrayList<>();
+        for (Land land : record == null ? lands.getLands() : record.getLands()) {
+            if (isCountry(land) && (player.equals(land.getOwnerUID()) || land.isTrusted(player))) {
+                out.add(land);
+            }
+        }
+        if (record != null && out.size() > 1) {
+            // in two or more: the walk's order, so the same one comes first as before
+            List<ULID> order = lands.getLands().stream().map(Land::getULID).toList();
+            out.sort(java.util.Comparator.comparingInt(land -> order.indexOf(land.getULID())));
+        }
+        return out;
+    }
+
     @Override
     public List<Country> of(UUID player) {
         List<Country> founded = new ArrayList<>();
         List<Country> citizen = new ArrayList<>();
-        for (Land land : lands.getLands()) {
-            if (!isCountry(land)) {
-                continue;
-            }
-            if (player.equals(land.getOwnerUID())) {
-                founded.add(country(land));
-            } else if (land.isTrusted(player)) {
-                citizen.add(country(land));
-            }
+        for (Land land : countriesOf(player)) {
+            (player.equals(land.getOwnerUID()) ? founded : citizen).add(country(land));
         }
         founded.addAll(citizen);
         return founded;
@@ -288,19 +302,10 @@ public final class LandsHook implements Countries, Listener {
 
     @Override
     public Optional<String> coloredName(UUID player) {
-        Land citizenOf = null;
-        for (Land land : lands.getLands()) {
-            if (!isCountry(land)) {
-                continue;
-            }
-            if (player.equals(land.getOwnerUID())) {
-                return Optional.of(colored(land));
-            }
-            if (citizenOf == null && land.isTrusted(player)) {
-                citizenOf = land;
-            }
-        }
-        return Optional.ofNullable(citizenOf).map(LandsHook::colored);
+        List<Land> countries = countriesOf(player);
+        Land shown = countries.stream().filter(land -> player.equals(land.getOwnerUID())).findFirst()
+                .orElse(countries.isEmpty() ? null : countries.get(0));
+        return Optional.ofNullable(shown).map(LandsHook::colored);
     }
 
     private static String colored(Land land) {
@@ -556,14 +561,15 @@ public final class LandsHook implements Countries, Listener {
     }
 
     /**
-     * t124 + t120 (2026-12-04): every member of a country who dies comes back at the country's spawn, bed or anchor
-     * or not. Lands does this only for roles with its "spawn teleport" flag, which only the Fundador has, and never
-     * over a bed; `/pais spawn` stays off (LuckPerms denies it). The country is the one Lands picks: the one they own,
-     * else the first they belong to. A player without a country keeps the game's choice (bed, landing spot, world spawn).
+     * t124 (2026-12-03): every member of a country who dies without a bed or a respawn anchor comes back at the
+     * country's spawn. Lands does this only for roles with its "spawn teleport" flag, which only the Fundador has;
+     * `/pais spawn` stays off (LuckPerms denies it). The country is the one Lands picks: the one they own, else the
+     * first they belong to. A bed or an anchor always wins, and the landing spot of a new player (t120) gives way.
      */
     @EventHandler(priority = EventPriority.HIGHEST)
     public void onRespawn(org.bukkit.event.player.PlayerRespawnEvent event) {
-        if (event.getRespawnReason() != org.bukkit.event.player.PlayerRespawnEvent.RespawnReason.DEATH) {
+        if (event.isBedSpawn() || event.isAnchorSpawn()
+                || event.getRespawnReason() != org.bukkit.event.player.PlayerRespawnEvent.RespawnReason.DEATH) {
             return;
         }
         LandPlayer player = lands.getLandPlayer(event.getPlayer().getUniqueId());
