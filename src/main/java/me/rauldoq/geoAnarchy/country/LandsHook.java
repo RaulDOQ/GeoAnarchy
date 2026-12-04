@@ -555,6 +555,29 @@ public final class LandsHook implements Countries, Listener {
         return false;
     }
 
+    /**
+     * t124 (2026-12-03): every member of a country who dies without a bed or a respawn anchor comes back at the
+     * country's spawn. Lands does this only for roles with its "spawn teleport" flag, which only the Fundador has;
+     * `/pais spawn` stays off (LuckPerms denies it). The country is the one Lands picks: the one they own, else the
+     * first they belong to. A bed or an anchor always wins, and the landing spot of a new player (t120) gives way.
+     */
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onRespawn(org.bukkit.event.player.PlayerRespawnEvent event) {
+        if (event.isBedSpawn() || event.isAnchorSpawn()
+                || event.getRespawnReason() != org.bukkit.event.player.PlayerRespawnEvent.RespawnReason.DEATH) {
+            return;
+        }
+        LandPlayer player = lands.getLandPlayer(event.getPlayer().getUniqueId());
+        Land home = player == null ? null : player.getOwningLand();
+        if (home == null && player != null) {
+            home = player.getLands().stream().findFirst().orElse(null);
+        }
+        org.bukkit.Location spawn = home == null ? null : home.getSpawn();
+        if (spawn != null && spawn.getWorld() != null) {
+            event.setRespawnLocation(spawn);
+        }
+    }
+
     /** Standing in a country, a camp or an admin land: anything Lands has claimed. */
     private boolean inLand(Player player) {
         return landAt(player) != null;
