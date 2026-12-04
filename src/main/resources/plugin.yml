@@ -94,10 +94,10 @@ commands:
     description: Propõe a paz ao país em guerra com o seu, ou aceita a proposta dele (os dois lados precisam querer).
     usage: /<command> <país>
     aliases: [peace]
+  # No permission here: the subcommands check their own (geoanarchy.admin; playermode also for whoever is in it).
   geoanarchy:
     description: Administração do plugin GeoAnarchy.
-    usage: /<command> <reload|status|cafe|rebaixar|semana|marco>
-    permission: geoanarchy.admin
+    usage: /<command> <reload|status|cafe|rebaixar|semana|marco|playermode [on|off]>
 
 permissions:
   geoanarchy.darvip:
@@ -108,6 +108,9 @@ permissions:
     default: op
   geoanarchy.admin:
     description: Recarregar o plugin e ver o estado do bot.
+    default: op
+  geoanarchy.playermode:
+    description: "Usar /geoanarchy playermode: jogar como um jogador comum (sem os grupos da equipe e sem op, mantendo VIP, skins e a tag)."
     default: op
   geoanarchy.comecar.admin:
     description: "Zerar a escolha de continente de um jogador (/comecar reiniciar <jogador>), para testar."

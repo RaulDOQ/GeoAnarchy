@@ -246,11 +246,16 @@ public final class GameCommands implements TabExecutor {
 
     private void admin(CommandSender sender, String[] args) {
         Messages texts = plugin.messages();
-        if (!sender.hasPermission("geoanarchy.admin")) {
-            texts.send(sender, "no-permission");
+        String action = args.length == 0 ? "" : args[0].toLowerCase(Locale.ROOT);
+        // player mode is for staff without geoanarchy.admin too, and for whoever is in it (to leave it)
+        if (action.equals("playermode") || action.equals("modojogador")) {
+            playerMode(sender, args.length > 1 ? args[1].toLowerCase(Locale.ROOT) : "");
             return;
         }
-        String action = args.length == 0 ? "" : args[0].toLowerCase(Locale.ROOT);
+        if (!sender.hasPermission("geoanarchy.admin")) {
+            texts.send(sender, sender instanceof Player player && plugin.playerMode().allowed(player) ? "playermode.usage" : "no-permission");
+            return;
+        }
         switch (action) {
             case "reload" -> {
                 plugin.reload();
@@ -283,6 +288,31 @@ public final class GameCommands implements TabExecutor {
                 }
             }
             default -> texts.send(sender, "admin-usage");
+        }
+    }
+
+    /** /geoanarchy playermode [on|off] (or modojogador [ligar|desligar]): player mode for the one who types it. */
+    private void playerMode(CommandSender sender, String want) {
+        Player player = player(sender);
+        if (player == null) {
+            return;
+        }
+        if (!plugin.playerMode().allowed(player)) {
+            plugin.messages().send(player, "no-permission");
+            return;
+        }
+        boolean active = plugin.playerMode().active(player);
+        switch (want) {
+            case "" -> plugin.playerMode().toggle(player);
+            case "on", "ligar" -> {
+                if (active) plugin.messages().send(player, "playermode.already-on");
+                else plugin.playerMode().toggle(player);
+            }
+            case "off", "desligar" -> {
+                if (!active) plugin.messages().send(player, "playermode.already-off");
+                else plugin.playerMode().toggle(player);
+            }
+            default -> plugin.messages().send(player, "playermode.usage");
         }
     }
 
@@ -320,8 +350,16 @@ public final class GameCommands implements TabExecutor {
             options.addAll(List.of("servidor", "vincular", "desvincular", "acoes"));
         } else if (name.equals("discord") && args.length == 2 && args[0].equalsIgnoreCase("acoes")) {
             options.addAll(List.of("on", "off"));
-        } else if (name.equals("geoanarchy") && args.length == 1 && sender.hasPermission("geoanarchy.admin")) {
-            options.addAll(List.of("reload", "status", "cafe", "rebaixar", "semana", "marco"));
+        } else if (name.equals("geoanarchy") && args.length == 1) {
+            if (sender.hasPermission("geoanarchy.admin")) {
+                options.addAll(List.of("reload", "status", "cafe", "rebaixar", "semana", "marco"));
+            }
+            if (sender instanceof Player player && plugin.playerMode().allowed(player)) {
+                options.add("playermode");
+            }
+        } else if (name.equals("geoanarchy") && args.length == 2 && args[0].equalsIgnoreCase("playermode")
+                && sender instanceof Player player && plugin.playerMode().allowed(player)) {
+            options.addAll(List.of("on", "off"));
         } else if (name.equals("ranks") && args.length == 1) {
             options.add("geral");
         } else if (name.equals("darvip") && sender.hasPermission("geoanarchy.darvip")) {

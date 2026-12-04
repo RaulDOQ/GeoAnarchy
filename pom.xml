@@ -98,6 +98,14 @@
             <scope>provided</scope>
         </dependency>
 
+        <!-- Only for /geoanarchy playermode (game/PlayerMode). Optional at runtime. -->
+        <dependency>
+            <groupId>net.luckperms</groupId>
+            <artifactId>api</artifactId>
+            <version>5.4</version>
+            <scope>provided</scope>
+        </dependency>
+
         <dependency>
             <groupId>local</groupId>
             <artifactId>authme-paper</artifactId>

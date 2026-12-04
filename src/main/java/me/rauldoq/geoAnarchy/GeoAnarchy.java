@@ -24,6 +24,7 @@ import me.rauldoq.geoAnarchy.game.Coffee;
 import me.rauldoq.geoAnarchy.game.Drunk;
 import me.rauldoq.geoAnarchy.game.GameCommands;
 import me.rauldoq.geoAnarchy.game.JoinListener;
+import me.rauldoq.geoAnarchy.game.PlayerMode;
 import me.rauldoq.geoAnarchy.game.Ranks;
 import me.rauldoq.geoAnarchy.game.RunOnce;
 import me.rauldoq.geoAnarchy.game.StoreDelivery;
@@ -78,6 +79,7 @@ public final class GeoAnarchy extends JavaPlugin {
     private VipOrders vipOrders;
     private Coffee coffee;
     private Payments payments;
+    private PlayerMode playerMode;
     private volatile Countries countries = Countries.NONE;
     private me.rauldoq.geoAnarchy.onboarding.Onboarding onboarding;
     private me.rauldoq.geoAnarchy.onboarding.Newcomers newcomers;
@@ -121,6 +123,9 @@ public final class GeoAnarchy extends JavaPlugin {
 
         connectToOtherPlugins();
 
+        // /geoanarchy playermode: staff play as regular players (their staff groups and op put aside meanwhile)
+        playerMode = new PlayerMode(this);
+        getServer().getPluginManager().registerEvents(playerMode, this);
         GameCommands commands = new GameCommands(this);
         for (String name : getDescription().getCommands().keySet()) {
             PluginCommand command = getCommand(name);
@@ -364,6 +369,10 @@ public final class GeoAnarchy extends JavaPlugin {
 
     public Payments payments() {
         return payments;
+    }
+
+    public PlayerMode playerMode() {
+        return playerMode;
     }
 
     public OwedRefunds owedRefunds() {

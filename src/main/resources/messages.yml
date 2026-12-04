@@ -73,7 +73,18 @@ game:
   vip-order-error: "<prefix><red>Não deu para anotar a entrega <white><order></white>, então nada foi dado. Veja o console.</red>"
 
   # ---- Administração ----
-  admin-usage: "<prefix><gray>Uso: /geoanarchy reload, /geoanarchy status, /geoanarchy cafe <jogador> <qualidade>, /geoanarchy rebaixar <país> <níveis>, /geoanarchy semana (fecha a semana dos rankings agora) ou /geoanarchy marco <jogador> <tag>"
+  admin-usage: "<prefix><gray>Uso: /geoanarchy reload, /geoanarchy status, /geoanarchy cafe <jogador> <qualidade>, /geoanarchy rebaixar <país> <níveis>, /geoanarchy semana (fecha a semana dos rankings agora), /geoanarchy marco <jogador> <tag> ou /geoanarchy playermode on|off (modo jogador)"
+
+  # ---- Modo jogador (/geoanarchy playermode ou /geoanarchy modojogador) ----
+  playermode:
+    enabled: "<prefix><green>Modo jogador ligado.</green> <gray>Agora você só pode o que um jogador comum pode: os cargos da equipe e o op ficam guardados até você sair. O seu VIP, as suas skins e a sua tag continuam. Para sair: <white>/geoanarchy playermode off</white>"
+    disabled: "<prefix><green>Modo jogador desligado.</green> <gray>Os seus cargos da equipe voltaram."
+    usage: "<prefix><gray>Uso: <white>/geoanarchy playermode on</white> liga o modo jogador (você joga como um jogador comum) e <white>/geoanarchy playermode off</white> desliga."
+    already-on: "<prefix><gray>O modo jogador já está ligado. Para sair: <white>/geoanarchy playermode off</white>"
+    already-off: "<prefix><gray>O modo jogador já está desligado."
+    still-staff: "<prefix><yellow>Atenção: você ainda tem permissões de equipe dadas direto na sua conta, fora dos grupos. Elas continuam valendo no modo jogador.</yellow>"
+    unavailable: "<prefix><red>O modo jogador precisa do LuckPerms, que não está no servidor.</red>"
+    error: "<prefix><red>Não deu para mudar o modo jogador agora. Veja o console.</red>"
 
   # ---- Café (bebida do BreweryX) ----
   coffee-usage: "<prefix><gray>Uso: /geoanarchy cafe <jogador online> <qualidade de 1 a 10>. O BreweryX usa isso quando alguém bebe café."
