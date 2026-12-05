@@ -24,7 +24,7 @@ São seis tarefas simples. Cada uma paga Geos **uma vez**, na hora em que você 
 ### Onde ver
 
 - **No painel da direita** da tela aparecem as suas missões: um quadradinho vazio em cada uma que falta e um ✔ nas que você já fez. Elas ficam lá nas suas primeiras **5 horas** de jogo.
-- **`/passos`** abre um menu com todas as missões, o que falta e quanto cada uma paga. Ele funciona sempre, mesmo depois das 5 horas.
+- **`/passos`** (ou **`/missoes`**) abre um menu com todas as missões, o que falta e quanto cada uma paga. Ele funciona sempre, mesmo depois das 5 horas.
 - **`/passos esconder`** tira as missões do painel, e **`/passos mostrar`** traz de volta. O botão do menu faz o mesmo.
 
 > **Exemplo:** o Pedro abre o guia (₲ 5), vende um monte de cana com `/vender` (₲ 20 mais o valor da cana), dorme numa cama (₲ 15), olha o `/recrutando` (₲ 5) e entra num país (₲ 40). Só falta sobreviver à noite.

@@ -12,7 +12,7 @@ O que está entre `< >` você troca pelo que quiser. Não digite os sinais.
 
 - **Junte ₲ 2.000.** É o preço para fundar um país. Para ganhar dinheiro, veja [Vender ao mercado](/wiki/economia/vender/). Guarde também um pouco para a manutenção dos primeiros dias.
 - **Vá até o lugar.** O mapa é a Terra e não existe teleporte, então vá até a região onde quer o país. O [mapa ao vivo](https://mapa.geoanarchy.net/) mostra onde já tem país.
-- **Veja se o lugar está livre.** `/pais map` mostra no chat um mapa dos chunks em volta, com os que já têm dono. Lembre que entre dois países sempre fica pelo menos 1 chunk livre.
+- **Veja se o lugar está livre.** `/pais mapa` mostra no chat um mapa dos chunks em volta, com os que já têm dono. Lembre que entre dois países sempre fica pelo menos 1 chunk livre.
 - **Vincule o Discord** com `/vincular`. Assim você fica sabendo na hora se alguém declarar guerra ao seu país (veja [Discord e o bot](/wiki/geral/discord/)).
 
 ## 1. Fundar o país
@@ -20,7 +20,7 @@ O que está entre `< >` você troca pelo que quiser. Não digite os sinais.
 Fique no lugar que vai ser o centro do país e digite:
 
 ```
-/pais create Portugal
+/pais criar Portugal
 ```
 
 - Custa **₲ 2.000**, tirados do seu dinheiro.
@@ -32,22 +32,23 @@ Fique no lugar que vai ser o centro do país e digite:
 ## 2. Ver as bordas
 
 ```
-/pais view
+/pais bordas
 ```
 
-Mostra as bordas do seu país e dos vizinhos com partículas. Para desligar, use `/pais view disable`.
+Mostra as bordas do seu país e dos vizinhos com partículas. `/bordas` sozinho faz o mesmo. Para desligar, use `/pais bordas disable`.
 
 ## 3. Guardar dinheiro no banco
 
 Quase tudo do país é pago pelo **banco do país**, não pelo seu bolso: território, manutenção e níveis.
 
 ```
-/pais bank deposit 5000
-/pais bank balance
-/pais bank withdraw 1000
+/pais banco depositar 5000
+/pais banco
+/pais banco sacar 1000
 ```
 
-- `deposit` guarda o seu dinheiro no banco, `balance` mostra quanto tem e `withdraw` saca.
+- `depositar` guarda o seu dinheiro no banco, `/pais banco` sozinho mostra quanto tem e `sacar` saca.
+- Os atalhos fazem o mesmo: `/depositar 5000`, `/banco` e `/sacar 1000`.
 - No começo, só o Fundador deposita e saca. Ele libera para outros cargos no menu de cargos.
 - Se o banco não tiver o bastante para anexar um chunk, o chunk não é anexado: o seu dinheiro não cobre a falta. Deposite antes.
 
@@ -57,13 +58,15 @@ Cada chunk novo custa **₲ 100**.
 
 | Comando | O que faz |
 |---|---|
-| `/pais claim` | Anexa o chunk onde você está |
-| `/pais claim auto` | Anexa cada chunk em que você entra enquanto anda. Digite de novo para parar |
-| `/pais claim radius <número>` | Anexa os chunks em volta de você |
-| `/pais claim list` | Lista os chunks do país |
-| `/pais unclaim` | Libera o chunk onde você está (sem devolver dinheiro) |
+| `/pais anexar` | Anexa o chunk onde você está |
+| `/pais anexar auto` | Anexa cada chunk em que você entra enquanto anda. Digite de novo para parar |
+| `/pais anexar raio <número>` | Anexa os chunks em volta de você |
+| `/pais anexar lista` | Lista os chunks do país |
+| `/pais desanexar` | Libera o chunk onde você está (sem devolver dinheiro) |
 
-> **Exemplo:** o Pedro digita `/pais claim radius 2` no centro de Lisboa. Isso pega um quadrado de 5 × 5 chunks em volta dele. Ele só paga pelos chunks que o país ainda não tinha: 25 − 9 = 16 chunks, ₲ 1.600.
+Dá para pular o `/pais`: `/anexar`, `/anexar auto`, `/anexar raio 2` e `/desanexar` fazem o mesmo.
+
+> **Exemplo:** o Pedro digita `/pais anexar raio 2` no centro de Lisboa. Isso pega um quadrado de 5 × 5 chunks em volta dele. Ele só paga pelos chunks que o país ainda não tinha: 25 − 9 = 16 chunks, ₲ 1.600.
 
 Antes de anexar muito, lembre que **cada chunk custa ₲ 20 por dia** de manutenção, cobrados do banco todo dia às 15:00. Com os 9 chunks iniciais, são ₲ 180 por dia. Com 25, ₲ 500. Veja [Território e manutenção](/wiki/pais/paises/territorio/).
 
@@ -82,24 +85,24 @@ Os jogadores veem Portugal no `/recrutando` e pedem para entrar. Você recebe o 
 Para convidar alguém direto:
 
 ```
-/pais trust Maria
+/pais convidar Maria
 ```
 
 A Maria recebe um convite no chat. Para aceitar, ela clica no convite ou digita:
 
 ```
-/pais invites accept Portugal
+/pais aceitar Portugal
 ```
 
 | Comando | O que faz |
 |---|---|
-| `/pais trust <jogador>` | Convida um jogador para o país |
-| `/pais untrust <jogador>` | Tira um jogador do país |
-| `/pais invites accept <país>` | Aceita um convite que você recebeu |
-| `/pais invites decline <país>` | Recusa um convite |
-| `/pais leave` | Sai do país |
+| `/pais convidar <jogador>` | Convida um jogador para o país (ou só `/convidar <jogador>`) |
+| `/pais expulsar <jogador>` | Tira um jogador do país (ou só `/expulsar <jogador>`) |
+| `/pais aceitar <país>` | Aceita um convite que você recebeu |
+| `/pais recusar <país>` | Recusa um convite |
+| `/pais sair` | Sai do país |
 
-Para mudar o cargo de alguém (Civil, Ministro), abra o menu do país com `/pais` e vá em membros. Os cargos estão explicados em [Como um país funciona](/wiki/pais/paises/como-funciona/).
+Para mudar o cargo de alguém (Civil, Ministro), abra o menu do país com `/pais` e vá em membros (ou direto com `/pais membros`). Os cargos estão explicados em [Como um país funciona](/wiki/pais/paises/como-funciona/).
 
 ## 6. Subir de nível
 
@@ -115,10 +118,10 @@ O nível 2 (Território) custa **₲ 3.000**, pede **2 membros** e aumenta o lim
 
 | Comando | O que faz |
 |---|---|
-| `/pais relation ally add <país>` | Pede aliança. O outro país precisa aceitar |
-| `/pais relation ally remove <país>` | Desfaz a aliança |
-| `/pais relation enemy add <país>` | Marca um país como inimigo |
-| `/pais relation enemy remove <país>` | Propõe paz a um inimigo |
+| `/pais aliado <país>` | Pede aliança. O outro país precisa aceitar |
+| `/pais aliado remover <país>` | Desfaz a aliança |
+| `/pais inimigo <país>` | Marca um país como inimigo |
+| `/pais inimigo remover <país>` | Propõe paz a um inimigo |
 
 Os membros de um país aliado recebem o cargo **Aliado** no seu país, e países aliados podem crescer colados um no outro. Veja [Aliados, inimigos e nações](/wiki/pais/paises/diplomacia/).
 
@@ -126,7 +129,7 @@ Os membros de um país aliado recebem o cargo **Aliado** no seu país, e países
 
 Para declarar guerra contra a Espanha, o Pedro precisa de tudo isto:
 
-- ter marcado a Espanha como inimiga (`/pais relation enemy add Espanha`);
+- ter marcado a Espanha como inimiga (`/pais inimigo Espanha`);
 - ter pelo menos **₲ 1.000** no banco de Portugal;
 - a Espanha existir há **mais de 24 horas**;
 - a Espanha ter **2 ou mais jogadores online** naquela hora.
@@ -134,15 +137,15 @@ Para declarar guerra contra a Espanha, o Pedro precisa de tudo isto:
 Aí ele digita:
 
 ```
-/pais war declare Espanha
+/pais guerra declarar Espanha
 ```
 
 | Comando | O que faz |
 |---|---|
-| `/pais war declare <país>` | Declara guerra |
-| `/pais war info` | Mostra o placar e o tempo que falta |
-| `/pais war info captureflag` | Mostra a receita da bandeira de captura |
-| `/pais war menu` | Abre o menu da guerra, onde também dá para se render |
+| `/pais guerra declarar <país>` | Declara guerra |
+| `/pais guerra info` | Mostra o placar e o tempo que falta |
+| `/pais guerra info captureflag` | Mostra a receita da bandeira de captura |
+| `/pais guerra menu` | Abre o menu da guerra, onde também dá para se render |
 
 A luta começa **1 hora** depois de declarada e dura **3 dias**. Como se ganha e o que cada lado perde está em [Guerras](/wiki/pais/paises/guerras/). **Render-se é pior do que perder:** custa 50% do banco e 2 níveis; perder custa 20% e 1 nível.
 
@@ -155,15 +158,17 @@ Com o país pronto, os membros podem pedir **lojinhas** nas terras dele, e você
 | Comando | O que faz |
 |---|---|
 | `/pais` | Abre o menu do seu país |
-| `/pais create <nome>` | Funda um país (₲ 2.000) |
-| `/pais map` | Mapa dos chunks em volta |
-| `/pais view` | Mostra as bordas |
-| `/pais bank deposit <valor>` | Guarda dinheiro no banco |
-| `/pais claim` | Anexa o chunk onde você está (₲ 100) |
-| `/pais trust <jogador>` | Convida um jogador |
+| `/pais ajuda` | Lista os comandos de país, em português |
+| `/pais criar <nome>` | Funda um país (₲ 2.000) |
+| `/pais mapa` | Mapa dos chunks em volta |
+| `/bordas` | Mostra as bordas |
+| `/depositar <valor>` | Guarda dinheiro no banco do país |
+| `/banco` | Mostra quanto tem no banco do país |
+| `/anexar` | Anexa o chunk onde você está (₲ 100) |
+| `/convidar <jogador>` | Convida um jogador |
 | `/recrutar ligar <mensagem>` | Põe o país na lista dos que procuram gente |
 | `/pais menu land level` | Abre o menu de níveis |
-| `/pais relation enemy add <país>` | Marca um país como inimigo |
-| `/pais war declare <país>` | Declara guerra |
+| `/pais inimigo <país>` | Marca um país como inimigo |
+| `/pais guerra declarar <país>` | Declara guerra |
 
-`/lands` é o mesmo que `/pais`: o que vem depois é igual nos dois.
+Todos os comandos do servidor, por assunto, estão em [Comandos](/wiki/geral/comandos/) e no jogo com `/comandos`. Os comandos antigos do Lands, em inglês (`/pais create`, `/lands claim`...), continuam funcionando, mas esta wiki usa os nomes em português.

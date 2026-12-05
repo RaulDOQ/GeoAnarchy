@@ -57,10 +57,10 @@ Letras embaralhadas (&k) não são aceitas: ninguém conseguiria ler o seu nome.
 
 | | Geo+ | Geo Ultra | Geo Ultra+ |
 |---|---|---|---|
-| Sentar, deitar e rastejar (/sit, /lay, /crawl) | Sim | Sim | Sim |
-| Brilho colorido em volta do personagem (/glow) | Sim | Sim | Sim |
+| Sentar, deitar e rastejar (/sentar, /deitar, /rastejar) | Sim | Sim | Sim |
+| Brilho colorido em volta do personagem (/brilho) | Sim | Sim | Sim |
 | Nome colorido (/nome) | Não | Sim | Sim |
-| Partículas (/pp) | Não | Sim | Sim |
+| Partículas (/particulas) | Não | Sim | Sim |
 | Skins em uso ao mesmo tempo | 5 | 10 | 18 |
 | Pacotes de skins | Natura, Glacial | + Caos, Void | + Angelical, Cristal |
 | Tags para escolher | 9 | 15 | 30 |

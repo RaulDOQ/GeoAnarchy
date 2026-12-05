@@ -13,8 +13,9 @@ Como **Civil**, o cargo de quem acabou de entrar, você pode:
 - Usar portas, alçapões, botões e alavancas.
 - Plantar, colher e cuidar dos animais.
 - Negociar com aldeões, usar barcos e carrinhos e jogar pérolas do End.
+- Depositar dinheiro no banco do país.
 
-O que um Civil **não** pode: convidar ou expulsar gente, anexar território, depositar ou sacar do banco do país, mudar as regras do país, subir de nível ou cuidar das guerras. Isso é para o **Ministro** e o **Fundador**. O Fundador pode mudar o que cada cargo faz, então alguns países dão mais ou menos poder aos seus membros. Os cargos estão explicados em [Como um país funciona](/wiki/pais/paises/como-funciona/), na Wiki do País.
+O que um Civil **não** pode: convidar ou expulsar gente, anexar território, sacar do banco do país, mudar as regras do país, subir de nível ou cuidar das guerras. Isso é para o **Ministro** e o **Fundador**. O Fundador pode mudar o que cada cargo faz, então alguns países dão mais ou menos poder aos seus membros. Os cargos estão explicados em [Como um país funciona](/wiki/pais/paises/como-funciona/), na Wiki do País.
 
 ## No país dos outros
 
@@ -35,7 +36,7 @@ Você é **Aliado** num país quando o seu país e ele fizeram uma aliança. Em 
 
 > **Exemplo:** Portugal e Espanha são aliados. A Ana, de Portugal, passa por Madri: ela pode abrir as portas e negociar com os aldeões de lá, mas não consegue abrir os baús nem quebrar nada. Na França, que não é aliada, ela nem abre as portas.
 
-Um país também pode **banir** um jogador com `/pais member ban <jogador>`. Quem é banido não entra no território desse país.
+Um país também pode **banir** um jogador com `/pais banir <jogador>` (e tirar o banimento com `/pais desbanir <jogador>`). Quem é banido não entra no território desse país.
 
 ## PvP: onde dá para lutar
 

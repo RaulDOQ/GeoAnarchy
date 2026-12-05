@@ -9,18 +9,20 @@ order: 4
 Cada chunk novo custa **₲ 100**, pago pelo banco do país. Fique no chunk e use:
 
 ```text
-/pais claim
+/pais anexar
 ```
+
+Ou só `/anexar`. Os comandos desta tabela também funcionam sem o `/pais` na frente, como `/anexar raio 2` e `/desanexar`.
 
 | Comando | O que faz |
 |---|---|
-| `/pais claim` | Anexa o chunk onde você está |
-| `/pais claim auto` | Anexa cada chunk em que você entra enquanto anda (para sozinho depois de 2 minutos). Digite de novo para parar |
-| `/pais claim radius <número>` | Anexa os chunks em volta de você |
-| `/pais claim list` | Lista os chunks do país |
-| `/pais unclaim` | Libera o chunk onde você está |
+| `/pais anexar` | Anexa o chunk onde você está |
+| `/pais anexar auto` | Anexa cada chunk em que você entra enquanto anda (para sozinho depois de 2 minutos). Digite de novo para parar |
+| `/pais anexar raio <número>` | Anexa os chunks em volta de você |
+| `/pais anexar lista` | Lista os chunks do país |
+| `/pais desanexar` | Libera o chunk onde você está |
 
-- Se o banco não tiver o bastante, o chunk **não é anexado**. O seu dinheiro não cobre a falta: deposite antes com `/pais bank deposit <valor>`.
+- Se o banco não tiver o bastante, o chunk **não é anexado**. O seu dinheiro não cobre a falta: deposite antes com `/pais banco depositar <valor>` (ou só `/depositar <valor>`).
 - **Liberar um chunk não devolve dinheiro.**
 - Da declaração até o fim de uma guerra, o país não pode anexar nem liberar chunks.
 - O tamanho máximo depende do nível: **100 chunks** na Tribo, até **1.500** na Superpotência (veja [Fundar e evoluir](/wiki/pais/paises/fundar-e-evoluir/)).
@@ -45,18 +47,20 @@ Todo dia, às **15:00** (horário de Brasília), o banco do país paga **₲ 20 
 
 - Um país novo **não paga** manutenção nos primeiros **2 dias**.
 - Os níveis 5, 7 e 9 deixam a manutenção **10% mais barata** cada um.
+- `/pais manutencao` mostra quanto o país vai pagar na próxima cobrança.
 - Quando o banco não tem o bastante, o jogo avisa a partir de **6 horas** antes da cobrança, e lembra os membros que podem depositar a cada hora. Quem vinculou o Discord também recebe um aviso.
 
 ### Se faltar dinheiro
 
 O país **perde os chunks mais novos**, quantos forem precisos para a conta fechar. Só o banco paga: o dinheiro do Fundador não cobre a falta. Isso se repete todo dia enquanto faltar dinheiro. O país em si não é apagado.
 
-> **Atenção:** se um chunk perdido tinha uma lojinha, ela fecha. Deixe sempre uma reserva no banco com `/pais bank deposit <valor>`.
+> **Atenção:** se um chunk perdido tinha uma lojinha, ela fecha. Deixe sempre uma reserva no banco com `/depositar <valor>`.
 
 ## Impostos dos membros
 
 O país pode cobrar de cada membro um imposto diário de até **₲ 50**, que vai para o banco. A cobrança é junto com a manutenção, às 15:00.
 
+- `/impostos` mostra os próximos impostos a pagar.
 - O jogo avisa a cada 2 horas o membro que não tem dinheiro para pagar.
 - Quem **não tiver o dinheiro** na hora da cobrança é **removido do país**.
 

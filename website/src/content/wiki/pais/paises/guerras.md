@@ -29,7 +29,7 @@ Para declarar guerra, tudo isto precisa ser verdade:
 | O que | Por quê |
 |---|---|
 | Você tem a permissão **Gerenciar guerra** | No começo, só o Fundador tem (veja [Como um país funciona](/wiki/pais/paises/como-funciona/#o-que-fica-só-com-o-fundador)) |
-| O seu país marcou o outro como **inimigo** | Com `/pais relation enemy add <país>` (veja [Aliados, inimigos e nações](/wiki/pais/paises/diplomacia/)) |
+| O seu país marcou o outro como **inimigo** | Com `/pais inimigo <país>` (veja [Aliados, inimigos e nações](/wiki/pais/paises/diplomacia/)) |
 | O banco do **seu** país tem pelo menos **₲ 1.000** | Sem isso, a declaração é recusada. O dinheiro não é gasto, só precisa estar lá |
 | O outro país existe há **mais de 24 horas** e não tem escudo | Regra do servidor |
 | O outro país tem **2 ou mais jogadores online** | Regra do servidor |
@@ -45,7 +45,7 @@ Se o **seu** país ainda tem o escudo de guerra de país novo e declara uma guer
 ## Declarar
 
 ```text
-/pais war declare <país>
+/pais guerra declarar <país>
 ```
 
 O jogo pede para você confirmar. Toda guerra é do mesmo tipo, a **Escaramuça**: nenhuma guerra toma um país inteiro de uma vez. O menu da declaração mostra quanto do banco cada lado perde se for derrotado.
@@ -77,7 +77,7 @@ A luta dura **3 dias** (72 horas), sempre até o fim. Nos territórios dos **doi
 
 Os **aliados** de cada lado também lutam: atacam os jogadores do outro lado e colocam bandeiras de captura, que contam para o amigo, mas só nos territórios dos dois países em guerra (e fora dos países). O território dos aliados **não** entra na guerra. Um país aliado dos dois lados não luta por nenhum. Quem morre perde os itens para um túmulo, como em qualquer morte.
 
-Durante a guerra, os jogadores dos dois lados veem **INIMIGO** em cima da cabeça uns dos outros, e o chat lembra da guerra a cada 15 minutos. `/pais war info` mostra o placar e o tempo que falta.
+Durante a guerra, os jogadores dos dois lados veem **INIMIGO** em cima da cabeça uns dos outros, e o chat lembra da guerra a cada 15 minutos. `/pais guerra info` mostra o placar e o tempo que falta.
 
 ## Bandeiras de captura
 
@@ -93,7 +93,7 @@ Na bancada, coloque **3 blocos de ferro** na **linha de baixo**:
 F F F
 ```
 
-(F = bloco de ferro, o ponto é um espaço vazio.) `/pais war info captureflag` mostra a receita no jogo.
+(F = bloco de ferro, o ponto é um espaço vazio.) `/pais guerra info captureflag` mostra a receita no jogo.
 
 ### Colocar
 
@@ -137,7 +137,7 @@ O **defensor** também pode vencer: cada bandeira do atacante que ele quebra ou 
 |---|---|
 | Passam os **3 dias**, e um país tem **mais de 10 pontos** de vantagem | Ele vence. O perdedor entrega **20% do banco** do país ao vencedor e cai **1 nível** |
 | Passam os 3 dias, e a diferença é de **10 pontos ou menos** | **Empate**: ninguém perde banco nem nível |
-| Um país **se rende** (no menu `/pais war menu`) | O outro vence. Quem se rende entrega **50% do banco** do país e cai **2 níveis** |
+| Um país **se rende** (no menu `/pais guerra menu`) | O outro vence. Quem se rende entrega **50% do banco** do país e cai **2 níveis** |
 | Os dois países aceitam a **paz** (veja abaixo) | **Empate**: ninguém perde banco nem nível |
 
 Os pontos feitos nos **últimos 5 segundos** da guerra não contam para a regra do empate.
@@ -161,8 +161,8 @@ Os dois países podem combinar de parar a guerra:
 ## Um exemplo do começo ao fim
 
 1. O Pedro, Fundador de Portugal, quer atacar a Espanha, fundada há 5 dias. O banco de Portugal tem ₲ 8.000.
-2. Ele digita `/pais relation enemy add Espanha`.
-3. A Ana e mais dois espanhóis estão online. O Pedro digita `/pais war declare Espanha` e confirma.
+2. Ele digita `/pais inimigo Espanha`.
+3. A Ana e mais dois espanhóis estão online. O Pedro digita `/pais guerra declarar Espanha` e confirma.
 4. Todo o servidor vê o anúncio. A Ana chama os outros espanhóis pelo Discord e esconde os diamantes.
 5. Uma hora depois, a luta começa. Os portugueses matam muitos espanhóis, mas isso não dá pontos. Em 3 dias, Portugal captura **12 chunks** (60 pontos), que passam a ser de Portugal. A Espanha quebra **4 bandeiras** portuguesas (12 pontos).
 6. Fim do prazo: 60 a 12, mais de 10 pontos de vantagem. Portugal vence. A Espanha tinha ₲ 50.000 no banco: entrega **₲ 10.000** (20%) a Portugal e cai **1 nível**.
@@ -172,11 +172,11 @@ Os dois países podem combinar de parar a guerra:
 
 | Comando | O que faz |
 |---|---|
-| `/pais relation enemy add <país>` | Marca um país como inimigo |
-| `/pais war declare <país>` | Declara guerra |
-| `/pais war info` | Mostra o placar e o tempo que falta |
-| `/pais war info captureflag` | Mostra a receita da bandeira de captura |
-| `/pais war menu` | Abre o menu da guerra, onde também dá para se render |
+| `/pais inimigo <país>` | Marca um país como inimigo |
+| `/pais guerra declarar <país>` | Declara guerra |
+| `/pais guerra info` | Mostra o placar e o tempo que falta |
+| `/pais guerra info captureflag` | Mostra a receita da bandeira de captura |
+| `/pais guerra menu` | Abre o menu da guerra, onde também dá para se render |
 | `/paz <país>` | Propõe a paz ao inimigo, ou aceita a paz que ele propôs (em até 5 minutos) |
 
 No Discord, `/guerra` mostra as guerras do seu país, quando começam e o placar.

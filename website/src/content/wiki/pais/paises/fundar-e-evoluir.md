@@ -9,7 +9,7 @@ order: 3
 Fundar um país custa **₲ 2.000**, tirados do seu dinheiro. Fique no lugar que vai ser o centro do país e use:
 
 ```text
-/pais create <nome>
+/pais criar <nome>
 ```
 
 - Você vira o **Fundador**.
@@ -27,7 +27,7 @@ Cada jogador pode ser Fundador de **um** país. O passo a passo completo, com to
 - Pode ter espaços, números, cores e negrito. Monte as cores no [Gerador de cores](/wiki/ferramentas/), na aba **Nome de país**.
 - Nomes que imitam a equipe (Admin, Staff, Dono, Moderador, GeoAnarchy e parecidos) são recusados.
 
-Para trocar o nome: `/pais rename <nome novo>`. Custa **₲ 1.000**, pagos pelo banco do país, e só pode ser feito **uma vez por dia**.
+Para trocar o nome: `/pais renomear <nome novo>`. Custa **₲ 1.000**, pagos pelo banco do país, e só pode ser feito **uma vez por dia**.
 
 ## Os 10 níveis
 

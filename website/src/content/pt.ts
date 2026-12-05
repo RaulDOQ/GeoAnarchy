@@ -332,8 +332,8 @@ export const pt = {
     // Keep it to a few words per plan: the better the plan, the more colour it gets.
     benefits: {
       'geo-plus': [
-        'Sentar, deitar e rastejar onde quiser (/sit, /lay, /crawl)',
-        'Brilho colorido em volta do personagem, com arco-íris (/glow)',
+        'Sentar, deitar e rastejar onde quiser (/sentar, /deitar, /rastejar)',
+        'Brilho colorido em volta do personagem, com arco-íris (/brilho)',
         '{accent|Skins de itens}: até 5 em uso, pacotes {silvestre|Natura} e {glacial|Glacial}',
         'Mensagens de kill: escolha entre 6',
         'Tags no lugar da tag do plano: escolha entre 9, na cor que quiser',
@@ -341,7 +341,7 @@ export const pt = {
       'geo-ultra': [
         'Tudo do {geo-plus|Geo+}',
         '{nome|Nome colorido}, com degradês e cores RGB (/nome)',
-        '{accent|Partículas} em volta do personagem (/pp)',
+        '{accent|Partículas} em volta do personagem (/particulas)',
         '{accent|Skins de itens}: até 10 em uso, mais os pacotes {draconico|Caos} e {abissal|Void}',
         'Mensagens de kill: escolha entre 10',
         'Mensagens de entrada coloridas: escolha entre 6',
@@ -410,7 +410,7 @@ export const pt = {
       paying: 'Gerando o Pix…',
       notes: {
         vip: 'Se você já tem este plano, os dias se somam aos que faltam.',
-        skin: 'A skin comprada fica no item para sempre. Para aplicar: /vip, Skins, Skins compradas, com o item de netherite na mão.',
+        skin: 'A skin comprada é sua para sempre: se outra pessoa pegar o item, ela volta para você. Para aplicar: /vip, Skins, Skins compradas, com o item de netherite na mão.',
         tag: 'A tag comprada fica sua para sempre. Se você já tem esta tag para sempre, não precisa comprar de novo: veja em /vip, Tags.',
       } as Record<string, string>,
       pixTitle: 'Pague com Pix',
@@ -483,7 +483,7 @@ export const pt = {
       rules: [
         'As skins só podem ser aplicadas em itens de netherite.',
         'A skin do plano vale enquanto o plano durar. Se outra pessoa pegar o item, a skin sai dele.',
-        'A skin comprada fica no item para sempre, mesmo sem plano. Se você morrer, quem pegar o item fica com a skin.',
+        'A skin comprada é sua para sempre, mesmo sem plano. Se outra pessoa pegar o item, a skin sai dele e volta para você, para usar em outro item.',
       ],
       // What each item is called, by the names GeoUltra uses.
       items: {
@@ -644,7 +644,7 @@ export const pt = {
         countryLimit: 'Nomes de país aceitam até 32 caracteres, contando os códigos.',
         countryOver: 'Passou de 32 caracteres: o nome do país não vai caber. Use menos partes, cores ou estilos.',
         formats: [
-          { id: 'mini', label: 'Nome de país', note: 'Para /pais create e /pais rename (formato MiniMessage)' },
+          { id: 'mini', label: 'Nome de país', note: 'Para /pais criar e /pais renomear (formato MiniMessage)' },
           { id: 'amp', label: 'Chat e apelido', note: 'Para o /nome dos VIP e o chat (códigos & e &#RRGGBB)' },
           { id: 'bukkit', label: 'Outros plugins', note: 'Para plugins que só aceitam &x&R&R&G&G&B&B' },
         ],
@@ -668,9 +668,9 @@ export const pt = {
         body: 'Esta wiki é para quem quer fundar um país e para quem ajuda a governar um. Se você só quer entrar num país, comprar e vender, a Wiki do Jogador tem tudo o que você precisa.',
         needsLabel: 'Antes de começar',
         needs: [
-          'Fundar um país custa ₲ 2.000. O Tutorial mostra cada passo, de /pais create até a primeira guerra.',
+          'Fundar um país custa ₲ 2.000. O Tutorial mostra cada passo, de /pais criar até a primeira guerra.',
           'Muita coisa fica só com o Fundador até ele liberar para um cargo, no menu de cargos do país: anexar território, depositar e sacar do banco, subir de nível e cuidar das guerras. Aprovar as lojinhas e escolher o imposto delas fica sempre com ele.',
-          'O Geo do país fica no banco do país. Use /pais bank deposit para guardar dinheiro lá.',
+          'O Geo do país fica no banco do país. Use /depositar (ou /pais banco depositar) para guardar dinheiro lá.',
         ],
       },
       countries: {

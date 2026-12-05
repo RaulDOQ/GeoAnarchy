@@ -24,7 +24,7 @@ Mantenha o Minecraft **atualizado**: versões antigas do Bedrock podem não cons
 
 No servidor, o seu nick aparece com um **ponto na frente**: `.SeuNome`. Espaços no nome viram `_`. Sempre que alguém precisar do seu nick (para te pagar com `/pagar`, te convidar para um país ou numa compra na [Loja](/loja/)), use o nome **com o ponto**.
 
-> **Exemplo:** a Ana joga no celular com o nome "Ana Gamer". No servidor ela é `.Ana_Gamer`. Para convidá-la, o Fundador digita `/pais trust .Ana_Gamer`.
+> **Exemplo:** a Ana joga no celular com o nome "Ana Gamer". No servidor ela é `.Ana_Gamer`. Para convidá-la, o Fundador digita `/convidar .Ana_Gamer`.
 
 ### Sem senha
 

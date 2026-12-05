@@ -25,7 +25,7 @@ Os países do **seu continente** aparecem primeiro, depois os que têm líder on
 
 - Você pode pedir para entrar no **mesmo país** uma vez a cada **24 horas**.
 - Pode pedir para vários países diferentes.
-- O pedido **não te coloca no país sozinho**: um líder ainda precisa te convidar. Quando o convite chegar, aceite com `/pais invites accept <país>` (veja [Entrar num país](/wiki/paises/entrar-num-pais/)).
+- O pedido **não te coloca no país sozinho**: um líder ainda precisa te convidar. Quando o convite chegar, aceite com `/pais aceitar <país>` (veja [Entrar num país](/wiki/paises/entrar-num-pais/)).
 
 > **Exemplo:** a Ana acabou de pousar na Europa. Ela digita `/recrutando` e vê Portugal no topo, com a mensagem "Procuramos fazendeiros!" e 1 líder online. Ela clica. O Pedro, Fundador de Portugal, recebe o pedido no chat, clica em **[Convidar]** e aperta Enter. A Ana aceita o convite.
 
@@ -53,7 +53,7 @@ Quando alguém pede para entrar, aparece no chat dos líderes online, com três 
 | Botão | O que faz |
 |---|---|
 | **[Responder]** | Começa uma mensagem privada para o jogador |
-| **[Convidar]** | Escreve o convite do país (`/lands trust <jogador>`) para você só apertar Enter |
+| **[Convidar]** | Escreve o convite do país (`/pais convidar <jogador>`) para você só apertar Enter |
 | **[Dispensar]** | Tira o pedido da lista |
 
 Nada acontece sozinho: você decide quem entra. Os pedidos que chegaram enquanto você estava offline aparecem quando você entra no jogo.

@@ -9,16 +9,18 @@ order: 2
 Cada país tem **um banco**, em Geos. É dele que sai quase tudo o que o país paga.
 
 ```text
-/pais bank deposit 5000
-/pais bank balance
-/pais bank withdraw 1000
+/pais banco depositar 5000
+/pais banco
+/pais banco sacar 1000
 ```
+
+`/pais banco` sozinho mostra quanto tem. Os atalhos fazem o mesmo: `/depositar 5000`, `/banco` e `/sacar 1000`.
 
 No Discord, `/depositar` também deposita no banco do seu país, e `/pais` mostra quanto tem (veja [Discord e o bot](/wiki/geral/discord/)).
 
 ### Quem pode mexer
 
-No começo, só o Fundador deposita e saca. Ele pode liberar **Depositar dinheiro** e **Sacar dinheiro** para um cargo, no menu de cargos (veja [Como um país funciona](/wiki/pais/paises/como-funciona/)).
+Todo membro do país (Civil e Ministro) pode depositar. Sacar, no começo, só o Fundador: ele pode liberar **Sacar dinheiro** para um cargo, no menu de cargos (veja [Como um país funciona](/wiki/pais/paises/como-funciona/)).
 
 > **Atenção:** da declaração até o fim de uma guerra, **ninguém saca** do banco do país. Se o país perder a guerra, o vencedor leva **20%** do que estiver lá; se o país se render, **50%** (veja [Guerras](/wiki/pais/paises/guerras/)).
 

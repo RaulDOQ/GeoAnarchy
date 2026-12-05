@@ -50,7 +50,15 @@ Os nomes de itens são os do Minecraft em inglês (`diamond`, `iron_ingot`, `oak
 | `/lojinha expandir` | Na sua lojinha | Pede para aumentar a área |
 | `/lojinha fechar` | Na sua lojinha | Fecha a lojinha (pergunta antes) |
 
-Os comandos do Fundador estão na [Wiki do País](/wiki/pais/economia/comandos/).
+## O banco do seu país
+
+| Comando | O que faz |
+|---|---|
+| `/banco` | Mostra quanto tem no banco do seu país. Sem país, mostra o seu dinheiro e como entrar num |
+| `/depositar <valor>` | Guarda dinheiro no banco do seu país |
+| `/sacar <valor>` | Saca do banco do seu país |
+
+No começo, só o Fundador deposita e saca. Ele pode liberar isso para outros cargos. Os outros comandos do Fundador estão na [Wiki do País](/wiki/pais/economia/comandos/), e todos os comandos do servidor em [Comandos](/wiki/geral/comandos/).
 
 ## Em inglês
 

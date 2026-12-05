@@ -1,6 +1,6 @@
 ---
 title: Chat e mensagens
-summary: O chat Global (/g) e o Local (/l), mensagens privadas (/msg e /r), o chat do seu país, recados para quem está offline, como ignorar alguém e como chamar a equipe.
+summary: O chat Global (/g) e o Local (/l), emojis, mensagens privadas (/msg e /r), o chat do seu país, recados para quem está offline, como ignorar alguém e como chamar a equipe.
 order: 6
 ---
 
@@ -26,6 +26,16 @@ Se você falar no Local e ninguém estiver perto, o jogo avisa que ninguém ouvi
 ```
 
 Primeiro o canal, depois o **país** de quem escreveu (se tiver um), a **tag** (se tiver uma, veja [Tags e mensagens](/wiki/vip/tags-e-mensagens/)) e o nome. Clique no nome de alguém no chat para começar uma mensagem privada para ele.
+
+## Emojis
+
+Escreva o nome de um emoji entre dois-pontos, como `:choro:` ou `:sob:`, ou cole um emoji do teclado do celular: ele aparece colorido, como no Discord. Cada emoji tem nomes em português e os do Discord (`:coracao:`, `:coração:` e `:heart:` dão o mesmo). No máximo **6 por mensagem**.
+
+`/emoji` mostra todos, com os nomes. Clique em um para escrevê-lo no chat. No Java, comece a escrever (`:cho`) e aperte **Tab** para completar.
+
+Quem joga sem o pacote do servidor vê o texto, `:choro:`.
+
+> Os emojis do chat são do Twemoji (github.com/jdecked/twemoji), licença CC-BY 4.0 (creativecommons.org/licenses/by/4.0), © 2022–hoje Jason Sofonia & Justine De Caires, © 2014–2021 Twitter. Redimensionados para o jogo; o coração preto, a bomba e a bandeira preta ganharam um contorno claro.
 
 ## Mensagens privadas
 
