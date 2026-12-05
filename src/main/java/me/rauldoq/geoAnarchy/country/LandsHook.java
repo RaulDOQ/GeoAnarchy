@@ -212,6 +212,12 @@ public final class LandsHook implements Countries, Listener {
         listenByName("me.angeschossen.lands.api.events.memberholder.MemberHolderUpkeepReminderEvent", this::onUpkeepReminder);
         listenByName("me.angeschossen.lands.api.events.memberholder.MemberHolderRelationRequestEvent", this::onRelationRequest);
         Bukkit.getScheduler().runTaskTimer(plugin, () -> guarded(this::finishCloseWars), 20L, 20L);
+        // t138: Lands 9.3.0 drops wars.yml's in-war actions (BLOCK_BREAK, INTERACT_CONTAINER...); put them back.
+        Plugin landsPlugin = Bukkit.getPluginManager().getPlugin("Lands");
+        if (landsPlugin != null) {
+            LandsWarActions warActions = new LandsWarActions(plugin, lands, landsPlugin.getDataFolder());
+            Bukkit.getScheduler().runTaskTimer(plugin, warActions::check, 20L, 1200L);
+        }
     }
 
     private void listenByName(String className, Consumer<Event> handler) {
