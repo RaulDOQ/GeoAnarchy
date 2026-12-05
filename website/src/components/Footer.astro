@@ -18,6 +18,7 @@ const year = new Date().getFullYear();
     <nav class="footer-col" aria-label={f.siteTitle}>
       <p class="footer-title">{f.siteTitle}</p>
       {common.nav.map((item) => <a href={item.href}>{item.label}</a>)}
+      <a href="/termos/">{f.terms}</a>
     </nav>
     <nav class="footer-col" aria-label={f.serverTitle}>
       <p class="footer-title">{f.serverTitle}</p>

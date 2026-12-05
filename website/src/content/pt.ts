@@ -734,12 +734,24 @@ export const pt = {
     back: 'Voltar ao início',
   },
 
+  // The store's terms (/termos/), which every "Comprar" window links to; the text itself is src/legal/termos.md.
+  terms: {
+    meta: {
+      title: 'Termos da loja | GeoAnarchy',
+      description: 'Os termos e condições da loja do GeoAnarchy: entrega, duração, reembolso em até 7 dias, contestação e contato.',
+    },
+    chapter: 'Loja',
+    title: ['Termos', 'da loja'],
+    lead: 'O que vale para toda compra na loja do GeoAnarchy.',
+  },
+
   footer: {
     tagline: 'Um servidor de Minecraft brasileiro no mapa real da Terra. Quem controla são os jogadores.',
     siteTitle: 'Site',
     serverTitle: 'Servidor',
     communityTitle: 'Comunidade',
     liveMap: 'Mapa ao vivo',
+    terms: 'Termos da loja',
     status: 'Mapa ao vivo em',
     disclaimer: 'Não é um produto oficial do Minecraft. Não é aprovado nem associado à Mojang ou à Microsoft.',
   },

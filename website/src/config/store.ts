@@ -230,7 +230,7 @@ export const checkout = {
   /** The store's own address at CentralCart: it names the store to the API. */
   storeDomain: 'geoanarchy.centralcart.ai',
   /** The store's terms, which the buyer accepts before paying. */
-  termsUrl: 'https://geoanarchy.centralcart.ai/terms',
+  termsUrl: '/termos/',
   products: {
     vip: {
       'geo-plus': { 1: 1148243, 3: 1148246, 6: 1148251 },
