@@ -34,7 +34,7 @@ Não. **Uma pessoa, uma conta:** ter mais de uma é proibido. Irmãos ou amigos 
 
 ### Posso usar mods?
 
-Mods de desempenho e visual podem: Sodium, Iris, OptiFine e minimapa sem radar de jogadores. Hacks e mods com vantagem (fly, x-ray, inclusive pacotes de textura, killaura, autoclick, macros de combate) são proibidos. Veja as [Regras](/wiki/geral/regras/).
+Mods de desempenho e visual podem: Sodium, Iris, OptiFine, minimapas e Fullbright. Hacks e mods com vantagem (fly, x-ray, inclusive pacotes de textura, killaura, autoclick, macros de combate) são proibidos. Veja as [Regras](/wiki/geral/regras/).
 
 ### Por que o meu amigo tem um ponto antes do nome?
 
