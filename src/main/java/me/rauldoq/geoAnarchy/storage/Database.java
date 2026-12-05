@@ -95,8 +95,23 @@ public final class Database implements AutoCloseable {
 
     /** Saves a war's start, with each member's balance (cents) by side ("A" attacker, "D" defender). Replaces an old one. */
     public synchronized void startWar(WarStart start, java.util.Map<UUID, Long> attackers, java.util.Map<UUID, Long> defenders) {
+        startWar(start, attackers, defenders, 0, 0, start.started());
+    }
+
+    /**
+     * t139b: the same for a war adopted while running, with the captures each side already made (Lands counts them,
+     * not which chunks): saved as captures of unknown chunks ("before:A:1"...), none made with nobody online.
+     */
+    public synchronized void startWar(WarStart start, java.util.Map<UUID, Long> attackers, java.util.Map<UUID, Long> defenders,
+                                      int attackerCaptures, int defenderCaptures, long at) {
         transaction(() -> {
             forgetWar(start.war());
+            for (var side : java.util.Map.of("A", attackerCaptures, "D", defenderCaptures).entrySet()) {
+                for (int i = 1; i <= side.getValue(); i++) {
+                    update("INSERT INTO war_captures (war, chunk, captor, at, offline) VALUES (?, ?, ?, ?, 0)",
+                            start.war(), "before:" + side.getKey() + ":" + i, side.getKey(), at);
+                }
+            }
             update("INSERT INTO war_starts (war, started, attacker_chunks, defender_chunks) VALUES (?, ?, ?, ?)",
                     start.war(), start.started(), start.attackerChunks(), start.defenderChunks());
             for (var side : java.util.Map.of("A", attackers, "D", defenders).entrySet()) {

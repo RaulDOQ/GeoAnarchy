@@ -15,6 +15,7 @@ import me.angeschossen.lands.api.war.War;
 import me.angeschossen.lands.api.war.WarState;
 import me.angeschossen.lands.api.war.captureflag.CaptureFlag;
 import me.angeschossen.lands.api.war.enums.WarResult;
+import me.angeschossen.lands.api.war.enums.WarStatus;
 import me.angeschossen.lands.api.war.enums.WarTeam;
 import me.rauldoq.geoAnarchy.config.Messages;
 import me.rauldoq.geoAnarchy.config.Settings;
@@ -52,7 +53,7 @@ import java.util.logging.Level;
  *       the winner's bank, dropped if the winner country is gone. Money in cents, a take at most once per attempt.</li>
  *   <li>A country with nobody online loses at most wars.offline-capture-cap-percent of its chunks per war day.</li>
  * </ul>
- * A war without a saved start (it began before this version) keeps the old rules: nothing here touches it.
+ * A war already fighting without a saved start (it began before 3.18) is adopted: see {@link #adoptRunning()}.
  */
 public final class WarStakes implements Listener {
 
@@ -76,6 +77,8 @@ public final class WarStakes implements Listener {
     private volatile String endingByCapture;
     /** Wars that just ended with a loser who pays, until their bill is settled. */
     private final Map<String, Ended> fresh = new ConcurrentHashMap<>();
+    /** Lands' ids of the wars that ended since the server started: never adopted again. */
+    private final Set<String> closed = ConcurrentHashMap.newKeySet();
 
     /** A war that ended with a loser who pays: the members' debts and the loser's bank before Lands robbed it. */
     record Ended(List<Long> debts, MemberHolder winner, MemberHolder loser, double bankBefore, boolean surrender) {
@@ -121,6 +124,15 @@ public final class WarStakes implements Listener {
     /** How many chunks a side with nobody online may lose per war day (at least 1). 0 = no limit. */
     static int cap(int startChunks, int percent) {
         return percent <= 0 ? 0 : Math.max(1, Math.max(0, startChunks) * percent / 100);
+    }
+
+    /**
+     * An adopted war's estimate of a side's chunks at the war's start: what it has now plus what the enemy captured
+     * from it in this war (Lands counts captures, not which chunks). Chunks it took from the enemy are not taken off,
+     * nor captures it kept at the minimum size: the estimate is never below the truth, so the 30% is never easier.
+     */
+    static int adoptedStart(int chunksNow, int capturedByEnemy) {
+        return Math.max(0, chunksNow) + Math.max(0, capturedByEnemy);
     }
 
     /** When the current war day began: war days are 24 h blocks from the war's start. */
@@ -204,11 +216,66 @@ public final class WarStakes implements Listener {
             int target = target(byAttacker ? start.defenderChunks() : start.attackerChunks());
             plugin.getLogger().info(captor.getName() + " captured " + chunk + " from " + victim.getName()
                     + (nobodyOnline ? " (nobody of it online)" : "") + ": " + held + " of " + target + " chunks to win.");
-            if (held >= target && capturing.add(start.war())) {
-                Bukkit.getScheduler().runTask(plugin, () -> safely("end a war by capture",
-                        () -> winByCapture(war, captor, victim, held)));
-            }
+            winIfReached(war, captor, victim, held, target);
         });
+    }
+
+    /** A side that holds its target wins: the war is ended on the next tick (once). */
+    private void winIfReached(War war, MemberHolder captor, MemberHolder victim, int held, int target) {
+        if (held >= target && capturing.add(key(war))) {
+            Bukkit.getScheduler().runTask(plugin, () -> safely("end a war by capture",
+                    () -> winByCapture(war, captor, victim, held)));
+        }
+    }
+
+    /**
+     * t139b (owner, 2026-12-05: "apply it to wars happening right now"): every second once Lands and GeoEconomy are
+     * ready, a war fighting without a saved start (it began before 3.18) gets one now, so the new rules apply to it:
+     * <ul>
+     *   <li>its members are today's, and their 30% is of the money they have now;</li>
+     *   <li>the captures already made count, by Lands' own count per side (saved as captures of unknown chunks);</li>
+     *   <li>each side's start is estimated as {@link #adoptedStart};</li>
+     *   <li>the offline cap counts from now; war days still from Lands' start of the war.</li>
+     * </ul>
+     * A side that already holds 30% wins at once, the same way as by a capture.
+     */
+    void adoptRunning() {
+        if (!economy.get().available()) {
+            return; // the members' money is not known yet
+        }
+        Set<String> seen = new java.util.HashSet<>();
+        for (Land land : lands.getLands()) {
+            War war = LandsHook.quietly(() -> land.isInWar() ? land.getWar() : null, null);
+            if (war == null || !seen.add(key(war)) || started.containsKey(key(war))
+                    || closed.contains(String.valueOf(war.getULID()))
+                    || LandsHook.quietly(war::getState, null) != WarStatus.FIGHT) {
+                continue;
+            }
+            safely("adopt a running war", () -> adopt(war));
+        }
+    }
+
+    private void adopt(War war) {
+        MemberHolder attacker = war.getAttacker();
+        MemberHolder defender = war.getDefender();
+        int byAttacker = Math.max(0, LandsHook.quietly(() -> war.getAttackerStats().getCaptures(), 0));
+        int byDefender = Math.max(0, LandsHook.quietly(() -> war.getDefenderStats().getCaptures(), 0));
+        long now = System.currentTimeMillis();
+        WarStart start = new WarStart(key(war), LandsHook.quietly(() -> war.getStarted().getTime(), now),
+                adoptedStart(attacker.getChunksAmount(), byDefender), adoptedStart(defender.getChunksAmount(), byAttacker));
+        database.startWar(start, balances(attacker), balances(defender), byAttacker, byDefender, now);
+        started.put(start.war(), start);
+        int attackerTarget = target(start.defenderChunks());
+        int defenderTarget = target(start.attackerChunks());
+        plugin.getLogger().info("War " + attacker.getName() + " x " + defender.getName() + " (running since before 3.18)"
+                + " now follows the new rules: captures so far " + byAttacker + " x " + byDefender + "; start estimated "
+                + start.attackerChunks() + " x " + start.defenderChunks() + " chunks (now + captured by the enemy);"
+                + " winning at once takes " + attackerTarget + " (attacker) or " + defenderTarget + " (defender).");
+        if (byAttacker >= attackerTarget) {
+            winIfReached(war, attacker, defender, byAttacker, attackerTarget);
+        } else {
+            winIfReached(war, defender, attacker, byDefender, defenderTarget);
+        }
     }
 
     /** Ends the war with this winner, then tops the bank's share up to 30% and settles the members' part. */
@@ -252,6 +319,7 @@ public final class WarStakes implements Listener {
         safely("close a war's record", () -> {
             War war = event.getWar();
             String key = key(war);
+            closed.add(String.valueOf(war.getULID()));
             if (started.remove(key) == null) {
                 return; // not started on this version: the old rules
             }
