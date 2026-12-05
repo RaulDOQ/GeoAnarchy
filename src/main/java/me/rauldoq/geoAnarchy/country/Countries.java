@@ -104,6 +104,15 @@ public interface Countries {
     default void afterLogin(org.bukkit.entity.Player player) {
     }
 
+    /**
+     * t140: runs the player's /lands create or rename; once Lands has given one of their countries this plain name,
+     * that country keeps the gradient ({@code baked}), or loses the one it had when {@code baked} is null (then
+     * {@code plain} is null too and any new name counts).
+     */
+    default void named(org.bukkit.entity.Player player, String plain, String baked, Runnable command) {
+        command.run();
+    }
+
     Countries NONE = new Countries() {
         @Override
         public boolean available() {

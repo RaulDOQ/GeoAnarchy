@@ -7,6 +7,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.metadata.FixedMetadataValue;
 import org.bukkit.plugin.Plugin;
 
 import java.text.Normalizer;
@@ -28,6 +29,8 @@ public final class ChatTags implements Listener {
     static final String DEFAULT_COLOR = "&2";
     /** What a player without a country sorts as: after every letter and number, so they come last. */
     static final String NO_COUNTRY_SORT = "~";
+    /** t140: the country's name as chat shows it (with its gradient), left on the player for GeoRoster's tab list. */
+    public static final String NAME_KEY = "geoanarchy-country-name";
     private static final Pattern CODES = Pattern.compile("(?i)&x(&[0-9a-f]){6}|&#[0-9a-f]{6}|&[0-9a-fk-or]");
 
     private final Plugin plugin;
@@ -93,13 +96,19 @@ public final class ChatTags implements Listener {
     }
 
     private void refresh(Player player) {
+        String raw = null;
         try {
-            countries.get().coloredName(player.getUniqueId())
-                    .map(ChatTags::display)
-                    .filter(name -> !name.isEmpty())
-                    .ifPresentOrElse(name -> names.put(player.getUniqueId(), name), () -> names.remove(player.getUniqueId()));
+            raw = countries.get().coloredName(player.getUniqueId()).orElse(null);
         } catch (RuntimeException | LinkageError lands) {
+            // as a player without a country
+        }
+        String name = raw == null ? "" : display(raw);
+        if (name.isEmpty()) {
             names.remove(player.getUniqueId());
+            player.removeMetadata(NAME_KEY, plugin);
+        } else {
+            names.put(player.getUniqueId(), name);
+            player.setMetadata(NAME_KEY, new FixedMetadataValue(plugin, raw));
         }
     }
 
@@ -112,5 +121,6 @@ public final class ChatTags implements Listener {
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
         names.remove(event.getPlayer().getUniqueId());
+        event.getPlayer().removeMetadata(NAME_KEY, plugin);
     }
 }

@@ -83,6 +83,8 @@ public final class LandsHook implements Countries, Listener {
     /** t139: the 30% win, what the loser pays, the offline capture cap; and the defence advantage. */
     private final WarStakes stakes;
     private final DefenseAdvantage advantage;
+    /** t140: the gradients of country names (Lands keeps them in solid colours). */
+    private final StyledNames styled;
 
     public LandsHook(Plugin plugin, AlertService alerts, Supplier<Settings> settings, Supplier<Messages> messages,
                      Supplier<Economy> economy, Consumer<String> announce, Consumer<String> countryDeleted,
@@ -98,6 +100,7 @@ public final class LandsHook implements Countries, Listener {
         this.pvp = new CountryPvp(new java.io.File(plugin.getDataFolder(), "country-pvp.yml"));
         this.stakes = new WarStakes(plugin, lands, database, settings, messages, economy);
         this.advantage = new DefenseAdvantage(lands, stakes::recorded, settings, messages);
+        this.styled = new StyledNames(new java.io.File(plugin.getDataFolder(), "country-names.yml"), plugin.getLogger());
     }
 
     @Override
@@ -284,6 +287,7 @@ public final class LandsHook implements Countries, Listener {
         Bukkit.getScheduler().runTask(plugin, () -> {
             if (confirmedDeletion(available(), event.isCancelled(), land::exists)) {
                 removeListing(id);
+                styled.forget(id);
             }
         });
     }
@@ -335,11 +339,48 @@ public final class LandsHook implements Countries, Listener {
         List<Land> countries = countriesOf(player);
         Land shown = countries.stream().filter(land -> player.equals(land.getOwnerUID())).findFirst()
                 .orElse(countries.isEmpty() ? null : countries.get(0));
-        return Optional.ofNullable(shown).map(LandsHook::colored);
+        return Optional.ofNullable(shown).map(this::colored);
     }
 
-    private static String colored(Land land) {
-        return quietly(land::getColorName, land.getName());
+    /** Its gradient (t140) while Lands still has the name it was given with, else its colours as Lands keeps them. */
+    private String colored(Land land) {
+        String gradient = styled.get(land.getULID().toString(), land.getName());
+        return gradient != null ? gradient : quietly(land::getColorName, land.getName());
+    }
+
+    /**
+     * t140: runs the command, then for up to two minutes (Lands may ask to confirm) looks at the player's countries
+     * every second: the first that is new or has a new name, and has this plain name, keeps the gradient.
+     */
+    @Override
+    public void named(Player player, String plain, String baked, Runnable command) {
+        UUID uuid = player.getUniqueId();
+        Map<String, String> before = new java.util.HashMap<>();
+        for (Land land : countriesOf(uuid)) {
+            before.put(land.getULID().toString(), quietly(land::getColorName, land.getName()));
+        }
+        command.run();
+        int[] seconds = {120};
+        Bukkit.getScheduler().runTaskTimer(plugin, task -> {
+            if (--seconds[0] < 0 || !player.isOnline()) {
+                task.cancel();
+                return;
+            }
+            for (Land land : countriesOf(uuid)) {
+                String id = land.getULID().toString();
+                boolean changed = !quietly(land::getColorName, land.getName()).equals(before.get(id));
+                if (changed && (plain == null ? before.containsKey(id) : plain.equals(land.getName()))) {
+                    task.cancel();
+                    if (baked == null) {
+                        styled.forget(id);
+                    } else {
+                        styled.keep(id, plain, baked);
+                        messages.get().send(player, "country-name-styled");
+                    }
+                    return;
+                }
+            }
+        }, 20L, 20L);
     }
 
     @Override

@@ -168,6 +168,17 @@ public final class PaisCommands implements TabExecutor {
                     "balance", plugin.economy().geos(plugin.economy().geoBalance(player.getUniqueId())));
             return true;
         }
+        // t140: a new name with a gradient or a rainbow: Lands gets it in solid colours, GeoAnarchy keeps the gradient
+        if (sender instanceof Player player && lands.size() > 1 && plugin.countries().available()
+                && (lands.get(0).equalsIgnoreCase("create") || lands.get(0).equalsIgnoreCase("rename"))) {
+            StyledNames.Name styled = StyledNames.parse(String.join(" ", lands.subList(1, lands.size())));
+            if (styled != null || lands.get(0).equalsIgnoreCase("rename")) {
+                String run = "lands " + (styled == null ? String.join(" ", lands) : lands.get(0) + " " + styled.lands());
+                plugin.countries().named(player, styled == null ? null : styled.plain(),
+                        styled == null ? null : styled.baked(), () -> Bukkit.dispatchCommand(sender, run));
+                return true;
+            }
+        }
         Bukkit.dispatchCommand(sender, lands.isEmpty() ? "lands" : "lands " + String.join(" ", lands));
         return true;
     }
