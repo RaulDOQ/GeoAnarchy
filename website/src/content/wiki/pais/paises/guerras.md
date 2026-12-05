@@ -85,15 +85,15 @@ A bandeira de captura serve para **tomar chunks** do inimigo.
 
 ### Fazer
 
-Na bancada, coloque **1 bloco de ferro** no **meio**:
+Na bancada, coloque **1 bloco de ferro** no **meio** e **1 graveto** logo abaixo dele:
 
 ```text
 . . .
 . F .
-. . .
+. G .
 ```
 
-(F = bloco de ferro, o ponto é um espaço vazio.) `/pais guerra info captureflag` mostra a receita no jogo.
+(F = bloco de ferro, G = graveto, o ponto é um espaço vazio.) `/pais guerra info captureflag` mostra a receita no jogo.
 
 ### Colocar
 
