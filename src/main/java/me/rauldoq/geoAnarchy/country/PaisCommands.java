@@ -38,6 +38,8 @@ public final class PaisCommands implements TabExecutor {
             Map.entry("depositar", "banco depositar"), Map.entry("sacar", "banco sacar"),
             Map.entry("anexar", "anexar"), Map.entry("desanexar", "desanexar"), Map.entry("convidar", "convidar"),
             Map.entry("expulsar", "expulsar"), Map.entry("bordas", "bordas"), Map.entry("impostos", "impostos"));
+    /** t135: /pais pvp's words. */
+    private static final List<String> PVP = List.of("desligar", "ligar");
 
     /** Portuguese phrase ("banco depositar") to Lands' words ("bank deposit"), and how many words the longest has. */
     record Table(Map<String, String> words, int longest) {
@@ -152,6 +154,12 @@ public final class PaisCommands implements TabExecutor {
             plugin.messages().send(sender, plugin.messages().has("game.pais-help-" + page) ? "pais-help-" + page : "pais-help-1");
             return true;
         }
+        // t135: PvP between the members of the player's country (ours, not Lands')
+        if (name.equals("pais") && sender instanceof Player player && !typed.isEmpty()
+                && typed.get(0).equalsIgnoreCase("pvp") && plugin.countries().available()) {
+            plugin.countries().countryPvp(player, typed.size() > 1 ? typed.get(1) : "");
+            return true;
+        }
         List<String> lands = table().lands(typed);
         // the bank of a country they don't have: their own money and how to get a country, instead of Lands' error
         if (sender instanceof Player player && !lands.isEmpty() && lands.get(0).equalsIgnoreCase("bank")
@@ -186,9 +194,14 @@ public final class PaisCommands implements TabExecutor {
             }
             return pages.stream().filter(page -> page.startsWith(current)).toList();
         }
+        if (name.equals("pais") && at > 0 && typed.get(0).equalsIgnoreCase("pvp")) {   // /pais pvp <ligar|desligar>
+            return at > 1 ? List.of() : PVP.stream().filter(word -> word.startsWith(current)).toList();
+        }
         Set<String> out = new LinkedHashSet<>();
-        if (name.equals("pais") && at == 0 && "ajuda".startsWith(current)) {
-            out.add("ajuda");
+        for (String own : List.of("ajuda", "pvp")) {
+            if (name.equals("pais") && at == 0 && own.startsWith(current)) {
+                out.add(own);
+            }
         }
         List<String> next = new ArrayList<>();
         for (String phrase : words.words().keySet()) {

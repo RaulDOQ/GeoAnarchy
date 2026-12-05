@@ -78,6 +78,8 @@ public final class LandsHook implements Countries, Listener {
     private final Map<String, Long> declared = new ConcurrentHashMap<>();
     /** Chunks lost for unpaid upkeep, counted per country until the alert goes out. */
     private final Map<String, Integer> lostChunks = new ConcurrentHashMap<>();
+    /** t135: the countries whose members can't hurt each other (/pais pvp). */
+    private final CountryPvp pvp;
 
     public LandsHook(Plugin plugin, AlertService alerts, Supplier<Settings> settings, Supplier<Messages> messages,
                      Supplier<Economy> economy, Consumer<String> announce, Consumer<String> countryDeleted) {
@@ -89,6 +91,7 @@ public final class LandsHook implements Countries, Listener {
         this.economy = economy;
         this.announce = announce;
         this.countryDeleted = countryDeleted;
+        this.pvp = new CountryPvp(new java.io.File(plugin.getDataFolder(), "country-pvp.yml"));
     }
 
     @Override
@@ -608,6 +611,9 @@ public final class LandsHook implements Countries, Listener {
      * unless the two are enemies in a war that has started. A fight that began outside stops at the border too,
      * whatever Lands' combat tag says.
      * <p>
+     * t135: members of a country that switched off PvP between members (/pais pvp desligar) never hurt each other,
+     * anywhere.
+     * <p>
      * LOW comes before Lands (NORMAL) and CombatLogX (MONITOR), and both skip cancelled hits, so a stopped hit
      * never tags anyone as in combat. It only ever cancels.
      */
@@ -617,7 +623,17 @@ public final class LandsHook implements Countries, Listener {
             return;
         }
         Player attacker = attacker(event.getDamager());
-        if (attacker == null || attacker.equals(victim) || !settings.get().pvpOnlyInWar()) {
+        if (attacker == null || attacker.equals(victim)) {
+            return;
+        }
+        if (pvp.anyOff() && quietly(() -> pvp.stops(of(attacker.getUniqueId()), victim.getUniqueId()), false)) {
+            event.setCancelled(true);
+            if (alerts.allow("pvp:" + attacker.getUniqueId(), 3_000)) {
+                attacker.sendActionBar(messages.get().game("country-pvp-blocked"));
+            }
+            return;
+        }
+        if (!settings.get().pvpOnlyInWar()) {
             return;
         }
         if (quietly(() -> (inLand(victim) || inLand(attacker)) && !atWar(attacker, victim), false)) {
@@ -684,6 +700,44 @@ public final class LandsHook implements Countries, Listener {
             return;
         }
         texts.send(player, "peace-no-war", "country", enemyName);
+    }
+
+    /**
+     * t135: /pais pvp [ligar|desligar] for the player's country (the one they founded, else the one they are in).
+     * Who may switch it: the founder, or a role with Lands' "edit the land's settings" flag. Every member online is told.
+     */
+    @Override
+    public void countryPvp(Player player, String choice) {
+        Messages texts = messages.get();
+        UUID id = player.getUniqueId();
+        List<Land> own = countriesOf(id);
+        Land land = own.stream().filter(l -> id.equals(l.getOwnerUID())).findFirst().orElse(own.isEmpty() ? null : own.get(0));
+        if (land == null) {
+            texts.send(player, "country-pvp-no-country");
+            return;
+        }
+        String country = land.getName();
+        String key = land.getULID().toString();
+        boolean ligar = choice.equalsIgnoreCase("ligar");
+        // no word (or another word), or it already is so: how it is now
+        if ((!ligar && !choice.equalsIgnoreCase("desligar")) || pvp.on(key) == ligar) {
+            texts.send(player, pvp.on(key) ? "country-pvp-on" : "country-pvp-off", "country", country);
+            return;
+        }
+        if (!CountryPvp.maySwitch(id, land.getOwnerUID(),
+                quietly(() -> land.getDefaultArea().hasRoleFlag(id, Flags.SETTING_EDIT_LAND), false))) {
+            texts.send(player, "country-pvp-not-allowed", "country", country);
+            return;
+        }
+        try {
+            pvp.set(key, ligar);
+        } catch (java.io.IOException error) {
+            plugin.getLogger().log(Level.WARNING, "Could not save country-pvp.yml: the switch holds until the next restart.", error);
+        }
+        plugin.getLogger().info(player.getName() + " switched PvP between the members of " + country + (ligar ? " on." : " off."));
+        for (Player member : land.getOnlinePlayers()) {
+            texts.send(member, ligar ? "country-pvp-switched-on" : "country-pvp-switched-off", "player", player.getName(), "country", country);
+        }
     }
 
     /**

@@ -92,6 +92,10 @@ public interface Countries {
     default void peace(org.bukkit.entity.Player player, String enemy) {
     }
 
+    /** /pais pvp: shows (no word) or switches ("ligar", "desligar") PvP between the members of the player's country. */
+    default void countryPvp(org.bukkit.entity.Player player, String choice) {
+    }
+
     /** Lowers a country this many levels: Lands runs it when a country loses or surrenders a war to the winner. */
     default void lowerLevel(String country, int levels, String winner) {
     }
