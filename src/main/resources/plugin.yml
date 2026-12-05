@@ -103,7 +103,7 @@ commands:
   # No permission here: the subcommands check their own (geoanarchy.admin; playermode also for whoever is in it).
   geoanarchy:
     description: Administração do plugin GeoAnarchy.
-    usage: /<command> <reload|status|cafe|rebaixar|semana|marco|playermode [on|off]>
+    usage: /<command> <reload|status|cafe|rebaixar|semana|marco|apoiador <jogador>|playermode [on|off]>
 
 permissions:
   geoanarchy.darvip:

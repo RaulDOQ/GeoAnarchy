@@ -28,6 +28,7 @@ import me.rauldoq.geoAnarchy.game.PlayerMode;
 import me.rauldoq.geoAnarchy.game.Ranks;
 import me.rauldoq.geoAnarchy.game.RunOnce;
 import me.rauldoq.geoAnarchy.game.StoreDelivery;
+import me.rauldoq.geoAnarchy.game.Supporters;
 import me.rauldoq.geoAnarchy.game.VipOrders;
 import me.rauldoq.geoAnarchy.game.VipService;
 import me.rauldoq.geoAnarchy.game.Weekly;
@@ -77,6 +78,7 @@ public final class GeoAnarchy extends JavaPlugin {
     private Weekly weekly;
     private VipService vips;
     private VipOrders vipOrders;
+    private Supporters supporters;
     private Coffee coffee;
     private Payments payments;
     private PlayerMode playerMode;
@@ -111,6 +113,9 @@ public final class GeoAnarchy extends JavaPlugin {
 
         bot = new Bot(this);
         alerts.setSender(bot);
+        // t143: buyers in the store, and their Discord role
+        supporters = new Supporters(getDataFolder().toPath().resolve("supporters.yml"),
+                player -> links.byMinecraft(player).map(Database.Link::discord), bot::giveSupporterRole, getLogger());
         new LinkCommands(this, bot).register();
         new InfoCommands(this, bot).register();
         new ActionCommands(this, bot).register();
@@ -229,11 +234,12 @@ public final class GeoAnarchy extends JavaPlugin {
         }
         // Muted players (Essentials or VentureChat) can't use the country chat or /marry chat either (t48).
         me.rauldoq.geoAnarchy.game.MutedChat.listen(this);
-        // The store: each CentralCart delivery gets its ID, so a delivery sent again is not given twice.
+        // The store: each CentralCart delivery gets its ID, so a delivery sent again is not given twice, and its buyer
+        // becomes a supporter (t143).
         if (getServer().getPluginManager().getPlugin("CentralCart") != null) {
             try {
                 Class.forName(StoreDelivery.EVENT);
-                getServer().getPluginManager().registerEvents(new StoreDelivery(getLogger()), this);
+                getServer().getPluginManager().registerEvents(new StoreDelivery(getLogger(), supporters), this);
                 getLogger().info("CentralCart: store deliveries get their ID (a delivery sent again is not given twice).");
             } catch (Throwable error) {
                 getLogger().warning("CentralCart is here but its CommandPreExecuteEvent is not (a CentralCart update?): "
@@ -357,6 +363,10 @@ public final class GeoAnarchy extends JavaPlugin {
 
     public VipOrders vipOrders() {
         return vipOrders;
+    }
+
+    public Supporters supporters() {
+        return supporters;
     }
 
     public Coffee coffee() {

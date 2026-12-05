@@ -73,7 +73,16 @@ game:
   vip-order-error: "<prefix><red>Não deu para anotar a entrega <white><order></white>, então nada foi dado. Veja o console.</red>"
 
   # ---- Administração ----
-  admin-usage: "<prefix><gray>Uso: /geoanarchy reload, /geoanarchy status, /geoanarchy cafe <jogador> <qualidade>, /geoanarchy rebaixar <país> <níveis>, /geoanarchy semana (fecha a semana dos rankings agora), /geoanarchy marco <jogador> <tag> ou /geoanarchy playermode on|off (modo jogador)"
+  admin-usage: "<prefix><gray>Uso: /geoanarchy reload, /geoanarchy status, /geoanarchy cafe <jogador> <qualidade>, /geoanarchy rebaixar <país> <níveis>, /geoanarchy semana (fecha a semana dos rankings agora), /geoanarchy marco <jogador> <tag>, /geoanarchy apoiador <jogador> (marca quem já comprou na loja) ou /geoanarchy playermode on|off (modo jogador)"
+
+  # ---- Apoiadores: quem comprou na loja ganha o cargo de apoiador no Discord vinculado (/geoanarchy apoiador) ----
+  supporter-marked: "<prefix><green><white><player></white> agora é apoiador (guardado em supporters.yml).</green>"
+  supporter-already: "<prefix><gray><white><player></white> já era apoiador."
+  supporter-role-given: "<prefix><gray>O Discord dele está vinculado: o cargo de apoiador foi dado."
+  supporter-role-later: "<prefix><gray>O Discord dele ainda não está vinculado: o cargo de apoiador vem na hora em que ele vincular (/vincular)."
+  supporter-role-failed: "<prefix><yellow>O Discord dele está vinculado, mas o cargo de apoiador não foi dado agora: o bot está desligado, ou o cargo falta no config.yml ou tem um problema (veja o console). Depois de resolver, use este comando de novo.</yellow>"
+  supporter-unknown: "<prefix><red><white><player></white> nunca entrou no servidor, então ainda não dá para marcar como apoiador.</red>"
+  supporter-error: "<prefix><red>Não deu para salvar o supporters.yml, nada mudou. Veja o console.</red>"
 
   # ---- Modo jogador (/geoanarchy playermode ou /geoanarchy modojogador) ----
   playermode:

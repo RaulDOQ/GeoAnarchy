@@ -288,7 +288,36 @@ public final class GameCommands implements TabExecutor {
                     texts.send(sender, "admin-usage");
                 }
             }
+            // t143 /geoanarchy apoiador <jogador>: a past buyer in the store marked by hand (the Discord role too)
+            case "apoiador" -> supporter(sender, args);
             default -> texts.send(sender, "admin-usage");
+        }
+    }
+
+    /** /geoanarchy apoiador <jogador>: marks a supporter and gives the Discord role now, or when they link. */
+    private void supporter(CommandSender sender, String[] args) {
+        Messages texts = plugin.messages();
+        if (args.length != 2) {
+            texts.send(sender, "admin-usage");
+            return;
+        }
+        Supporters.Marked marked;
+        try {
+            marked = plugin.supporters().mark(args[1]);
+        } catch (java.io.IOException error) {
+            plugin.getLogger().log(java.util.logging.Level.WARNING, "Could not mark " + args[1] + " as a supporter.", error);
+            texts.send(sender, "supporter-error");
+            return;
+        }
+        if (marked == null) {
+            texts.send(sender, "supporter-unknown", "player", args[1]);
+            return;
+        }
+        texts.send(sender, marked.added() ? "supporter-marked" : "supporter-already", "player", marked.name());
+        if (!marked.linked()) {
+            texts.send(sender, "supporter-role-later");
+        } else {
+            texts.send(sender, marked.roleGiven() ? "supporter-role-given" : "supporter-role-failed");
         }
     }
 
@@ -353,7 +382,7 @@ public final class GameCommands implements TabExecutor {
             options.addAll(List.of("on", "off"));
         } else if (name.equals("geoanarchy") && args.length == 1) {
             if (sender.hasPermission("geoanarchy.admin")) {
-                options.addAll(List.of("reload", "status", "cafe", "rebaixar", "semana", "marco"));
+                options.addAll(List.of("reload", "status", "cafe", "rebaixar", "semana", "marco", "apoiador"));
             }
             if (sender instanceof Player player && plugin.playerMode().allowed(player)) {
                 options.add("playermode");

@@ -30,6 +30,8 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Consumer;
 import java.util.logging.Level;
 
@@ -51,6 +53,10 @@ public final class Bot extends ListenerAdapter implements AlertService.Sender {
     private final List<Object> listeners = new ArrayList<>();
     private volatile JDA jda;
     private volatile boolean stopping;
+    /** t143: Discord ids whose supporter role waits for the bot to be ready (a delivery just after the start). */
+    private final Set<String> supporterWaiting = ConcurrentHashMap.newKeySet();
+    /** The last problem with the supporter role, so it is one warning and not one per purchase. */
+    private volatile String supporterProblem;
 
     public Bot(GeoAnarchy plugin) {
         this.plugin = plugin;
@@ -168,6 +174,16 @@ public final class Bot extends ListenerAdapter implements AlertService.Sender {
             publishStatus(plugin::onMain, () -> plugin.messages().text("status.online", "version", Bukkit.getMinecraftVersion(),
                     "players", String.valueOf(Bukkit.getOnlinePlayers().size())),
                     text -> deliveryCallback(() -> announce(settings.statusChannel(), text)));
+        }
+        // t143: the supporter role is checked at every start (a warning now if the bot may not give it), then the roles
+        // that waited for the bot are given
+        Guild home = guild();
+        if (home != null && settings.supporterRole() != 0) {
+            supporterRole(home);
+        }
+        for (String waiting : List.copyOf(supporterWaiting)) {
+            supporterWaiting.remove(waiting);
+            giveSupporterRole(waiting);
         }
     }
 
@@ -329,6 +345,10 @@ public final class Bot extends ListenerAdapter implements AlertService.Sender {
                 guild.createRole().setName(roleName).setPermissions(0L).queue(role -> giveRole(guild, role, link), this::quiet);
             }
         }
+        // t143: someone who bought in the store gets the supporter role when they link
+        if (plugin.supporters().has(link.minecraft())) {
+            giveSupporterRole(link.discord());
+        }
         if (settings.syncNickname() && guild.getSelfMember().hasPermission(Permission.NICKNAME_MANAGE)) {
             guild.retrieveMemberById(link.discord()).queue(member -> {
                 if (guild.getSelfMember().canInteract(member) && !link.name().equals(member.getNickname())) {
@@ -356,6 +376,50 @@ public final class Bot extends ListenerAdapter implements AlertService.Sender {
                 guild.removeRoleFromMember(UserSnowflake.fromId(discordId), role).queue(null, this::quiet);
             }
         }
+    }
+
+    /**
+     * t143: gives the supporter role (discord.supporter-role-id, found by its id and never created). Adding it twice
+     * changes nothing. Never throws: a role that is missing, or that the bot may not give, is one warning in the console.
+     * @return false when it was not handed to Discord (no role set, bot off, or a problem with the role); true also
+     * while the bot is still logging in, as it is given once Discord says the bot is ready
+     */
+    public boolean giveSupporterRole(String discordId) {
+        if (plugin.settings().supporterRole() == 0 || jda == null) {
+            return false;
+        }
+        Guild guild = guild();
+        if (guild == null) {
+            supporterWaiting.add(discordId);
+            return true;
+        }
+        Role role = supporterRole(guild);
+        if (role == null) {
+            return false;
+        }
+        try {
+            guild.addRoleToMember(UserSnowflake.fromId(discordId), role).queue(null, this::quiet);
+            return true;
+        } catch (RuntimeException error) {
+            quiet(error);
+            return false;
+        }
+    }
+
+    /** The supporter role, or null and a warning when the problem with it is a new one. */
+    private Role supporterRole(Guild guild) {
+        long id = plugin.settings().supporterRole();
+        Role role = guild.getRoleById(id);
+        String problem = role == null ? "was not found in the Discord server " + guild.getName()
+                : !guild.getSelfMember().hasPermission(Permission.MANAGE_ROLES) ? "can't be given: the bot lacks Manage Roles"
+                : !guild.getSelfMember().canInteract(role) ? "is above the bot's own role (in Server Settings > Roles, "
+                + "drag the bot's role above it)" : null;
+        if (problem != null && !problem.equals(supporterProblem)) {
+            plugin.getLogger().warning("The supporter role " + id + " (discord.supporter-role-id) " + problem
+                    + ". Buyers get no Discord role until it is fixed; then /geoanarchy apoiador <nick> gives it to them.");
+        }
+        supporterProblem = problem;
+        return problem == null ? role : null;
     }
 
     private void quiet(Throwable error) {

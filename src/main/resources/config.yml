@@ -11,6 +11,11 @@ discord:
   guild-id: 0
   # O que aparece como "Jogando ..." no perfil do bot.
   activity: "GeoAnarchy.net"
+  # O id do cargo de apoiador: vai para o Discord vinculado de quem comprou qualquer coisa na loja (na compra, ou na
+  # hora em que vincular, se ainda não tinha vinculado). Compras antigas: /geoanarchy apoiador <jogador>.
+  # O bot precisa da permissão Gerenciar Cargos e de um cargo dele acima deste. Desvincular não tira o cargo.
+  # "" = nenhum. Sem esta linha no arquivo vale o cargo que vem dentro do plugin.
+  supporter-role-id: "1578671005126107206"
   channels:
     # Canal público onde as declarações de guerra são anunciadas. 0 = não anunciar.
     war: 1333077790072901653
