@@ -322,8 +322,11 @@ export const pt = {
     instead: 'em vez de {full}',
     // What each plan gives, by the plan's id in src/config/store.ts: one line of text
     // per benefit. While a list is empty the card says that the benefits come later.
+    // The card shows the first four, so the strongest go first; "Ver todos os benefícios"
+    // opens the buy window, which lists them all.
     benefitsLabel: 'Benefícios',
     benefitsSoon: 'Os benefícios deste plano serão anunciados em breve.',
+    seeAll: 'Ver todos os benefícios',
     // A plan also gives everything the plans below it give, so a list starts by saying so.
     // {style|words} paints some words (src/pages/loja/index.astro, "Painted words"):
     // accent is the plan's own colour; geo-plus and geo-ultra are those plans' colours;
@@ -335,8 +338,8 @@ export const pt = {
         'Sentar, deitar e rastejar onde quiser (/sentar, /deitar, /rastejar)',
         'Brilho colorido em volta do personagem, com arco-íris (/brilho)',
         '{accent|Skins de itens}: até 5 em uso, pacotes {silvestre|Natura} e {glacial|Glacial}',
-        'Mensagens de kill: escolha entre 6',
         'Tags no lugar da tag do plano: escolha entre 9, na cor que quiser',
+        'Mensagens de kill: escolha entre 6',
       ],
       'geo-ultra': [
         'Tudo do {geo-plus|Geo+}',
@@ -350,16 +353,16 @@ export const pt = {
       ],
       'geo-ultra-plus': [
         'Tudo do {geo-ultra|Geo Ultra}',
+        '{xp|20% a mais de XP}',
+        '{accent|Skins de itens}: até 18 em uso, mais os pacotes {celestial|Angelical} e {cristal|Cristal}',
+        'Uma vez por mês: {xp|30% a mais de XP} para o servidor inteiro, por 30 minutos (/impulso)',
+        '{xp|20% a mais de XP} de habilidades',
         'Nomes coloridos nos itens (/nomeitem)',
         'Mesa de trabalho em qualquer lugar, para craftar sem colocar uma (/craft)',
         'Bigorna em qualquer lugar, para consertar e renomear sem colocar uma (/anvil)',
-        '{xp|20% a mais de XP}',
-        '{xp|20% a mais de XP} de habilidades',
-        '{accent|Skins de itens}: até 18 em uso, mais os pacotes {celestial|Angelical} e {cristal|Cristal}',
         'Mensagens de kill coloridas: escolha entre 20',
         'Mensagens de morte coloridas: escolha entre 5',
         'Efeitos de kill: escolha entre 10, com raio, fogos de artifício e coroa. Efeitos de morte: escolha entre 10',
-        'Uma vez por mês: {xp|30% a mais de XP} para o servidor inteiro, por 30 minutos (/impulso)',
         'Tags: escolha entre 30, com {accent|degradês} e arco-íris',
       ],
     } as Record<string, readonly string[]>,
@@ -441,7 +444,7 @@ export const pt = {
       title: 'E dentro do jogo?',
       body: 'No GeoAnarchy, o comércio de itens é dos jogadores, nas lojinhas dos países.',
     },
-    // The category tabs over every store page, by the ids in src/config/store.ts.
+    // The category list at the side of every store page and its label, by the ids in src/config/store.ts.
     categoriesLabel: 'Categorias da loja',
     categories: {
       vip: 'VIP',

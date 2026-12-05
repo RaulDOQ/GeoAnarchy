@@ -1,9 +1,10 @@
 ---
-// The frame of every store page (/loja/ and the pages under it): the category tabs over
-// the page's own content, and a column at the side with the monthly goal and, while
-// nothing is on sale, where to hear when the store opens (then, where to get help with a
-// purchase). On narrow screens the side column comes after the content. It also holds
-// the buy window that every "Comprar" button opens (BuyDialog.astro).
+// The frame of every store page (/loja/ and the pages under it): a column on the left with
+// the categories (one row each, the open one marked) and under them the monthly goal and,
+// while nothing is on sale, where to hear when the store opens (then, where to get help
+// with a purchase); the page's own content to the right. On narrow screens the categories
+// become a row over the content and the goal and help come after it. It also holds the
+// buy window that every "Comprar" button opens (BuyDialog.astro).
 // The categories are in src/config/store.ts; their names in pt.store.categories.
 import Icon from '../Icon.astro';
 import BuyDialog from './BuyDialog.astro';
@@ -29,7 +30,8 @@ const open = onSale('vip') || onSale('skins') || onSale('tags');
 ---
 
 <section class="container store">
-  <nav class="categories" aria-label={c.categoriesLabel} data-in="settle" style="--d: 20ms">
+  <nav class="categories card" aria-label={c.categoriesLabel} data-in="settle" style="--d: 20ms">
+    <p class="label" aria-hidden="true">{c.categoriesLabel}</p>
     {
       store.categories.map((category) => (
         <a href={category.path} aria-current={category.id === active ? 'page' : undefined}>
@@ -79,15 +81,17 @@ const open = onSale('vip') || onSale('skins') || onSale('tags');
 </section>
 
 <style>
-  /* The page's content on the left, the side column on the right, the tabs over the content. */
+  /* A column on the left, the categories over the goal and the help; the page's content on
+     the right. The content comes before the goal and the help in the page, so on a phone
+     (one column) it is read first. */
   .store {
-    grid-template-columns: minmax(0, 1fr) 18.5rem;
+    grid-template-columns: 16.5rem minmax(0, 1fr);
     grid-template-areas:
-      "tabs side"
-      "shop side";
+      "categories shop"
+      "side shop";
     grid-template-rows: auto 1fr;
     align-items: start;
-    gap: 1.5rem 1.75rem;
+    gap: 1rem 1.75rem;
     padding-top: 3rem;
     display: grid;
   }
@@ -98,51 +102,48 @@ const open = onSale('vip') || onSale('skins') || onSale('tags');
     min-width: 0;
   }
 
-  /* The categories: one tab per page, the open one raised, like the period switch. */
+  /* The categories: one row per page, the open one marked like the wiki's menu. */
   .categories {
-    box-shadow: var(--edge);
-    background: var(--color-surface-2);
-    border-radius: 999px;
-    grid-area: tabs;
-    justify-self: start;
+    grid-area: categories;
     gap: .2rem;
-    max-width: 100%;
-    padding: .3rem;
-    display: inline-flex;
-    overflow-x: auto;
+    padding: .5rem;
+    display: grid;
+  }
+  .categories .label {
+    padding: .6rem .7rem .45rem;
   }
   .categories a {
-    color: var(--color-text-muted);
+    color: var(--color-text-soft);
     letter-spacing: -.01em;
     white-space: nowrap;
-    border-radius: 999px;
-    padding: .65rem 1.25rem;
+    border-radius: .6rem;
+    padding: .7rem .8rem;
     font-size: .9375rem;
     font-weight: 600;
-    line-height: 1;
+    line-height: 1.2;
     text-decoration: none;
     transition: color .2s, background-color .2s, box-shadow .2s;
   }
   .categories a:hover {
     color: var(--color-text);
+    background: var(--color-surface-hover);
   }
   .categories a[aria-current="page"] {
-    color: var(--color-text);
-    background: var(--color-surface);
-    box-shadow: var(--edge), 0 3px 8px -4px #00000080;
+    color: var(--color-blue-strong);
+    background: var(--color-blue-soft);
+    box-shadow: inset 0 0 0 1px var(--color-blue-ring);
   }
   .categories a:focus-visible {
     outline: 2px solid var(--color-focus);
     outline-offset: 2px;
   }
 
-  /* The side column stays in view while the content scrolls. */
+  /* The goal and the help. Not held in view while scrolling any more: under the categories
+     the column is taller than most laptop screens, and its end would stay hidden. */
   .side {
     grid-area: side;
     gap: 1rem;
     display: grid;
-    position: sticky;
-    top: calc(var(--nav-offset) + 1.25rem);
   }
 
   /* The monthly goal: the count, its bar, what is missing, and what it is for. */
@@ -230,31 +231,37 @@ const open = onSale('vip') || onSale('skins') || onSale('tags');
     font-size: .8125rem;
   }
 
+  /* Narrow: the categories in one row over the content (sliding sideways if there are ever
+     too many), the goal and the help after the content. */
   @media (width <= 1000px) {
     .store {
       grid-template-columns: minmax(0, 1fr);
       grid-template-areas:
-        "tabs"
+        "categories"
         "shop"
         "side";
+      row-gap: 1.5rem;
+    }
+    .categories {
+      grid-auto-columns: minmax(max-content, 1fr);
+      grid-auto-flow: column;
+      padding: .3rem;
+      overflow-x: auto;
+    }
+    .categories .label {
+      display: none;
+    }
+    .categories a {
+      text-align: center;
     }
     .side {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       align-items: start;
-      position: static;
     }
   }
   @media (width <= 640px) {
     .side {
       grid-template-columns: minmax(0, 1fr);
-    }
-    .categories {
-      display: flex;
-      justify-self: stretch;
-    }
-    .categories a {
-      text-align: center;
-      flex: 1;
     }
   }
 </style>

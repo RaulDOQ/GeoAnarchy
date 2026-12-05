@@ -4,8 +4,8 @@
 
 export const store = {
   /**
-   * The store's categories, in the order of their tabs. Each one is a page under /loja/.
-   * To add one: an entry here, its tab name in pt.store.categories, and its page in
+   * The store's categories, in the order of the store's side list. Each one is a page under /loja/.
+   * To add one: an entry here, its name in pt.store.categories, and its page in
    * src/pages/loja/ drawn inside the StoreShell component (src/components/store/).
    */
   categories: [

@@ -2,20 +2,28 @@
 // "Loja", the VIP category: the three plans. A switch chooses how often to pay (every
 // month, every 3 months, every 6 months) and every card shows the price and the
 // "Comprar" button for that choice; it works without JavaScript. A plan and period not
-// on sale at CentralCart yet says "Em breve" instead. The category tabs, the side column
+// on sale at CentralCart yet says "Em breve" instead. The category list, the side column
 // with the monthly goal and the buy window come from StoreShell. The plans, the prices
 // and the CentralCart products: src/config/store.ts.
+// A card shows its plan's first benefits and "Ver todos os benefícios", which opens the buy
+// window for the chosen period; the window lists every benefit beside the form (a copy of
+// the card's benefits box, src/scripts/buy.ts). Without JavaScript the card lists them all.
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
+import Icon from '../../components/Icon.astro';
 import StoreShell from '../../components/store/StoreShell.astro';
 import BuyButton from '../../components/store/BuyButton.astro';
 import Closing from '../../components/home/Closing.astro';
-import { periodPrice, reais, store, vipBuy } from '../../config/store';
+import { periodPrice, reais, store, vipBuy, type Plan } from '../../config/store';
 import { pt } from '../../content/pt';
 
 const c = pt.store;
 const b = c.buy;
 const money = (centavos: number) => `R$ ${reais(centavos)}`;
+/** How many benefits a card shows. */
+const SHOWN = 4;
+// The button only where the window can open at every period, so no benefit is ever out of reach.
+const seeAll = (plan: Plan) => (c.benefits[plan.id]?.length ?? 0) > SHOWN && store.periods.every((period) => vipBuy(plan, period, '') !== null);
 
 // Painted words in a benefit: "{style|words}" becomes words in that style (see
 // pt.store.benefits, and "Painted words" in the styles below).
@@ -60,7 +68,7 @@ function painted(text: string): Piece[] {
     <ul class="plans">
       {
         store.plans.map((plan, i) => (
-          <li class={`plan card plan-${plan.id}`} data-in="settle" style={`--d: ${120 + i * 70}ms`}>
+          <li class={`plan card plan-${plan.id}`} data-buy-card data-in="settle" style={`--d: ${120 + i * 70}ms`}>
             <div class="plan-top">
               {/* Geo Ultra+ is Geo Ultra with a gold "+", so the top plan's "+" is drawn apart. */}
               <h2 class="name">
@@ -109,12 +117,12 @@ function painted(text: string): Piece[] {
               })
             }
 
-            <div class="benefits">
+            <div class={`benefits benefits-${plan.id}`} data-buy-about>
               <p class="label">{c.benefitsLabel}</p>
               {c.benefits[plan.id]?.length ? (
                 <ul class="checks">
-                  {c.benefits[plan.id].map((benefit) => (
-                    <li>
+                  {c.benefits[plan.id].map((benefit, n) => (
+                    <li class={n >= SHOWN ? 'more' : undefined}>
                       <span>
                         {painted(benefit).map((piece) =>
                           piece.style ? <span class={`paint paint-${piece.style}`}>{piece.text}</span> : piece.text,
@@ -125,6 +133,12 @@ function painted(text: string): Piece[] {
                 </ul>
               ) : (
                 <p class="later">{c.benefitsSoon}</p>
+              )}
+              {seeAll(plan) && (
+                <button class="see-all" type="button" data-buy-see hidden>
+                  {c.seeAll}
+                  <Icon name="arrowRight" />
+                </button>
               )}
             </div>
 
@@ -256,28 +270,21 @@ function painted(text: string): Piece[] {
      name and nothing else. Geo Ultra has a teal-to-blue name with a soft glow and a card
      edged in blue. Geo Ultra+ is Geo Ultra made better: the same colours carried on to
      violet, moving slowly, a gold "+" (Geo Ultra+ is gold in the game too) and a thin
-     border in those colours. */
-  .plans {
+     border in those colours. The benefits box carries its plan's colours itself: the buy
+     window shows a copy of it, outside the card. */
+  .plans,
+  .benefits {
     --plus-teal: #38bfe0;
     --plus-violet: #a08bff;
     --plus-gold: #f2b83c;
     --paint-ultra: linear-gradient(100deg, var(--plus-teal), var(--color-blue-bright));
     --paint-ultra-plus: linear-gradient(100deg, var(--plus-teal), var(--color-blue-bright) 35%, var(--plus-violet) 65%, var(--color-blue-bright) 85%, var(--plus-teal));
   }
-  .plan-geo-plus {
-    --accent: var(--color-green-strong);
-    --accent-paint: linear-gradient(var(--color-green-strong), var(--color-green-strong));
-    --check: var(--color-green);
-  }
   .plan-geo-ultra {
-    --accent-paint: var(--paint-ultra);
-    --check: var(--color-blue);
     --glow: #4a8cf78c;
     box-shadow: inset 0 0 0 1px #4a8cf742, 0 22px 44px -30px #4a8cf766;
   }
   .plan-geo-ultra-plus {
-    --accent-paint: linear-gradient(100deg, var(--color-blue-bright), var(--plus-violet));
-    --check: var(--plus-violet);
     --glow: #a08bff8c;
     background:
       radial-gradient(120% 45% at 50% 0%, #a08bff17, #a08bff00 70%) padding-box,
@@ -316,13 +323,7 @@ function painted(text: string): Piece[] {
       background-position: 100% 0;
     }
   }
-  .plan-geo-ultra .benefits {
-    background: #4a8cf70d;
-  }
-  .plan-geo-ultra-plus .benefits {
-    background: linear-gradient(160deg, #4a8cf70d, #a08bff12);
-  }
-  .plan .checks li:before {
+  .benefits .checks li:before {
     background: var(--check, var(--color-green));
   }
 
@@ -437,6 +438,53 @@ function painted(text: string): Piece[] {
     gap: .6rem;
     padding: 1.05rem 1.15rem 1.15rem;
     display: grid;
+  }
+  .benefits-geo-plus {
+    --accent-paint: linear-gradient(var(--color-green-strong), var(--color-green-strong));
+    --check: var(--color-green);
+  }
+  .benefits-geo-ultra {
+    --accent-paint: var(--paint-ultra);
+    --check: var(--color-blue);
+    background: #4a8cf70d;
+  }
+  .benefits-geo-ultra-plus {
+    --accent-paint: linear-gradient(100deg, var(--color-blue-bright), var(--plus-violet));
+    --check: var(--plus-violet);
+    background: linear-gradient(160deg, #4a8cf70d, #a08bff12);
+  }
+  /* Once "Ver todos os benefícios" is there (the buy script shows it), the card keeps only
+     the first benefits; the window lists them all. */
+  .plan:has(.see-all:not([hidden])) .more {
+    display: none;
+  }
+  .see-all {
+    font: inherit;
+    color: var(--color-blue-strong);
+    cursor: pointer;
+    background: none;
+    border: 0;
+    border-radius: .3rem;
+    justify-self: start;
+    align-items: center;
+    gap: .35rem;
+    margin-top: .15rem;
+    padding: .15rem 0;
+    font-size: .875rem;
+    font-weight: 600;
+    display: inline-flex;
+  }
+  .see-all:hover {
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+  .see-all[hidden] {
+    display: none;
+  }
+  .see-all :global(svg) {
+    flex: none;
+    width: .95rem;
+    height: .95rem;
   }
   .later {
     color: var(--color-text-muted);
