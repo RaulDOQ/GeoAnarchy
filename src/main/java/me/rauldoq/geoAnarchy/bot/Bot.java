@@ -264,31 +264,37 @@ public final class Bot extends ListenerAdapter implements AlertService.Sender {
                 }));
     }
 
-    /** Posts a text in a channel of the server. Does nothing if the channel is gone or the bot is off. */
-    public void announce(long channelId, String text) {
+    /**
+     * Posts a text in a channel of the server. Does nothing if the channel is gone or the bot is off.
+     * @return false when the text was not handed to Discord (bot off, channel 0 or gone, or JDA refused it)
+     */
+    public boolean announce(long channelId, String text) {
         JDA current = jda;
         if (current == null || channelId == 0) {
-            return;
+            return false;
         }
         TextChannel channel = current.getTextChannelById(channelId);
         if (channel == null) {
             plugin.getLogger().warning("Discord channel " + channelId + " from config.yml was not found.");
-            return;
+            return false;
         }
-        post(channel, text, plugin.getLogger());
+        return post(channel, text, plugin.getLogger());
     }
 
     /**
-     * Never throws. JDA refuses before sending when the bot may not see or write in the channel, and Discord can
-     * refuse after: either way one warning line.
+     * Never throws, and never pings anyone (no mentions allowed: @everyone, roles and users only show as text). JDA
+     * refuses before sending when the bot may not see or write in the channel (false), and Discord can refuse after:
+     * either way one warning line.
      */
-    static void post(TextChannel channel, String text, java.util.logging.Logger log) {
+    static boolean post(TextChannel channel, String text, java.util.logging.Logger log) {
         Consumer<Throwable> refused = error -> log.warning("Could not post in Discord channel " + channel.getId()
                 + " (does the bot have View Channel and Send Messages there?): " + error);
         try {
             channel.sendMessage(text).setAllowedMentions(List.of()).queue(null, refused);
+            return true;
         } catch (RuntimeException error) {
             refused.accept(error);
+            return false;
         }
     }
 

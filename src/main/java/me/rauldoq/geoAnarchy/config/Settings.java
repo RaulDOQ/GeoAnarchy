@@ -10,7 +10,7 @@ import java.util.Optional;
 /** Everything in config.yml, read once. A reload builds a new one. */
 public record Settings(
         String token, long guildId, String activity, long warChannel, long statusChannel, long rankingsChannel,
-        long reportsChannel,
+        long reportsChannel, long feedbackChannel,
         String invite, String map, String site,
         int codeMinutes, int maxAttempts, int lockMinutes, String linkRole, boolean syncNickname,
         int warPreparationMinutes, int flagCooldownMinutes, int upkeepCooldownHours,
@@ -52,6 +52,8 @@ public record Settings(
                 c.getLong("discord.channels.status", 0),
                 channel(c.get("discord.channels.rankings")),
                 channel(c.get("discord.channels.reports")),
+                // t136 /feedback: the staff's channel built in, as the live config.yml has no such key; 0 = off
+                channel(c.get("discord.channels.feedback", 1578608100422717500L)),
                 c.getString("links.invite", ""),
                 c.getString("links.map", "https://mapa.geoanarchy.net/"),
                 c.getString("links.site", "https://geoanarchy.net"),

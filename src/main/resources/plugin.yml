@@ -94,6 +94,12 @@ commands:
     description: Propõe a paz ao país em guerra com o seu, ou aceita a proposta dele (os dois lados precisam querer).
     usage: /<command> <país>
     aliases: [peace]
+  # t136: a score and a comment for the staff, posted in Discord (discord.channels.feedback)
+  feedback:
+    description: Dá uma nota de 0 a 10 ao servidor, com um comentário, que vai para a equipe.
+    usage: /<command> <0-10> <texto>
+    aliases: [avaliar]
+    permission: geoanarchy.feedback
   # No permission here: the subcommands check their own (geoanarchy.admin; playermode also for whoever is in it).
   geoanarchy:
     description: Administração do plugin GeoAnarchy.
@@ -112,6 +118,9 @@ permissions:
   geoanarchy.playermode:
     description: "Usar /geoanarchy playermode: jogar como um jogador comum (sem os grupos da equipe e sem op, mantendo VIP, skins e a tag)."
     default: op
+  geoanarchy.feedback:
+    description: Usar /feedback (ou /avaliar) para dar uma nota ao servidor.
+    default: true
   geoanarchy.comecar.admin:
     description: "Zerar a escolha de continente de um jogador (/comecar reiniciar <jogador>), para testar."
     default: op

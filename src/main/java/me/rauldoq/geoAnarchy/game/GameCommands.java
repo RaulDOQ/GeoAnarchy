@@ -44,6 +44,7 @@ public final class GameCommands implements TabExecutor {
             case "darvip" -> darVip(sender, args);
             case "vanishcomaura" -> vanishComAura(sender);
             case "paz" -> paz(sender, args);
+            case "feedback" -> me.rauldoq.geoAnarchy.bot.Feedback.command(plugin, sender, label, args);
             case "geoanarchy" -> admin(sender, args);
             default -> {
                 return false;
@@ -362,6 +363,8 @@ public final class GameCommands implements TabExecutor {
             options.addAll(List.of("on", "off"));
         } else if (name.equals("ranks") && args.length == 1) {
             options.add("geral");
+        } else if (name.equals("feedback") && args.length == 1) {
+            for (int score = 0; score <= 10; score++) options.add(String.valueOf(score));
         } else if (name.equals("darvip") && sender.hasPermission("geoanarchy.darvip")) {
             if (args.length == 1) {
                 for (Player online : Bukkit.getOnlinePlayers()) {
