@@ -226,6 +226,8 @@ public final class LandsHook implements Countries, Listener {
         Bukkit.getPluginManager().registerEvents(advantage, plugin);
         Bukkit.getScheduler().runTaskTimer(plugin, () -> guarded(stakes::collectAll), 200L, 20L * 300);
         Bukkit.getScheduler().runTaskTimer(plugin, () -> guarded(advantage::tick), 40L, 20L);
+        // t139b: a war still running from before 3.18 is adopted under the new rules, once Lands has loaded everything
+        lands.onLoad(() -> Bukkit.getScheduler().runTaskTimer(plugin, () -> guarded(stakes::adoptRunning), 20L, 20L));
         // t138: Lands 9.3.0 drops wars.yml's in-war actions (BLOCK_BREAK, INTERACT_CONTAINER...); put them back.
         Plugin landsPlugin = Bukkit.getPluginManager().getPlugin("Lands");
         if (landsPlugin != null) {

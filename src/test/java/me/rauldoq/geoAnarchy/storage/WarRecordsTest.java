@@ -67,6 +67,21 @@ class WarRecordsTest {
     }
 
     @Test
+    void anAdoptedWarKeepsTheCapturesAlreadyMadeAsUnknownChunks() throws Exception {
+        database.startWar(new WarStart(WAR, 1_000, 3, 18), Map.of(ANA, 100L), Map.of(ELI, 200L), 4, 1, 50_000);
+        restart();
+        assertEquals(List.of(new WarStart(WAR, 1_000, 3, 18)), database.warStarts());
+        assertEquals(Map.of(ELI, 200L), database.warMembers(WAR, "D"));
+        assertEquals(0, database.offlineCaptures(WAR, "A", 0), "the earlier captures never count for the offline cap");
+        assertEquals(5, database.capture(WAR, "earth:0:0", "A", 60_000, true), "4 earlier + 1 now");
+        assertEquals(1, database.offlineCaptures(WAR, "A", 0));
+        assertEquals(2, database.capture(WAR, "earth:1:0", "D", 61_000, false), "the defender's earlier one + 1");
+        assertEquals(0, database.endWar(WAR, List.of()).size());
+        database.startWar(new WarStart(WAR, 2_000, 3, 18), Map.of(), Map.of());
+        assertEquals(1, database.capture(WAR, "earth:0:0", "A", 70_000, false), "a new start forgets the earlier captures");
+    }
+
+    @Test
     void aNewStartOfTheSameWarForgetsTheOldOne() {
         database.startWar(new WarStart(WAR, 1_000, 12, 9), Map.of(ANA, 5L), Map.of());
         database.capture(WAR, "earth:0:0", "A", 2_000, false);

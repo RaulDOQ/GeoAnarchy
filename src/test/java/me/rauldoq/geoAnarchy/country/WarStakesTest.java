@@ -32,6 +32,20 @@ class WarStakesTest {
     }
 
     @Test
+    void anAdoptedWarsStartIsTheChunksNowPlusWhatTheEnemyCaptured() {
+        assertEquals(18, WarStakes.adoptedStart(9, 9), "half of 18 chunks captured: 9 left");
+        assertEquals(11, WarStakes.adoptedStart(11, 0));
+        assertEquals(0, WarStakes.adoptedStart(-1, -2), "never negative");
+        // the owner's case: half the defender captured wins at once on adoption
+        assertTrue(9 >= WarStakes.target(WarStakes.adoptedStart(9, 9)), "9 captured of an estimated 18: 6 needed");
+        // 2 captures of 13 (11 now + 2) are not 30% yet: 4 needed
+        assertEquals(4, WarStakes.target(WarStakes.adoptedStart(11, 2)));
+        // a side kept at the minimum size: captures that did not move a chunk still raise the estimate (never easier)
+        assertEquals(14, WarStakes.adoptedStart(9, 5), "12 at the start, 3 moved, 2 kept: estimated 14");
+        assertTrue(5 >= WarStakes.target(WarStakes.adoptedStart(9, 5)), "still a win: 5 of 14 needs 5");
+    }
+
+    @Test
     void thirtyPercentOfMoneyIsRoundedDownAndNeverNegative() {
         assertEquals(300, WarStakes.share(1_000));
         assertEquals(299, WarStakes.share(999), "299.7 cents: 299");
