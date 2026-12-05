@@ -74,6 +74,15 @@ wars:
   # Numa guerra, um país nunca perde os últimos chunks: com este número de chunks ou menos, a bandeira capturada
   # ainda dá os pontos, mas o chunk continua do país. 9 = o tamanho de um país novo. 0 = desligado.
   min-chunks-kept: 9
+  # Enquanto nenhum membro de um país está online, numa guerra só dá para capturar este tanto (% dos chunks que ele
+  # tinha quando a guerra começou, no mínimo 1 chunk) por dia de guerra (24 h contadas do começo dela). Contam as
+  # capturas feitas com o país vazio e as bandeiras inimigas de pé nele; com alguém do país online não há limite.
+  # 0 = sem limite.
+  offline-capture-cap-percent: 10
+  # A vantagem de defesa vale quando o país atacado tem online metade ou menos dos jogadores online do atacante.
+  # Quem do país atacado sai do jogo ainda conta como online por tantos minutos (para sair no meio da luta não ligar
+  # a vantagem). 0 = conta só quem está online agora.
+  advantage-offline-grace-minutes: 10
 
 # Coisas que mexem em dinheiro pelo Discord: /depositar e /pagar.
 actions:

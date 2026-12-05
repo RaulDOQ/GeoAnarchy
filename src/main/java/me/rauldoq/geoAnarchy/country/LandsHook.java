@@ -80,9 +80,13 @@ public final class LandsHook implements Countries, Listener {
     private final Map<String, Integer> lostChunks = new ConcurrentHashMap<>();
     /** t135: the countries whose members can't hurt each other (/pais pvp). */
     private final CountryPvp pvp;
+    /** t139: the 30% win, what the loser pays, the offline capture cap; and the defence advantage. */
+    private final WarStakes stakes;
+    private final DefenseAdvantage advantage;
 
     public LandsHook(Plugin plugin, AlertService alerts, Supplier<Settings> settings, Supplier<Messages> messages,
-                     Supplier<Economy> economy, Consumer<String> announce, Consumer<String> countryDeleted) {
+                     Supplier<Economy> economy, Consumer<String> announce, Consumer<String> countryDeleted,
+                     me.rauldoq.geoAnarchy.storage.Database database) {
         this.plugin = plugin;
         this.lands = LandsIntegration.of(plugin);
         this.alerts = alerts;
@@ -92,6 +96,8 @@ public final class LandsHook implements Countries, Listener {
         this.announce = announce;
         this.countryDeleted = countryDeleted;
         this.pvp = new CountryPvp(new java.io.File(plugin.getDataFolder(), "country-pvp.yml"));
+        this.stakes = new WarStakes(plugin, lands, database, settings, messages, economy);
+        this.advantage = new DefenseAdvantage(lands, stakes::recorded, settings, messages);
     }
 
     @Override
@@ -212,6 +218,11 @@ public final class LandsHook implements Countries, Listener {
         listenByName("me.angeschossen.lands.api.events.memberholder.MemberHolderUpkeepReminderEvent", this::onUpkeepReminder);
         listenByName("me.angeschossen.lands.api.events.memberholder.MemberHolderRelationRequestEvent", this::onRelationRequest);
         Bukkit.getScheduler().runTaskTimer(plugin, () -> guarded(this::finishCloseWars), 20L, 20L);
+        // t139: the war stakes (their debts are collected every five minutes) and the defence advantage (every second)
+        Bukkit.getPluginManager().registerEvents(stakes, plugin);
+        Bukkit.getPluginManager().registerEvents(advantage, plugin);
+        Bukkit.getScheduler().runTaskTimer(plugin, () -> guarded(stakes::collectAll), 200L, 20L * 300);
+        Bukkit.getScheduler().runTaskTimer(plugin, () -> guarded(advantage::tick), 40L, 20L);
         // t138: Lands 9.3.0 drops wars.yml's in-war actions (BLOCK_BREAK, INTERACT_CONTAINER...); put them back.
         Plugin landsPlugin = Bukkit.getPluginManager().getPlugin("Lands");
         if (landsPlugin != null) {
@@ -429,18 +440,23 @@ public final class LandsHook implements Countries, Listener {
     }
 
     private static Country country(MemberHolder holder) {
+        return new Country(holder.getULID().toString(), holder.getName(), holder.getOwnerUID(), Set.copyOf(members(holder)));
+    }
+
+    /** Everyone in a country: its members and its founder. */
+    static Set<UUID> members(MemberHolder holder) {
         Set<UUID> members = new HashSet<>(holder.getTrustedPlayers());
         if (holder.getOwnerUID() != null) {
             members.add(holder.getOwnerUID());
         }
-        return new Country(holder.getULID().toString(), holder.getName(), holder.getOwnerUID(), Set.copyOf(members));
+        return members;
     }
 
     private static String stripColors(String text) {
         return text == null ? "" : text.replaceAll("<[^>]*>", "").replaceAll("[&§][0-9a-fk-orx]", "").trim();
     }
 
-    private static <T> T quietly(Supplier<T> read, T fallback) {
+    static <T> T quietly(Supplier<T> read, T fallback) {
         try {
             T value = read.get();
             return value == null ? fallback : value;
@@ -708,6 +724,12 @@ public final class LandsHook implements Countries, Listener {
         texts.send(player, "peace-no-war", "country", enemyName);
     }
 
+    /** t139: after a player logs in, what they lost in a war while away and what they still owe. */
+    @Override
+    public void afterLogin(Player player) {
+        guarded(() -> stakes.join(player));
+    }
+
     /**
      * t135: /pais pvp [ligar|desligar] for the player's country (the one they founded, else the one they are in).
      * Who may switch it: the founder, or a role with Lands' "edit the land's settings" flag. Every member online is told.
@@ -751,8 +773,13 @@ public final class LandsHook implements Countries, Listener {
      * end(winner, surrendered) is newer than the API this is compiled against, so it is called by name.
      */
     private static boolean endAsDraw(WarState war) {
+        return end(war, null);
+    }
+
+    /** t139: ends a war with this winner (null: a draw), as a fought end, not a surrender. */
+    static boolean end(WarState war, MemberHolder winner) {
         return quietly(() -> call(war.getClass(), war, "end", new Class<?>[]{MemberHolder.class, boolean.class},
-                null, false), null) != null;
+                winner, false), null) != null;
     }
 
     /**
@@ -835,7 +862,7 @@ public final class LandsHook implements Countries, Listener {
     }
 
     /** Calls a public method by name; null when this Lands version has no such method or it fails. */
-    private static Object call(Class<?> type, Object target, String method, Class<?>[] types, Object... args) {
+    static Object call(Class<?> type, Object target, String method, Class<?>[] types, Object... args) {
         try {
             return type.getMethod(method, types).invoke(target, args);
         } catch (ReflectiveOperationException missing) {
@@ -843,7 +870,7 @@ public final class LandsHook implements Countries, Listener {
         }
     }
 
-    private static Object call(Class<?> type, Object target, String method) {
+    static Object call(Class<?> type, Object target, String method) {
         return call(type, target, method, new Class<?>[0]);
     }
 
@@ -917,14 +944,7 @@ public final class LandsHook implements Countries, Listener {
     public void onFlagCaptured(CaptureFlagCapturedEvent event) {
         guarded(() -> {
             CaptureFlag flag = event.getCaptureFlag();
-            // The server's Lands has CaptureFlag.getWar(); the library this is compiled against does not, so it is
-            // called by name.
-            War war;
-            try {
-                war = (War) CaptureFlag.class.getMethod("getWar").invoke(flag);
-            } catch (ReflectiveOperationException | ClassCastException different) {
-                return;
-            }
+            War war = warOf(flag);
             if (war == null) {
                 return;
             }
@@ -941,6 +961,14 @@ public final class LandsHook implements Countries, Listener {
                         alert("flag.text", "enemy", invader.getName(), "country", victim.getName()));
             }
         });
+    }
+
+    /**
+     * The war a capture flag belongs to. The server's Lands has CaptureFlag.getWar(); the library this is compiled
+     * against does not, so it is called by name. Null if not found.
+     */
+    static War warOf(CaptureFlag flag) {
+        return call(CaptureFlag.class, flag, "getWar") instanceof War war ? war : null;
     }
 
     /** At collection time: the country could not pay. */

@@ -172,6 +172,25 @@ game:
   # Quando um país perde ou se rende numa guerra (o Lands roda /geoanarchy rebaixar): para ele e para o vencedor.
   level-lost: "<prefix><red>Pela derrota na guerra, <white><country></white> caiu <levels> nível(is): agora é <white><level></white>.</red>"
   level-lost-enemy: "<prefix><gold>Pela derrota na guerra, <white><country></white> caiu <levels> nível(is): agora é <white><level></white>.</gold>"
+  # ---- t139: o que uma guerra custa (os números ficam em "wars" no config.yml) ----
+  # Para todos online. Um país capturou 30% dos chunks que o outro tinha no começo da guerra (no mínimo 3) e venceu
+  # na hora. <bank>: o que o banco do perdedor pagou ao vencedor (30%); <members>: o que os membros do perdedor pagaram
+  # agora (30% do dinheiro que cada um tinha no começo da guerra, até o que tem hoje).
+  war-won-capture: "<prefix><gold><winner></gold> <gray>capturou <white><captured></white> chunks de <white><loser></white> e venceu a guerra! O banco de <white><loser></white> pagou <gold><bank></gold> e os membros dele pagaram <gold><members></gold>."
+  # A mesma notícia quando um país se rende (o banco paga 50%; os membros, 30% como acima).
+  war-won-surrender: "<prefix><white><loser></white> <gray>se rendeu a <gold><winner></gold>. O banco de <white><loser></white> pagou <gold><bank></gold> e os membros dele pagaram <gold><members></gold>."
+  # Junto da notícia, quando algum membro não tinha todo o dinheiro: o resto sai do dinheiro dele aos poucos.
+  war-won-owing: " <gray>Ainda faltam <gold><debt></gold>, que saem do dinheiro deles conforme ganham."
+  # Para cada membro do país que perdeu (na hora, ou quando entrar no jogo): o que saiu do dinheiro dele.
+  war-member-lost: "<prefix><red><loser> perdeu a guerra para <white><winner></white>: <white><paid></white> do seu dinheiro foram para o banco de <white><winner></white> (30% do que você tinha no começo da guerra).</red>"
+  # ...e, se ele não tinha tudo, quanto ainda deve (repetido a cada entrada até pagar).
+  war-member-debt: "<prefix><yellow>Você ainda deve <white><debt></white> ao banco de <white><winner></white>. Sai do seu dinheiro a cada 5 minutos, conforme você ganha.</yellow>"
+  war-debt-paid: "<prefix><green>Você terminou de pagar a dívida da guerra com <white><winner></white>.</green>"
+  # Quem tentou pôr uma bandeira de captura num país sem ninguém online, depois do limite do dia de guerra.
+  war-offline-cap: "<prefix><red>Ninguém de <white><country></white> está online: por dia de guerra, só dá para tomar <cap> chunk(s) dele assim (<percent>% dos chunks), contando as bandeiras já colocadas. Espere alguém de lá entrar, ou o próximo dia de guerra (daqui a <next>).</red>"
+  # Vantagem de defesa: na barra de ação (e no chat, no máximo uma vez por minuto).
+  war-advantage-on: "<green>Vantagem de defesa: vocês estão em menor número no seu país (Resistência, Regeneração, Força, +2 corações)."
+  war-advantage-off: "<gray>Vantagem de defesa desligada."
 
   # ---- Quem acabou de chegar: proteção contra jogadores ----
   protection-start: "<prefix><gray>Por <white><minutes> minutos</white> de jogo nenhum jogador pode te machucar, e você também não pode atacar jogadores. Veja quanto falta com <white>/protecao</white>."

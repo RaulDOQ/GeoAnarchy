@@ -15,6 +15,7 @@ public record Settings(
         int codeMinutes, int maxAttempts, int lockMinutes, String linkRole, boolean syncNickname,
         int warPreparationMinutes, int flagCooldownMinutes, int upkeepCooldownHours,
         int warDeclareMinOnline, boolean pvpOnlyInWar, int warDrawMargin, boolean warAllies, int warMinChunksKept,
+        int warOfflineCapPercent, int warAdvantageGraceMinutes,
         boolean actionsEnabled, double payDailyLimit, int confirmSeconds,
         int ranksRefreshMinutes, List<VipPlan> vipPlans, int vipDaysPerMonth, Coffee coffee, Drunk drunk) {
 
@@ -70,6 +71,10 @@ public record Settings(
                 Math.max(0, c.getInt("wars.draw-margin", 10)),
                 c.getBoolean("wars.allies-fight", true),
                 Math.max(0, c.getInt("wars.min-chunks-kept", 9)),
+                // t139: captures in a country with nobody online, per war day (0 = no limit), and how long a defender who
+                // left still counts as online for the defence advantage (0 = only who is online now)
+                Math.max(0, Math.min(100, c.getInt("wars.offline-capture-cap-percent", 10))),
+                Math.max(0, c.getInt("wars.advantage-offline-grace-minutes", 10)),
                 c.getBoolean("actions.enabled", true),
                 Math.max(0, c.getDouble("actions.pay-daily-limit", 10_000)),
                 Math.max(10, c.getInt("actions.confirm-seconds", 60)),

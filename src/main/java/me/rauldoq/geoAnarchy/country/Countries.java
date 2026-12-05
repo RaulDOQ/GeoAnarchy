@@ -100,6 +100,10 @@ public interface Countries {
     default void lowerLevel(String country, int levels, String winner) {
     }
 
+    /** t139: a player just logged in: what they lost in a war while away, and what they still owe. */
+    default void afterLogin(org.bukkit.entity.Player player) {
+    }
+
     Countries NONE = new Countries() {
         @Override
         public boolean available() {

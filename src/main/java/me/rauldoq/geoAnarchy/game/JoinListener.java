@@ -48,6 +48,7 @@ public final class JoinListener implements Listener {
             for (var line : lines) plugin.messages().send(player, "login-log-line", "text", line.text());
         });
         greet(player);
+        plugin.countries().afterLogin(player);
     }
 
     private static boolean authenticated(Player player) {

@@ -64,7 +64,205 @@ public final class Database implements AutoCloseable {
                     + "player TEXT NOT NULL, name TEXT NOT NULL, country TEXT NOT NULL, at INTEGER NOT NULL)");
             // The weekly rankings (game/Weekly): when the week began, everyone's numbers then, the week's tags.
             statement.execute("CREATE TABLE IF NOT EXISTS weekly (key TEXT PRIMARY KEY, value INTEGER NOT NULL)");
+            // t139 war stakes (country/WarStakes): each running war's start (sides' chunks, members and their money),
+            // the chunks captured in it, and what members of a beaten country still owe the winner's bank.
+            statement.execute("CREATE TABLE IF NOT EXISTS war_starts (war TEXT PRIMARY KEY, started INTEGER NOT NULL, "
+                    + "attacker_chunks INTEGER NOT NULL, defender_chunks INTEGER NOT NULL)");
+            statement.execute("CREATE TABLE IF NOT EXISTS war_members (war TEXT NOT NULL, side TEXT NOT NULL, "
+                    + "player TEXT NOT NULL, balance INTEGER NOT NULL, PRIMARY KEY (war, side, player))");
+            statement.execute("CREATE TABLE IF NOT EXISTS war_captures (war TEXT NOT NULL, chunk TEXT NOT NULL, "
+                    + "captor TEXT NOT NULL, at INTEGER NOT NULL, offline INTEGER NOT NULL, PRIMARY KEY (war, chunk))");
+            statement.execute("CREATE TABLE IF NOT EXISTS war_debts (id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                    + "player TEXT NOT NULL, nonce TEXT NOT NULL, winner TEXT NOT NULL, winner_name TEXT NOT NULL, "
+                    + "loser_name TEXT NOT NULL, owed INTEGER NOT NULL, taken INTEGER NOT NULL DEFAULT 0, "
+                    + "attempt INTEGER NOT NULL DEFAULT 0, pending INTEGER NOT NULL DEFAULT 0, told INTEGER NOT NULL DEFAULT 0)");
         }
+    }
+
+    // ---- t139: war stakes ----
+
+    /** A war's start: "attackerId>defenderId", when it began, and each side's chunks then. */
+    public record WarStart(String war, long started, int attackerChunks, int defenderChunks) {
+    }
+
+    /**
+     * Money a member of a beaten country still owes the winner's bank. {@code pending} is a take in flight (saved
+     * before the money moves, with its {@code attempt} number), so a restart can tell whether it went through.
+     */
+    public record WarDebt(long id, UUID player, String nonce, String winner, String winnerName, String loserName,
+                          long owed, long taken, int attempt, long pending, boolean told) {
+    }
+
+    /** Saves a war's start, with each member's balance (cents) by side ("A" attacker, "D" defender). Replaces an old one. */
+    public synchronized void startWar(WarStart start, java.util.Map<UUID, Long> attackers, java.util.Map<UUID, Long> defenders) {
+        transaction(() -> {
+            forgetWar(start.war());
+            update("INSERT INTO war_starts (war, started, attacker_chunks, defender_chunks) VALUES (?, ?, ?, ?)",
+                    start.war(), start.started(), start.attackerChunks(), start.defenderChunks());
+            for (var side : java.util.Map.of("A", attackers, "D", defenders).entrySet()) {
+                for (var member : side.getValue().entrySet()) {
+                    update("INSERT OR REPLACE INTO war_members (war, side, player, balance) VALUES (?, ?, ?, ?)",
+                            start.war(), side.getKey(), member.getKey().toString(), member.getValue());
+                }
+            }
+        });
+    }
+
+    public synchronized List<WarStart> warStarts() {
+        List<WarStart> out = new ArrayList<>();
+        read("SELECT war, started, attacker_chunks, defender_chunks FROM war_starts", rows ->
+                out.add(new WarStart(rows.getString(1), rows.getLong(2), rows.getInt(3), rows.getInt(4))));
+        return out;
+    }
+
+    /**
+     * A chunk captured in a war by a side ("A" or "D"). Taking back a chunk the enemy captured in this war cancels
+     * that capture; a chunk counts once. @return how many chunks that side holds captured now
+     */
+    public synchronized int capture(String war, String chunk, String captor, long at, boolean offline) {
+        transaction(() -> {
+            if (count("SELECT COUNT(*) FROM war_captures WHERE war = ? AND chunk = ? AND captor <> ?", war, chunk, captor) > 0) {
+                update("DELETE FROM war_captures WHERE war = ? AND chunk = ?", war, chunk);
+            } else {
+                update("INSERT OR IGNORE INTO war_captures (war, chunk, captor, at, offline) VALUES (?, ?, ?, ?, ?)",
+                        war, chunk, captor, at, offline ? 1 : 0);
+            }
+        });
+        return count("SELECT COUNT(*) FROM war_captures WHERE war = ? AND captor = ?", war, captor);
+    }
+
+    /** Captures by a side since a moment made while nobody of the other side was online. */
+    public synchronized int offlineCaptures(String war, String captor, long since) {
+        return count("SELECT COUNT(*) FROM war_captures WHERE war = ? AND captor = ? AND offline = 1 AND at >= ?", war, captor, since);
+    }
+
+    /** Each member of one side at the war's start, with their balance then (cents). */
+    public synchronized java.util.Map<UUID, Long> warMembers(String war, String side) {
+        java.util.Map<UUID, Long> out = new java.util.HashMap<>();
+        read("SELECT player, balance FROM war_members WHERE war = ? AND side = ?",
+                rows -> out.put(UUID.fromString(rows.getString(1)), rows.getLong(2)), war, side);
+        return out;
+    }
+
+    /** The war is over: its debts (if it had a loser who pays) are saved and its records go, all at once. @return the new debts' ids */
+    public synchronized List<Long> endWar(String war, List<WarDebt> debts) {
+        List<Long> ids = new ArrayList<>();
+        transaction(() -> {
+            for (WarDebt debt : debts) {
+                update("INSERT INTO war_debts (player, nonce, winner, winner_name, loser_name, owed) VALUES (?, ?, ?, ?, ?, ?)",
+                        debt.player().toString(), debt.nonce(), debt.winner(), debt.winnerName(), debt.loserName(), debt.owed());
+                long[] id = {0};
+                read("SELECT last_insert_rowid()", rows -> id[0] = rows.getLong(1));
+                ids.add(id[0]);
+            }
+            forgetWar(war);
+        });
+        return ids;
+    }
+
+    private void forgetWar(String war) {
+        for (String table : List.of("war_starts", "war_members", "war_captures")) {
+            update("DELETE FROM " + table + " WHERE war = ?", war);
+        }
+    }
+
+    /** Wars started before this moment that never ended here (a war Lands deleted quietly): forgotten. */
+    public synchronized void forgetWars(long before) {
+        for (WarStart start : warStarts()) {
+            if (start.started() < before) {
+                forgetWar(start.war());
+            }
+        }
+    }
+
+    public synchronized List<WarDebt> warDebts() {
+        return debts("", new Object[0]);
+    }
+
+    public synchronized List<WarDebt> warDebts(UUID player) {
+        return debts(" WHERE player = ?", new Object[]{player.toString()});
+    }
+
+    public synchronized Optional<WarDebt> warDebt(long id) {
+        return debts(" WHERE id = ?", new Object[]{id}).stream().findFirst();
+    }
+
+    private List<WarDebt> debts(String where, Object[] values) {
+        List<WarDebt> out = new ArrayList<>();
+        read("SELECT id, player, nonce, winner, winner_name, loser_name, owed, taken, attempt, pending, told FROM war_debts"
+                + where + " ORDER BY id", rows -> out.add(new WarDebt(rows.getLong(1), UUID.fromString(rows.getString(2)),
+                rows.getString(3), rows.getString(4), rows.getString(5), rows.getString(6), rows.getLong(7), rows.getLong(8),
+                rows.getInt(9), rows.getLong(10), rows.getInt(11) == 1)), values);
+        return out;
+    }
+
+    /** About to take {@code cents} under this attempt number. Saved before the money moves. */
+    public synchronized void debtAttempt(long id, int attempt, long cents) {
+        update("UPDATE war_debts SET attempt = ?, pending = ? WHERE id = ?", attempt, cents, id);
+    }
+
+    /** The pending take went through: it leaves the debt. */
+    public synchronized void debtPaid(long id) {
+        update("UPDATE war_debts SET owed = owed - pending, taken = taken + pending, pending = 0 WHERE id = ?", id);
+    }
+
+    /** The pending take did not go through. */
+    public synchronized void debtNotPaid(long id) {
+        update("UPDATE war_debts SET pending = 0 WHERE id = ?", id);
+    }
+
+    public synchronized void debtTold(long id) {
+        update("UPDATE war_debts SET told = 1 WHERE id = ?", id);
+    }
+
+    public synchronized void deleteDebt(long id) {
+        update("DELETE FROM war_debts WHERE id = ?", id);
+    }
+
+    private interface Work {
+        void run() throws SQLException;
+    }
+
+    private interface Row {
+        void read(ResultSet rows) throws SQLException;
+    }
+
+    private void transaction(Work work) {
+        try {
+            connection.setAutoCommit(false);
+            try {
+                work.run();
+                connection.commit();
+            } catch (SQLException | RuntimeException error) {
+                connection.rollback();
+                throw error;
+            } finally {
+                connection.setAutoCommit(true);
+            }
+        } catch (SQLException error) {
+            throw new IllegalStateException(error);
+        }
+    }
+
+    private void read(String sql, Row row, Object... values) {
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            for (int i = 0; i < values.length; i++) {
+                statement.setObject(i + 1, values[i]);
+            }
+            try (ResultSet rows = statement.executeQuery()) {
+                while (rows.next()) {
+                    row.read(rows);
+                }
+            }
+        } catch (SQLException error) {
+            throw new IllegalStateException(error);
+        }
+    }
+
+    private int count(String sql, Object... values) {
+        int[] out = {0};
+        read(sql, rows -> out[0] = rows.getInt(1), values);
+        return out[0];
     }
 
     // ---- The weekly rankings ----
