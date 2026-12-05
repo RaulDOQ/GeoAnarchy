@@ -352,6 +352,7 @@ export const pt = {
         'Tudo do {geo-ultra|Geo Ultra}',
         'Nomes coloridos nos itens (/nomeitem)',
         'Mesa de trabalho em qualquer lugar, para craftar sem colocar uma (/craft)',
+        'Bigorna em qualquer lugar, para consertar e renomear sem colocar uma (/anvil)',
         '{xp|20% a mais de XP}',
         '{xp|20% a mais de XP} de habilidades',
         '{accent|Skins de itens}: até 18 em uso, mais os pacotes {celestial|Angelical} e {cristal|Cristal}',

@@ -86,6 +86,7 @@ No começo, só o Fundador deposita e saca do banco do país. Ele pode liberar i
 | `/tagcor <tag colorida>` | Pinta uma tag sua |
 | `/nomeitem <nome>` | Dá um nome colorido ao item da sua mão (Geo Ultra+) |
 | `/craft` | Abre uma mesa de trabalho em qualquer lugar (Geo Ultra+) |
+| `/anvil` | Abre uma bigorna em qualquer lugar (Geo Ultra+) |
 | `/impulso` | O impulso de XP para todo mundo online (Geo Ultra+) |
 
 Veja [Planos e o Menu VIP](/wiki/vip/planos-e-menu/).
