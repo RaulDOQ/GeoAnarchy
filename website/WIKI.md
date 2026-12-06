@@ -44,7 +44,8 @@ copy a number from them.
    can break the grammar ("1 dias"; a 0 price prints "grátis"). Rewrite those sentences by hand.
 4. Read the fact's `nota`: some numbers are written by hand on purpose (singulars like "1 hora", examples with more
    than one factor, the level table) and the note says where.
-5. Run `npm run build` (it runs the tests and the link check). The lead runs the source checks (below) before the push.
+5. Run `npm run build` (it runs the tests and the link check, and builds with `--force`: otherwise Astro keeps the old page
+   text when only `fatos.json` changed). The lead runs the source checks (below) before the push.
 
 **A change with no number** (who can deposit, where you respawn): search the word stem in `src/content` (articles
 and `pt.ts`), for example `deposit` or `renasc`, and fix every hit. This is where mistakes hide.

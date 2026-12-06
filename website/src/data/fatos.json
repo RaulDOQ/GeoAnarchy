@@ -55,7 +55,7 @@
   "compra.confirmarAcima": { "valor": 10000, "formato": "geos", "fonte": { "plugin": "GeoEconomy", "arquivo": "config.yml", "chave": "shop.confirm-above" } },
   "shop.netherita": { "valor": 50000, "formato": "geos", "fonte": { "plugin": "GeoEconomy", "arquivo": "shop.yml", "chave": "items.NETHERITE_INGOT" } },
   "shop.molde": { "valor": 200, "formato": "geos", "fonte": { "plugin": "GeoEconomy", "arquivo": "shop.yml", "chave": "items.NETHERITE_UPGRADE_SMITHING_TEMPLATE" } },
-  "shop.shulker": { "valor": 1200, "formato": "geos", "fonte": { "plugin": "GeoEconomy", "arquivo": "shop.yml", "chave": "items.SHULKER_SHELL" } },
+  "shop.shulker": { "valor": 400, "formato": "geos", "fonte": { "plugin": "GeoEconomy", "arquivo": "shop.yml", "chave": "items.SHULKER_SHELL" } },
   "discord.pagarPorDia": { "valor": 10000, "formato": "geos", "fonte": { "plugin": "GeoAnarchy", "arquivo": "config.yml", "chave": "actions.pay-daily-limit" } },
 
   "servidor.reinicio": { "valor": "06:05", "formato": "texto", "fonte": { "plugin": "UltimateAutoRestart", "arquivo": "config.yml", "nota": "settings.restarts: 'Daily;06;05'. O arquivo tem uma chave secreta (proxy-secret): a conferência ao vivo não o lê." } },
