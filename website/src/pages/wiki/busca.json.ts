@@ -3,7 +3,8 @@
 // articles that live on the front pages. The search field fetches it the first time it is
 // used and does the searching in the browser (src/scripts/wiki-search.ts).
 import type { APIRoute } from 'astro';
-import { allWikiArticles, articleHref, articleSectionTitle, articleWiki, wikiBase } from '../../config/wiki';
+import { allWikiArticles, articleHref, articleSectionTitle, articleWiki, tools, wikiBase } from '../../config/wiki';
+import crafting from '../../data/crafting.json';
 import { pt } from '../../content/pt';
 import type { SearchDoc, SearchPart } from '../../scripts/wiki-search';
 
@@ -38,7 +39,7 @@ export const GET: APIRoute = async () => {
   const c = pt.wiki;
   const text = (...lines: string[]): SearchPart[] => [{ id: '', heading: '', text: lines.join(' ') }];
   const start = `${c.wikis.jogador.label} · ${c.sections.start}`;
-  // The articles written on the front pages themselves (pt.ts), and the colour tool.
+  // The articles written on the front pages themselves (pt.ts), and the tools.
   const docs: SearchDoc[] = [
     { title: c.join.title, href: `${wikiBase.jogador}#${c.join.id}`, where: start, summary: c.join.intro, parts: [] },
     {
@@ -68,6 +69,17 @@ export const GET: APIRoute = async () => {
       where: c.wikis.ferramentas.label,
       summary: c.tools.colors.intro,
       parts: text(...c.tools.colors.tips),
+    },
+    {
+      title: c.tools.crafting.title,
+      href: tools.find((tool) => tool.id === 'calculadora')!.href,
+      where: c.wikis.ferramentas.label,
+      summary: c.tools.crafting.intro,
+      parts: text(
+        c.tools.crafting.modes.count,
+        c.tools.crafting.modes.chain,
+        ...c.tools.crafting.tips.map((tip) => tip.replace('{version}', crafting.version)),
+      ),
     },
   ];
   for (const article of await allWikiArticles()) {

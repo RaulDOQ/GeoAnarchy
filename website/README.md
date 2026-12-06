@@ -16,6 +16,7 @@ JavaScript that any static host can serve.
 | `/wiki/` | `src/pages/wiki/index.astro` | GeoWiki, the players' wiki: how to join, the world, how the server works, and the lists of its sections' articles |
 | `/wiki/pais/` | `src/pages/wiki/pais/index.astro` | The country founders' wiki: who it is for, and its lists of country and economy articles |
 | `/wiki/ferramentas/` | `src/pages/wiki/ferramentas/index.astro` | The wiki's tools tab: the colour tool (`src/components/wiki/ColorTool.astro`, with its formatting in `src/scripts/mc-text.ts`), which writes coloured text as MiniMessage for country names, `&` and `&#RRGGBB` codes for chat and /nick, or `&x` codes for other plugins |
+| `/wiki/ferramentas/calculadora/` | `src/pages/wiki/ferramentas/calculadora.astro` | The crafting calculator (`src/components/wiki/CraftingTool.astro`, its counting in `src/scripts/crafting.ts`): pick an item and say how much of each ingredient you have (packs and items) to see how many you can make; or say what you have, logs and ores too, and it crafts through the steps, furnace included. See "The crafting calculator's data" below. |
 | `/wiki/<section>/<article>/`, `/wiki/pais/<section>/<article>/` | `src/pages/wiki/[...path].astro` | One page per wiki article (see "The GeoWiki" below) |
 | `/wiki/busca.json` | `src/pages/wiki/busca.json.ts` | Not a page: the text of every wiki article, which the wiki's search field reads (see "The search" below) |
 | any other | `src/pages/404.astro` | Page not found |
@@ -65,6 +66,24 @@ There are two wikis and a tools tab, and a switch at the top of every wiki page 
 - **Wiki do País** (`/wiki/pais/`), for country founders and whoever helps run a country.
 - **Ferramentas** (`/wiki/ferramentas/`), tools that run in the browser. To add one, add its
   page under `src/pages/wiki/ferramentas/` and an entry to `tools` in `src/config/wiki.ts`.
+
+### The crafting calculator's data
+
+The calculator knows the recipes of the Minecraft version the server runs, read from the game's own files:
+`src/data/crafting.json` (every crafting-table and furnace recipe, each item's Portuguese name and stack size) and
+`public/wiki/ferramentas/calculadora/itens/` (one 32 x 32 picture per item; the page loads only the ones it shows).
+`scripts/crafting-data.py` makes both, with nothing downloaded: recipes and item tags from the vanilla server jar,
+stack sizes from the game's own data generator run from that jar, names from GeoEconomy's
+`item-names-pt.properties` (the game's pt_br.json), pictures drawn from the client jar's item models and textures.
+After a Minecraft update, run it again (Python 3 with Pillow and numpy, Java 21 or newer) from `website/`:
+
+```
+python -B scripts/crafting-data.py --server-jar <server jar> --client-jar <client jar of the same version> --names <item-names-pt.properties> --java <java>
+```
+
+It prints what it left out (stonecutter, smithing, the blast furnace, smoker and campfire, which repeat the
+furnace, and the special recipes) and warns about an "any of these" ingredient it has no Portuguese name for
+(add one to `TAG_LABELS` or `LIST_LABELS` in the script).
 
 Each wiki has a side menu with its sections. Each section is a group that opens to show its
 articles: the one being read starts open, the others closed (`open` in `wikiMenu`). The

@@ -18,6 +18,7 @@ export const wikiBase: Record<WikiId, string> = {
 /** The tools tab: interactive pages, not Markdown articles. The first one is the tab's front page. */
 export const tools = [
   { id: 'cores', href: '/wiki/ferramentas/', title: pt.wiki.tools.colors.menu },
+  { id: 'calculadora', href: '/wiki/ferramentas/calculadora/', title: pt.wiki.tools.crafting.menu },
 ] as const;
 
 /** The order of the sections in each wiki's side menu. A new folder also needs a name in pt.ts (`wiki.sections`). */

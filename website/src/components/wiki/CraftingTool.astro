@@ -1,0 +1,592 @@
+---
+// The crafting calculator of the GeoWiki's tools tab. Two modes:
+//   - "Quantos posso fazer?": pick an item; one field per ingredient (packs and loose items); it says how many
+//     can be made and which ingredient runs out first.
+//   - "Fazer em etapas": what you have (any items, logs and ores too) and the item you want; it crafts through the
+//     steps and shows them.
+// Everything runs in the browser. The counting is in src/scripts/crafting.ts; the recipes, names and stack sizes in
+// src/data/crafting.json and the pictures in public/wiki/ferramentas/calculadora/itens/, both made from the game's
+// own files by scripts/crafting-data.py.
+import data from '../../data/crafting.json';
+import { pt } from '../../content/pt';
+
+const t = pt.wiki.tools.crafting;
+---
+
+<section class="tool card" data-crafting data-texts={JSON.stringify(t)}>
+  <div class="modes" role="tablist" aria-label={t.modesLabel}>
+    <button type="button" role="tab" class="mode" id="craft-tab-count" aria-controls="craft-count" aria-selected="true" data-mode="count">
+      {t.modes.count}
+    </button>
+    <button type="button" role="tab" class="mode" id="craft-tab-chain" aria-controls="craft-chain" aria-selected="false" data-mode="chain">
+      {t.modes.chain}
+    </button>
+  </div>
+
+  <form class="panel" id="craft-count" role="tabpanel" aria-labelledby="craft-tab-count" data-panel="count" novalidate>
+    <p class="note">{t.modeNotes.count}</p>
+    <div class="picker" data-picker>
+      <label class="field">
+        <span>{t.pick}</span>
+        <input type="search" class="text" placeholder={t.pickPlaceholder} autocomplete="off" spellcheck="false" data-search />
+      </label>
+      <ul class="matches" data-matches hidden></ul>
+    </div>
+    <div class="chosen" data-chosen hidden></div>
+    <div class="recipes" data-recipes hidden></div>
+    <div class="rows" data-rows></div>
+    <button type="submit" class="btn-solid calc" data-calc hidden>{t.calculate}</button>
+    <div class="result" data-result aria-live="polite"></div>
+  </form>
+
+  <form class="panel" id="craft-chain" role="tabpanel" aria-labelledby="craft-tab-chain" data-panel="chain" novalidate hidden>
+    <p class="note">{t.modeNotes.chain}</p>
+    <div class="picker" data-picker="target">
+      <label class="field">
+        <span>{t.target}</span>
+        <input type="search" class="text" placeholder={t.pickPlaceholder} autocomplete="off" spellcheck="false" data-search />
+      </label>
+      <ul class="matches" data-matches hidden></ul>
+    </div>
+    <div class="chosen" data-chosen hidden></div>
+    <div class="materials">
+      <p class="label">{t.materials}</p>
+      <p class="small">{t.materialsHint}</p>
+    </div>
+    <div class="rows" data-rows></div>
+    <div class="picker" data-picker="material">
+      <input type="search" class="text" placeholder={t.addPlaceholder} aria-label={t.materials} autocomplete="off" spellcheck="false" data-search />
+      <ul class="matches" data-matches hidden></ul>
+    </div>
+    <button type="submit" class="btn-solid calc">{t.calculate}</button>
+    <div class="result" data-result aria-live="polite"></div>
+    <p class="small">{t.chainNote}</p>
+  </form>
+</section>
+
+<ul class="tips">
+  {t.tips.map((tip) => <li>{tip.replace('{version}', data.version)}</li>)}
+</ul>
+
+<script>
+  import raw from '../../data/crafting.json';
+  import { amount, findItems, howMany, openBook, plan, TooBig, type CraftingData, type Item, type Recipe } from '../../scripts/crafting';
+
+  const root = document.querySelector<HTMLElement>('[data-crafting]');
+  if (root) {
+    const t = JSON.parse(root.dataset.texts ?? '{}');
+    const book = openBook(raw as unknown as CraftingData);
+    const craftable = book.items.filter((item) => book.recipesOf(item.index).length > 0);
+    const number = new Intl.NumberFormat('pt-BR');
+    const num = (n: number) => number.format(n);
+    const fill = (text: string, values: Record<string, string | number>) =>
+      text.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? ''));
+    const times = (n: number) => (n === 1 ? t.once : fill(t.times, { n: num(n) }));
+    const list = (names: string[]) => (names.length > 1 ? names.slice(0, -1).join(', ') + t.and + names[names.length - 1] : names[0] ?? '');
+
+    function el<K extends keyof HTMLElementTagNameMap>(tag: K, props: Record<string, string> = {}, ...children: (Node | string)[]) {
+      const node = document.createElement(tag);
+      for (const [key, value] of Object.entries(props)) {
+        if (key === 'class') node.className = value;
+        else node.setAttribute(key, value);
+      }
+      node.append(...children);
+      return node;
+    }
+    const picture = (item: Item) =>
+      el('img', { class: 'pic', src: `/wiki/ferramentas/calculadora/itens/${item.id}.webp`, alt: '', width: '32', height: '32', loading: 'lazy', decoding: 'async' });
+    /** "(2 packs e 5)" beside a count, when it fills a pack. */
+    function inPacks(n: number, stack: number): string {
+      if (stack <= 1 || n < stack) return '';
+      const whole = Math.floor(n / stack);
+      const packs = whole === 1 ? t.packCount.one : fill(t.packCount.many, { n: num(whole) });
+      return ` (${n % stack ? fill(t.andLoose, { packs, n: num(n % stack) }) : packs})`;
+    }
+
+    /** A search field with its list of items; `pick` gets the chosen one. */
+    const pickers: HTMLElement[] = [];
+    function picker(box: HTMLElement, items: readonly Item[], pick: (item: Item) => void, keepName: boolean) {
+      pickers.push(box);
+      const input = box.querySelector<HTMLInputElement>('[data-search]')!;
+      const matches = box.querySelector<HTMLElement>('[data-matches]')!;
+      let found: Item[] = [];
+      const show = () => {
+        found = findItems(items, input.value);
+        const rows = found.map((item) =>
+          el('li', {}, el('button', { type: 'button', class: 'match', 'data-item': String(item.index) }, picture(item), el('span', {}, item.name))),
+        );
+        if (!rows.length && input.value.trim()) rows.push(el('li', { class: 'no-match' }, t.noMatch));
+        matches.replaceChildren(...rows);
+        matches.hidden = !rows.length;
+      };
+      const choose = (item: Item) => {
+        matches.hidden = true;
+        input.value = keepName ? item.name : '';
+        pick(item);
+      };
+      input.addEventListener('input', show);
+      input.addEventListener('focus', () => input.value && show());
+      input.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          if (found[0]) choose(found[0]);
+        } else if (event.key === 'Escape') {
+          matches.hidden = true;
+        }
+      });
+      matches.addEventListener('click', (event) => {
+        const button = (event.target as HTMLElement).closest<HTMLElement>('[data-item]');
+        if (button) choose(book.items[Number(button.dataset.item)]);
+      });
+    }
+    document.addEventListener('click', (event) => {
+      for (const box of pickers) {
+        if (!box.contains(event.target as Node)) box.querySelector<HTMLElement>('[data-matches]')!.hidden = true;
+      }
+    });
+
+    /** Two fields, packs and loose items, for an ingredient; items that do not stack get only the second. */
+    function counter(stack: number, name: string) {
+      const field = (label: string) => {
+        const input = el('input', { type: 'number', class: 'text num', min: '0', step: '1', inputmode: 'numeric', placeholder: '0', 'aria-label': `${label}: ${name}` }) as HTMLInputElement;
+        return { input, label: el('label', { class: 'field' }, el('span', { 'aria-hidden': 'true' }, label), input) };
+      };
+      const packs = field(fill(t.packs, { n: stack }));
+      const loose = field(t.loose);
+      const box = el('div', { class: 'counter' }, ...(stack > 1 ? [packs.label] : []), loose.label);
+      return { box, first: stack > 1 ? packs.input : loose.input, value: () => amount(Number(packs.input.value), Number(loose.input.value), stack) };
+    }
+
+    function chosenCard(box: HTMLElement, item: Item, line: string) {
+      box.replaceChildren(picture(item), el('div', {}, el('strong', {}, item.name), el('span', { class: 'small' }, line)));
+      box.hidden = false;
+    }
+    const recipeLine = (recipe: Recipe) => `${t.kinds[recipe.kind]} · ${fill(t.perCraft, { n: num(recipe.count) })}`;
+    const partsText = (recipe: Recipe) => recipe.parts.map((part) => `${num(part.n)} ${part.choice.name}`).join(' + ');
+
+    // Mode switch.
+    root.querySelectorAll<HTMLElement>('[data-mode]').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        root.querySelectorAll('[data-mode]').forEach((other) => other.setAttribute('aria-selected', String(other === tab)));
+        root.querySelectorAll<HTMLElement>('[data-panel]').forEach((panel) => (panel.hidden = panel.dataset.panel !== tab.dataset.mode));
+      });
+    });
+
+    // "Quantos posso fazer?"
+    {
+      const panel = root.querySelector<HTMLFormElement>('[data-panel="count"]')!;
+      const chosen = panel.querySelector<HTMLElement>('[data-chosen]')!;
+      const recipesBox = panel.querySelector<HTMLElement>('[data-recipes]')!;
+      const rows = panel.querySelector<HTMLElement>('[data-rows]')!;
+      const calc = panel.querySelector<HTMLElement>('[data-calc]')!;
+      const result = panel.querySelector<HTMLElement>('[data-result]')!;
+      let recipe: Recipe | undefined;
+      let counters: ReturnType<typeof counter>[] = [];
+
+      function useRecipe(next: Recipe) {
+        recipe = next;
+        chosenCard(chosen, book.items[next.result], recipeLine(next));
+        recipesBox.querySelectorAll('[data-recipe]').forEach((chip) => chip.setAttribute('aria-pressed', String(Number((chip as HTMLElement).dataset.recipe) === next.index)));
+        counters = next.parts.map((part) => counter(part.choice.stack, part.choice.name));
+        rows.replaceChildren(
+          ...next.parts.map((part, i) =>
+            el('div', { class: 'row' },
+              el('div', { class: 'row-head' }, picture(book.items[part.choice.items[0]]), el('span', { class: 'name' }, part.choice.name), el('span', { class: 'each' }, fill(t.each, { n: num(part.n) }))),
+              counters[i].box),
+          ),
+        );
+        calc.hidden = false;
+        result.replaceChildren();
+      }
+
+      picker(panel.querySelector('[data-picker]')!, craftable, (item) => {
+        const options = book.recipesOf(item.index);
+        recipesBox.hidden = options.length < 2;
+        recipesBox.replaceChildren(
+          el('p', { class: 'small' }, t.recipes),
+          el('div', { class: 'chips' }, ...options.map((option) =>
+            el('button', { type: 'button', class: 'chip', 'data-recipe': String(option.index), 'aria-pressed': 'false' },
+              `${option.kind === 'furnace' ? t.kinds.furnace + ': ' : ''}${partsText(option)}`))),
+        );
+        useRecipe(options[0]);
+        counters[0]?.first.focus();
+      }, true);
+
+      recipesBox.addEventListener('click', (event) => {
+        const chip = (event.target as HTMLElement).closest<HTMLElement>('[data-recipe]');
+        if (chip) useRecipe(book.recipes[Number(chip.dataset.recipe)]);
+      });
+
+      panel.addEventListener('submit', (event) => {
+        event.preventDefault();
+        if (!recipe) return;
+        const current = recipe;
+        const item = book.items[current.result];
+        const count = howMany(current, counters.map((c) => c.value()));
+        const missing = list(count.missing.map(([i, n]) => `${num(n)} ${current.parts[i].choice.name}`));
+        const lines: HTMLElement[] = [];
+        if (count.times > 0) {
+          lines.push(
+            el('p', { class: 'big' }, `${t.canMake} `, el('strong', {}, num(count.made)), ' ', picture(item), el('span', {}, item.name + inPacks(count.made, item.stack))),
+            el('p', {}, fill(t.madeBy, { times: times(count.times), where: t.where[current.kind] })),
+          );
+          if (current.parts.length > 1 && count.first.length) {
+            const names = list(count.first.map((i) => current.parts[i].choice.name));
+            lines.push(el('p', {}, fill(count.first.length > 1 ? t.together : t.first, { list: names })));
+          }
+          lines.push(el('p', { class: 'small' }, fill(t.more, { list: missing })));
+        } else {
+          lines.push(el('p', {}, fill(t.none, { list: missing })));
+        }
+        result.replaceChildren(...lines);
+      });
+    }
+
+    // "Fazer em etapas"
+    {
+      const panel = root.querySelector<HTMLFormElement>('[data-panel="chain"]')!;
+      const chosen = panel.querySelector<HTMLElement>('[data-chosen]')!;
+      const rows = panel.querySelector<HTMLElement>('[data-rows]')!;
+      const result = panel.querySelector<HTMLElement>('[data-result]')!;
+      let target: Item | undefined;
+      const materials = new Map<number, ReturnType<typeof counter>>();
+
+      picker(panel.querySelector('[data-picker="target"]')!, craftable, (item) => {
+        target = item;
+        chosenCard(chosen, item, recipeLine(book.recipesOf(item.index)[0]));
+        result.replaceChildren();
+      }, true);
+
+      picker(panel.querySelector('[data-picker="material"]')!, book.items, (item) => {
+        const known = materials.get(item.index);
+        if (known) {
+          known.first.focus();
+          return;
+        }
+        const fields = counter(item.stack, item.name);
+        materials.set(item.index, fields);
+        const remove = el('button', { type: 'button', class: 'remove', 'aria-label': fill(t.remove, { item: item.name }), title: fill(t.remove, { item: item.name }) }, '✕');
+        const row = el('div', { class: 'row' }, el('div', { class: 'row-head' }, picture(item), el('span', { class: 'name' }, item.name), remove), fields.box);
+        remove.addEventListener('click', () => {
+          materials.delete(item.index);
+          row.remove();
+        });
+        rows.append(row);
+        fields.first.focus();
+      }, false);
+
+      panel.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const have = new Map([...materials].map(([item, fields]) => [item, fields.value()]));
+        if (!target) return result.replaceChildren(el('p', {}, t.needTarget));
+        if (![...have.values()].some((n) => n > 0)) return result.replaceChildren(el('p', {}, t.needMaterials));
+        let made: ReturnType<typeof plan>;
+        try {
+          made = plan(book, have, target.index);
+        } catch (error) {
+          if (error instanceof TooBig) return result.replaceChildren(el('p', {}, t.tooBig));
+          throw error;
+        }
+        const named = (map: Map<number, number>) => [...map].map(([item, n]) => `${num(n)} ${book.items[item].name}`).join(' + ');
+        const lines: HTMLElement[] = [
+          el('p', { class: 'big' }, `${t.canMake} `, el('strong', {}, num(made.made) + (made.capped ? ` ${t.orMore}` : '')), ' ', picture(target),
+            el('span', {}, target.name + inPacks(made.made, target.stack))),
+        ];
+        if (made.made === 0) {
+          lines.push(el('p', {}, t.noneMade));
+        } else {
+          lines.push(
+            el('p', { class: 'label' }, t.steps),
+            el('ol', { class: 'steps' }, ...made.steps.map((step) => {
+              const out = book.items[step.recipe.result];
+              return el('li', {}, picture(out), el('div', {},
+                el('span', { class: 'where' }, fill(t.stepWhere, { kind: t.kinds[step.recipe.kind], times: times(step.times) })),
+                el('span', {}, `${named(step.used)} → ${num(step.times * step.recipe.count)} ${out.name}`)));
+            })),
+            el('p', { class: 'label' }, t.left),
+            el('p', { class: 'small' }, made.left.size ? named(made.left).replaceAll(' + ', ', ') : t.nothingLeft),
+          );
+        }
+        result.replaceChildren(...lines);
+      });
+    }
+  }
+</script>
+
+<style>
+  .tool {
+    gap: 1.1rem;
+    padding: 1.4rem;
+    display: grid;
+  }
+  .modes,
+  .tool :global(.chips) {
+    flex-wrap: wrap;
+    gap: .4rem;
+    display: flex;
+  }
+  .mode,
+  .tool :global(.chip) {
+    font: inherit;
+    color: var(--color-text-soft);
+    cursor: pointer;
+    text-align: left;
+    background: var(--color-surface);
+    box-shadow: inset 0 0 0 1px var(--color-hairline-strong);
+    border: 0;
+    border-radius: 999px;
+    padding: .45rem .9rem;
+    font-size: .875rem;
+    font-weight: 500;
+  }
+  .tool :global(.chip) {
+    border-radius: .8rem;
+    font-size: .84375rem;
+  }
+  .mode[aria-selected="true"],
+  .tool :global(.chip[aria-pressed="true"]) {
+    color: var(--color-blue-strong);
+    background: var(--color-blue-soft);
+    box-shadow: inset 0 0 0 1px var(--color-blue-ring);
+    font-weight: 600;
+  }
+  .panel,
+  .tool :global(.rows),
+  .result,
+  .recipes,
+  .materials {
+    gap: .75rem;
+    display: grid;
+  }
+  .materials {
+    gap: .25rem;
+  }
+  .note,
+  .tool :global(.small) {
+    color: var(--color-text-muted);
+    font-size: .875rem;
+    line-height: 1.5;
+  }
+  .label,
+  .result :global(.label) {
+    color: var(--color-text);
+    letter-spacing: -.01em;
+    font-size: .875rem;
+    font-weight: 600;
+  }
+  .tool :global(.field) {
+    gap: .35rem;
+    min-width: 0;
+    display: grid;
+  }
+  .tool :global(.field span) {
+    color: var(--color-text-muted);
+    font-size: .8125rem;
+    font-weight: 500;
+  }
+  .tool :global(.text) {
+    font: inherit;
+    color: var(--color-text);
+    background: var(--color-surface);
+    box-shadow: inset 0 0 0 1px var(--color-hairline-strong);
+    border: 0;
+    border-radius: .65rem;
+    width: 100%;
+    min-width: 0;
+    padding: .6rem .75rem;
+    font-size: 1rem;
+  }
+  .tool :global(.text:focus) {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 1px;
+  }
+  .tool :global(.num) {
+    font-variant-numeric: tabular-nums;
+  }
+  .picker {
+    position: relative;
+  }
+  /* The list of items found, under the search field. */
+  .matches {
+    z-index: 3;
+    background: var(--color-surface-2);
+    box-shadow: var(--edge-strong), 0 12px 28px -10px #000000a0;
+    border-radius: .8rem;
+    max-height: 19rem;
+    margin-top: .35rem;
+    padding: .3rem;
+    list-style: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    overflow-y: auto;
+  }
+  .matches :global(.match) {
+    font: inherit;
+    color: var(--color-text);
+    cursor: pointer;
+    text-align: left;
+    background: none;
+    border: 0;
+    border-radius: .55rem;
+    align-items: center;
+    gap: .7rem;
+    width: 100%;
+    padding: .3rem .5rem;
+    font-size: .9375rem;
+    display: flex;
+  }
+  .matches :global(.match:hover),
+  .matches :global(.match:focus-visible) {
+    background: var(--color-surface-hover);
+    outline: none;
+  }
+  .matches :global(.no-match) {
+    color: var(--color-text-muted);
+    padding: .5rem .6rem;
+    font-size: .9rem;
+  }
+  .tool :global(.pic) {
+    image-rendering: pixelated;
+    flex: none;
+    width: 32px;
+    height: 32px;
+    display: inline-block;
+  }
+  .chosen {
+    background: var(--color-surface-2);
+    box-shadow: var(--edge);
+    border-radius: 1rem;
+    align-items: center;
+    gap: .8rem;
+    padding: .7rem .9rem;
+    display: flex;
+  }
+  .chosen :global(.pic) {
+    width: 48px;
+    height: 48px;
+  }
+  .chosen :global(div) {
+    gap: .15rem;
+    min-width: 0;
+    display: grid;
+  }
+  .chosen :global(strong) {
+    color: var(--color-text);
+    font-size: 1.0625rem;
+  }
+  .tool :global(.row) {
+    box-shadow: var(--edge);
+    background: var(--color-surface-2);
+    border-radius: 1rem;
+    gap: .7rem;
+    padding: .8rem .9rem .9rem;
+    display: grid;
+  }
+  .tool :global(.row-head) {
+    align-items: center;
+    gap: .65rem;
+    min-width: 0;
+    display: flex;
+  }
+  .tool :global(.name) {
+    color: var(--color-text);
+    overflow-wrap: anywhere;
+    flex: 1;
+    min-width: 0;
+    font-size: .9375rem;
+    font-weight: 600;
+  }
+  .tool :global(.each) {
+    color: var(--color-text-muted);
+    white-space: nowrap;
+    font-size: .8125rem;
+  }
+  .tool :global(.counter) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .6rem;
+    display: grid;
+  }
+  .tool :global(.remove) {
+    color: var(--color-text-faint);
+    cursor: pointer;
+    background: none;
+    border: 0;
+    border-radius: .5rem;
+    padding: .25rem .5rem;
+    font-size: .9rem;
+  }
+  .tool :global(.remove:hover) {
+    color: var(--color-text);
+    background: var(--color-surface-hover);
+  }
+  .calc {
+    justify-self: start;
+  }
+  .result:empty {
+    display: none;
+  }
+  .result {
+    color: var(--color-text-soft);
+    border-top: 1px solid var(--color-hairline);
+    gap: .6rem;
+    padding-top: 1rem;
+    font-size: .9375rem;
+    line-height: 1.5;
+  }
+  .result :global(.big) {
+    color: var(--color-text);
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .25rem .5rem;
+    font-size: 1.125rem;
+    display: flex;
+  }
+  .result :global(.big strong) {
+    color: var(--color-green-strong);
+    font-variant-numeric: tabular-nums;
+    font-size: 1.6rem;
+    line-height: 1.1;
+  }
+  .result :global(.steps) {
+    gap: .5rem;
+    padding: 0;
+    list-style: none;
+    display: grid;
+  }
+  .result :global(.steps li) {
+    background: var(--color-surface-2);
+    box-shadow: var(--edge);
+    border-radius: .8rem;
+    align-items: center;
+    gap: .7rem;
+    padding: .55rem .75rem;
+    font-size: .875rem;
+    display: flex;
+  }
+  .result :global(.steps li div) {
+    min-width: 0;
+    display: grid;
+  }
+  .result :global(.where) {
+    color: var(--color-blue-strong);
+    font-size: .78125rem;
+    font-weight: 600;
+  }
+  .tips {
+    color: var(--color-text-muted);
+    gap: .4rem;
+    margin-top: 1.25rem;
+    padding-left: 1.1rem;
+    font-size: .9375rem;
+    display: grid;
+  }
+  @media (width <= 560px) {
+    .tool {
+      padding: 1rem;
+    }
+    .tool :global(.row) {
+      padding: .7rem .75rem .8rem;
+    }
+  }
+</style>
