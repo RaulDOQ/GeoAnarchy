@@ -6,7 +6,7 @@ order: 1
 
 ## A loja
 
-O GeoAnarchy tem **45 encantamentos novos**, além dos do Minecraft. Eles são comprados com **XP**, numa loja que abre em qualquer lugar:
+O GeoAnarchy tem **{{totais.encantamentos}} encantamentos novos**, além dos do Minecraft. Eles são comprados com **XP**, numa loja que abre em qualquer lugar:
 
 **/encantamentos** (ou /encantos, /tomos)
 

@@ -56,7 +56,7 @@ Duas coisas ficam **sempre** com o Fundador e não podem ser passadas: **aprovar
 
 `/convidar <jogador>` e `/expulsar <jogador>` também funcionam sem o `/pais`. Para mudar o cargo de alguém, abra `/pais` e vá em membros (ou direto com `/pais membros`).
 
-- O país começa com até **20 membros**, e o limite sobe com o nível.
+- O país começa com até **{{niveis.1.membros}} membros**, e o limite sobe com o nível.
 - Para achar gente, ponha o país na lista do `/recrutar`. Veja [Países recrutando](/wiki/paises/recrutamento/).
 - Durante uma **guerra**, o país não pode aceitar membros novos.
 
@@ -71,7 +71,7 @@ O Fundador pode passar o cargo de Fundador para outro **membro** do país:
 1. O jogo pede para você confirmar.
 2. O jogador recebe um **convite** para ser o novo Fundador. Ele aceita clicando no convite ou com `/pais aceitar <país>`. Até ele aceitar, nada muda.
 
-Custa **₲ 500**, pagos pelo banco do país.
+Custa **{{pais.transferir}}**, pagos pelo banco do país.
 
 ## Combate
 

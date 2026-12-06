@@ -11,7 +11,7 @@ O chat tem dois canais:
 | Canal | Quem lê | Como trocar |
 |---|---|---|
 | **Global** | Todo mundo online | `/g` |
-| **Local** | Só quem está a até **230 blocos** de você | `/l` |
+| **Local** | Só quem está a até **{{chat.localBlocos}} blocos** de você | `/l` |
 
 Você começa no **Global**. Digite `/l` para passar a falar no Local, e `/g` para voltar. Para mandar **uma** mensagem em outro canal sem trocar, escreva a mensagem depois do comando: `/l alguém aí perto?`.
 

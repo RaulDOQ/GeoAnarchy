@@ -10,7 +10,7 @@ No jogo, **`/comandos`** mostra esta lista, e dá para clicar em cada comando. O
 
 | Comando | O que faz |
 |---|---|
-| `/comecar` | Abre o mapa para escolher o continente (só nos seus primeiros 30 minutos) |
+| `/comecar` | Abre o mapa para escolher o continente (só nos seus primeiros {{novato.escolhaMinutos}} minutos) |
 | `/missoes` | As missões que pagam Geos (o mesmo que `/passos`) |
 | `/guia` | Abre o Guia do GeoAnarchy |
 | `/protecao` | Mostra quanto falta da sua proteção de novato |
@@ -36,7 +36,7 @@ Veja [Missões e proteção](/wiki/geral/primeiros-passos/).
 
 | Comando | O que faz |
 |---|---|
-| `/pais criar <nome>` | Funda um país (₲ 2.000) |
+| `/pais criar <nome>` | Funda um país ({{pais.fundar}}) |
 | `/anexar` | Anexa o chunk onde você está. Também: `/anexar auto` e `/anexar raio <número>` |
 | `/desanexar` | Libera o chunk onde você está |
 | `/convidar <jogador>` | Convida um jogador |
@@ -64,7 +64,7 @@ O passo a passo está no [Tutorial: o seu primeiro país](/wiki/pais/paises/tuto
 | `/depositar <valor>` | Guarda dinheiro no banco do seu país |
 | `/sacar <valor>` | Saca do banco do seu país |
 
-No começo, só o Fundador deposita e saca do banco do país. Ele pode liberar isso para outros cargos. Mais em [Comandos da economia](/wiki/economia/comandos/).
+Todo membro do país (Civil e Ministro) pode depositar no banco do país. Sacar, no começo, só o Fundador: ele pode liberar isso para outros cargos. Mais em [Comandos da economia](/wiki/economia/comandos/).
 
 ## Skills
 

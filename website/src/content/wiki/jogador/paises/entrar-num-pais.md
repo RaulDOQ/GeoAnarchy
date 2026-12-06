@@ -26,7 +26,7 @@ Quando te convidam, aparece um aviso no chat. Clique nele, ou digite:
 /pais aceitar <país>
 ```
 
-> **Exemplo:** a Ana quer entrar em Portugal. Ela abre o `/recrutando`, clica em Portugal e pede para entrar. O Pedro, que é o Fundador, recebe o pedido e digita `/convidar Ana`. A Ana aceita com `/pais aceitar Portugal`. Pronto: agora ela é Civil de Portugal, e ganha ₲ 40 nas missões.
+> **Exemplo:** a Ana quer entrar em Portugal. Ela abre o `/recrutando`, clica em Portugal e pede para entrar. O Pedro, que é o Fundador, recebe o pedido e digita `/convidar Ana`. A Ana aceita com `/pais aceitar Portugal`. Pronto: agora ela é Civil de Portugal, e ganha {{missoes.pais}} nas missões.
 
 Para recusar um convite, use `/pais recusar <país>`. `/pais convites` mostra os convites que você recebeu.
 
@@ -42,7 +42,7 @@ Para recusar um convite, use `/pais recusar <país>`. `/pais convites` mostra os
 - Você constrói, quebra blocos e abre baús no território do país. O que cada cargo pode fazer está em [O que você pode e não pode](/wiki/paises/o-que-pode-e-nao-pode/).
 - O nome do país aparece antes do seu nome no chat.
 - Você pode pedir uma [lojinha](/wiki/economia/ter-uma-lojinha/) ao Fundador.
-- O país pode cobrar um **imposto diário** de até ₲ 50. Se você não tiver o dinheiro na hora da cobrança, é **removido do país**.
+- O país pode cobrar um **imposto diário** de até {{pais.impostoMembroMax}}. Se você não tiver o dinheiro na hora da cobrança, é **removido do país**.
 
 ## Sair de um país
 

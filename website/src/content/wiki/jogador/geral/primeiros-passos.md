@@ -1,6 +1,6 @@
 ---
 title: Missões e proteção
-summary: As seis missões que pagam Geos (/passos), os 20 minutos de proteção contra jogadores (/protecao), o Guia (/guia) e as dicas (/dicas).
+summary: As seis missões que pagam Geos (/passos), os {{novato.protecaoMinutos}} minutos de proteção contra jogadores (/protecao), o Guia (/guia) e as dicas (/dicas).
 order: 3
 ---
 
@@ -8,16 +8,16 @@ Tudo nesta página é para quem acabou de chegar e escolheu o continente no [pri
 
 ## As missões
 
-São seis tarefas simples. Cada uma paga Geos **uma vez**, na hora em que você termina. Juntas, valem **₲ 100**.
+São seis tarefas simples. Cada uma paga Geos **uma vez**, na hora em que você termina. Juntas, valem **{{missoes.total}}**.
 
 | Missão | Como fazer | Recompensa |
 |---|---|---|
-| **Abra o /guia** | Digite `/guia` ou abra o livro Guia do GeoAnarchy | ₲ 5 |
-| **Durma numa cama** | Faça uma cama (3 lãs e 3 tábuas) e deite nela. De dia, só clicar nela já vale | ₲ 15 |
-| **Sobreviva à noite** | Fique online uma noite inteira sem morrer. Dormir até o dia nascer também vale | ₲ 15 |
-| **Use /recrutando** | Digite `/recrutando` | ₲ 5 |
-| **Venda algo: /vender** | Venda qualquer item com `/vender` | ₲ 20 |
-| **Entre num país** | Peça para entrar num país e aceite o convite | ₲ 40 |
+| **Abra o /guia** | Digite `/guia` ou abra o livro Guia do GeoAnarchy | {{missoes.guia}} |
+| **Durma numa cama** | Faça uma cama (3 lãs e 3 tábuas) e deite nela. De dia, só clicar nela já vale | {{missoes.cama}} |
+| **Sobreviva à noite** | Fique online uma noite inteira sem morrer. Dormir até o dia nascer também vale | {{missoes.noite}} |
+| **Use /recrutando** | Digite `/recrutando` | {{missoes.recrutando}} |
+| **Venda algo: /vender** | Venda qualquer item com `/vender` | {{missoes.vender}} |
+| **Entre num país** | Peça para entrar num país e aceite o convite | {{missoes.pais}} |
 
 > **Atenção:** se você morrer ou sair do jogo no meio da noite, a missão "Sobreviva à noite" começa de novo na próxima noite.
 
@@ -27,22 +27,22 @@ São seis tarefas simples. Cada uma paga Geos **uma vez**, na hora em que você 
 - **`/passos`** (ou **`/missoes`**) abre um menu com todas as missões, o que falta e quanto cada uma paga. Ele funciona sempre, mesmo depois das 5 horas.
 - **`/passos esconder`** tira as missões do painel, e **`/passos mostrar`** traz de volta. O botão do menu faz o mesmo.
 
-> **Exemplo:** o Pedro abre o guia (₲ 5), vende um monte de cana com `/vender` (₲ 20 mais o valor da cana), dorme numa cama (₲ 15), olha o `/recrutando` (₲ 5) e entra num país (₲ 40). Só falta sobreviver à noite.
+> **Exemplo:** o Pedro abre o guia ({{missoes.guia}}), vende um monte de cana com `/vender` ({{missoes.vender}} mais o valor da cana), dorme numa cama ({{missoes.cama}}), olha o `/recrutando` ({{missoes.recrutando}}) e entra num país ({{missoes.pais}}). Só falta sobreviver à noite.
 
 ## A proteção de novato
 
-Depois do pouso, você tem **20 minutos de proteção** contra outros jogadores.
+Depois do pouso, você tem **{{novato.protecaoMinutos}} minutos de proteção** contra outros jogadores.
 
 - **Nenhum jogador pode te machucar**: nem com espada, flecha, poção, fogo, lobo ou TNT, nem te puxar com vara de pesca.
 - **Você também não pode atacar jogadores.** Assim ninguém usa uma conta nova como lutador que não morre.
 - **O resto ainda machuca**: monstros, quedas, lava, fogo e afogamento. Lava ou fogo que alguém colocou também machucam.
-- Os 20 minutos **só contam enquanto você está online**. Se sair, o tempo para e volta a contar quando você entrar.
+- Os {{novato.protecaoMinutos}} minutos **só contam enquanto você está online**. Se sair, o tempo para e volta a contar quando você entrar.
 
 O jogo avisa quando faltam **5 minutos** e **1 minuto**. O tempo também aparece no painel da direita.
 
 ### Quando a proteção acaba
 
-- Quando os 20 minutos de jogo acabam.
+- Quando os {{novato.protecaoMinutos}} minutos de jogo acabam.
 - Quando você **entra num país**: aí você já tem quem te proteja.
 - Quando você mesmo desliga, com `/protecao desligar`. Para confirmar, digite `/protecao desligar confirmar`. **Não tem volta.**
 

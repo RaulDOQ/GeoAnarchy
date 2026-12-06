@@ -20,14 +20,14 @@ Abre o menu da loja.
 
 A compra é tudo ou nada: se faltar dinheiro ou espaço no inventário, nada é comprado e o jogo diz o que faltou. `/comprar` é o mesmo que `/shop`.
 
-> **Compras grandes:** acima de **₲ 10.000**, o jogo pergunta antes. Clique em **[Confirmar]** no chat ou repita a mesma compra em até 30 segundos. O botão só confirma a compra que ele mostra.
+> **Compras grandes:** acima de **{{compra.confirmarAcima}}**, o jogo pergunta antes. Clique em **[Confirmar]** no chat ou repita a mesma compra em até 30 segundos. O botão só confirma a compra que ele mostra.
 
 ## Os preços
 
 | Item | Preço | Item | Preço |
 |---|---:|---|---:|
-| Lingote de netherita | 50.000 | Molde de melhoria de netherita | 200 |
-| Casco de shulker | 1.200 | Lágrima de ghast | 50 |
+| Lingote de netherita | {{shop.netherita:numero}} | Molde de melhoria de netherita | {{shop.molde:numero}} |
+| Casco de shulker | {{shop.shulker:numero}} | Lágrima de ghast | 50 |
 | Vara de blaze | 15 | Creme de magma | 8 |
 | Pedra luminosa | 7 | Quartzo do Nether | 4 |
 | Cogumeluz | 4 | Barra do End | 4 |

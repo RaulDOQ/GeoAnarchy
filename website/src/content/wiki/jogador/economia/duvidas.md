@@ -18,7 +18,7 @@ Não. O servidor só vende itens do Nether e do End, no [/shop](/wiki/economia/i
 
 ## Como eu consigo netherita?
 
-No `/shop`, por ₲ 50.000 o lingote. O Nether está fechado, então não dá para minerar.
+No `/shop`, por {{shop.netherita}} o lingote. O Nether está fechado, então não dá para minerar.
 
 ## Posso vender de volta o que comprei no /shop?
 
@@ -34,11 +34,11 @@ Porque pode querer dizer mil ou um. Escreva `1000` ou `1k` para mil. Veja [Como 
 
 ## Eu perco dinheiro quando morro?
 
-Não. O dinheiro fica na carteira, não no inventário. Só os itens saem de você: eles ficam num túmulo, onde você morreu, por 24 horas. Veja [Morrer e túmulos](/wiki/geral/morte-e-tumulos/).
+Não. O dinheiro fica na carteira, não no inventário. Só os itens saem de você: eles ficam num túmulo, onde você morreu, por {{tumulo.horas}} horas. Veja [Morrer e túmulos](/wiki/geral/morte-e-tumulos/).
 
 ## O dono de uma lojinha pode me enganar no preço?
 
-Não. Você sempre paga o preço que viu no menu. Se ele mudar o preço enquanto o seu menu está aberto, o jogo mostra o preço novo antes de cobrar. Acima de ₲ 10.000, o jogo também pergunta antes.
+Não. Você sempre paga o preço que viu no menu. Se ele mudar o preço enquanto o seu menu está aberto, o jogo mostra o preço novo antes de cobrar. Acima de {{compra.confirmarAcima}}, o jogo também pergunta antes.
 
 ## Por que não consigo vender para uma ordem de compra?
 
@@ -50,4 +50,4 @@ Uma lojinha fecha quando você sai do país, quando parte da área deixa de ser 
 
 ## Posso pagar alguém pelo Discord?
 
-Sim, com `/pagar` no Discord, até ₲ 10.000 por dia. Veja [O Discord](/wiki/geral/discord/).
+Sim, com `/pagar` no Discord, até {{discord.pagarPorDia}} por dia. Veja [O Discord](/wiki/geral/discord/).

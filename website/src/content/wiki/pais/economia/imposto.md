@@ -10,7 +10,7 @@ order: 4
 /lojinha imposto 10
 ```
 
-O valor vai de **0 a 20%**. Começa em 0. Vale na hora, para todas as lojinhas das terras do país, e aparece no menu de cada uma.
+O valor vai de **0 a {{lojinha.impostoMax}}**. Começa em 0. Vale na hora, para todas as lojinhas das terras do país, e aparece no menu de cada uma.
 
 Só o Fundador pode mudar. Se você for Fundador de mais de um país, o comando vale para o país onde você está.
 

@@ -33,7 +33,7 @@ Em **/vip**, abra **Skins**:
 
 ## Vagas
 
-Cada skin em uso ocupa **uma vaga**, em qualquer item: Geo+ tem **5**, Geo Ultra **10** e Geo Ultra+ **18** (dois conjuntos completos).
+Cada skin em uso ocupa **uma vaga**, em qualquer item: Geo+ tem **{{vip.skins.geoPlus}}**, Geo Ultra **{{vip.skins.ultra}}** e Geo Ultra+ **{{vip.skins.ultraPlus}}** (dois conjuntos completos).
 
 Trocar o pacote de um item que já tem a sua skin **não gasta vaga nova**. Itens com skin guardados num baú continuam ocupando a vaga.
 

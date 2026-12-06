@@ -7,10 +7,10 @@
   "scripts": {
     "postinstall": "node scripts/detect-map.mjs --offline",
     "dev": "node scripts/detect-map.mjs && astro dev",
-    "build": "node scripts/detect-map.mjs && npm run check && astro build",
+    "build": "node scripts/detect-map.mjs && npm run check && astro build && node scripts/wiki-links.mjs",
     "preview": "astro preview",
     "check": "astro check && tsc -p worker && npm test",
-    "test": "node --test worker/snapshots.test.ts worker/copy.test.ts src/config/store.test.ts src/scripts/wiki-search.test.ts src/scripts/crafting.test.ts"
+    "test": "node --test worker/snapshots.test.ts worker/copy.test.ts src/config/store.test.ts src/scripts/wiki-search.test.ts src/scripts/crafting.test.ts src/content/wiki.test.ts"
   },
   "dependencies": {
     "@cloudflare/puppeteer": "2.0.1",
@@ -22,7 +22,8 @@
     "@astrojs/check": "0.9.4",
     "@cloudflare/workers-types": "5.20261123.1",
     "typescript": "5.9.3",
-    "wrangler": "4.166.0"
+    "wrangler": "4.166.0",
+    "yaml": "2.9.1"
   },
   "engines": {
     "node": ">=22.12.0"

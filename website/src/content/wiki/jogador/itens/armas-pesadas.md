@@ -35,7 +35,7 @@ G N N
 G . .
 ```
 
-As receitas aparecem no livro de receitas. As barras de netherita são vendidas no [/shop](/wiki/economia/itens-do-nether-e-do-end/), a ₲ 50.000 cada.
+As receitas aparecem no livro de receitas. As barras de netherita são vendidas no [/shop](/wiki/economia/itens-do-nether-e-do-end/), a {{shop.netherita}} cada.
 
 ## Encantar e consertar
 

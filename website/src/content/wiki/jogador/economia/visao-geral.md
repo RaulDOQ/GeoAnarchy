@@ -30,7 +30,7 @@ Todo jogador começa com ₲ 0. O caminho mais simples:
 3. Clique no botão para vender.
 4. Confira o seu saldo com `/saldo`.
 
-> **Dica:** passe o mouse sobre um item para ver **`Valor: ₲ …`**, quanto o mercado paga por ele agora. Todos os preços estão no `/mercado`. Quando uma plantação fica barata porque muita gente vende, troque por outra.
+> **Dica:** o `/mercado` mostra quanto o mercado paga **agora** por cada item. Quando uma plantação fica barata porque muita gente vende, troque por outra.
 
 ## Os comandos do dia a dia
 

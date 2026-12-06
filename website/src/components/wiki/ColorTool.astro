@@ -158,8 +158,8 @@ const t = pt.wiki.tools.colors;
       length.textContent = t.length.replace('{n}', String(count));
       if (format === 'mini') {
         limit.hidden = false;
-        limit.textContent = count > 32 ? t.countryOver : t.countryLimit;
-        limit.classList.toggle('is-over', count > 32);
+        limit.textContent = count > t.countryMax ? t.countryOver : t.countryLimit;
+        limit.classList.toggle('is-over', count > t.countryMax);
       } else {
         limit.hidden = true;
       }

@@ -1,6 +1,7 @@
 // Every text on the site, in Brazilian Portuguese. Pages read from here, so the wording
 // can change (or another language can be added) without touching the layout.
 import { site } from '../config/site';
+import { fato, fatos } from '../scripts/fatos';
 
 const n = (value: number) => value.toLocaleString('pt-BR');
 const w = site.world;
@@ -64,7 +65,7 @@ export const pt = {
   anarchy: {
     chapter: 'Anarquia',
     title: ['Uma verdadeira', 'anarquia política'],
-    lead: 'Um país pode declarar guerra a outro: basta o alvo ter 1 dia de vida e 2 jogadores online. Cada país pode ter o nome que quiser, onde quiser, ter suas próprias leis e filosofias. O servidor não impõe nenhuma regra de roleplay.',
+    lead: `Um país pode declarar guerra a outro: basta o alvo ter 1 dia de vida e ${fato('guerra.minOnline')} jogadores online. Cada país pode ter o nome que quiser, onde quiser, ter suas próprias leis e filosofias. O servidor não impõe nenhuma regra de roleplay.`,
     paths: [
       {
         question: 'Quer um país focado em guerra e caos?',
@@ -171,7 +172,7 @@ export const pt = {
       },
       {
         q: 'Preciso de permissão para declarar guerra?',
-        a: 'Não. Um país pode declarar guerra a outro (basta o alvo ter 1 dia de vida e 2 jogadores online), e o servidor não impõe nenhuma regra de roleplay.',
+        a: `Não. Um país pode declarar guerra a outro (basta o alvo ter 1 dia de vida e ${fato('guerra.minOnline')} jogadores online), e o servidor não impõe nenhuma regra de roleplay.`,
       },
       {
         q: 'Tem teleporte ou loja do servidor?',
@@ -215,7 +216,7 @@ export const pt = {
       },
       {
         title: 'Uma verdadeira anarquia política',
-        body: 'Um país pode declarar guerra a outro: basta o alvo ter 1 dia de vida e 2 jogadores online. Cada país pode ter o nome que quiser, onde quiser, ter suas próprias leis e filosofias.',
+        body: `Um país pode declarar guerra a outro: basta o alvo ter 1 dia de vida e ${fato('guerra.minOnline')} jogadores online. Cada país pode ter o nome que quiser, onde quiser, ter suas próprias leis e filosofias.`,
         href: '/#anarquia',
       },
       {
@@ -337,33 +338,33 @@ export const pt = {
       'geo-plus': [
         'Sentar, deitar e rastejar onde quiser (/sentar, /deitar, /rastejar)',
         'Brilho colorido em volta do personagem, com arco-íris (/brilho)',
-        '{accent|Skins de itens}: até 5 em uso, pacotes {silvestre|Natura} e {glacial|Glacial}',
-        'Tags no lugar da tag do plano: escolha entre 9, na cor que quiser',
-        'Mensagens de kill: escolha entre 6',
+        `{accent|Skins de itens}: até ${fato('vip.skins.geoPlus')} em uso, pacotes {silvestre|Natura} e {glacial|Glacial}`,
+        `Tags no lugar da tag do plano: escolha entre ${fato('vip.tags.geoPlus')}, na cor que quiser`,
+        `Mensagens de kill: escolha entre ${fato('vip.kills.geoPlus')}`,
       ],
       'geo-ultra': [
         'Tudo do {geo-plus|Geo+}',
         '{nome|Nome colorido}, com degradês e cores RGB (/nome)',
         '{accent|Partículas} em volta do personagem (/particulas)',
-        '{accent|Skins de itens}: até 10 em uso, mais os pacotes {draconico|Caos} e {abissal|Void}',
-        'Mensagens de kill: escolha entre 10',
-        'Mensagens de entrada coloridas: escolha entre 6',
-        'Efeitos de morte: escolha entre 4',
-        'Tags: escolha entre 15, com cor e negrito',
+        `{accent|Skins de itens}: até ${fato('vip.skins.ultra')} em uso, mais os pacotes {draconico|Caos} e {abissal|Void}`,
+        `Mensagens de kill: escolha entre ${fato('vip.kills.ultra')}`,
+        `Mensagens de entrada coloridas: escolha entre ${fato('vip.entrada')}`,
+        `Efeitos de morte: escolha entre ${fato('vip.efeitosMorte.ultra')}`,
+        `Tags: escolha entre ${fato('vip.tags.ultra')}, com cor e negrito`,
       ],
       'geo-ultra-plus': [
         'Tudo do {geo-ultra|Geo Ultra}',
-        '{xp|20% a mais de XP}',
-        '{accent|Skins de itens}: até 18 em uso, mais os pacotes {celestial|Angelical} e {cristal|Cristal}',
-        'Uma vez por mês: {xp|30% a mais de XP} para o servidor inteiro, por 30 minutos (/impulso)',
-        '{xp|20% a mais de XP} de habilidades',
+        `{xp|${fato('vip.xp')} a mais de XP}`,
+        `{accent|Skins de itens}: até ${fato('vip.skins.ultraPlus')} em uso, mais os pacotes {celestial|Angelical} e {cristal|Cristal}`,
+        `Uma vez por mês: {xp|${fato('vip.impulso')} a mais de XP} para o servidor inteiro, por ${fato('vip.impulsoMinutos')} minutos (/impulso)`,
+        `{xp|${fato('vip.xpSkills')} a mais de XP} de habilidades`,
         'Nomes coloridos nos itens (/nomeitem)',
         'Mesa de trabalho em qualquer lugar, para craftar sem colocar uma (/craft)',
         'Bigorna em qualquer lugar, para consertar e renomear sem colocar uma (/anvil)',
-        'Mensagens de kill coloridas: escolha entre 20',
-        'Mensagens de morte coloridas: escolha entre 5',
-        'Efeitos de kill: escolha entre 10, com raio, fogos de artifício e coroa. Efeitos de morte: escolha entre 10',
-        'Tags: escolha entre 30, com {accent|degradês} e arco-íris',
+        `Mensagens de kill coloridas: escolha entre ${fato('vip.kills.ultraPlus')}`,
+        `Mensagens de morte coloridas: escolha entre ${fato('vip.mensagensMorte')}`,
+        `Efeitos de kill: escolha entre ${fato('vip.efeitosKill')}, com raio, fogos de artifício e coroa. Efeitos de morte: escolha entre ${fato('vip.efeitosMorte.ultraPlus')}`,
+        `Tags: escolha entre ${fato('vip.tags.ultraPlus')}, com {accent|degradês} e arco-íris`,
       ],
     } as Record<string, readonly string[]>,
     // The card under the goal: "not open yet" while nothing is on sale, then where to get
@@ -608,7 +609,7 @@ export const pt = {
     enchantments: {
       id: 'encantamentos',
       title: 'Encantamentos',
-      intro: '45 encantamentos novos, comprados com XP em Tomos Selados: como abrir, aplicar e juntar.',
+      intro: `${fato('totais.encantamentos')} encantamentos novos, comprados com XP em Tomos Selados: como abrir, aplicar e juntar.`,
     },
     vip: {
       id: 'vip',
@@ -645,15 +646,16 @@ export const pt = {
         code: 'Código',
         copy: 'Copiar código',
         length: '{n} caracteres',
-        countryLimit: 'Nomes de país aceitam até 32 caracteres, contando os códigos.',
-        countryOver: 'Passou de 32 caracteres: o nome do país não vai caber. Use menos partes, cores ou estilos.',
+        countryMax: fatos['pais.nomeMax'].valor as number,
+        countryLimit: `Nomes de país aceitam até ${fato('pais.nomeMax')} caracteres, contando os códigos.`,
+        countryOver: `Passou de ${fato('pais.nomeMax')} caracteres: o nome do país não vai caber. Use menos partes, cores ou estilos.`,
         formats: [
           { id: 'mini', label: 'Nome de país', note: 'Para /pais criar e /pais renomear (formato MiniMessage)' },
           { id: 'amp', label: 'Chat e apelido', note: 'Para o /nome dos VIP e o chat (códigos & e &#RRGGBB)' },
           { id: 'bukkit', label: 'Outros plugins', note: 'Para plugins que só aceitam &x&R&R&G&G&B&B' },
         ],
         tips: [
-          'Renomear um país custa 1.000 Geos e só pode ser feito uma vez por dia: confira a prévia antes.',
+          `Renomear um país é ${fato('pais.renomear')} e só pode ser feito uma vez por dia: confira a prévia antes.`,
           'O /nome é dos planos VIP e só aceita o seu próprio nome: as cores mudam, as letras (e as maiúsculas) não.',
           'Quem joga pelo Bedrock (celular e console) vê as cores RGB um pouco diferentes.',
         ],
@@ -734,8 +736,8 @@ export const pt = {
         body: 'Esta wiki é para quem quer fundar um país e para quem ajuda a governar um. Se você só quer entrar num país, comprar e vender, a Wiki do Jogador tem tudo o que você precisa.',
         needsLabel: 'Antes de começar',
         needs: [
-          'Fundar um país custa ₲ 2.000. O Tutorial mostra cada passo, de /pais criar até a primeira guerra.',
-          'Muita coisa fica só com o Fundador até ele liberar para um cargo, no menu de cargos do país: anexar território, depositar e sacar do banco, subir de nível e cuidar das guerras. Aprovar as lojinhas e escolher o imposto delas fica sempre com ele.',
+          `Fundar um país custa ${fato('pais.fundar')}. O Tutorial mostra cada passo, de /pais criar até a primeira guerra.`,
+          'Muita coisa fica só com o Fundador até ele liberar para um cargo, no menu de cargos do país: anexar território, sacar do banco, subir de nível e cuidar das guerras. Aprovar as lojinhas e escolher o imposto delas fica sempre com ele.',
           'O Geo do país fica no banco do país. Use /depositar (ou /pais banco depositar) para guardar dinheiro lá.',
         ],
       },
@@ -774,7 +776,7 @@ export const pt = {
       items: [
         'Fora dos países vale tudo: nada é protegido e qualquer um pode te atacar.',
         'Dentro dos países, ninguém ataca jogadores, a não ser numa guerra entre os dois lados.',
-        'Um país pode declarar guerra a outro que exista há mais de 24 horas e tenha 2 ou mais jogadores online.',
+        `Um país pode declarar guerra a outro que exista há mais de ${fato('guerra.idadeDias', 24)} horas e tenha ${fato('guerra.minOnline')} ou mais jogadores online.`,
         'O servidor não impõe nenhuma regra de roleplay.',
         'Cada país pode ter o nome que quiser, onde quiser, e ter suas próprias leis e filosofias.',
         'O comércio é dos jogadores: o servidor só compra itens comuns e vende os do Nether e do End.',

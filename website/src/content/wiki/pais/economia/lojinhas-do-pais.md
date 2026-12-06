@@ -16,11 +16,11 @@ Um membro pede uma lojinha com `/lojinha criar <nome>`: uma área de 10×10 bloc
 /lojinha pedidos
 ```
 
-O menu mostra quem pediu, o nome, o tamanho, as coordenadas, o preço e há quanto tempo o pedido está esperando. Um pedido que você não responde em **7 dias** é apagado.
+O menu mostra quem pediu, o nome, o tamanho, as coordenadas, o preço e há quanto tempo o pedido está esperando. Um pedido que você não responde em **{{lojinha.diasPedido}} dias** é apagado.
 
 ## Quanto custa e quem paga
 
-Quem paga é **o membro que pediu**, só quando você aprova: ₲ 500 por uma lojinha nova, ₲ 500 para ir a 15×15 e ₲ 1.000 para ir a 20×20. Se ele não tiver o dinheiro na hora, o pedido é apagado. O país não paga nem recebe nada por isso.
+Quem paga é **o membro que pediu**, só quando você aprova: {{lojinha.custo}} por uma lojinha nova, {{lojinha.ampliar15}} para ir a 15×15 e {{lojinha.ampliar20}} para ir a 20×20. Se ele não tiver o dinheiro na hora, o pedido é apagado. O país não paga nem recebe nada por isso.
 
 Os seus próprios pedidos são aprovados na hora.
 
@@ -28,7 +28,7 @@ Os seus próprios pedidos são aprovados na hora.
 
 - **O lugar.** A lojinha ocupa a área do fundo do mundo até o céu. Lá dentro, só o dono e você mexem nos blocos.
 - **O nome.** Ele aparece no `/lojinhas` e no mapa ao vivo para todo mundo.
-- **Quem pediu.** Cada membro pode ter até 3 lojinhas.
+- **Quem pediu.** Cada membro pode ter até {{lojinha.porJogador}} lojinhas.
 
 O jogo já recusa sozinho uma área que sai das terras do país, que encosta em outra lojinha ou que tem baús ou barris dentro, e confere tudo de novo no momento da aprovação.
 

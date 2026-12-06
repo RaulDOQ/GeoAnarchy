@@ -11,7 +11,7 @@ JavaScript that any static host can serve.
 | `/` | `src/pages/index.astro` | Home: the pitch, the live map, the server's ideas, how to join, questions |
 | `/sobre/` | `src/pages/sobre/index.astro` | Sobre nós: the three ideas of the home page, then the server's story (2024 to 2026) as a timeline. Texts in `pt.about`. |
 | `/loja/` | `src/pages/loja/index.astro` | Loja, category VIP: the three plans with a switch for paying every month, every 3 months or every 6 months. They cannot be bought yet; the page says so. Every store page has the category tabs on top and, at the side, the monthly goal (what keeps the server running, and how much is missing) and where to hear when the store opens (`src/components/store/StoreShell.astro`). |
-| `/loja/skins/` | `src/pages/loja/skins.astro` | Loja, category Skins: GeoUltra's five skin packs, the plan that includes each, its nine items (icons in `public/loja/skins/<pack>/`, copied from GeoUltra) and the four ways to buy skins on their own: one item, sword and tools, armour, the whole pack. Prices go in `skinPacks` in `src/config/store.ts`; until set they say "Em breve". In-game screenshots go in `src/assets/skins/<pack>/` and appear by themselves. |
+| `/loja/skins/` | `src/pages/loja/skins.astro` | Loja, category Skins: GeoUltra's skin packs, the plan that includes each, its nine items (icons in `public/loja/skins/<pack>/`, copied from GeoUltra) and the four ways to buy skins on their own: one item, sword and tools, armour, the whole pack. Prices go in `skinPacks` in `src/config/store.ts`; until set they say "Em breve". In-game screenshots go in `src/assets/skins/<pack>/` and appear by themselves. |
 | `/loja/tags/` | `src/pages/loja/tags.astro` | Loja, category Tags: the 30 tags of the game, grouped by the plan that includes them, each in its own colours. Each will also be sold on its own, for good; until it has a price it says "Em breve". |
 | `/wiki/` | `src/pages/wiki/index.astro` | GeoWiki, the players' wiki: how to join, the world, how the server works, and the lists of its sections' articles |
 | `/wiki/pais/` | `src/pages/wiki/pais/index.astro` | The country founders' wiki: who it is for, and its lists of country and economy articles |
@@ -34,7 +34,7 @@ Run these inside `website/` (Node 22.12 or newer):
 | `npm install` | Installs dependencies |
 | `npm run dev` | Local preview with live reload at `http://localhost:4321` |
 | `npm run check` | Type-checks the pages, scripts and Worker, and runs the tests |
-| `npm run build` | Frames the live map, runs the checks, then writes the finished site to `dist/` |
+| `npm run build` | Frames the live map, runs the checks, writes the finished site to `dist/`, then checks its links (`scripts/wiki-links.mjs`) |
 | `npm run preview` | Serves `dist/` locally, as a host would |
 
 ## Where things live
@@ -44,7 +44,8 @@ Run these inside `website/` (Node 22.12 or newer):
 | `src/config/site.ts` | Server addresses, the map address and its parameters, the Discord invite, world size. Change a value here and every page follows. |
 | `src/config/store.ts` | The store: its categories (one page each), the monthly goal and how much has come in (kept by hand until payments are connected), the plans, their monthly prices, the discounts for paying 3 or 6 months at once, and the tags with their colours and (later) prices, kept in step with GeoUltra's presets.yml. The "Loja" pages work everything out from these. To add a category: an entry in `categories`, its tab name in `pt.store.categories`, and a page in `src/pages/loja/` inside `StoreShell`. |
 | `src/content/pt.ts` | Every text on the site, except the wiki's long articles. |
-| `src/content/wiki/` | The GeoWiki's articles, as Markdown files (see "The GeoWiki" below). |
+| `src/content/wiki/` | The GeoWiki's articles, as Markdown files (see [WIKI.md](WIKI.md)). |
+| `src/data/fatos.json`, `src/scripts/fatos.ts` | The server's numbers that the wiki and `pt.ts` repeat, each once with the plugin setting it comes from, and the function that writes them (see [WIKI.md](WIKI.md)). |
 | `src/config/wiki.ts`, `src/content.config.ts` | How the articles become addresses, the side menu and the "previous / next" links. |
 | `src/components/wiki/`, `src/styles/wiki.css` | The wiki's frame (the switch between the two wikis, the search field, the side menu, the lists of articles, an article's "Nesta página") and the look of an article's text. |
 | `src/styles/tokens.css` | Colours, type, spacing and motion values (smooth dark-grey theme with blue and green accents). A few colours that only make sense in one place are written in that component; they are dark-theme colours too. |
@@ -54,6 +55,7 @@ Run these inside `website/` (Node 22.12 or newer):
 | `src/scripts/` | Browser scripts: the live map (zoom and move), the tile painter it shares with the still map picture, the site's copy of the map as the pages read it, scroll entrances, copy buttons, the wiki's search. |
 | `worker/` | The Worker: every 30 minutes a map snapshot and a few sheets of the site's own copy of the map, the journey picture once a day, and the addresses that serve them. |
 | `scripts/detect-map.mjs` | Finds and checks the live map's tiles before each build. |
+| `scripts/wiki-links.mjs`, `scripts/wiki-fontes.mjs` | The wiki's link check (end of every build) and the check of its numbers against the plugins (see [WIKI.md](WIKI.md)). |
 | `src/assets/home-background.webp` | The server picture behind the home page's first screen. It is darkened, stays put while the page scrolls and fades out over the first screen (`Hero.astro`). Replace the file to change it. |
 | `src/assets/anarchy-chaos.webp`, `anarchy-order.webp` | The pictures in the two "Anarquia" panels. Replace a file to change a picture; without a file the panel shows blocks. |
 | `src/assets/logo.webp`, `logo-small.webp`, `wordmark.webp` | The logo artwork, trimmed: the full logo in two sizes and the name alone. `public/favicon.png`, `public/apple-touch-icon.png` and `public/og.png` (the picture shown when the site's link is shared) come from the same artwork. |
@@ -66,6 +68,9 @@ There are two wikis and a tools tab, and a switch at the top of every wiki page 
 - **Wiki do País** (`/wiki/pais/`), for country founders and whoever helps run a country.
 - **Ferramentas** (`/wiki/ferramentas/`), tools that run in the browser. To add one, add its
   page under `src/pages/wiki/ferramentas/` and an entry to `tools` in `src/config/wiki.ts`.
+
+**How to edit the wiki** (articles, sections, the server's numbers in `src/data/fatos.json`, the house rules and
+the checks): see [WIKI.md](WIKI.md). Read it before any wiki change.
 
 ### The crafting calculator's data
 
@@ -85,78 +90,9 @@ It prints what it left out (stonecutter, smithing, the blast furnace, smoker and
 furnace, and the special recipes) and warns about an "any of these" ingredient it has no Portuguese name for
 (add one to `TAG_LABELS` or `LIST_LABELS` in the script).
 
-Each wiki has a side menu with its sections. Each section is a group that opens to show its
-articles: the one being read starts open, the others closed (`open` in `wikiMenu`). The
-players' wiki has six sections, in this order
-(`sectionOrder` in `src/config/wiki.ts`):
+### The search
 
-| Folder | Section | What it covers |
-|---|---|---|
-| `geral` | Mundo e regras | The closed Nether and End, and the banned items |
-| `economia` | Economia | The GeoEconomy plugin: money, markets, prices, currencies, exchange, Nether and End items |
-| `paises` | Países | Countries (the Lands plugin) for players: what a country is, joining one, what members, allies and foreigners can do |
-| `itens` | Itens e bebidas | What only exists on this server: the heavy weapons and the 20 drinks (the BreweryX plugin) |
-| `encantamentos` | Encantamentos | The GeoEnchantments plugin: tomes, applying, essences, merging, all 40 enchantments |
-| `vip` | VIP e skins | The GeoUltra plugin: the three plans, /geomenu, skins, tags and kill/join messages (lists mirror GeoUltra's presets.yml) |
-
-The founders' wiki has two:
-
-| Folder | Section | What it covers |
-|---|---|---|
-| `paises` | Países | Founding and running a country: the tutorial, roles, the 10 levels, territory and upkeep, wars |
-| `economia` | Economia | A country's currency, treasury and market (13 articles) |
-
-The founders' country articles lived in the players' wiki until 2026-11-25; `redirects` in
-`astro.config.mjs` sends their old addresses to the new ones.
-
-The numbers in these articles copy the server's settings (prices, levels, chances). When a
-plugin's settings change, its articles need the same change.
-
-**An article is one Markdown file:**
-
-```
-src/content/wiki/<wiki>/<section>/<article>.md
-src/content/wiki/jogador/economia/dinheiro.md   ->  /wiki/economia/dinheiro/
-src/content/wiki/pais/economia/criar-moeda.md   ->  /wiki/pais/economia/criar-moeda/
-```
-
-It starts with three lines of settings, then the text:
-
-```md
----
-title: Dinheiro e carteira
-summary: One or two sentences shown under the title and in the lists.
-order: 2
----
-
-## A heading
-
-Text, lists, tables and `commands`.
-
-> **Exemplo:** a quote becomes a tinted note.
-```
-
-- **To add an article**, add a file. It appears in the side menu, in the list on the
-  wiki's front page, in the "previous / next" links (in the place its `order` gives it)
-  and in the search.
-- **To add a section**, add a folder, give it a name in `src/content/pt.ts`
-  (`wiki.sections`) and a position in `src/config/wiki.ts` (`sectionOrder`).
-- Links between articles are written in full: `[Câmbio](/wiki/economia/cambio/)`.
-- Inside a table, write `\|` for a `|` that belongs to a command.
-- **A note** is a quote that starts with a bold label, and the label picks its colour and
-  sign: `> **Exemplo:**` blue, `> **Dica:**` green, `> **Atenção:**` amber, any other
-  start grey.
-- **Headings.** An article with three or more `##` headings gets "Nesta página", the list
-  of its headings: a column at the right on a wide screen, a block that opens over the text
-  on a narrower one. Every `##` and `###` heading also carries a link to itself, to share
-  that part of the article. The link is made from the heading's words, so rewording a
-  heading changes its address.
-
-The notes' kinds, the headings' links and the box that lets a wide table scroll sideways on
-a phone are added by three small plugins for Astro's Markdown processor, at the top of
-`astro.config.mjs`.
-
-**The search.** The field is over the side menu of an article and in the head of a front
+The field is over the side menu of an article and in the head of a front
 page; `/` or Ctrl+K goes to it. It looks in both wikis at once. The build writes its index,
 `/wiki/busca.json`: every article as plain text, cut at its headings, plus the articles
 written on the front pages (`pt.ts`). The page fetches that file the first time the field
@@ -164,10 +100,6 @@ is used and does the searching itself (`src/scripts/wiki-search.ts`): accents an
 do not count ("pais" finds "país"), every typed word has to start a word of the article,
 and a word found in the title counts more than one in a heading, the summary or the text.
 A result leads to the article, or to the heading the words were found under.
-
-The numbers in the articles (fees, limits, prices) are the plugin's settings at the time of
-writing. If `config.yml` or `items.yml` of GeoEconomy changes on the server, the articles
-that quote those numbers need the same change.
 
 ## The live map
 
