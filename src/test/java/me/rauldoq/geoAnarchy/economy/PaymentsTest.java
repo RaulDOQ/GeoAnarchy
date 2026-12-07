@@ -85,6 +85,15 @@ class PaymentsTest {
         return payments.confirm(id, () -> null);
     }
 
+    /** The receipts a login shows (JoinListener.deliver): read the lines not shown yet, then mark those as shown. */
+    private List<String> receipts(UUID player) {
+        List<Database.LogLine> lines = database.unseen(player);
+        if (!lines.isEmpty()) {
+            database.acknowledgeThrough(player, lines.getLast().id());
+        }
+        return lines.stream().map(Database.LogLine::text).toList();
+    }
+
     private String done(long cents, long balance) {
         return messages.text("pay.done", "amount", economy.geos(cents), "player", "Alex", "balance", economy.geos(balance));
     }
@@ -102,7 +111,7 @@ class PaymentsTest {
         assertFalse(again.paidNow());
         assertEquals(1, economy.transfers);
         assertEquals(20_000, database.spent(STEVE, "2026-11-27"));
-        assertEquals(List.of(messages.text("log.pay", "amount", economy.geos(20_000), "player", "Alex")), database.takeUnseenLog(STEVE));
+        assertEquals(List.of(messages.text("log.pay", "amount", economy.geos(20_000), "player", "Alex")), receipts(STEVE));
     }
 
     @Test
@@ -124,7 +133,7 @@ class PaymentsTest {
         assertEquals(1, economy.transfers, "one transfer");
         assertEquals(30_000, database.spent(STEVE, "2026-11-27"), "counted against the day it was paid");
         assertEquals(0, database.spent(STEVE, "2026-11-28"));
-        assertEquals(1, database.takeUnseenLog(STEVE).size(), "one receipt");
+        assertEquals(1, receipts(STEVE).size(), "one receipt");
         assertEquals(replay.text(), click(id).text());
     }
 
@@ -142,7 +151,7 @@ class PaymentsTest {
         now[0] = at(2026, 11, 28, 9, 0);
         assertEquals(1, payments.reconcile());
         assertEquals(40_000, database.spent(STEVE, "2026-11-27"));
-        assertEquals(1, database.takeUnseenLog(STEVE).size());
+        assertEquals(1, receipts(STEVE).size());
         assertEquals(0, payments.reconcile(), "nothing left to book");
         // A late click on the old button then just shows what happened.
         assertEquals(done(40_000, 460_000), click(id).text());
@@ -157,7 +166,7 @@ class PaymentsTest {
         assertEquals(2, economy.transfers);
         assertEquals(480_000, economy.balances.get(STEVE));
         assertEquals(20_000, database.spent(STEVE, "2026-11-27"));
-        assertEquals(2, database.takeUnseenLog(STEVE).size());
+        assertEquals(2, receipts(STEVE).size());
     }
 
     @Test

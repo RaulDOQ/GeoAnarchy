@@ -9,6 +9,7 @@ import org.bukkit.entity.Firework;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Skeleton;
 import org.bukkit.entity.TNTPrimed;
+import org.bukkit.entity.ThrownPotion;
 import org.bukkit.entity.Wolf;
 import org.bukkit.entity.Zombie;
 import org.junit.jupiter.api.Test;
@@ -74,6 +75,17 @@ class WarRulesTest {
         assertNull(LandsHook.attacker(fake(TNTPrimed.class, null)), "TNT a dispenser or redstone lit");
         assertSame(player, LandsHook.attacker(wolf(true, player)), "a tamed wolf's bite is its owner's");
         assertNull(LandsHook.attacker(wolf(false, null)), "a wild wolf");
+    }
+
+    @Test
+    void shotsAndCloudsAreJudgedAtBothEnds() {
+        assertTrue(LandsHook.shot(fake(Arrow.class, null)), "an arrow: where it lands and where its shooter stands");
+        assertTrue(LandsHook.shot(fake(Firework.class, null)));
+        assertTrue(LandsHook.shot(fake(ThrownPotion.class, null)), "a splash potion");
+        assertTrue(LandsHook.shot(fake(AreaEffectCloud.class, null)), "a lingering potion's cloud");
+        assertFalse(LandsHook.shot(fake(TNTPrimed.class, null)), "TNT counts where it explodes");
+        assertFalse(LandsHook.shot(wolf(true, null)), "a pet where it bites");
+        assertFalse(LandsHook.shot(fake(Player.class, null)), "a punch");
     }
 
     private static Wolf wolf(boolean tamed, Player owner) {

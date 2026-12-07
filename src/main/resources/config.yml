@@ -170,7 +170,8 @@ onboarding:
   # A escolha só aparece (e o /comecar só funciona) nestes primeiros minutos de jogo, e só até ser feita.
   first-minutes: 30
   # Até chegar no continente o jogador não pega itens nem abre baús, para o teleporte não levar um inventário cheio.
-  # E só pousa levando as ferramentas do Lands: com qualquer outro item (de um túmulo, de uma compra) o pouso é recusado.
+  # E só pousa de mãos vazias: com qualquer item (de um túmulo, de uma compra) o pouso é recusado. (Os itens do
+  # próprio Lands passariam, mas o Lands não dá nenhum na primeira entrada.)
   empty-handed-landing: true
   # Segundos sem levar dano de nada enquanto o menu de escolha está aberto. Acaba ao escolher ou fechar o menu.
   menu-shield-seconds: 120
@@ -182,8 +183,8 @@ onboarding:
   protection-seconds: 15
   guide-book: true
   # O kit de quem acabou de chegar, entregue uma vez, junto com o guia, ao chegar no continente.
-  # A barra recebe os itens na ordem da lista e o guia fica no último espaço dela. O que já estava na barra
-  # (as ferramentas do Lands) vai para o inventário. "BREAD 16" = 16 pães.
+  # A barra recebe os itens na ordem da lista e o guia fica no último espaço dela. O que já estiver na barra
+  # vai para o inventário. "BREAD 16" = 16 pães.
   starter-kit:
     enabled: true
     hotbar: [WOODEN_SWORD, WOODEN_PICKAXE, WOODEN_AXE, WOODEN_SHOVEL, WOODEN_HOE, BREAD 16, TORCH 8, OAK_BOAT]

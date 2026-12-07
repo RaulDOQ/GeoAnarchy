@@ -104,6 +104,11 @@ public interface Countries {
     default void afterLogin(org.bukkit.entity.Player player) {
     }
 
+    /** t146: the name of the enemy country (in a started war of the player's) whose land they stand on; else empty. */
+    default Optional<String> enemyLand(org.bukkit.entity.Player player) {
+        return Optional.empty();
+    }
+
     /**
      * t140: runs the player's /lands create or rename; once Lands has given one of their countries this plain name,
      * that country keeps the gradient ({@code baked}), or loses the one it had when {@code baked} is null (then

@@ -106,6 +106,19 @@ class DatabaseTest {
         }
     }
 
+    /** What a login does (JoinListener.deliver): read the lines not shown yet, then mark those as shown. */
+    private List<LogLine> take(UUID player) {
+        List<LogLine> lines = database.unseen(player);
+        if (!lines.isEmpty()) {
+            database.acknowledgeThrough(player, lines.getLast().id());
+        }
+        return lines;
+    }
+
+    private List<String> takeTexts(UUID player) {
+        return take(player).stream().map(LogLine::text).toList();
+    }
+
     /** 25 lines for Steve, with Alex's lines in between: 1 to 25 for Steve, and one for Alex after each even one. */
     private void logTwentyFiveForSteveAndTwelveForAlex() {
         for (int i = 1; i <= 25; i++) {
@@ -122,16 +135,16 @@ class DatabaseTest {
         assertEquals(25, unseen(STEVE));
         assertEquals(12, unseen(ALEX));
 
-        List<LogLine> first = database.takeUnseenLines(STEVE);
+        List<LogLine> first = take(STEVE);
         assertEquals(20, first.size());
         assertEquals(5, unseen(STEVE), "only the 20 lines shown may be marked");
         assertEquals(12, unseen(ALEX), "Steve's login must not touch Alex's lines");
 
-        List<LogLine> second = database.takeUnseenLines(STEVE);
+        List<LogLine> second = take(STEVE);
         assertEquals(5, second.size());
         assertEquals(0, unseen(STEVE));
 
-        List<LogLine> third = database.takeUnseenLines(STEVE);
+        List<LogLine> third = take(STEVE);
         assertEquals(List.of(), third);
         assertEquals(12, unseen(ALEX));
 
@@ -148,22 +161,22 @@ class DatabaseTest {
         }
 
         // Alex still gets all of his, in order, at his own login.
-        assertEquals(IntStream.rangeClosed(1, 12).mapToObj(i -> "Alex " + (2 * i)).toList(), database.takeUnseenLog(ALEX));
+        assertEquals(IntStream.rangeClosed(1, 12).mapToObj(i -> "Alex " + (2 * i)).toList(), takeTexts(ALEX));
         assertEquals(0, unseen(ALEX));
-        assertEquals(List.of(), database.takeUnseenLog(ALEX));
+        assertEquals(List.of(), takeTexts(ALEX));
     }
 
     @Test
     void theLinesThatDidNotFitAreStillThereAfterARestart() throws Exception {
         logTwentyFiveForSteveAndTwelveForAlex();
-        assertEquals(IntStream.rangeClosed(1, 20).mapToObj(i -> "Steve " + i).toList(), database.takeUnseenLog(STEVE));
+        assertEquals(IntStream.rangeClosed(1, 20).mapToObj(i -> "Steve " + i).toList(), takeTexts(STEVE));
 
         database.close();
         database = new Database(folder.resolve("test.db"));
-        assertEquals(List.of("Steve 21", "Steve 22", "Steve 23", "Steve 24", "Steve 25"), database.takeUnseenLog(STEVE));
-        assertEquals(List.of(), database.takeUnseenLog(STEVE));
+        assertEquals(List.of("Steve 21", "Steve 22", "Steve 23", "Steve 24", "Steve 25"), takeTexts(STEVE));
+        assertEquals(List.of(), takeTexts(STEVE));
 
-        // The connection is back to saving each change on its own after the transaction.
+        // A line written after that login waits for the next one (read through a connection of its own).
         database.log(STEVE, "Steve 26", 26);
         assertEquals(1, unseen(STEVE));
     }

@@ -1,0 +1,88 @@
+# Palavras bloqueadas nos textos livres dos jogadores (grito de guerra /grito e /bio).
+#
+# Como funciona:
+# - Uma palavra por linha. Linhas que começam com # e linhas em branco são ignoradas.
+# - Uma palavra terminada em * bloqueia toda palavra que COMEÇA com ela: "fod*" bloqueia foda, foder, fodido.
+#   Sem *, só a palavra exata: "cu" bloqueia "cu", mas não "custo" nem "cultura".
+# - Maiúsculas, acentos e truques não passam: o texto e a lista são lidos do mesmo jeito.
+#   0 1 3 4 5 7 @ $ contam como o i e a s t a s ("p0rr4" = "porra"), qualquer outro sinal vira espaço,
+#   letras soltas se juntam ("p o r r a" = "porra") e letra repetida conta uma vez ("porraaa" = "porra").
+#   Por isso "porra" e "pora" são a mesma entrada: confira se a palavra nova não bloqueia uma palavra comum.
+# - O arquivo é lido de novo sozinho quando muda (não precisa de comando nem de reiniciar).
+#
+# Ficam de fora de propósito: palavrões leves do dia a dia (merda, bosta, droga, pau, corno, otário),
+# palavras comuns que só às vezes são ofensa (macaco, veado, piranha, pica, rola, biscate) e nada de política
+# ou religião.
+
+# Palavrões
+porra
+caralh*
+fod*
+buceta
+boceta
+xoxota
+xereca
+piroca
+punhet*
+cu
+cuzao
+cuzinho
+arrombad*
+puta*
+puteiro
+putinha
+# Abreviações de palavrões
+fdp
+pqp
+vsf
+tnc
+vtnc
+krl
+crl
+
+# Ofensas contra gays, lésbicas e pessoas trans
+viado
+viadinho
+viadao
+viadagem
+bicha
+bichona
+boiola
+baitola
+sapatao
+traveco
+maricas
+
+# Ofensas machistas
+vadia
+vagabunda
+quenga
+
+# Ofensas racistas
+crioulo
+ticao
+
+# Ofensas contra pessoas com deficiência
+retardad*
+mongoloide
+debiloide
+aleijado
+
+# Inglês: palavrões e ofensas comuns
+# ("nigger" fica de fora: lida do jeito acima ela vira "niger" e bloquearia o país Níger)
+fuck*
+motherfuck*
+cunt
+bitch
+bitches
+whore
+slut
+nigga
+niggas
+faggot
+fag
+fags
+retard
+retarded
+tranny
+chink

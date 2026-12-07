@@ -18,11 +18,13 @@ import org.bukkit.command.TabExecutor;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
+import org.bukkit.entity.Projectile;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.block.BlockDispenseArmorEvent;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.EntityPickupItemEvent;
 import org.bukkit.event.inventory.InventoryClickEvent;
@@ -329,6 +331,9 @@ public final class Onboarding implements Listener, TabExecutor {
     }
 
     void closedWithoutChoosing(Player player) {
+        if (player.getOpenInventory().getTopInventory().getHolder(false) instanceof StartMenu) {
+            return; // opened again at once (a /comecar as it opened by itself): still choosing (t105)
+        }
         shielded.remove(player.getUniqueId());
         if (player.isOnline() && eligible(player) && !searching.contains(player.getUniqueId())) {
             player.sendMessage(game("start-closed", "minutes", String.valueOf(config().getInt("first-minutes", 30))));
@@ -551,6 +556,15 @@ public final class Onboarding implements Listener, TabExecutor {
             if (until != null && System.currentTimeMillis() < until) {
                 event.setCancelled(true);
             }
+        }
+    }
+
+    /** A player who hurts someone while choosing loses the shield: no fighting from behind the menu (t105). */
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onHit(EntityDamageByEntityEvent event) {
+        Entity damager = event.getDamager() instanceof Projectile shot && shot.getShooter() instanceof Entity shooter ? shooter : event.getDamager();
+        if (damager instanceof Player player) {
+            shielded.remove(player.getUniqueId());
         }
     }
 

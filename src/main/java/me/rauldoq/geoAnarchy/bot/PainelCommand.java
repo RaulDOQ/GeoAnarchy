@@ -108,10 +108,10 @@ public final class PainelCommand implements ICommand {
                 .setTitle("📍・Central de informações")
                 .setThumbnail(logo)
                 .setDescription("Bem-vindo ao **GeoAnarchy**! Explore a Terra em escala 1:1000, "
-                        + "encontre uma nação ou escolha onde fundar a sua.")
+                        + "encontre um país ou escolha onde fundar o seu.")
                 .addField("🧭・Primeiros passos",
                         "📜 **Regras** — confira o que vale no jogo e no Discord.\n"
-                        + "🌍 **Mapa-múndi** — veja o território das nações em tempo real.\n"
+                        + "🌍 **Mapa-múndi** — veja o território dos países em tempo real.\n"
                         + "📢 **Avisos** — acompanhe eventos e manutenções.\n"
                         + "📖 **Guias** — descubra como começar a jogar.", false)
                 .addField("🎮・Minecraft Java", "`jogar.geoanarchy.net`\nServidor 1.21.11", true)

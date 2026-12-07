@@ -509,6 +509,7 @@ public final class Database implements AutoCloseable {
     public record LogLine(long id, String text) {
     }
 
+    /** The oldest lines not shown yet, at most {@link #LOG_PER_LOGIN}; marked as shown by {@link #acknowledgeThrough}. */
     public synchronized List<LogLine> unseen(UUID player) {
         List<LogLine> result = new ArrayList<>();
         try (var query = connection.prepareStatement("SELECT id, text FROM discord_log WHERE minecraft = ? AND seen = 0 ORDER BY id LIMIT ?")) {
@@ -525,47 +526,6 @@ public final class Database implements AutoCloseable {
 
     public synchronized void acknowledgeThrough(UUID player, long lastDelivered) {
         update("UPDATE discord_log SET seen = 1 WHERE minecraft = ? AND seen = 0 AND id <= ?", player.toString(), lastDelivered);
-    }
-
-
-    /**
-     * Returns what the player has not been shown yet, oldest first and at most {@link #LOG_PER_LOGIN} lines,
-     * and marks exactly those lines as shown. Anything that did not fit stays unseen for the next login.
-     */
-    public synchronized List<String> takeUnseenLog(UUID player) {
-        return takeUnseenLines(player).stream().map(LogLine::text).toList();
-    }
-
-    /**
-     * The lines behind {@link #takeUnseenLog}. Picking the lines and marking them happen in one transaction, and
-     * only the ids that were picked get marked, so a line is marked as shown only if it is handed back.
-     */
-    synchronized List<LogLine> takeUnseenLines(UUID player) {
-        List<LogLine> result = new ArrayList<>();
-        try {
-            connection.setAutoCommit(false);
-            try {
-                result.addAll(unseen(player));
-                if (!result.isEmpty()) {
-                    try (PreparedStatement mark = connection.prepareStatement("UPDATE discord_log SET seen = 1 WHERE id = ?")) {
-                        for (LogLine line : result) {
-                            mark.setLong(1, line.id());
-                            mark.addBatch();
-                        }
-                        mark.executeBatch();
-                    }
-                }
-                connection.commit();
-            } catch (SQLException | RuntimeException error) {
-                connection.rollback();
-                throw error;
-            } finally {
-                connection.setAutoCommit(true);
-            }
-        } catch (SQLException error) {
-            throw new IllegalStateException(error);
-        }
-        return result;
     }
 
     // ---- How much a player has paid through Discord on a given day ----

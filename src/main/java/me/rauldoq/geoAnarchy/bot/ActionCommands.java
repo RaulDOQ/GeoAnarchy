@@ -44,12 +44,8 @@ public final class ActionCommands {
 
     private static final String CONFIRM = "geo:act:";
 
-    private enum Kind {
-        DEPOSIT
-    }
-
     /** A /depositar the player has not confirmed yet. (A /pagar is kept in the database by {@link Payments}.) */
-    private record Pending(String discordId, UUID player, String playerName, Kind kind, long cents, String target,
+    private record Pending(String discordId, UUID player, String playerName, long cents, String target,
                            String targetName, long expiresAt) {
     }
 
@@ -167,7 +163,7 @@ public final class ActionCommands {
             if (balance < amount.getAsLong()) {
                 return Step.say(texts.text("action.not-enough", "balance", economy.geos(balance)));
             }
-            String id = remember(new Pending(link.discord(), link.minecraft(), link.name(), Kind.DEPOSIT,
+            String id = remember(new Pending(link.discord(), link.minecraft(), link.name(),
                     amount.getAsLong(), country.id(), country.name(), deadline()));
             return new Step(texts.text("deposit.confirm", "amount", economy.geos(amount.getAsLong()),
                     "country", country.name(), "balance", economy.geos(balance)), id);
@@ -327,23 +323,18 @@ public final class ActionCommands {
             return new DepositResult(blocked);
         }
         String amount = economy.geos(action.cents());
-        if (action.kind() == Kind.DEPOSIT) {
-            if (!plugin.countries().canDeposit(action.target(), action.player())) {
-                return new DepositResult(texts.text("deposit.no-country"));
-            }
-            if (!economy.takeOnce("geoanarchy:deposit:" + row, action.player(), action.cents(), "discord:/depositar " + action.targetName())) {
-                return new DepositResult(texts.text("action.not-enough", "balance", economy.geos(economy.geoBalance(action.player()))));
-            }
-            // An exception leaves the original attempt intact. Only an explicit refusal permits a refund.
-            if (!plugin.countries().addToBank(action.target(), action.cents() / 100.0)) {
-                return new DepositResult(texts.text("deposit.failed"), true);
-            }
-            plugin.rememberAction(action.player(), texts.text("log.deposit", "amount", amount, "country", action.targetName()));
-            return new DepositResult(texts.text("deposit.done", "amount", amount, "country", action.targetName(),
-                    "balance", economy.geos(economy.geoBalance(action.player()))));
+        if (!plugin.countries().canDeposit(action.target(), action.player())) {
+            return new DepositResult(texts.text("deposit.no-country"));
         }
-
-        // Only deposits wait in memory: a /pagar is kept and paid by Payments.
-        return new DepositResult(texts.text("error"));
+        if (!economy.takeOnce("geoanarchy:deposit:" + row, action.player(), action.cents(), "discord:/depositar " + action.targetName())) {
+            return new DepositResult(texts.text("action.not-enough", "balance", economy.geos(economy.geoBalance(action.player()))));
+        }
+        // An exception leaves the original attempt intact. Only an explicit refusal permits a refund.
+        if (!plugin.countries().addToBank(action.target(), action.cents() / 100.0)) {
+            return new DepositResult(texts.text("deposit.failed"), true);
+        }
+        plugin.rememberAction(action.player(), texts.text("log.deposit", "amount", amount, "country", action.targetName()));
+        return new DepositResult(texts.text("deposit.done", "amount", amount, "country", action.targetName(),
+                "balance", economy.geos(economy.geoBalance(action.player()))));
     }
 }

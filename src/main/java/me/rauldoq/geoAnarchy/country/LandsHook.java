@@ -85,10 +85,13 @@ public final class LandsHook implements Countries, Listener {
     private final DefenseAdvantage advantage;
     /** t140: the gradients of country names (Lands keeps them in solid colours). */
     private final StyledNames styled;
+    /** t146: the declarer's war cry (Geo Ultra+), or null. */
+    private final java.util.function.Function<Player, String> warCry;
 
     public LandsHook(Plugin plugin, AlertService alerts, Supplier<Settings> settings, Supplier<Messages> messages,
                      Supplier<Economy> economy, Consumer<String> announce, Consumer<String> countryDeleted,
-                     me.rauldoq.geoAnarchy.storage.Database database) {
+                     me.rauldoq.geoAnarchy.storage.Database database, java.util.function.Function<Player, String> warCry) {
+        this.warCry = warCry;
         this.plugin = plugin;
         this.lands = LandsIntegration.of(plugin);
         this.alerts = alerts;
@@ -577,12 +580,12 @@ public final class LandsHook implements Countries, Listener {
     }
 
     /** Lands keeps only started wars in getWars(): one still in its hour of preparation is not there. */
-    private boolean atWar(Player one, Player other) {
+    private boolean atWar(Player one, org.bukkit.Location from, Player other) {
         LandPlayer first = lands.getLandPlayer(one.getUniqueId());
         LandPlayer second = lands.getLandPlayer(other.getUniqueId());
         if (first != null && second != null) {
             for (War war : first.getWars()) {
-                if (enemies(war.getTeam(first), war.getTeam(second)) && mayFightHere(war, one, first, other, second)) {
+                if (enemies(war.getTeam(first), war.getTeam(second)) && mayFightHere(war, from, first, other, second)) {
                     return true;
                 }
             }
@@ -597,27 +600,50 @@ public final class LandsHook implements Countries, Listener {
      * freezes every relation of those countries until the war ends. A country allied to both sides, which Lands puts
      * with the attacker, fights for neither. wars.allies-fight: false = allies don't fight at all.
      */
-    private boolean mayFightHere(War war, Player one, LandPlayer first, Player other, LandPlayer second) {
+    private boolean mayFightHere(War war, org.bukkit.Location from, LandPlayer first, Player other, LandPlayer second) {
         boolean firstAlly = !member(war, first);
         boolean secondAlly = !member(war, second);
         if ((firstAlly || secondAlly) && (!settings.get().warAllies()
                 || firstAlly && alliedToBoth(war, first) || secondAlly && alliedToBoth(war, second))) {
             return false;
         }
-        Land here = landAt(one);
+        Land here = landAt(from);
         Land there = landAt(other);
         return (here == null || side(war, here)) && (there == null || side(war, there));
     }
 
     /** One side of the war: the attacker or defender itself, or a country of a nation that is. */
     private static boolean side(WarState war, Land land) {
+        return belongs(war.getAttacker(), land) || belongs(war.getDefender(), land);
+    }
+
+    /** The land is this country, or one of the countries of this nation. */
+    static boolean belongs(MemberHolder holder, Land land) {
         Nation nation = land.getNation();
-        for (MemberHolder holder : List.of(war.getAttacker(), war.getDefender())) {
-            if (holder.getULID().equals(land.getULID()) || nation != null && holder.getULID().equals(nation.getULID())) {
-                return true;
+        return holder.getULID().equals(land.getULID()) || nation != null && holder.getULID().equals(nation.getULID());
+    }
+
+    /**
+     * t146 /ec: the enemy land a player stands on, with the war rules' own "enemy" (the other team of one of the
+     * player's started wars, as Lands puts allies in teams) and "where" (that side's own countries, a nation's
+     * included; its allies' land is not the war's ground, as in mayFightHere).
+     */
+    @Override
+    public Optional<String> enemyLand(Player player) {
+        return quietly(() -> {
+            LandPlayer me = lands.getLandPlayer(player.getUniqueId());
+            Land here = me == null ? null : landAt(player);
+            if (here != null) {
+                for (War war : me.getWars()) {
+                    WarTeam team = war.getTeam(me);
+                    MemberHolder enemy = team == WarTeam.ATTACKER ? war.getDefender() : team == WarTeam.DEFENDER ? war.getAttacker() : null;
+                    if (enemy != null && belongs(enemy, here)) {
+                        return Optional.of(here.getName());
+                    }
+                }
             }
-        }
-        return false;
+            return Optional.<String>empty();
+        }, Optional.empty());
     }
 
     private static boolean member(War war, LandPlayer player) {
@@ -667,12 +693,25 @@ public final class LandsHook implements Countries, Listener {
     }
 
     private Land landAt(Player player) {
-        org.bukkit.Location at = player.getLocation();
+        return landAt(player.getLocation());
+    }
+
+    private Land landAt(org.bukkit.Location at) {
         return lands.getLandByChunk(at.getWorld(), at.getBlockX() >> 4, at.getBlockZ() >> 4);
     }
 
+    /** t105 #3: a hit from this spot is stopped: it or the victim is in a country, and the two are not at war there. */
+    private boolean stopped(Player attacker, org.bukkit.Location from, Player victim) {
+        return (inLand(victim) || landAt(from) != null) && !atWar(attacker, from, victim);
+    }
+
+    /** t105 #3 "shots both": a shot (arrow, trident, potion, rocket...) or a potion's cloud, judged at both ends. */
+    static boolean shot(Entity damager) {
+        return damager instanceof Projectile || damager instanceof AreaEffectCloud;
+    }
+
     /**
-     * Inside a country players only fight in war: a hit is stopped when the attacker or the victim stands in one,
+     * Inside a country players only fight in war: a hit is stopped when it comes from one or the victim stands in one,
      * unless the two are enemies in a war that has started. A fight that began outside stops at the border too,
      * whatever Lands' combat tag says.
      * <p>
@@ -701,7 +740,12 @@ public final class LandsHook implements Countries, Listener {
         if (!settings.get().pvpOnlyInWar()) {
             return;
         }
-        if (quietly(() -> (inLand(victim) || inLand(attacker)) && !atWar(attacker, victim), false)) {
+        // t105 #3: a hit counts where it lands. A pet or TNT is judged where it is, not where its owner stands (a wolf
+        // biting in the wild while its owner is in a country); a punch is the attacker's spot. A shot or a cloud must
+        // pass at both ends, where it lands and where its shooter stands: nobody shoots out of a country's safety.
+        Entity damager = event.getDamager();
+        if (quietly(() -> stopped(attacker, damager.getLocation(), victim)
+                || shot(damager) && stopped(attacker, attacker.getLocation(), victim), false)) {
             event.setCancelled(true);
             if (alerts.allow("pvp:" + attacker.getUniqueId(), 3_000)) {
                 attacker.sendActionBar(messages.get().game("pvp-only-in-war"));
@@ -930,11 +974,40 @@ public final class LandsHook implements Countries, Listener {
         return "<t:" + seconds + ":R> (<t:" + seconds + ":t>)";
     }
 
+    /** t146: declarations waiting to be sent, "attackerId>defenderId" to whoever opened Lands' menu last. */
+    private final Map<String, Player> unsent = new java.util.HashMap<>();
+
+    /**
+     * t146: Lands fires WarDeclareEvent when its declaration menu opens, before "Enviar declaração de guerra" (seen on
+     * the test server). A menu closed without sending, or opened twice, must announce nothing: once sent, both sides
+     * are "in war" (already in the hour of preparation), so the alerts wait for that, looking every second for up to
+     * ten minutes, one wait per pair.
+     */
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onWarDeclare(WarDeclareEvent event) {
+        MemberHolder attacker = event.getAttacker();
+        MemberHolder defender = event.getDefender();
+        String key = attacker.getULID() + ">" + defender.getULID();
+        boolean waiting = unsent.containsKey(key);
+        unsent.put(key, event.getLandPlayer() == null ? null : event.getLandPlayer().getPlayer());
+        if (waiting) {
+            return;
+        }
+        int[] seconds = {600};
+        Bukkit.getScheduler().runTaskTimer(plugin, task -> {
+            boolean sent = quietly(() -> attacker.isInWar() && defender.isInWar(), false);
+            if (sent || --seconds[0] < 0) {
+                task.cancel();
+                Player declarer = unsent.remove(key);
+                if (sent) {
+                    announceDeclared(attacker, defender, declarer);
+                }
+            }
+        }, 20L, 20L);
+    }
+
+    private void announceDeclared(MemberHolder attacker, MemberHolder defender, Player declarer) {
         guarded(() -> {
-            MemberHolder attacker = event.getAttacker();
-            MemberHolder defender = event.getDefender();
             long startsAt = System.currentTimeMillis() + settings.get().warPreparationMinutes() * 60_000L;
             declared.put(attacker.getULID() + ">" + defender.getULID(), startsAt);
             String when = when(startsAt);
@@ -942,8 +1015,14 @@ public final class LandsHook implements Countries, Listener {
                     "attacker", attacker.getName(), "country", defender.getName(), "when", when));
             alerts.toCountry(country(attacker), AlertKind.WAR, alert("war-declared.attacker",
                     "defender", defender.getName(), "country", attacker.getName(), "when", when));
-            announce.accept(messages.get().text("alert.war-declared.public",
-                    "attacker", attacker.getName(), "defender", defender.getName(), "when", when));
+            // t146: an Ultra+ declarer's war cry ends the announcement, in Discord and (after Lands' own line) in chat
+            String cry = warCry.apply(declarer);
+            String player = declarer == null ? "" : declarer.getName();
+            announce.accept(messages.get().text(cry == null ? "alert.war-declared.public" : "alert.war-declared.public-cry",
+                    "attacker", attacker.getName(), "defender", defender.getName(), "when", when, "player", player, "cry", cry));
+            if (cry != null) {
+                news("war-cry", "player", player, "attacker", attacker.getName(), "defender", defender.getName(), "cry", cry);
+            }
         });
     }
 

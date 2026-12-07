@@ -37,7 +37,7 @@ import java.util.logging.Logger;
 public final class UpdateNotifications extends ListenerAdapter implements ICommand {
     private static final String JOIN = "geo:updates:subscribe";
     private static final String LEAVE = "geo:updates:unsubscribe";
-    private static final String ROLE = "Updates";
+    private static final String ROLE = "Novidades";
     private static final String ROLES_CHANNEL = "🎭・cargos";
     private static final String UPDATES_CHANNEL = "📢・atualizações";
     private final UpdateSettings settings;
@@ -138,7 +138,7 @@ public final class UpdateNotifications extends ListenerAdapter implements IComma
 
     private static MessageCreateData panel(TextChannel updates) {
         var embed = new EmbedBuilder().setColor(0x49DB8A).setTitle("🎭・Escolha seus cargos")
-                .setDescription("🔔 **Updates**\nReceba uma menção em " + updates.getAsMention()
+                .setDescription("🔔 **Novidades**\nReceba uma menção em " + updates.getAsMention()
                         + " quando a equipe publicar uma novidade do GeoAnarchy.")
                 .setFooter("Você pode mudar de ideia a qualquer momento.").build();
         return new MessageCreateBuilder().setEmbeds(embed).setAllowedMentions(List.of())
@@ -183,11 +183,11 @@ public final class UpdateNotifications extends ListenerAdapter implements IComma
     private static void requireNotificationRole(Guild guild, Role role) {
         if (role == null || role.isPublicRole() || role.isManaged() || role.getPermissionsRaw() != 0
                 || !guild.getSelfMember().canInteract(role)) {
-            throw new IllegalStateException("Use um cargo Updates sem permissões, abaixo do cargo do bot.");
+            throw new IllegalStateException("Use um cargo Novidades sem permissões, abaixo do cargo do bot.");
         }
         for (var channel : guild.getChannels()) {
             if (channel instanceof IPermissionContainer container && container.getPermissionOverride(role) != null) {
-                throw new IllegalStateException("O cargo Updates deve servir apenas para avisos. Remova as permissões de canal específicas desse cargo.");
+                throw new IllegalStateException("O cargo Novidades deve servir apenas para avisos. Remova as permissões de canal específicas desse cargo.");
             }
         }
     }

@@ -87,6 +87,7 @@ public final class GeoAnarchy extends JavaPlugin {
     private me.rauldoq.geoAnarchy.onboarding.Newcomers newcomers;
     private volatile Economy economy = Economy.NONE;
     private me.rauldoq.geoAnarchy.game.LoginSpot loginSpot;
+    private me.rauldoq.geoAnarchy.game.WarCries warCries;
 
     @Override
     public void onEnable() {
@@ -111,6 +112,14 @@ public final class GeoAnarchy extends JavaPlugin {
                 () -> Math.round(settings.payDailyLimit() * 100), getLogger());
         owedRefunds = new OwedRefunds(database, this::economy, getLogger());
 
+        // t146: the Ultra+ war cries, read when a war is declared (so before Lands is connected)
+        // t146: the blocked words for the war cry (and GeoUltra's /bio, its own copy); staff edit the file, read again when changed
+        File words = new File(getDataFolder(), "palavras-bloqueadas.txt");
+        if (!words.exists()) {
+            saveResource(words.getName(), false);
+        }
+        warCries = new me.rauldoq.geoAnarchy.game.WarCries(new File(getDataFolder(), "war-cries.yml"), this::messages, getLogger(),
+                new me.rauldoq.geoAnarchy.game.BlockedWords(words, getLogger()));
         bot = new Bot(this);
         alerts.setSender(bot);
         // t143: buyers in the store, and their Discord role
@@ -141,6 +150,13 @@ public final class GeoAnarchy extends JavaPlugin {
         }
         // t127: /pais, its shortcuts (/banco, /anexar...) and /comandos: Portuguese words for Lands' commands
         me.rauldoq.geoAnarchy.country.PaisCommands.register(this);
+        // t146: /gritodeguerra (/grito), and /ec's limits (never in combat, never on enemy land in a war)
+        PluginCommand cry = getCommand("gritodeguerra");
+        if (cry != null) {
+            cry.setExecutor(warCries);
+            cry.setTabCompleter(warCries);
+        }
+        getServer().getPluginManager().registerEvents(new me.rauldoq.geoAnarchy.game.EnderChestRule(this, this::messages, () -> countries), this);
         getServer().getPluginManager().registerEvents(new JoinListener(this), this);
         // a new player's first minutes: the continent they start on, then the guide book
         onboarding = me.rauldoq.geoAnarchy.onboarding.Onboarding.create(this);
@@ -203,7 +219,7 @@ public final class GeoAnarchy extends JavaPlugin {
         if (lands != null) {
             try {
                 LandsHook hook = new LandsHook(this, alerts, this::settings, this::messages, this::economy,
-                        text -> bot.announce(settings.warChannel(), text), database::stopRecruiting, database);
+                        text -> bot.announce(settings.warChannel(), text), database::stopRecruiting, database, warCries::of);
                 hook.listen();
                 countries = hook;
             } catch (Throwable error) {
@@ -234,6 +250,12 @@ public final class GeoAnarchy extends JavaPlugin {
         }
         // Muted players (Essentials or VentureChat) can't use the country chat or /marry chat either (t48).
         me.rauldoq.geoAnarchy.game.MutedChat.listen(this);
+        // VentureChat's /ignore and /spy always send on venturechat:data, a channel it opens only behind a proxy; without
+        // it they work but end in "command failed". Opened here for VentureChat; no client listens to it (t114).
+        Plugin ventureChat = getServer().getPluginManager().getPlugin("VentureChat");
+        if (ventureChat != null && !getServer().getMessenger().isOutgoingChannelRegistered(ventureChat, "venturechat:data")) {
+            getServer().getMessenger().registerOutgoingPluginChannel(ventureChat, "venturechat:data");
+        }
         // The store: each CentralCart delivery gets its ID, so a delivery sent again is not given twice, and its buyer
         // becomes a supporter (t143).
         if (getServer().getPluginManager().getPlugin("CentralCart") != null) {

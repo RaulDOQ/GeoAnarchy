@@ -100,6 +100,11 @@ commands:
     usage: /<command> <0-10> <texto>
     aliases: [avaliar]
     permission: geoanarchy.feedback
+  # t146: the Geo Ultra+ battle cry that ends the announcement of the wars its player declares
+  gritodeguerra:
+    description: O seu grito de guerra (Geo Ultra+), no fim do anúncio das guerras que você declarar.
+    usage: /<command> <texto> | /<command> limpar
+    aliases: [grito]
   # No permission here: the subcommands check their own (geoanarchy.admin; playermode also for whoever is in it).
   geoanarchy:
     description: Administração do plugin GeoAnarchy.
@@ -121,6 +126,9 @@ permissions:
   geoanarchy.feedback:
     description: Usar /feedback (ou /avaliar) para dar uma nota ao servidor.
     default: true
+  geoanarchy.grito.limpar:
+    description: "Apagar o grito de guerra de outro jogador (/grito limpar <jogador>)."
+    default: op
   geoanarchy.comecar.admin:
     description: "Zerar a escolha de continente de um jogador (/comecar reiniciar <jogador>), para testar."
     default: op
