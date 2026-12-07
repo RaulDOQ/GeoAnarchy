@@ -1,0 +1,29 @@
+---
+// The store's terms and conditions (t100). Every "Comprar" window links here (store.ts
+// checkout.termsUrl). The text is src/legal/termos.md, as the owner approved it; the page's
+// own words are in pt.terms (src/content/pt.ts). Styled like a wiki article (.prose).
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { Content } from '../legal/termos.md';
+import { pt } from '../content/pt';
+import '../styles/wiki.css';
+
+const c = pt.terms;
+---
+
+<Base title={c.meta.title} description={c.meta.description} page="store">
+  <PageHead chapter={c.chapter} title={c.title} lead={c.lead} />
+
+  <section class="container terms">
+    <div class="prose">
+      <Content />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .terms {
+    max-width: 52rem;
+    padding-bottom: 5rem;
+  }
+</style>

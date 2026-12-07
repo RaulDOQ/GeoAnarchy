@@ -13,8 +13,9 @@ Como **Civil**, o cargo de quem acabou de entrar, você pode:
 - Usar portas, alçapões, botões e alavancas.
 - Plantar, colher e cuidar dos animais.
 - Negociar com aldeões, usar barcos e carrinhos e jogar pérolas do End.
+- Depositar dinheiro no banco do país.
 
-O que um Civil **não** pode: convidar ou expulsar gente, anexar território, depositar ou sacar do banco do país, mudar as regras do país, subir de nível ou cuidar das guerras. Isso é para o **Ministro** e o **Fundador**. O Fundador pode mudar o que cada cargo faz, então alguns países dão mais ou menos poder aos seus membros. Os cargos estão explicados em [Como um país funciona](/wiki/pais/paises/como-funciona/), na Wiki do País.
+O que um Civil **não** pode: convidar ou expulsar gente, anexar território, sacar do banco do país, mudar as regras do país, subir de nível ou cuidar das guerras. Isso é para o **Ministro** e o **Fundador**. O Fundador pode mudar o que cada cargo faz, então alguns países dão mais ou menos poder aos seus membros. Os cargos estão explicados em [Como um país funciona](/wiki/pais/paises/como-funciona/), na Wiki do País.
 
 ## No país dos outros
 
@@ -35,7 +36,7 @@ Você é **Aliado** num país quando o seu país e ele fizeram uma aliança. Em 
 
 > **Exemplo:** Portugal e Espanha são aliados. A Ana, de Portugal, passa por Madri: ela pode abrir as portas e negociar com os aldeões de lá, mas não consegue abrir os baús nem quebrar nada. Na França, que não é aliada, ela nem abre as portas.
 
-Um país também pode **banir** um jogador com `/pais member ban <jogador>`. Quem é banido não entra no território desse país.
+Um país também pode **banir** um jogador com `/pais banir <jogador>` (e tirar o banimento com `/pais desbanir <jogador>`). Quem é banido não entra no território desse país.
 
 ## PvP: onde dá para lutar
 
@@ -50,7 +51,7 @@ Fora de qualquer país, **não há proteção nenhuma**: qualquer um pode constr
 
 ## Durante uma guerra
 
-Uma guerra é entre **dois países**. Ela só pode ser declarada contra um país que existe há **mais de 24 horas** e que tem **2 ou mais jogadores online** na hora da declaração. Depois de declarada, ela começa **1 hora** depois.
+Uma guerra é entre **dois países**. Ela só pode ser declarada contra um país que existe há **mais de {{guerra.idadeDias * 24}} horas** e que tem **{{guerra.minOnline}} ou mais jogadores online** na hora da declaração. Depois de declarada, ela começa **1 hora** depois.
 
 Enquanto a guerra acontece, nos territórios dos dois países, os inimigos podem:
 
@@ -63,13 +64,13 @@ Enquanto a guerra acontece, nos territórios dos dois países, os inimigos podem
 
 Os **aliados** de cada lado também lutam: atacam os jogadores do outro lado e colocam bandeiras de captura, que contam para o amigo, mas só nos territórios dos dois países (e fora dos países). Os territórios dos aliados **não** viram campo de batalha. Um país aliado dos dois lados não luta por nenhum.
 
-Matar um inimigo **não dá pontos**: os pontos vêm das bandeiras de captura, e cada chunk capturado passa a ser do país que o capturou (até o país chegar a **9 chunks**: daí a captura vale os pontos, mas o chunk fica). A guerra dura **3 dias**. No fim, quem tem menos pontos entrega **20% do banco** do país ao vencedor e cai **1 nível**; com 10 pontos ou menos de diferença, é empate. **Render-se é pior do que perder:** custa **50% do banco** e **2 níveis**. Os detalhes estão em [Guerras](/wiki/pais/paises/guerras/), na Wiki do País.
+Matar um inimigo **não dá pontos**: os pontos vêm das bandeiras de captura, e cada chunk capturado passa a ser do país que o capturou (até o país chegar a **{{guerra.chunksMinimos}} chunks**: daí a captura vale os pontos, mas o chunk fica). A guerra dura **{{guerra.dias}} dias**. No fim, quem tem menos pontos entrega **{{guerra.perdaBanco}} do banco** do país ao vencedor e cai **1 nível**; com {{guerra.empatePontos}} pontos ou menos de diferença, é empate. **Render-se é pior do que perder:** custa **{{guerra.rendicaoBanco}} do banco** e **{{guerra.rendicaoNiveis}} níveis**. Os detalhes estão em [Guerras](/wiki/pais/paises/guerras/), na Wiki do País.
 
 > **Dica:** quando o seu país receber uma declaração de guerra, vocês têm 1 hora. Guardem os itens valiosos longe das bordas e avisem quem está offline.
 
 ## O que um membro paga
 
-O país pode cobrar de cada membro um **imposto diário de até ₲ 50**, que vai para o banco do país. Cada país decide se cobra e quanto. A cobrança é todo dia às **15:00**.
+O país pode cobrar de cada membro um **imposto diário de até {{pais.impostoMembroMax}}**, que vai para o banco do país. Cada país decide se cobra e quanto. A cobrança é todo dia às **{{pais.manutencaoHora}}**.
 
 > **Atenção:** se você não tiver o dinheiro na hora da cobrança, você é **removido do país**. O jogo avisa antes, a cada 2 horas, quando falta dinheiro.
 

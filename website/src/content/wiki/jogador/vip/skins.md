@@ -29,11 +29,11 @@ Em **/vip**, abra **Skins**:
 
 - **Clique** num pacote para aplicar a skin no item da sua mão.
 - **Shift + clique** aplica em tudo o que você segura e veste.
-- **Remover skin** tira a skin, e a vaga volta para você.
+- **Remover skin** tira a skin, e a vaga volta para você. Uma skin comprada volta para as suas **Skins compradas**.
 
 ## Vagas
 
-Cada skin em uso ocupa **uma vaga**, em qualquer item: Geo+ tem **5**, Geo Ultra **10** e Geo Ultra+ **18** (dois conjuntos completos).
+Cada skin em uso ocupa **uma vaga**, em qualquer item: Geo+ tem **{{vip.skins.geoPlus}}**, Geo Ultra **{{vip.skins.ultra}}** e Geo Ultra+ **{{vip.skins.ultraPlus}}** (dois conjuntos completos).
 
 Trocar o pacote de um item que já tem a sua skin **não gasta vaga nova**. Itens com skin guardados num baú continuam ocupando a vaga.
 
@@ -47,16 +47,18 @@ Se o item for destruído (queimado na lava, quebrado de tanto uso, sumido do ch�
 
 ## Skins compradas
 
-Uma skin também pode ser **comprada separada**, na [loja](/loja/skins/), sem precisar de plano. Ela funciona diferente da skin do plano:
+Uma skin também pode ser **comprada separada**, na [loja](/loja/skins/), sem precisar de plano. Ela é **sua para sempre**, não do item:
 
-- **Fica no item para sempre.** Não ocupa vaga e não some quando o plano acaba, nem para quem nunca teve plano.
-- **Vai junto com o item.** Se outra pessoa pegar o item, a skin continua nele, agora na mão dela.
-- **Não pode ser trocada nem removida.** Escolha bem o item antes de aplicar.
-- **Cada skin comprada vale para um item**, do tipo dela: a espada vai numa espada de netherite, o capacete num capacete.
+- **Não ocupa vaga** e não some quando o plano acaba, nem para quem nunca teve plano.
+- **Se outra pessoa pegar o item** (num baú, num túmulo, matando você), **a skin sai dele na hora** e volta para as suas **Skins compradas**, pronta para outro item. Isso vale até se a outra pessoa também for VIP.
+- **Se o item for destruído** (queimado na lava, quebrado de tanto uso, sumido do chão), a skin também volta para você.
+- **Você troca de item quando quiser:** tire a skin com a **tesoura** em **Skins compradas** (com o item na mão) ou com **Remover skin**, e aplique em outro item do mesmo tipo.
+- **Cada skin comprada fica em um item por vez**, do tipo dela: a espada vai numa espada de netherite, o capacete num capacete. Cópias do item perdem a skin.
+- **Uma skin comprada pode ir num item que já tem uma skin sua:** a skin antiga sai (se era comprada, volta para Skins compradas; se era do plano, a vaga volta para você). Já a skin do plano não vai por cima de uma comprada: tire a comprada antes.
 
 Para aplicar: em **/vip**, abra **Skins** e depois **Skins compradas**, segure o item de netherite na mão e clique na skin. Quem não tem plano abre as skins compradas direto pelo botão **Skins**.
 
-> **Exemplo:** você compra a espada Caos e aplica na sua espada de netherite. Você morre e quem te matou pega a espada: ela continua com a skin Caos, agora dele.
+> **Exemplo:** você compra a espada Caos e aplica na sua espada de netherite. Você morre e quem te matou pega a espada: na mão dele, ela vira uma espada normal, e a skin Caos volta para as suas Skins compradas. Na sua próxima espada de netherite, é só aplicar de novo.
 
 ## Para ver as skins
 

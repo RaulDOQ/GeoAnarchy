@@ -51,7 +51,7 @@ Cada unidade é paga pelo preço daquele instante. Quando você vende a primeira
 
 Vender tudo de uma vez ou aos poucos dá o mesmo resultado. Não existe truque de dividir a venda.
 
-> **Dica:** passe o mouse sobre um item no inventário. Se o mercado compra, aparece **`Valor: ₲ 0,65`**: quanto ele paga por 1 agora.
+> **Dica:** o `/mercado` mostra quanto o mercado paga **agora** por cada item.
 
 ## O estoque em excesso some aos poucos
 

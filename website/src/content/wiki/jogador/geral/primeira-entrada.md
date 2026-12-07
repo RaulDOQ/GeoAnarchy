@@ -10,7 +10,7 @@ order: 2
 2. Abre um mapa do mundo. Você escolhe o **continente** onde quer começar.
 3. O servidor procura um lugar seguro nesse continente e te leva até lá. Esse é o **pouso**, e só acontece uma vez.
 4. Você ganha o **kit inicial** e o livro **Guia do GeoAnarchy**.
-5. Começam as suas [missões](/wiki/geral/primeiros-passos/), que pagam Geos, e os **20 minutos de proteção** contra outros jogadores.
+5. Começam as suas [missões](/wiki/geral/primeiros-passos/), que pagam Geos, e os **{{novato.protecaoMinutos}} minutos de proteção** contra outros jogadores.
 
 ## Escolher o continente
 
@@ -29,10 +29,10 @@ Passe o mouse num continente para ver quantos jogadores estão lá agora, quanto
 
 Digite `/comecar` para abrir de novo. Mas atenção:
 
-- A escolha só vale nos seus **primeiros 30 minutos de jogo**.
+- A escolha só vale nos seus **primeiros {{novato.escolhaMinutos}} minutos de jogo**.
 - Ela só pode ser feita **uma vez**.
 
-> **Atenção:** se você não escolher nos primeiros 30 minutos, a chance acaba. Você continua no lugar onde entrou, **sem** o kit inicial, sem o guia e sem as missões.
+> **Atenção:** se você não escolher nos primeiros {{novato.escolhaMinutos}} minutos, a chance acaba. Você continua no lugar onde entrou, **sem** o kit inicial, sem o guia e sem as missões.
 
 ## O pouso
 
@@ -40,7 +40,7 @@ Depois que você escolhe, o servidor procura um lugar seguro no continente: em t
 
 - É o **único teleporte** do servidor, e só acontece uma vez. Depois dele, tudo é a pé, a cavalo ou de barco.
 - Nos primeiros **15 segundos** depois de chegar, você fica muito resistente a dano, para um creeper ou uma queda não te matar na hora.
-- O lugar do pouso vira o seu **ponto de renascer** até você dormir numa cama.
+- O lugar do pouso vira o seu **ponto de renascer** até você dormir numa cama ou entrar num país.
 
 ### Mãos vazias até o pouso
 
@@ -78,8 +78,7 @@ O Lands, o plugin dos países, tem duas ferramentas (o jogador novo **não** gan
 Quando você morre, renasce:
 
 1. na sua **cama**, se dormiu numa;
-2. senão, no **lugar do pouso**.
-
-A exceção é o **Fundador** de um país: sem cama, ele renasce no spawn do próprio país.
+2. senão, se você é de um país, no **spawn do seu país**;
+3. senão, no **lugar do pouso**.
 
 Os seus itens ficam num túmulo onde você morreu. Veja [Morrer e túmulos](/wiki/geral/morte-e-tumulos/).

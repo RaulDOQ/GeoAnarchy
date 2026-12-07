@@ -6,7 +6,7 @@ order: 7
 
 ## Quem pode ter
 
-Qualquer **membro de um país**, dentro das terras do próprio país. Cada jogador pode ter até **3 lojinhas**, contando os pedidos que ainda esperam resposta. O dinheiro das vendas é seu.
+Qualquer **membro de um país**, dentro das terras do próprio país. Cada jogador pode ter até **{{lojinha.porJogador}} lojinhas**, contando os pedidos que ainda esperam resposta. O dinheiro das vendas é seu.
 
 ## Pedir uma lojinha
 
@@ -23,7 +23,7 @@ A área é de **10×10 blocos à sua volta**, do fundo do mundo até o céu. Ela
 - não pode haver **nenhum baú ou barril** dentro dela. Uma lojinha nunca fica com baús que já existiam: os baús da loja você coloca depois;
 - o nome tem de 1 a 24 caracteres.
 
-O pedido vai para o **Fundador** do país, que aprova ou recusa. Ele tem **7 dias** para responder. Quando ele aprova, você paga **₲ 500** na hora, mesmo que esteja offline. Se não tiver o dinheiro nesse momento, o pedido é apagado.
+O pedido vai para o **Fundador** do país, que aprova ou recusa. Ele tem **{{lojinha.diasPedido}} dias** para responder. Quando ele aprova, você paga **{{lojinha.custo}}** na hora, mesmo que esteja offline. Se não tiver o dinheiro nesse momento, o pedido é apagado.
 
 ## O estoque
 
@@ -77,8 +77,8 @@ Dentro da sua lojinha:
 
 | Tamanho | Custo |
 |---|---|
-| 10×10 → 15×15 | ₲ 500 |
-| 15×15 → 20×20 (o máximo) | ₲ 1.000 |
+| 10×10 → 15×15 | {{lojinha.ampliar15}} |
+| 15×15 → 20×20 (o máximo) | {{lojinha.ampliar20}} |
 
 A área cresce em volta do mesmo centro. O Fundador também precisa aprovar, e a parte nova não pode ter baús nem barris.
 

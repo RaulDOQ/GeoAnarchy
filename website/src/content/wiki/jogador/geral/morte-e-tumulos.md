@@ -12,11 +12,11 @@ Quando você morre, os seus itens **não caem no chão**. Eles vão para um **t�
 - quanto tempo falta para o túmulo sumir;
 - quantos itens e quanto XP ele guarda.
 
-O túmulo guarda **todos os seus itens**, mas só **10% do seu XP**: o resto do XP se perde. O seu dinheiro não vai para o túmulo: ele fica na carteira, e ninguém pode roubá-lo.
+O túmulo guarda **todos os seus itens**, mas só **{{tumulo.xp}} do seu XP**: o resto do XP se perde. O seu dinheiro não vai para o túmulo: ele fica na carteira, e ninguém pode roubá-lo.
 
 ## Quanto tempo ele dura
 
-O túmulo dura **24 horas**. Depois disso, os itens que sobraram caem no chão, e a [limpeza do chão](#a-limpeza-do-chão) pode apagá-los.
+O túmulo dura **{{tumulo.horas}} horas**. Depois disso, os itens que sobraram caem no chão, e a [limpeza do chão](#a-limpeza-do-chão) pode apagá-los.
 
 O túmulo continua lá mesmo se o servidor reiniciar.
 
@@ -39,21 +39,20 @@ Cada jogador pode ter até **5 túmulos** ao mesmo tempo. Se você morrer uma se
 ## Onde você renasce
 
 1. Na sua **cama**, se dormiu numa.
-2. Senão, no lugar onde você **pousou** na [primeira entrada](/wiki/geral/primeira-entrada/).
-
-O **Fundador** de um país que não tem cama renasce no spawn do próprio país.
+2. Senão, se você é de um país, no **spawn do seu país**.
+3. Senão, no lugar onde você **pousou** na [primeira entrada](/wiki/geral/primeira-entrada/).
 
 > **Dica:** antes de sair para explorar, durma numa cama perto da sua base. Assim, se morrer, você volta para perto de casa. No Java, aperte **F3** para ver as suas coordenadas e anote onde fica a base.
 
 ## Mortes que pedem cuidado
 
-- **Sair do jogo em combate mata você.** Depois de bater ou apanhar de um jogador, espere 60 segundos antes de sair. Veja [Combate e PvP](/wiki/geral/combate/).
+- **Sair do jogo em combate mata você.** Depois de bater ou apanhar de um jogador, espere {{combate.segundos}} segundos antes de sair. Veja [Combate e PvP](/wiki/geral/combate/).
 - **Numa guerra, você também perde os itens.** Eles vão para um túmulo como em qualquer morte.
 - **O encantamento Memória**, no capacete, guarda uma parte do seu XP quando você morre, uma vez só. Veja [Todos os encantamentos](/wiki/encantamentos/lista/).
 
 ## A limpeza do chão
 
-A cada **10 minutos**, o servidor apaga os itens e as bolinhas de XP que estão soltos no chão, para o jogo não ficar lento. Um minuto antes, aparece um aviso no chat.
+A cada **{{chao.limpezaMinutos}} minutos**, o servidor apaga os itens e as bolinhas de XP que estão soltos no chão, para o jogo não ficar lento. Um minuto antes, aparece um aviso no chat.
 
 Alguns itens valiosos **nunca** são apagados do chão:
 

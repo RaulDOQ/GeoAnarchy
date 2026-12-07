@@ -19,7 +19,9 @@ order: 6
 
 | Comando | O que faz |
 |---|---|
-| `/pais bank deposit <valor>` | Deposita no banco do país |
-| `/pais bank withdraw <valor>` | Saca do banco do país |
+| `/pais banco` | Mostra quanto tem no banco do país (ou só `/banco`) |
+| `/pais banco depositar <valor>` | Deposita no banco do país (ou só `/depositar <valor>`) |
+| `/pais banco sacar <valor>` | Saca do banco do país (ou só `/sacar <valor>`) |
+| `/pais contas` | Mostra os próximos impostos e a próxima manutenção |
 
-Os comandos de território, cargos e guerras estão na seção [Países](/wiki/pais/paises/como-funciona/). Os comandos de economia de todo jogador estão em [Comandos](/wiki/economia/comandos/).
+Os comandos de território, cargos e guerras estão na seção [Países](/wiki/pais/paises/como-funciona/). Os comandos de economia de todo jogador estão em [Comandos da economia](/wiki/economia/comandos/), e todos os comandos do servidor em [Comandos](/wiki/geral/comandos/).

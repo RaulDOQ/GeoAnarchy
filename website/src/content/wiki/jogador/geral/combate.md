@@ -20,11 +20,11 @@ Os países e os seus limites aparecem no [mapa ao vivo](https://mapa.geoanarchy.
 
 ## Proteção de novato
 
-Nos seus primeiros **20 minutos** de jogo depois do pouso, ninguém pode te atacar e você não pode atacar ninguém. Veja [Missões e proteção](/wiki/geral/primeiros-passos/).
+Nos seus primeiros **{{novato.protecaoMinutos}} minutos** de jogo depois do pouso, ninguém pode te atacar e você não pode atacar ninguém. Veja [Missões e proteção](/wiki/geral/primeiros-passos/).
 
 ## Em combate
 
-Quando você bate num jogador ou apanha de um, os dois ficam **em combate** por **60 segundos**. Cada golpe novo zera o tempo.
+Quando você bate num jogador ou apanha de um, os dois ficam **em combate** por **{{combate.segundos}} segundos**. Cada golpe novo zera o tempo.
 
 Uma luta que começou na Terra de ninguém **para na fronteira**: se um dos dois entra num país, ninguém consegue mais bater (a não ser que estejam em guerra um contra o outro). Atirar de dentro de um país em quem está fora também não vale.
 

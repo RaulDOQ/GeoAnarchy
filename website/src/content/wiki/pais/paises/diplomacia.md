@@ -9,7 +9,7 @@ Todo país começa **neutro** com todos os outros. A relação muda quando um pa
 ## Aliados
 
 ```text
-/pais relation ally add <país>
+/pais aliado <país>
 ```
 
 Isso manda um **pedido de aliança**. O outro país precisa aceitar, no menu do país (`/pais`). Se o Fundador do outro país vinculou o Discord, ele também recebe o pedido por mensagem privada.
@@ -26,15 +26,15 @@ Cada país pode ter até **10 aliados**.
 Para desfazer a aliança:
 
 ```text
-/pais relation ally remove <país>
+/pais aliado remover <país>
 ```
 
-> **Exemplo:** Portugal e Espanha são vizinhos. O Pedro, de Portugal, digita `/pais relation ally add Espanha`. A Ana, Fundadora da Espanha, aceita no menu. Agora os dois países podem crescer um colado no outro, e os portugueses abrem as portas de Madri.
+> **Exemplo:** Portugal e Espanha são vizinhos. O Pedro, de Portugal, digita `/pais aliado Espanha`. A Ana, Fundadora da Espanha, aceita no menu. Agora os dois países podem crescer um colado no outro, e os portugueses abrem as portas de Madri.
 
 ## Inimigos
 
 ```text
-/pais relation enemy add <país>
+/pais inimigo <país>
 ```
 
 Marcar um país como inimigo **não precisa** de aceite: vale na hora, e todo o servidor fica sabendo. É o primeiro passo para declarar uma guerra contra ele (veja [Guerras](/wiki/pais/paises/guerras/)).
@@ -44,7 +44,7 @@ Cada país pode ter até **20 inimigos**.
 ### Fazer as pazes
 
 ```text
-/pais relation enemy remove <país>
+/pais inimigo remover <país>
 ```
 
 Isso manda uma **proposta de neutralidade**. Se o outro país aceitar, vocês voltam a ser neutros.
@@ -56,10 +56,10 @@ Isso muda só a relação: não acaba uma guerra que já foi declarada. Para iss
 
 | Comando | O que faz |
 |---|---|
-| `/pais relation ally add <país>` | Pede aliança. O outro país precisa aceitar |
-| `/pais relation ally remove <país>` | Desfaz a aliança |
-| `/pais relation enemy add <país>` | Marca um país como inimigo, na hora |
-| `/pais relation enemy remove <país>` | Propõe paz a um inimigo. O outro país precisa aceitar |
+| `/pais aliado <país>` | Pede aliança. O outro país precisa aceitar |
+| `/pais aliado remover <país>` | Desfaz a aliança |
+| `/pais inimigo <país>` | Marca um país como inimigo, na hora |
+| `/pais inimigo remover <país>` | Propõe paz a um inimigo. O outro país precisa aceitar |
 
 ## Sem nações
 

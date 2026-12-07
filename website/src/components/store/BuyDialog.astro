@@ -3,6 +3,9 @@
 // asks for the nick, name and e-mail (and, for a single skin, which item), then it shows the
 // Pix to pay right here, and once CentralCart says the payment is approved it says so. The
 // logic is src/scripts/buy.ts; where it buys is src/config/store.ts (checkout).
+// For a VIP plan it also lists all the plan's benefits: beside the form on a wide screen, in
+// a short box over the form on a phone (the form's first fields still show, and the box
+// scrolls).
 import Icon from '../Icon.astro';
 import { checkout, skinItems, skinItemValue } from '../../config/store';
 import { pt } from '../../content/pt';
@@ -32,6 +35,8 @@ const texts = {
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
     </button>
   </div>
+
+  <div class="side" data-buy-side hidden></div>
 
   <form class="step" data-step="form" novalidate>
     <p class="total"><span>{b.total}</span><strong data-buy-price></strong></p>
@@ -535,6 +540,48 @@ const texts = {
     stroke-linejoin: round;
     width: 1.4rem;
     height: 1.4rem;
+  }
+
+  /* A plan's benefits (a copy of its card's box). On a phone: a short box under the title that
+     scrolls, shown only with the form, so the Pix step starts at the top. */
+  .side {
+    max-height: 13rem;
+    padding: .65rem 1.4rem 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .side[hidden],
+  .buy:not([data-at="form"]) .side {
+    display: none;
+  }
+  /* On a wide screen: the benefits on the left, the title and the form on the right, each
+     scrolling on its own when the window is taller than the screen. */
+  @media (width > 760px) {
+    .buy.with-side {
+      grid-template-columns: minmax(0, 1fr) 28rem;
+      grid-template-rows: auto minmax(0, 1fr);
+      grid-template-areas:
+        "side head"
+        "side step";
+      width: min(54rem, 100vw - 2rem);
+    }
+    .buy.with-side[open] {
+      display: grid;
+    }
+    .with-side .head {
+      grid-area: head;
+    }
+    .with-side .step {
+      grid-area: step;
+      overflow: auto;
+    }
+    .with-side .side,
+    .with-side:not([data-at="form"]) .side {
+      grid-area: side;
+      max-height: none;
+      padding: 1.35rem 0 1.4rem 1.4rem;
+      display: block;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

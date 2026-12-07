@@ -39,14 +39,6 @@ O nome do item é o do Minecraft em inglês: `diamond`, `iron_ingot`, `oak_log`.
 
 ## Ver os preços
 
-Passe o mouse sobre um item no seu inventário ou num baú. Se o mercado compra, a última linha mostra quanto ele paga **por 1, agora**:
-
-```text
-Valor: ₲ 0,65
-```
-
-Para ver todos os preços de uma vez:
-
 ```text
 /mercado
 ```

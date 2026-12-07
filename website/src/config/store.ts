@@ -4,8 +4,8 @@
 
 export const store = {
   /**
-   * The store's categories, in the order of their tabs. Each one is a page under /loja/.
-   * To add one: an entry here, its tab name in pt.store.categories, and its page in
+   * The store's categories, in the order of the store's side list. Each one is a page under /loja/.
+   * To add one: an entry here, its name in pt.store.categories, and its page in
    * src/pages/loja/ drawn inside the StoreShell component (src/components/store/).
    */
   categories: [
@@ -230,7 +230,7 @@ export const checkout = {
   /** The store's own address at CentralCart: it names the store to the API. */
   storeDomain: 'geoanarchy.centralcart.ai',
   /** The store's terms, which the buyer accepts before paying. */
-  termsUrl: 'https://geoanarchy.centralcart.ai/terms',
+  termsUrl: '/termos/',
   products: {
     vip: {
       'geo-plus': { 1: 1148243, 3: 1148246, 6: 1148251 },

@@ -1,6 +1,6 @@
 ---
 title: Rankings
-summary: Os rankings da semana e os de sempre (/ranks), os mais ricos (/ricos), os melhores nas skills (/skills top) e o ranking dos países (/pais top).
+summary: Os rankings da semana e os de sempre (/ranks), os mais ricos (/ricos), os melhores nas skills (/skills top) e o ranking dos países (/pais ranking).
 order: 13
 ---
 
@@ -13,7 +13,9 @@ order: 13
 | `/ricos` | Os jogadores com mais Geos, **10** por página (`/ricos 2` para a página 2) |
 | `/skills top` | Os **10** melhores somando o nível de todas as skills |
 | `/skills top <skill>` | Os **10** melhores numa skill só |
-| `/pais top` | O ranking dos países |
+| `/pais ranking` | O ranking dos países |
+
+`/ranking` é o mesmo que `/ranks`.
 
 ## Os rankings da semana
 
@@ -51,4 +53,4 @@ Logo depois que o servidor liga (como no [reinício diário](/wiki/geral/reinici
 
 ## Os países
 
-`/pais top` abre a lista dos países, em ordem. No menu dá para mudar o que conta: banco, nível, chunks, membros, abates/mortes ou vitórias/derrotas.
+`/pais ranking` abre a lista dos países, em ordem. No menu dá para mudar o que conta: banco, nível, chunks, membros, abates/mortes ou vitórias/derrotas.

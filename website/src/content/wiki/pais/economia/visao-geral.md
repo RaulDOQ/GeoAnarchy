@@ -10,7 +10,7 @@ O servidor tem uma moeda só, o **Geo**. Um país não cria moeda nem mercado pr
 |---|---|---|
 | **O banco do país** | Paga a manutenção do território e recebe o imposto das lojinhas | [O banco do país](/wiki/pais/economia/banco/) |
 | **As lojinhas** | Os membros pedem lojinhas nas terras do país, e o Fundador aprova ou recusa | [Lojinhas no país](/wiki/pais/economia/lojinhas-do-pais/) |
-| **O imposto** | Uma parte de cada negócio das lojinhas, de 0 a 20%, vai para o banco | [O imposto das lojinhas](/wiki/pais/economia/imposto/) |
+| **O imposto** | Uma parte de cada negócio das lojinhas, de 0 a {{lojinha.impostoMax}}, vai para o banco | [O imposto das lojinhas](/wiki/pais/economia/imposto/) |
 
 ## Por que ter lojinhas no país
 

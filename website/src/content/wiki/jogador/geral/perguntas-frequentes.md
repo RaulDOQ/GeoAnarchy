@@ -25,7 +25,7 @@ Fale com a equipe no [Discord](/wiki/geral/discord/), dizendo o nick da conta. N
 Os motivos mais comuns:
 
 - você **recusou o pacote de recursos**: ele é obrigatório no Java 1.21.4 ou mais novo;
-- você **demorou mais de 60 segundos** para digitar o `/register` ou o `/login`;
+- você **demorou mais de {{login.segundos}} segundos** para digitar o `/register` ou o `/login`;
 - a sua versão do Minecraft é **mais antiga que a 1.12**.
 
 ### Posso ter mais de uma conta?
@@ -34,7 +34,7 @@ Não. **Uma pessoa, uma conta:** ter mais de uma é proibido. Irmãos ou amigos 
 
 ### Posso usar mods?
 
-Mods de desempenho e visual podem: Sodium, Iris, OptiFine e minimapa sem radar de jogadores. Hacks e mods com vantagem (fly, x-ray, inclusive pacotes de textura, killaura, autoclick, macros de combate) são proibidos. Veja as [Regras](/wiki/geral/regras/).
+Mods de desempenho e visual podem: Sodium, Iris, OptiFine, minimapas e Fullbright. Hacks e mods com vantagem (fly, x-ray, inclusive pacotes de textura, killaura, autoclick, macros de combate) são proibidos. Veja as [Regras](/wiki/geral/regras/).
 
 ### Por que o meu amigo tem um ponto antes do nome?
 
@@ -44,7 +44,7 @@ Ele joga no **Bedrock** (celular, tablet ou Windows). Para pagar, convidar ou fa
 
 ### Fechei o menu dos continentes sem querer.
 
-Digite `/comecar`. Isso só funciona nos seus primeiros **30 minutos** de jogo e uma vez só. Veja [A primeira entrada](/wiki/geral/primeira-entrada/).
+Digite `/comecar`. Isso só funciona nos seus primeiros **{{novato.escolhaMinutos}} minutos** de jogo e uma vez só. Veja [A primeira entrada](/wiki/geral/primeira-entrada/).
 
 ### Por que não consigo pegar itens nem abrir baús?
 
@@ -52,11 +52,11 @@ Porque você ainda não escolheu o seu continente. Use `/comecar` e escolha. Dep
 
 ### O que eu faço primeiro?
 
-Cumpra as [missões](/wiki/geral/primeiros-passos/): abrir o guia, dormir numa cama, sobreviver à noite, ver os países recrutando, vender algo e entrar num país. Elas pagam ₲ 100 no total. O painel da direita mostra o que falta.
+Cumpra as [missões](/wiki/geral/primeiros-passos/): abrir o guia, dormir numa cama, sobreviver à noite, ver os países recrutando, vender algo e entrar num país. Elas pagam {{missoes.total}} no total. O painel da direita mostra o que falta.
 
 ### Tenho alguma proteção no começo?
 
-Contra jogadores, sim: depois do pouso, por **20 minutos** de jogo, ninguém pode te machucar, e você também não pode atacar ninguém. Os seus blocos e baús, não: fora dos países, qualquer um quebra e abre tudo. Para guardar as suas coisas em segurança, entre num país. Veja [A proteção de novato](/wiki/geral/primeiros-passos/#a-proteção-de-novato).
+Contra jogadores, sim: depois do pouso, por **{{novato.protecaoMinutos}} minutos** de jogo, ninguém pode te machucar, e você também não pode atacar ninguém. Os seus blocos e baús, não: fora dos países, qualquer um quebra e abre tudo. Para guardar as suas coisas em segurança, entre num país. Veja [A proteção de novato](/wiki/geral/primeiros-passos/#a-proteção-de-novato).
 
 ## Viagem
 
@@ -80,19 +80,19 @@ Não, os dois estão fechados. Os itens deles são vendidos no `/shop`. Veja [O 
 
 ### Morri. Perdi tudo?
 
-Não. Os seus itens e **10% do seu XP** ficam num **túmulo** onde você morreu, por **24 horas**; o resto do XP se perde. Mas qualquer jogador pode abrir: volte rápido. O seu dinheiro nunca se perde. Veja [Morrer e túmulos](/wiki/geral/morte-e-tumulos/).
+Não. Os seus itens e **{{tumulo.xp}} do seu XP** ficam num **túmulo** onde você morreu, por **{{tumulo.horas}} horas**; o resto do XP se perde. Mas qualquer jogador pode abrir: volte rápido. O seu dinheiro nunca se perde. Veja [Morrer e túmulos](/wiki/geral/morte-e-tumulos/).
 
 ### Onde eu renasço?
 
-Na sua cama, se dormiu numa. Senão, no lugar onde você pousou no primeiro dia.
+Na sua cama, se dormiu numa. Senão, no spawn do seu país, se você é de um. Senão, no lugar onde você pousou no primeiro dia.
 
 ### Os itens que eu deixei no chão sumiram.
 
-A cada 10 minutos, o servidor limpa os itens soltos no chão. Um minuto antes aparece um aviso. Guarde as coisas em baús.
+A cada {{chao.limpezaMinutos}} minutos, o servidor limpa os itens soltos no chão. Um minuto antes aparece um aviso. Guarde as coisas em baús.
 
 ### Saí do jogo e morri. Por quê?
 
-Você estava **em combate**: bateu ou apanhou de um jogador nos últimos 60 segundos. Sair do jogo em combate mata você. Veja [Combate e PvP](/wiki/geral/combate/).
+Você estava **em combate**: bateu ou apanhou de um jogador nos últimos {{combate.segundos}} segundos. Sair do jogo em combate mata você. Veja [Combate e PvP](/wiki/geral/combate/).
 
 ## PvP e países
 
@@ -106,23 +106,23 @@ Pode. Na **Terra de ninguém**, fora dos países, vale tudo. Dentro dos países,
 
 ### Como eu protejo a minha casa?
 
-Construa **dentro de um país**: lá, só os membros constroem, quebram e abrem baús. Para entrar num, use `/recrutando` (veja [Países recrutando](/wiki/paises/recrutamento/)). Ou junte ₲ 2.000 e funde o seu (veja a [Wiki do País](/wiki/pais/)).
+Construa **dentro de um país**: lá, só os membros constroem, quebram e abrem baús. Para entrar num, use `/recrutando` (veja [Países recrutando](/wiki/paises/recrutamento/)). Ou junte {{pais.fundar}} e funde o seu (veja a [Wiki do País](/wiki/pais/)).
 
 ### Alguém pode atacar o meu país quando eu estou offline?
 
-Uma guerra só pode ser declarada contra um país que existe há mais de 24 horas e que tem **2 ou mais jogadores online** na hora. Mas, depois de declarada, a guerra segue mesmo que vocês saiam do jogo. Veja [Guerras](/wiki/pais/paises/guerras/).
+Uma guerra só pode ser declarada contra um país que existe há mais de {{guerra.idadeDias * 24}} horas e que tem **{{guerra.minOnline}} ou mais jogadores online** na hora. Mas, depois de declarada, a guerra segue mesmo que vocês saiam do jogo. Veja [Guerras](/wiki/pais/paises/guerras/).
 
 ### Uma guerra pode acabar com o meu país?
 
-Não de uma vez. Toda guerra é uma **Escaramuça**: o inimigo só toma os chunks onde vence uma bandeira de captura, um de cada vez, e eles passam a ser dele. Um país nunca fica com menos de **9 chunks** por causa de uma guerra: a partir daí, a captura ainda vale os 5 pontos, mas o chunk continua do país. No fim, quem perde entrega **20% do banco** do país e cai **1 nível**; quem se rende, **50%** e **2 níveis**. O dinheiro na carteira dos jogadores nunca é tocado. Veja [Guerras](/wiki/pais/paises/guerras/).
+Não de uma vez. Toda guerra é uma **Escaramuça**: o inimigo só toma os chunks onde vence uma bandeira de captura, um de cada vez, e eles passam a ser dele. Um país nunca fica com menos de **{{guerra.chunksMinimos}} chunks** por causa de uma guerra: a partir daí, a captura ainda vale os {{guerra.pontosCaptura}} pontos, mas o chunk continua do país. No fim, quem perde entrega **{{guerra.perdaBanco}} do banco** do país e cai **1 nível**; quem se rende, **{{guerra.rendicaoBanco}}** e **{{guerra.rendicaoNiveis}} níveis**. O dinheiro na carteira dos jogadores nunca é tocado. Veja [Guerras](/wiki/pais/paises/guerras/).
 
 ### Fui removido do meu país sem ninguém me expulsar.
 
-O seu país cobra um **imposto diário**, e você não tinha o dinheiro na hora da cobrança (15:00). Quem não paga é removido. Peça um convite de novo e deixe uns Geos na carteira.
+O seu país cobra um **imposto diário**, e você não tinha o dinheiro na hora da cobrança ({{pais.manutencaoHora}}). Quem não paga é removido. Peça um convite de novo e deixe uns Geos na carteira.
 
 ### Posso estar em dois países?
 
-Não. Um país por vez. Para trocar, saia com `/pais leave`.
+Não. Um país por vez. Para trocar, saia com `/pais sair`.
 
 ## Dinheiro
 
@@ -136,17 +136,17 @@ Nas **lojinhas** de outros jogadores: `/lojinhas` mostra o que cada uma vende e 
 
 ### Dá para pagar outro jogador?
 
-Sim: `/pagar <jogador> <valor>`. Não tem taxa e não dá para desfazer. Pelo Discord também dá, até ₲ 10.000 por dia.
+Sim: `/pagar <jogador> <valor>`. Não tem taxa e não dá para desfazer. Pelo Discord também dá, até {{discord.pagarPorDia}} por dia.
 
 ## Outras dúvidas
 
 ### Por que o servidor caiu de manhã cedo?
 
-Todo dia, às **06:05**, o servidor reinicia. Em poucos minutos ele volta, e nada se perde. Veja [Reinício e horários](/wiki/geral/reinicio-e-horarios/).
+Todo dia, às **{{servidor.reinicio}}**, o servidor reinicia. Em poucos minutos ele volta, e nada se perde. Veja [Reinício e horários](/wiki/geral/reinicio-e-horarios/).
 
 ### Como eu falo só com quem está perto?
 
-Digite `/l` para o chat Local (até 230 blocos) e `/g` para voltar ao Global. Para mensagem privada: `/msg <jogador> <mensagem>`. Veja [Chat e mensagens](/wiki/geral/chat/).
+Digite `/l` para o chat Local (até {{chat.localBlocos}} blocos) e `/g` para voltar ao Global. Para mensagem privada: `/msg <jogador> <mensagem>`. Veja [Chat e mensagens](/wiki/geral/chat/).
 
 ### Como eu troco a minha skin?
 
@@ -166,7 +166,7 @@ Dá. Depois de 5 minutos parado, você aparece como AFK, mas não é desconectad
 
 ### Onde eu vejo os rankings?
 
-`/ranks` (os da semana; `/ranks geral` mostra os de sempre), `/ricos`, `/skills top` e `/pais top`. Veja [Rankings](/wiki/geral/rankings/).
+`/ranks` (os da semana; `/ranks geral` mostra os de sempre), `/ricos`, `/skills top` e `/pais ranking`. Veja [Rankings](/wiki/geral/rankings/).
 
 ### O que são as conquistas?
 

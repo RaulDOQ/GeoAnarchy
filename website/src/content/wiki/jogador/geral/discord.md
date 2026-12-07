@@ -62,7 +62,7 @@ O bot também escreve num canal público do Discord, para todo mundo ver:
 | `/guerra` | As guerras do seu país: contra quem, quando começam e o placar | Sim |
 | `/preco <item>` | Quanto o mercado paga por um item agora, ou quanto ele custa no `/shop` | Não |
 | `/depositar <valor>` | Deposita Geos da sua carteira no banco do seu país | Sim |
-| `/pagar <jogador> <valor>` | Envia Geos da sua carteira para outro jogador, até **₲ 10.000 por dia** | Sim |
+| `/pagar <jogador> <valor>` | Envia Geos da sua carteira para outro jogador, até **{{discord.pagarPorDia}} por dia** | Sim |
 | `/notificacoes` | Escolhe os avisos que chegam por mensagem privada | Sim |
 | `/vincular` e `/desvincular` | Vincula ou desvincula a sua conta | |
 

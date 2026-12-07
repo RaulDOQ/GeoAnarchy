@@ -1,6 +1,7 @@
 // Every text on the site, in Brazilian Portuguese. Pages read from here, so the wording
 // can change (or another language can be added) without touching the layout.
 import { site } from '../config/site';
+import { fato, fatos } from '../scripts/fatos';
 
 const n = (value: number) => value.toLocaleString('pt-BR');
 const w = site.world;
@@ -64,7 +65,7 @@ export const pt = {
   anarchy: {
     chapter: 'Anarquia',
     title: ['Uma verdadeira', 'anarquia política'],
-    lead: 'Um país pode declarar guerra a outro: basta o alvo ter 1 dia de vida e 2 jogadores online. Cada país pode ter o nome que quiser, onde quiser, ter suas próprias leis e filosofias. O servidor não impõe nenhuma regra de roleplay.',
+    lead: `Um país pode declarar guerra a outro: basta o alvo ter 1 dia de vida e ${fato('guerra.minOnline')} jogadores online. Cada país pode ter o nome que quiser, onde quiser, ter suas próprias leis e filosofias. O servidor não impõe nenhuma regra de roleplay.`,
     paths: [
       {
         question: 'Quer um país focado em guerra e caos?',
@@ -171,7 +172,7 @@ export const pt = {
       },
       {
         q: 'Preciso de permissão para declarar guerra?',
-        a: 'Não. Um país pode declarar guerra a outro (basta o alvo ter 1 dia de vida e 2 jogadores online), e o servidor não impõe nenhuma regra de roleplay.',
+        a: `Não. Um país pode declarar guerra a outro (basta o alvo ter 1 dia de vida e ${fato('guerra.minOnline')} jogadores online), e o servidor não impõe nenhuma regra de roleplay.`,
       },
       {
         q: 'Tem teleporte ou loja do servidor?',
@@ -215,7 +216,7 @@ export const pt = {
       },
       {
         title: 'Uma verdadeira anarquia política',
-        body: 'Um país pode declarar guerra a outro: basta o alvo ter 1 dia de vida e 2 jogadores online. Cada país pode ter o nome que quiser, onde quiser, ter suas próprias leis e filosofias.',
+        body: `Um país pode declarar guerra a outro: basta o alvo ter 1 dia de vida e ${fato('guerra.minOnline')} jogadores online. Cada país pode ter o nome que quiser, onde quiser, ter suas próprias leis e filosofias.`,
         href: '/#anarquia',
       },
       {
@@ -322,8 +323,11 @@ export const pt = {
     instead: 'em vez de {full}',
     // What each plan gives, by the plan's id in src/config/store.ts: one line of text
     // per benefit. While a list is empty the card says that the benefits come later.
+    // The card shows the first four, so the strongest go first; "Ver todos os benefícios"
+    // opens the buy window, which lists them all.
     benefitsLabel: 'Benefícios',
     benefitsSoon: 'Os benefícios deste plano serão anunciados em breve.',
+    seeAll: 'Ver todos os benefícios',
     // A plan also gives everything the plans below it give, so a list starts by saying so.
     // {style|words} paints some words (src/pages/loja/index.astro, "Painted words"):
     // accent is the plan's own colour; geo-plus and geo-ultra are those plans' colours;
@@ -332,34 +336,35 @@ export const pt = {
     // Keep it to a few words per plan: the better the plan, the more colour it gets.
     benefits: {
       'geo-plus': [
-        'Sentar, deitar e rastejar onde quiser (/sit, /lay, /crawl)',
-        'Brilho colorido em volta do personagem, com arco-íris (/glow)',
-        '{accent|Skins de itens}: até 5 em uso, pacotes {silvestre|Natura} e {glacial|Glacial}',
-        'Mensagens de kill: escolha entre 6',
-        'Tags no lugar da tag do plano: escolha entre 9, na cor que quiser',
+        'Sentar, deitar e rastejar onde quiser (/sentar, /deitar, /rastejar)',
+        'Brilho colorido em volta do personagem, com arco-íris (/brilho)',
+        `{accent|Skins de itens}: até ${fato('vip.skins.geoPlus')} em uso, pacotes {silvestre|Natura} e {glacial|Glacial}`,
+        `Tags no lugar da tag do plano: escolha entre ${fato('vip.tags.geoPlus')}, na cor que quiser`,
+        `Mensagens de kill: escolha entre ${fato('vip.kills.geoPlus')}`,
       ],
       'geo-ultra': [
         'Tudo do {geo-plus|Geo+}',
         '{nome|Nome colorido}, com degradês e cores RGB (/nome)',
-        '{accent|Partículas} em volta do personagem (/pp)',
-        '{accent|Skins de itens}: até 10 em uso, mais os pacotes {draconico|Caos} e {abissal|Void}',
-        'Mensagens de kill: escolha entre 10',
-        'Mensagens de entrada coloridas: escolha entre 6',
-        'Efeitos de morte: escolha entre 4',
-        'Tags: escolha entre 15, com cor e negrito',
+        '{accent|Partículas} em volta do personagem (/particulas)',
+        `{accent|Skins de itens}: até ${fato('vip.skins.ultra')} em uso, mais os pacotes {draconico|Caos} e {abissal|Void}`,
+        `Mensagens de kill: escolha entre ${fato('vip.kills.ultra')}`,
+        `Mensagens de entrada coloridas: escolha entre ${fato('vip.entrada')}`,
+        `Efeitos de morte: escolha entre ${fato('vip.efeitosMorte.ultra')}`,
+        `Tags: escolha entre ${fato('vip.tags.ultra')}, com cor e negrito`,
       ],
       'geo-ultra-plus': [
         'Tudo do {geo-ultra|Geo Ultra}',
+        `{xp|${fato('vip.xp')} a mais de XP}`,
+        `{accent|Skins de itens}: até ${fato('vip.skins.ultraPlus')} em uso, mais os pacotes {celestial|Angelical} e {cristal|Cristal}`,
+        `Uma vez por mês: {xp|${fato('vip.impulso')} a mais de XP} para o servidor inteiro, por ${fato('vip.impulsoMinutos')} minutos (/impulso)`,
+        `{xp|${fato('vip.xpSkills')} a mais de XP} de habilidades`,
         'Nomes coloridos nos itens (/nomeitem)',
         'Mesa de trabalho em qualquer lugar, para craftar sem colocar uma (/craft)',
-        '{xp|20% a mais de XP}',
-        '{xp|20% a mais de XP} de habilidades',
-        '{accent|Skins de itens}: até 18 em uso, mais os pacotes {celestial|Angelical} e {cristal|Cristal}',
-        'Mensagens de kill coloridas: escolha entre 20',
-        'Mensagens de morte coloridas: escolha entre 5',
-        'Efeitos de kill: escolha entre 10, com raio, fogos de artifício e coroa. Efeitos de morte: escolha entre 10',
-        'Uma vez por mês: {xp|30% a mais de XP} para o servidor inteiro, por 30 minutos (/impulso)',
-        'Tags: escolha entre 30, com {accent|degradês} e arco-íris',
+        'Bigorna em qualquer lugar, para consertar e renomear sem colocar uma (/anvil)',
+        `Mensagens de kill coloridas: escolha entre ${fato('vip.kills.ultraPlus')}`,
+        `Mensagens de morte coloridas: escolha entre ${fato('vip.mensagensMorte')}`,
+        `Efeitos de kill: escolha entre ${fato('vip.efeitosKill')}, com raio, fogos de artifício e coroa. Efeitos de morte: escolha entre ${fato('vip.efeitosMorte.ultraPlus')}`,
+        `Tags: escolha entre ${fato('vip.tags.ultraPlus')}, com {accent|degradês} e arco-íris`,
       ],
     } as Record<string, readonly string[]>,
     // The card under the goal: "not open yet" while nothing is on sale, then where to get
@@ -410,7 +415,7 @@ export const pt = {
       paying: 'Gerando o Pix…',
       notes: {
         vip: 'Se você já tem este plano, os dias se somam aos que faltam.',
-        skin: 'A skin comprada fica no item para sempre. Para aplicar: /vip, Skins, Skins compradas, com o item de netherite na mão.',
+        skin: 'A skin comprada é sua para sempre: se outra pessoa pegar o item, ela volta para você. Para aplicar: /vip, Skins, Skins compradas, com o item de netherite na mão.',
         tag: 'A tag comprada fica sua para sempre. Se você já tem esta tag para sempre, não precisa comprar de novo: veja em /vip, Tags.',
       } as Record<string, string>,
       pixTitle: 'Pague com Pix',
@@ -440,7 +445,7 @@ export const pt = {
       title: 'E dentro do jogo?',
       body: 'No GeoAnarchy, o comércio de itens é dos jogadores, nas lojinhas dos países.',
     },
-    // The category tabs over every store page, by the ids in src/config/store.ts.
+    // The category list at the side of every store page and its label, by the ids in src/config/store.ts.
     categoriesLabel: 'Categorias da loja',
     categories: {
       vip: 'VIP',
@@ -483,7 +488,7 @@ export const pt = {
       rules: [
         'As skins só podem ser aplicadas em itens de netherite.',
         'A skin do plano vale enquanto o plano durar. Se outra pessoa pegar o item, a skin sai dele.',
-        'A skin comprada fica no item para sempre, mesmo sem plano. Se você morrer, quem pegar o item fica com a skin.',
+        'A skin comprada é sua para sempre, mesmo sem plano. Se outra pessoa pegar o item, a skin sai dele e volta para você, para usar em outro item.',
       ],
       // What each item is called, by the names GeoUltra uses.
       items: {
@@ -560,7 +565,7 @@ export const pt = {
     wikis: {
       jogador: { label: 'Wiki do Jogador', note: 'Para quem joga' },
       pais: { label: 'Wiki do País', note: 'Para fundadores de países' },
-      ferramentas: { label: 'Ferramentas', note: 'Cores e textos' },
+      ferramentas: { label: 'Ferramentas', note: 'Cores e receitas' },
     },
     // The side menu's groups. `start` is the front page's own articles; the others are the
     // folders in src/content/wiki/<wiki>/.
@@ -604,7 +609,7 @@ export const pt = {
     enchantments: {
       id: 'encantamentos',
       title: 'Encantamentos',
-      intro: '45 encantamentos novos, comprados com XP em Tomos Selados: como abrir, aplicar e juntar.',
+      intro: `${fato('totais.encantamentos')} encantamentos novos, comprados com XP em Tomos Selados: como abrir, aplicar e juntar.`,
     },
     vip: {
       id: 'vip',
@@ -619,7 +624,7 @@ export const pt = {
         description: 'Ferramentas do GeoAnarchy: gerador de textos coloridos com degradê, cores RGB, negrito e sublinhado, nos formatos que o servidor usa.',
       },
       title: ['Ferramentas', 'do GeoAnarchy'],
-      lead: 'Monte textos coloridos para o nome do seu país, o seu apelido e o chat, com degradês e cores RGB, e copie o código pronto.',
+      lead: 'Monte textos coloridos para o nome do seu país, o seu apelido e o chat, e calcule quantos itens dá para fazer com o que você tem.',
       menu: 'Ferramentas',
       colors: {
         menu: 'Gerador de cores',
@@ -641,17 +646,80 @@ export const pt = {
         code: 'Código',
         copy: 'Copiar código',
         length: '{n} caracteres',
-        countryLimit: 'Nomes de país aceitam até 32 caracteres, contando os códigos.',
-        countryOver: 'Passou de 32 caracteres: o nome do país não vai caber. Use menos partes, cores ou estilos.',
+        countryMax: fatos['pais.nomeMax'].valor as number,
+        countryLimit: `Nomes de país aceitam até ${fato('pais.nomeMax')} caracteres, contando os códigos.`,
+        countryOver: `Passou de ${fato('pais.nomeMax')} caracteres: o nome do país não vai caber. Use menos partes, cores ou estilos.`,
         formats: [
-          { id: 'mini', label: 'Nome de país', note: 'Para /pais create e /pais rename (formato MiniMessage)' },
+          { id: 'mini', label: 'Nome de país', note: 'Para /pais criar e /pais renomear (formato MiniMessage)' },
           { id: 'amp', label: 'Chat e apelido', note: 'Para o /nome dos VIP e o chat (códigos & e &#RRGGBB)' },
           { id: 'bukkit', label: 'Outros plugins', note: 'Para plugins que só aceitam &x&R&R&G&G&B&B' },
         ],
         tips: [
-          'Renomear um país custa 1.000 Geos e só pode ser feito uma vez por dia: confira a prévia antes.',
+          `Renomear um país é ${fato('pais.renomear')} e só pode ser feito uma vez por dia: confira a prévia antes.`,
           'O /nome é dos planos VIP e só aceita o seu próprio nome: as cores mudam, as letras (e as maiúsculas) não.',
           'Quem joga pelo Bedrock (celular e console) vê as cores RGB um pouco diferentes.',
+        ],
+      },
+      // The crafting calculator (components/wiki/CraftingTool.astro). {n}, {item}, {list}... are filled in by the page.
+      crafting: {
+        menu: 'Calculadora de receitas',
+        title: 'Calculadora de receitas',
+        meta: {
+          title: 'Calculadora de receitas | GeoWiki',
+          description: 'Quantos itens dá para fazer com o que você tem? Escolha o item, diga quanto tem de cada material e a calculadora conta, passando pelas etapas (tronco, tábuas, gravetos) e pela fornalha.',
+        },
+        intro: 'Escolha o item e diga quanto você tem de cada material: a calculadora conta quantos dá para fazer. No modo em etapas, ela também fabrica os materiais no caminho, como tábuas a partir de troncos.',
+        modesLabel: 'Tipo de conta',
+        modes: { count: 'Quantos posso fazer?', chain: 'Fazer em etapas' },
+        modeNotes: {
+          count: 'Uma receita: diga quanto você tem de cada ingrediente.',
+          chain: 'Diga o que você tem, até troncos e minérios: a calculadora faz cada etapa.',
+        },
+        pick: 'Item que você quer fazer',
+        pickPlaceholder: 'Busque um item, ex.: estante',
+        noMatch: 'Nenhum item com esse nome.',
+        kinds: { table: 'Bancada de trabalho', furnace: 'Fornalha', dye: 'Bancada de trabalho (tingir)' },
+        where: { table: 'na bancada', furnace: 'na fornalha', dye: 'na bancada' },
+        perCraft: 'Cada vez faz {n}',
+        recipes: 'Este item tem mais de uma receita:',
+        recipe: 'Receita {n}',
+        have: 'Quanto você tem',
+        each: '{n} por vez',
+        packs: 'Packs de {n}',
+        loose: 'Itens',
+        calculate: 'Calcular',
+        canMake: 'Dá para fazer',
+        once: '1 vez',
+        times: '{n} vezes',
+        madeBy: 'Fazendo a receita {times} {where}.',
+        // How many items, in packs, beside a result: "(2 packs e 5)".
+        packCount: { one: '1 pack', many: '{n} packs' },
+        andLoose: '{packs} e {n}',
+        first: 'Acaba primeiro: {list}.',
+        together: 'Acabam juntos: {list}.',
+        more: 'Para fazer mais uma vez, faltam: {list}.',
+        none: 'Ainda não dá para fazer nenhum. Para fazer uma vez, faltam: {list}.',
+        and: ' e ',
+        target: 'Item que você quer fazer',
+        materials: 'O que você tem',
+        materialsHint: 'Adicione o que você tem: troncos, minérios, o que for. A calculadora usa o que já está pronto e fabrica o resto.',
+        addPlaceholder: 'Adicionar material, ex.: tronco',
+        remove: 'Tirar {item}',
+        needTarget: 'Escolha o item que você quer fazer.',
+        needMaterials: 'Adicione pelo menos um material que você tem.',
+        noneMade: 'Com esses materiais não dá para fazer nenhum.',
+        orMore: 'ou mais',
+        steps: 'Passo a passo',
+        stepWhere: '{kind}, {times}',
+        left: 'Sobra',
+        nothingLeft: 'Não sobra nada.',
+        tooBig: 'Essa conta ficou grande demais para o navegador. Tente com menos materiais.',
+        chainNote: 'Quando um item tem mais de uma receita, a calculadora usa a mais comum e só passa para outra quando falta material. O passo a passo mostra o que ela escolheu.',
+        tips: [
+          'Um pack é uma pilha cheia: 64 da maioria dos itens, 16 de alguns (ovos, placas, baldes, pérolas de Ender) e 1 de ferramentas e armaduras. A calculadora já sabe o tamanho de cada um.',
+          'O combustível da fornalha não entra na conta.',
+          'São as receitas do Minecraft {version}, a versão do servidor. Ficam de fora o cortador de pedras, a bancada de ferraria e as receitas especiais (fogos de artifício, armaduras tingidas, cópias de mapas, livros e estandartes, desenhos no escudo e flechas com efeito).',
+          'Os itens próprios do servidor, como as armas pesadas, têm as receitas nos artigos da wiki.',
         ],
       },
     },
@@ -668,9 +736,9 @@ export const pt = {
         body: 'Esta wiki é para quem quer fundar um país e para quem ajuda a governar um. Se você só quer entrar num país, comprar e vender, a Wiki do Jogador tem tudo o que você precisa.',
         needsLabel: 'Antes de começar',
         needs: [
-          'Fundar um país custa ₲ 2.000. O Tutorial mostra cada passo, de /pais create até a primeira guerra.',
-          'Muita coisa fica só com o Fundador até ele liberar para um cargo, no menu de cargos do país: anexar território, depositar e sacar do banco, subir de nível e cuidar das guerras. Aprovar as lojinhas e escolher o imposto delas fica sempre com ele.',
-          'O Geo do país fica no banco do país. Use /pais bank deposit para guardar dinheiro lá.',
+          `Fundar um país custa ${fato('pais.fundar')}. O Tutorial mostra cada passo, de /pais criar até a primeira guerra.`,
+          'Muita coisa fica só com o Fundador até ele liberar para um cargo, no menu de cargos do país: anexar território, sacar do banco, subir de nível e cuidar das guerras. Aprovar as lojinhas e escolher o imposto delas fica sempre com ele.',
+          'O Geo do país fica no banco do país. Use /depositar (ou /pais banco depositar) para guardar dinheiro lá.',
         ],
       },
       countries: {
@@ -708,7 +776,7 @@ export const pt = {
       items: [
         'Fora dos países vale tudo: nada é protegido e qualquer um pode te atacar.',
         'Dentro dos países, ninguém ataca jogadores, a não ser numa guerra entre os dois lados.',
-        'Um país pode declarar guerra a outro que exista há mais de 24 horas e tenha 2 ou mais jogadores online.',
+        `Um país pode declarar guerra a outro que exista há mais de ${fato('guerra.idadeDias', 24)} horas e tenha ${fato('guerra.minOnline')} ou mais jogadores online.`,
         'O servidor não impõe nenhuma regra de roleplay.',
         'Cada país pode ter o nome que quiser, onde quiser, e ter suas próprias leis e filosofias.',
         'O comércio é dos jogadores: o servidor só compra itens comuns e vende os do Nether e do End.',
@@ -730,12 +798,24 @@ export const pt = {
     back: 'Voltar ao início',
   },
 
+  // The store's terms (/termos/), which every "Comprar" window links to; the text itself is src/legal/termos.md.
+  terms: {
+    meta: {
+      title: 'Termos da loja | GeoAnarchy',
+      description: 'Os termos e condições da loja do GeoAnarchy: entrega, duração, reembolso em até 7 dias, contestação e contato.',
+    },
+    chapter: 'Loja',
+    title: ['Termos', 'da loja'],
+    lead: 'O que vale para toda compra na loja do GeoAnarchy.',
+  },
+
   footer: {
     tagline: 'Um servidor de Minecraft brasileiro no mapa real da Terra. Quem controla são os jogadores.',
     siteTitle: 'Site',
     serverTitle: 'Servidor',
     communityTitle: 'Comunidade',
     liveMap: 'Mapa ao vivo',
+    terms: 'Termos da loja',
     status: 'Mapa ao vivo em',
     disclaimer: 'Não é um produto oficial do Minecraft. Não é aprovado nem associado à Mojang ou à Microsoft.',
   },

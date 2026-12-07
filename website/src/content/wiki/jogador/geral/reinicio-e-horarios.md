@@ -1,6 +1,6 @@
 ---
 title: Reinício e horários
-summary: O reinício diário das 06:05, os avisos antes dele, e os outros horários fixos do servidor (manutenção e impostos dos países, países abandonados, limpeza do chão).
+summary: O reinício diário das {{servidor.reinicio}}, os avisos antes dele, e os outros horários fixos do servidor (manutenção e impostos dos países, países abandonados, limpeza do chão).
 order: 10
 ---
 
@@ -8,7 +8,7 @@ Todos os horários são de **Brasília**.
 
 ## O reinício diário
 
-Todo dia, às **06:05**, o servidor **reinicia**. Todo mundo é desconectado, o servidor desliga, liga de novo e em poucos minutos já dá para entrar outra vez.
+Todo dia, às **{{servidor.reinicio}}**, o servidor **reinicia**. Todo mundo é desconectado, o servidor desliga, liga de novo e em poucos minutos já dá para entrar outra vez.
 
 Reiniciar todo dia deixa o servidor mais leve e rápido.
 
@@ -21,7 +21,7 @@ O chat e a barra acima dos itens avisam quanto falta:
 ### O que acontece com as suas coisas
 
 - **Nada se perde.** O mundo, os baús, o seu inventário, o seu dinheiro e os países são salvos antes de desligar.
-- **Os túmulos continuam** onde estavam. As 24 horas de cada túmulo continuam contando enquanto o servidor está desligado (são só alguns minutos).
+- **Os túmulos continuam** onde estavam. As {{tumulo.horas}} horas de cada túmulo continuam contando enquanto o servidor está desligado (são só alguns minutos).
 - **Estar em combate não importa:** ser desconectado pelo reinício não conta como sair em combate. Ninguém morre por isso.
 
 > **Dica:** quando o aviso de 1 minuto aparecer, pare num lugar seguro. Não comece uma viagem de barco ou uma luta.
@@ -33,9 +33,9 @@ Quando o servidor volta, o bot avisa no [Discord](/wiki/geral/discord/).
 | Horário | O que acontece |
 |---|---|
 | **04:00** | O servidor procura países abandonados (veja [Território e manutenção](/wiki/pais/paises/territorio/#países-abandonados)) |
-| **06:05** | Reinício diário |
-| **15:00** | Cada país paga a **manutenção** do território, e os membros pagam o **imposto** do país, se ele cobrar |
-| **A cada 10 minutos** | Limpeza dos itens soltos no chão, com um aviso 1 minuto antes (veja [Morrer e túmulos](/wiki/geral/morte-e-tumulos/#a-limpeza-do-chão)) |
+| **{{servidor.reinicio}}** | Reinício diário |
+| **{{pais.manutencaoHora}}** | Cada país paga a **manutenção** do território, e os membros pagam o **imposto** do país, se ele cobrar |
+| **A cada {{chao.limpezaMinutos}} minutos** | Limpeza dos itens soltos no chão, com um aviso 1 minuto antes (veja [Morrer e túmulos](/wiki/geral/morte-e-tumulos/#a-limpeza-do-chão)) |
 
 ## Ficar parado (AFK)
 

@@ -22,7 +22,7 @@ Quem joga no celular, no tablet ou no Minecraft do Windows usa o Bedrock. O que 
 3. **Entre com a senha.** Das próximas vezes, digite `/login <senha>`. O servidor não lembra de você: a senha é pedida em toda entrada.
 4. **Escolha o seu continente.** Logo depois do login, abre um mapa para você escolher onde começar. Tudo sobre isso está em [A primeira entrada](/wiki/geral/primeira-entrada/).
 
-> **Atenção:** você tem **60 segundos** para digitar o `/register` ou o `/login`. Depois disso, o jogo te desconecta e você precisa entrar de novo.
+> **Atenção:** você tem **{{login.segundos}} segundos** para digitar o `/register` ou o `/login`. Depois disso, o jogo te desconecta e você precisa entrar de novo.
 
 > **Apareceu "Invalid session" (sessão inválida)?** O seu nick é de uma conta original de outra pessoa: entre com outro nick.
 
@@ -53,6 +53,6 @@ O nick precisa ter de **3 a 17** caracteres: letras sem acento, números e `_`. 
 
 ## Contas por conexão
 
-Cada conexão de internet pode criar até **5 contas**, e até **5 pessoas** da mesma conexão podem jogar ao mesmo tempo. Irmãos ou amigos na mesma casa podem jogar juntos, cada um com a sua conta.
+Cada conexão de internet pode criar até **{{contas.porConexao}} contas**, e até **{{contas.porConexao}} pessoas** da mesma conexão podem jogar ao mesmo tempo. Irmãos ou amigos na mesma casa podem jogar juntos, cada um com a sua conta.
 
 > **Atenção:** é **uma conta por pessoa**. Ter mais de uma conta é proibido. Veja as [Regras](/wiki/geral/regras/).

@@ -31,7 +31,7 @@ Dentro de qualquer país, **ninguém pode atacar jogadores**, a não ser numa gu
 
 ### Um país é mais forte
 
-Um país tem membros para lutar junto, um banco para anexar território e lojinhas onde os membros vendem e compram (veja [Ter uma lojinha](/wiki/economia/ter-uma-lojinha/)). Entrar num país também vale **₲ 40** nas [missões](/wiki/geral/primeiros-passos/).
+Um país tem membros para lutar junto, um banco para anexar território e lojinhas onde os membros vendem e compram (veja [Ter uma lojinha](/wiki/economia/ter-uma-lojinha/)). Entrar num país também vale **{{missoes.pais}}** nas [missões](/wiki/geral/primeiros-passos/).
 
 ## Cada jogador, um país
 
@@ -39,7 +39,7 @@ Você pode ser membro de **um país por vez**. Para entrar em outro, precisa sai
 
 ## Ainda sem país?
 
-Fora dos países, nada protege as suas coisas. O que todo jogador novo ganha é a **proteção de novato**: por **20 minutos** de jogo, nenhum jogador pode te machucar. Ela não protege os seus blocos nem os seus baús, e acaba quando você entra num país. Use esse tempo para achar um país com `/recrutando`. Veja [A proteção de novato](/wiki/geral/primeiros-passos/#a-proteção-de-novato).
+Fora dos países, nada protege as suas coisas. O que todo jogador novo ganha é a **proteção de novato**: por **{{novato.protecaoMinutos}} minutos** de jogo, nenhum jogador pode te machucar. Ela não protege os seus blocos nem os seus baús, e acaba quando você entra num país. Use esse tempo para achar um país com `/recrutando`. Veja [A proteção de novato](/wiki/geral/primeiros-passos/#a-proteção-de-novato).
 
 ## Quer fundar um país?
 

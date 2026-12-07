@@ -3,6 +3,8 @@ import { defineConfig } from 'astro/config';
 // Astro's own Markdown processor. The package comes with Astro (it is not in package.json),
 // so this is always the version Astro itself uses.
 import { satteri, satteriHeadingIdsPlugin } from '@astrojs/markdown-satteri';
+import { fileURLToPath } from 'node:url';
+import { preencher } from './src/scripts/fatos.ts';
 
 // A note in a wiki article is a Markdown quote that starts with a bold label
 // ("> **Dica:** ..."). The label picks the note's look (src/styles/wiki.css): a tip, a
@@ -62,6 +64,20 @@ const wikiTables = {
   },
 };
 
+// The server's numbers (prices, limits, times) live once, in src/data/fatos.json. An article writes the
+// key, {{pais.fundar}}, and this writes the number, "₲ 2.000" (src/scripts/fatos.ts). It runs before the
+// other plugins see the text, and an unknown key stops the build with the article's name. Keys never go in a
+// heading: a heading's words are its address.
+/** @type {import('satteri').HastPluginDefinition} */
+const wikiFacts = {
+  name: 'wiki-facts',
+  text(node, ctx) {
+    if (!node.value.includes('{{')) return;
+    const where = ctx.fileURL ? fileURLToPath(ctx.fileURL) : '';
+    return { ...node, value: preencher(node.value, where) };
+  },
+};
+
 // Static site: every page is prerendered to plain HTML, CSS and JS in dist/.
 export default defineConfig({
   site: 'https://geoanarchy.net',
@@ -101,6 +117,6 @@ export default defineConfig({
   markdown: {
     syntaxHighlight: false,
     // The headings get their ids first, so the links to them can be written.
-    processor: satteri({ hastPlugins: [satteriHeadingIdsPlugin(), wikiNotes, wikiHeadingLinks, wikiTables] }),
+    processor: satteri({ hastPlugins: [wikiFacts, satteriHeadingIdsPlugin(), wikiNotes, wikiHeadingLinks, wikiTables] }),
   },
 });

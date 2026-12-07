@@ -1,6 +1,6 @@
 ---
 title: Todos os encantamentos
-summary: Os 45 encantamentos, categoria por categoria, com os itens em que servem e o que cada nível faz.
+summary: Os {{totais.encantamentos}} encantamentos, categoria por categoria, com os itens em que servem e o que cada nível faz.
 order: 3
 ---
 

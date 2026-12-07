@@ -7,6 +7,10 @@
 //
 // The price in the window is CentralCart's own, the one charged. The choices inside a
 // product (pack, item, tag) are found in CentralCart's catalogue by their Valor.
+//
+// A button inside a card marked data-buy-card (a VIP plan) also shows a copy of the card's
+// data-buy-about part (all its benefits) beside the form. A data-buy-see button ("Ver todos
+// os benefícios") opens the same window as the card's "Comprar" for the period on show.
 
 import type { BuySpec } from '../config/store';
 import { copyText, showToast } from './copy';
@@ -128,9 +132,11 @@ export function initBuy(): void {
   const deliver = $('[data-pix-deliver]');
   const doneText = $('[data-done-text]');
   const messageText = $('[data-message-text]');
+  const side = $('[data-buy-side]');
   const input = (name: string) => form.elements.namedItem(name) as HTMLInputElement;
 
   let spec: BuySpec | null = null;
+  let about: Element | null = null;
   let pixCode = '';
   let pollRun = 0;
   let needsDocument = false;
@@ -213,6 +219,7 @@ export function initBuy(): void {
   function show(step: Step): void {
     box.querySelectorAll<HTMLElement>('[data-step]').forEach((element) => {
       element.hidden = element.dataset.step !== step;
+      element.scrollTop = 0;
     });
     box.dataset.at = step;
     box.scrollTop = 0;
@@ -245,8 +252,15 @@ export function initBuy(): void {
     show('message');
   }
 
-  async function open(next: BuySpec): Promise<void> {
+  async function open(next: BuySpec, beside: Element | null): Promise<void> {
     spec = next;
+    about = beside;
+    const copy = beside?.cloneNode(true) as HTMLElement | undefined;
+    copy?.querySelectorAll('[data-buy-see]').forEach((button) => button.remove());
+    side.replaceChildren(...(copy ? [copy] : []));
+    side.hidden = !copy;
+    side.scrollTop = 0;
+    box.classList.toggle('with-side', Boolean(copy));
     pollRun++;
     form.reset();
     formError.hidden = true;
@@ -433,10 +447,17 @@ export function initBuy(): void {
     button.addEventListener('click', (event) => {
       event.preventDefault();
       try {
-        void open(JSON.parse(button.dataset.buy ?? '') as BuySpec);
+        void open(JSON.parse(button.dataset.buy ?? '') as BuySpec, button.closest('[data-buy-card]')?.querySelector('[data-buy-about]') ?? null);
       } catch {
         // A button with broken data: it stays a link to the store.
       }
+    });
+  });
+  document.querySelectorAll<HTMLButtonElement>('[data-buy-see]').forEach((button) => {
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      const buttons = button.closest('[data-buy-card]')?.querySelectorAll<HTMLElement>('[data-buy]') ?? [];
+      [...buttons].find((each) => each.offsetParent !== null)?.click();
     });
   });
 
@@ -456,7 +477,7 @@ export function initBuy(): void {
   });
   box.querySelectorAll('[data-buy-close]').forEach((button) => button.addEventListener('click', () => box.close()));
   $('[data-buy-retry]').addEventListener('click', () => {
-    if (spec) void open(spec);
+    if (spec) void open(spec, about);
   });
   // A click on the dimmed page around the window closes it.
   box.addEventListener('click', (event) => {

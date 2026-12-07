@@ -57,23 +57,24 @@ Letras embaralhadas (&k) não são aceitas: ninguém conseguiria ler o seu nome.
 
 | | Geo+ | Geo Ultra | Geo Ultra+ |
 |---|---|---|---|
-| Sentar, deitar e rastejar (/sit, /lay, /crawl) | Sim | Sim | Sim |
-| Brilho colorido em volta do personagem (/glow) | Sim | Sim | Sim |
+| Sentar, deitar e rastejar (/sentar, /deitar, /rastejar) | Sim | Sim | Sim |
+| Brilho colorido em volta do personagem (/brilho) | Sim | Sim | Sim |
 | Nome colorido (/nome) | Não | Sim | Sim |
-| Partículas (/pp) | Não | Sim | Sim |
-| Skins em uso ao mesmo tempo | 5 | 10 | 18 |
+| Partículas (/particulas) | Não | Sim | Sim |
+| Skins em uso ao mesmo tempo | {{vip.skins.geoPlus}} | {{vip.skins.ultra}} | {{vip.skins.ultraPlus}} |
 | Pacotes de skins | Natura, Glacial | + Caos, Void | + Angelical, Cristal |
-| Tags para escolher | 9 | 15 | 30 |
+| Tags para escolher | {{vip.tags.geoPlus}} | {{vip.tags.ultra}} | {{vip.tags.ultraPlus}} |
 | Estilo da tag | 9 cores | 9 cores e negrito | + 9 degradês |
-| Mensagens de kill para escolher | 6 | 10 | 20 (10 coloridas) |
-| Mensagens de entrada para escolher | Não | 6 | 6 |
-| Mensagens de morte para escolher | Não | Não | 5 |
-| Efeitos de morte para escolher | Não | 4 | 10 |
-| Efeitos de kill para escolher | Não | Não | 10 |
+| Mensagens de kill para escolher | {{vip.kills.geoPlus}} | {{vip.kills.ultra}} | {{vip.kills.ultraPlus}} (10 coloridas) |
+| Mensagens de entrada para escolher | Não | {{vip.entrada}} | {{vip.entrada}} |
+| Mensagens de morte para escolher | Não | Não | {{vip.mensagensMorte}} |
+| Efeitos de morte para escolher | Não | {{vip.efeitosMorte.ultra}} | {{vip.efeitosMorte.ultraPlus}} |
+| Efeitos de kill para escolher | Não | Não | {{vip.efeitosKill}} |
 | Nome colorido em itens (/nomeitem) | Não | Não | Sim |
 | Mesa de trabalho em qualquer lugar (/craft) | Não | Não | Sim |
-| XP a mais | Não | Não | +20% |
-| XP de habilidades a mais | Não | Não | +20% |
+| Bigorna em qualquer lugar (/anvil) | Não | Não | Sim |
+| XP a mais | Não | Não | +{{vip.xp}} |
+| XP de habilidades a mais | Não | Não | +{{vip.xpSkills}} |
 | Impulso de XP do mês (/impulso) | Não | Não | 1 por mês |
 
 ## Nome de item
@@ -84,11 +85,11 @@ O nome fica **no item**, para sempre, com quem estiver com ele: se outra pessoa 
 
 ## XP a mais
 
-O **Geo Ultra+** ganha **20% a mais de XP** das bolinhas de experiência e **20% a mais de XP de habilidades** (as do /skills). Funciona sozinho: não precisa ativar nada.
+O **Geo Ultra+** ganha **{{vip.xp}} a mais de XP** das bolinhas de experiência e **{{vip.xpSkills}} a mais de XP de habilidades** (as do /skills). Funciona sozinho: não precisa ativar nada.
 
 ## Impulso de XP
 
-Uma vez por mês, quem tem o **Geo Ultra+** pode dar **30% a mais de XP para todo mundo online, por 30 minutos**. Use **/impulso** (ou o botão no /vip) para ver se o seu está disponível, e clique em **Ativar agora**. Todos veem o aviso no chat e uma barra no topo da tela com o tempo que falta.
+Uma vez por mês, quem tem o **Geo Ultra+** pode dar **{{vip.impulso}} a mais de XP para todo mundo online, por {{vip.impulsoMinutos}} minutos**. Use **/impulso** (ou o botão no /vip) para ver se o seu está disponível, e clique em **Ativar agora**. Todos veem o aviso no chat e uma barra no topo da tela com o tempo que falta.
 
 - Só um impulso por vez no servidor: se já tem um rodando, o seu fica guardado para depois.
 - O mês é o do calendário (horário de Brasília): o impulso de novembro libera de novo no dia 1º de dezembro.
