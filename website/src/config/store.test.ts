@@ -93,9 +93,10 @@ test('what is charged is never more than the stated discount allows', () => {
   }
 });
 
-test('the monthly goal is R$ 200, and nothing has come in yet', () => {
+test('the monthly goal is R$ 200, and what came in is whole centavos (kept by hand)', () => {
   assert.equal(reais(store.goal.amount), '200,00');
-  assert.deepEqual(goalProgress(store.goal), { left: 20000, over: 0, percent: 0 });
+  assert.ok(Number.isInteger(store.goal.raised) && store.goal.raised >= 0);
+  assert.equal(goalProgress(store.goal).left, Math.max(0, store.goal.amount - store.goal.raised));
 });
 
 test('the goal counts down to zero, then counts what came in beyond it', () => {

@@ -19,11 +19,11 @@ export const store = {
     /** What it takes to keep the server running for a month. */
     amount: 20000,
     /**
-     * What has come in this month. Nothing can be bought yet, so nothing has. Until
+     * What has come in this month (R$ 109,34 on 2026-12-07, the owner's number). Until
      * payments are connected this number is kept by hand: raise it as money comes in,
      * and set it back to 0 when a new month starts.
      */
-    raised: 0,
+    raised: 10934,
   },
 
   /** The plans, cheapest first. `monthly` is the price of one month, in centavos. */
