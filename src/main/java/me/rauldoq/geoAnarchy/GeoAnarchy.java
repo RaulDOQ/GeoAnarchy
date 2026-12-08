@@ -88,6 +88,8 @@ public final class GeoAnarchy extends JavaPlugin {
     private volatile Economy economy = Economy.NONE;
     private me.rauldoq.geoAnarchy.game.LoginSpot loginSpot;
     private me.rauldoq.geoAnarchy.game.WarCries warCries;
+    private me.rauldoq.geoAnarchy.game.SeasonalEvents seasonalEvents;
+    private me.rauldoq.geoAnarchy.game.SupplyDrops supplyDrops;
 
     @Override
     public void onEnable() {
@@ -156,7 +158,23 @@ public final class GeoAnarchy extends JavaPlugin {
             cry.setExecutor(warCries);
             cry.setTabCompleter(warCries);
         }
+        // t61: /recompensa (/bounty): Geos on a player's head, paid to whoever kills them; checked every five minutes
+        me.rauldoq.geoAnarchy.game.Bounties bounties = new me.rauldoq.geoAnarchy.game.Bounties(this);
+        PluginCommand bounty = getCommand("recompensa");
+        if (bounty != null) {
+            bounty.setExecutor(bounties);
+            bounty.setTabCompleter(bounties);
+        }
+        getServer().getPluginManager().registerEvents(bounties, this);
+        Bukkit.getScheduler().runTaskTimer(this, bounties::run, 20L * 60, 20L * 300);
         getServer().getPluginManager().registerEvents(new me.rauldoq.geoAnarchy.game.EnderChestRule(this, this::messages, () -> countries), this);
+        // t179: road signs: "[Lisboa]" on a sign's first line shows the way and the distance (lugares.txt + countries)
+        try {
+            getServer().getPluginManager().registerEvents(new me.rauldoq.geoAnarchy.game.DirectionSigns(this::messages,
+                    () -> countries, getResource("lugares.txt")), this);
+        } catch (java.io.IOException | RuntimeException error) {
+            getLogger().log(Level.WARNING, "Direction signs are off: lugares.txt could not be read.", error);
+        }
         getServer().getPluginManager().registerEvents(new JoinListener(this), this);
         // a new player's first minutes: the continent they start on, then the guide book
         onboarding = me.rauldoq.geoAnarchy.onboarding.Onboarding.create(this);
@@ -174,6 +192,13 @@ public final class GeoAnarchy extends JavaPlugin {
         // The weekly rankings: worked out every few minutes, and the week ends on Monday at 00:00 (São Paulo).
         weekly = new Weekly(this, ranks, System::currentTimeMillis);
         Bukkit.getScheduler().runTaskTimer(this, weekly::tick, 20L * 30, 20L * 60);
+        // t73: the seasonal events of eventos.yml (Natal, Carnaval, Festa Junina), checked every minute
+        seasonalEvents = new me.rauldoq.geoAnarchy.game.SeasonalEvents(this, System::currentTimeMillis);
+        getServer().getPluginManager().registerEvents(seasonalEvents, this);
+        Bukkit.getScheduler().runTaskTimer(this, seasonalEvents::tick, 20L * 20, 20L * 60);
+        // t77: supply drops in open land (suprimentos.yml), checked every two seconds
+        supplyDrops = new me.rauldoq.geoAnarchy.game.SupplyDrops(this, System::currentTimeMillis);
+        Bukkit.getScheduler().runTaskTimer(this, supplyDrops::tick, 20L * 30, 40L);
         coffee = new Coffee(this);
         getServer().getPluginManager().registerEvents(coffee, this);
         // the drunk look of BreweryX drinks: a warped screen, falls and hiccups
@@ -272,6 +297,9 @@ public final class GeoAnarchy extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        if (supplyDrops != null) {
+            supplyDrops.stop();
+        }
         if (loginSpot != null) {
             loginSpot.putBackAll();
         }
@@ -413,5 +441,13 @@ public final class GeoAnarchy extends JavaPlugin {
 
     public Economy economy() {
         return economy;
+    }
+
+    public me.rauldoq.geoAnarchy.game.SeasonalEvents seasonalEvents() {
+        return seasonalEvents;
+    }
+
+    public me.rauldoq.geoAnarchy.game.SupplyDrops supplyDrops() {
+        return supplyDrops;
     }
 }

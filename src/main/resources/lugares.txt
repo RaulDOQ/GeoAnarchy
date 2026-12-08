@@ -1,0 +1,63 @@
+# t179: places a direction sign knows ([Lisboa]): the 62 capitals of the achievements. name;x;z
+Aracaju;-3796;1121
+Assunção;-5896;2587
+Atenas;2430;-3890
+Bangkok;10291;-1409
+Belém;-4965;149
+Belo Horizonte;-4499;2039
+Berlim;1373;-5378
+Boa Vista;-6213;-289
+Bogotá;-7585;-482
+Brasília;-4903;1617
+Buenos Aires;-5978;3543
+Cairo;3199;-3077
+Camberra;15271;3613
+Campo Grande;-5593;2096
+Caracas;-6851;-1073
+Cidade do México;-10151;-1990
+Cuiabá;-5744;1598
+Curitiba;-5046;2604
+Florianópolis;-4971;2826
+Fortaleza;-3945;382
+Goiânia;-5045;1709
+Havana;-8434;-2367
+Jacarta;10941;636
+João Pessoa;-3568;729
+La Paz;-6975;1689
+Lima;-7889;1234
+Lisboa;-936;-3965
+Londres;-13;-5274
+Luanda;1361;905
+Macapá;-5230;-4
+Maceió;-3659;990
+Madri;-379;-4139
+Manaus;-6146;319
+Maputo;3335;2659
+Montevidéu;-5751;3574
+Moscou;3852;-5709
+Nairóbi;3771;132
+Natal;-3606;593
+Nova Délhi;7906;-2930
+Ottawa;-7751;-4651
+Palmas;-4949;1043
+Paris;241;-5003
+Pequim;11920;-4086
+Porto Alegre;-5245;3076
+Porto Velho;-6543;897
+Pretória;2891;2637
+Quito;-8035;19
+Recife;-3571;824
+Riad;4780;-2531
+Rio Branco;-6945;1021
+Rio de Janeiro;-4421;2346
+Roma;1280;-4291
+Salvador;-3943;1329
+Santiago;-7237;3425
+São Luís;-4537;259
+São Paulo;-4775;2412
+Seul;13003;-3847
+Teresina;-4383;521
+Tóquio;14300;-3653
+Vitória;-4128;2080
+Washington;-7889;-3984
+Wellington;17897;4228

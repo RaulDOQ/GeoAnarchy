@@ -1,0 +1,40 @@
+# Eventos sazonais do GeoAnarchy.
+# Enquanto um evento está no ar:
+#  - um aviso no chat quando ele começa e quando acaba (e para quem entrar no meio dele), e um post no Discord;
+#  - XP de skills a mais para todos (pelo "/skills admin boost" do GeoSkills);
+#  - todo mundo que jogar durante ele ganha a tag do ano do evento (pelo GeoUltra), uma vez só;
+#  - o anúncio diz qual é a bebida da festa (as receitas do BreweryX valem o ano todo).
+# As datas são de São Paulo: o evento começa às 00:00 do primeiro dia e acaba às 24:00 do último.
+# Uma data é "MM-DD" (mês-dia) ou "pascoa-N" / "pascoa+N" (N dias antes ou depois da Páscoa daquele ano).
+# A equipe vê as próximas datas com /geoanarchy evento, e testa com /geoanarchy evento <nome> iniciar|parar.
+# Este arquivo é lido de novo sozinho quando muda (no máximo um minuto depois).
+
+# false = nenhum evento começa sozinho (o /geoanarchy evento <nome> iniciar continua funcionando).
+ligado: true
+# Quanto de XP de skills a mais durante um evento, em %. 0 = nenhum.
+bonus-xp: 25
+# O id do canal do Discord do anúncio. 0 = o canal de status (discord.channels.status do config.yml, onde o bot avisa
+# que o servidor ligou).
+discord-canal: 0
+
+eventos:
+  natal:
+    nome: "Natal"
+    inicio: "12-20"
+    fim: "12-26"
+    bebida: "Ponche de Natal"
+    # A tag do GeoUltra; {ano} vira o ano do evento (natal-2026).
+    tag: "natal-{ano}"
+  carnaval:
+    nome: "Carnaval"
+    # Da sexta antes do Carnaval até a Quarta-feira de Cinzas (em 2027: 5 a 10 de fevereiro).
+    inicio: "pascoa-51"
+    fim: "pascoa-46"
+    bebida: "Caipirinha"
+    tag: "carnaval-{ano}"
+  festa-junina:
+    nome: "Festa Junina"
+    inicio: "06-01"
+    fim: "06-30"
+    bebida: "Quentão"
+    tag: "festa-junina-{ano}"

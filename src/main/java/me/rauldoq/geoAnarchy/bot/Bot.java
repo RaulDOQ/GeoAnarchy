@@ -170,10 +170,12 @@ public final class Bot extends ListenerAdapter implements AlertService.Sender {
         Settings settings = plugin.settings();
         plugin.getLogger().info("Discord bot ready as " + event.getJDA().getSelfUser().getName()
                 + " in " + event.getJDA().getGuilds().size() + " server(s).");
-        if (settings.statusChannel() != 0) {
-            publishStatus(plugin::onMain, () -> plugin.messages().text("status.online", "version", Bukkit.getMinecraftVersion(),
-                    "players", String.valueOf(Bukkit.getOnlinePlayers().size())),
-                    text -> deliveryCallback(() -> announce(settings.statusChannel(), text)));
+        if (settings.onlineChannel() != 0) {
+            publishStatus(plugin::onMain, () -> maintenance()
+                            ? plugin.messages().text("status.maintenance", "version", Bukkit.getMinecraftVersion())
+                            : plugin.messages().text("status.online", "version", Bukkit.getMinecraftVersion(),
+                                    "players", String.valueOf(Bukkit.getOnlinePlayers().size())),
+                    text -> deliveryCallback(() -> announce(settings.onlineChannel(), text)));
         }
         // t143: the supporter role is checked at every start (a warning now if the bot may not give it), then the roles
         // that waited for the bot are given
@@ -184,6 +186,18 @@ public final class Bot extends ListenerAdapter implements AlertService.Sender {
         for (String waiting : List.copyOf(supporterWaiting)) {
             supporterWaiting.remove(waiting);
             giveSupporterRole(waiting);
+        }
+    }
+
+    /** True while the Maintenance plugin (kennytv) has maintenance on. Read by reflection: without it, false. */
+    static boolean maintenance() {
+        if (!Bukkit.getPluginManager().isPluginEnabled("Maintenance")) return false;
+        try {
+            Object api = Class.forName("eu.kennytv.maintenance.api.MaintenanceProvider").getMethod("get").invoke(null);
+            return api != null && (Boolean) Class.forName("eu.kennytv.maintenance.api.Maintenance")
+                    .getMethod("isMaintenance").invoke(api);
+        } catch (ReflectiveOperationException | RuntimeException error) {
+            return false;
         }
     }
 

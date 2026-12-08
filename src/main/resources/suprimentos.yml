@@ -1,0 +1,31 @@
+# Suprimentos: de tempos em tempos um baú cai em terra livre, para puxar a luta para fora dos países.
+# O lugar é sorteado perto de um jogador online que está fora de qualquer país: fora de todos os países (Lands), dentro
+# da borda do mundo, em chão seco (nunca na água ou na lava) e só no ar (nunca no lugar de um bloco).
+# Ele é anunciado no chat, com x e z, e marcado no mapa ao vivo alguns minutos antes de cair. O baú some, com o que
+# sobrar dentro, depois de dura-minutos ou quando esvaziar.
+# A equipe solta um agora com /geoanarchy suprimento agora (sem esperar a hora nem o mínimo de jogadores).
+# Este arquivo é lido de novo sozinho quando muda.
+
+# false = nenhum cai sozinho.
+ligado: true
+# No máximo um a cada tantas horas (um por vez). Depois de um restart, o primeiro vem depois desse tempo.
+a-cada-horas: 3
+# Só cai com pelo menos tantos jogadores online.
+minimo-jogadores: 5
+# A distância do jogador sorteado, em blocos.
+distancia-minima: 300
+distancia-maxima: 1500
+# Minutos entre o aviso e a queda.
+aviso-minutos: 5
+# Minutos que o baú fica no chão (some antes se esvaziar).
+dura-minutos: 30
+# O que vem no baú: uma linha por item, "ITEM mínimo-máximo" (nomes do Minecraft em inglês). Numa linha com "/", o
+# plugin sorteia um dos itens. ENCHANTED_BOOK = um livro com um encantamento comum do jogo, nível 1 ou 2.
+# Nada de Geos, netherite ou itens dos nossos plugins.
+itens:
+  - "IRON_INGOT 4-10"
+  - "GOLD_INGOT 2-6"
+  - "BREAD 8-16 / COOKED_BEEF 6-12 / COOKED_PORKCHOP 6-12"
+  - "ARROW 16-32"
+  - "ENCHANTED_BOOK 1"
+  - "GOLDEN_APPLE 1"

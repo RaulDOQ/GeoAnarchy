@@ -646,6 +646,25 @@ public final class LandsHook implements Countries, Listener {
         }, Optional.empty());
     }
 
+    /** t61: a country of one is a country of the other, shares its nation, or is allied to it (or to its nation). */
+    @Override
+    public boolean friends(UUID one, UUID other) {
+        return quietly(() -> {
+            for (Land mine : countriesOf(one)) {
+                for (Land theirs : countriesOf(other)) {
+                    for (MemberHolder a : mine.getNation() == null ? List.<MemberHolder>of(mine) : List.of(mine, mine.getNation())) {
+                        for (MemberHolder b : theirs.getNation() == null ? List.<MemberHolder>of(theirs) : List.of(theirs, theirs.getNation())) {
+                            if (a.getULID().equals(b.getULID()) || a.isAlly(b)) {
+                                return true;
+                            }
+                        }
+                    }
+                }
+            }
+            return false;
+        }, false);
+    }
+
     private static boolean member(War war, LandPlayer player) {
         return player.getLands().stream().anyMatch(land -> side(war, land));
     }

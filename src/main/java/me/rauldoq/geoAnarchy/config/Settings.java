@@ -9,7 +9,7 @@ import java.util.Optional;
 
 /** Everything in config.yml, read once. A reload builds a new one. */
 public record Settings(
-        String token, long guildId, String activity, long warChannel, long statusChannel, long rankingsChannel,
+        String token, long guildId, String activity, long warChannel, long statusChannel, long onlineChannel, long rankingsChannel,
         long reportsChannel, long feedbackChannel, long supporterRole,
         String invite, String map, String site,
         int codeMinutes, int maxAttempts, int lockMinutes, String linkRole, boolean syncNickname,
@@ -51,6 +51,9 @@ public record Settings(
                 c.getString("discord.activity", "GeoAnarchy.net"),
                 c.getLong("discord.channels.war", 0),
                 c.getLong("discord.channels.status", 0),
+                // the "server on" message (green, or yellow under maintenance): its own channel, built in, as the live
+                // config.yml has no such key; 0 = off. The status channel stays the seasonal events' fallback.
+                channel(c.get("discord.channels.online", 1579363347764088832L)),
                 channel(c.get("discord.channels.rankings")),
                 channel(c.get("discord.channels.reports")),
                 // t136 /feedback: the staff's channel built in, as the live config.yml has no such key; 0 = off

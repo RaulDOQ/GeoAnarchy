@@ -5,7 +5,7 @@ api-version: '1.21'
 author: RaulDOQ
 description: Discord, alertas e utilidades do servidor GeoAnarchy.
 # None of these is required. Each part of the plugin switches itself on when its plugin is present.
-softdepend: [Vault, Lands, GeoEconomy, LuckPerms, Essentials, PlaceholderAPI, AuthMe, BreweryX, GSit, CentralCart, VentureChat, MarriageMaster]
+softdepend: [Vault, Lands, GeoEconomy, LuckPerms, Essentials, PlaceholderAPI, AuthMe, BreweryX, GSit, CentralCart, VentureChat, MarriageMaster, Maintenance]
 
 commands:
   vincular:
@@ -105,10 +105,16 @@ commands:
     description: O seu grito de guerra (Geo Ultra+), no fim do anúncio das guerras que você declarar.
     usage: /<command> <texto> | /<command> limpar
     aliases: [grito]
+  # t61: bounties; "remover" (staff) needs geoanarchy.recompensa.remover
+  recompensa:
+    description: Põe Geos pela cabeça de um jogador (quem matar leva tudo) ou mostra as maiores recompensas.
+    usage: /<command> [<jogador> <valor>]
+    aliases: [bounty, recompensas]
+    permission: geoanarchy.recompensa
   # No permission here: the subcommands check their own (geoanarchy.admin; playermode also for whoever is in it).
   geoanarchy:
     description: Administração do plugin GeoAnarchy.
-    usage: /<command> <reload|status|cafe|rebaixar|semana|marco|apoiador <jogador>|playermode [on|off]>
+    usage: /<command> <reload|status|cafe|rebaixar|semana|marco|apoiador <jogador>|evento [<nome> iniciar|parar]|suprimento agora|playermode [on|off]>
 
 permissions:
   geoanarchy.darvip:
@@ -128,6 +134,12 @@ permissions:
     default: true
   geoanarchy.grito.limpar:
     description: "Apagar o grito de guerra de outro jogador (/grito limpar <jogador>)."
+    default: op
+  geoanarchy.recompensa:
+    description: Usar /recompensa (ou /bounty) para pôr recompensas e ver as maiores.
+    default: true
+  geoanarchy.recompensa.remover:
+    description: "Remover as recompensas pela cabeça de um jogador, devolvidas inteiras (/recompensa remover <jogador>)."
     default: op
   geoanarchy.comecar.admin:
     description: "Zerar a escolha de continente de um jogador (/comecar reiniciar <jogador>), para testar."

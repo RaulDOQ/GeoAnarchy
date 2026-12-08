@@ -76,7 +76,97 @@ public final class Database implements AutoCloseable {
                     + "player TEXT NOT NULL, nonce TEXT NOT NULL, winner TEXT NOT NULL, winner_name TEXT NOT NULL, "
                     + "loser_name TEXT NOT NULL, owed INTEGER NOT NULL, taken INTEGER NOT NULL DEFAULT 0, "
                     + "attempt INTEGER NOT NULL DEFAULT 0, pending INTEGER NOT NULL DEFAULT 0, told INTEGER NOT NULL DEFAULT 0)");
+            // t61 bounties (game/Bounties): one row per post. open = 0 while its money is being taken, 1 once it is.
+            statement.execute("CREATE TABLE IF NOT EXISTS bounties (id INTEGER PRIMARY KEY AUTOINCREMENT, target TEXT NOT NULL, "
+                    + "target_name TEXT NOT NULL, poster TEXT NOT NULL, cents INTEGER NOT NULL, at INTEGER NOT NULL, "
+                    + "open INTEGER NOT NULL DEFAULT 0)");
         }
+    }
+
+    // ---- t61: bounties ----
+
+    /** One post of a bounty: {@code cents} from {@code poster} on {@code target}'s head, since {@code at}. */
+    public record Bounty(long id, UUID target, String targetName, UUID poster, long cents, long at, boolean open) {
+    }
+
+    /** A target and the sum of the bounties on them, for the top list. */
+    public record BountyTotal(UUID target, String name, long cents) {
+    }
+
+    /** A new post, saved before its money is taken (not open yet). @return its id */
+    public synchronized long addBounty(UUID target, String targetName, UUID poster, long cents, long at) {
+        update("INSERT INTO bounties (target, target_name, poster, cents, at) VALUES (?, ?, ?, ?, ?)",
+                target.toString(), targetName, poster.toString(), cents, at);
+        long[] id = {0};
+        read("SELECT last_insert_rowid()", rows -> id[0] = rows.getLong(1));
+        return id[0];
+    }
+
+    /** Its money was taken: it is on the target's head now. */
+    public synchronized void openBounty(long id) {
+        update("UPDATE bounties SET open = 1 WHERE id = ?", id);
+    }
+
+    /** A post whose money was never taken. */
+    public synchronized void dropBounty(long id) {
+        update("DELETE FROM bounties WHERE id = ? AND open = 0", id);
+    }
+
+    /** Posts whose money may still be on its way (a failure or a restart in between). */
+    public synchronized List<Bounty> unopenedBounties() {
+        return bounties("WHERE open = 0", new Object[0]);
+    }
+
+    /** Open posts on a target. */
+    public synchronized List<Bounty> bountiesOn(UUID target) {
+        return bounties("WHERE open = 1 AND target = ?", new Object[]{target.toString()});
+    }
+
+    /** Open posts made before this moment. */
+    public synchronized List<Bounty> bountiesBefore(long at) {
+        return bounties("WHERE open = 1 AND at < ?", new Object[]{at});
+    }
+
+    private List<Bounty> bounties(String where, Object[] values) {
+        List<Bounty> out = new ArrayList<>();
+        read("SELECT id, target, target_name, poster, cents, at, open FROM bounties " + where + " ORDER BY id", rows ->
+                out.add(new Bounty(rows.getLong(1), UUID.fromString(rows.getString(2)), rows.getString(3),
+                        UUID.fromString(rows.getString(4)), rows.getLong(5), rows.getLong(6), rows.getInt(7) == 1)), values);
+        return out;
+    }
+
+    /** The targets with the most on their heads, the biggest first. */
+    public synchronized List<BountyTotal> bountyTop(int limit) {
+        List<BountyTotal> out = new ArrayList<>();
+        read("SELECT target, MAX(target_name), SUM(cents) FROM bounties WHERE open = 1 GROUP BY target ORDER BY 3 DESC, 2 LIMIT ?",
+                rows -> out.add(new BountyTotal(UUID.fromString(rows.getString(1)), rows.getString(2), rows.getLong(3))), limit);
+        return out;
+    }
+
+    /**
+     * Open posts leave the table and their money becomes owed (the owed table, which {@code OwedRefunds} pays), all at
+     * once: the killer gets the sum, or each poster gets back {@code percent} of their own. @return the cents moved
+     */
+    public synchronized long settleBounties(List<Bounty> posts, UUID to, int percent, String reason, long at) {
+        long[] moved = {0};
+        transaction(() -> {
+            long sum = 0;
+            for (Bounty post : posts) {
+                if (count("SELECT COUNT(*) FROM bounties WHERE id = ? AND open = 1", post.id()) == 1) {
+                    update("DELETE FROM bounties WHERE id = ?", post.id());
+                    long back = post.cents() * percent / 100;
+                    if (to == null && back > 0) {
+                        update("INSERT INTO owed (minecraft, cents, reason, at) VALUES (?, ?, ?, ?)", post.poster().toString(), back, reason, at);
+                    }
+                    sum += back;
+                }
+            }
+            if (to != null && sum > 0) {
+                update("INSERT INTO owed (minecraft, cents, reason, at) VALUES (?, ?, ?, ?)", to.toString(), sum, reason, at);
+            }
+            moved[0] = sum;
+        });
+        return moved[0];
     }
 
     // ---- t139: war stakes ----

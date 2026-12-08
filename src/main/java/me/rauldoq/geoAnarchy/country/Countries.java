@@ -110,6 +110,14 @@ public interface Countries {
     }
 
     /**
+     * t61: two players are on the same side: a country of one is a country of the other, in the same nation, or allied
+     * to it (Lands' alliances, a nation's included). Without Lands, never.
+     */
+    default boolean friends(UUID one, UUID other) {
+        return false;
+    }
+
+    /**
      * t140: runs the player's /lands create or rename; once Lands has given one of their countries this plain name,
      * that country keeps the gradient ({@code baked}), or loses the one it had when {@code baked} is null (then
      * {@code plain} is null too and any new name counts).

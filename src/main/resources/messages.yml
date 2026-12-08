@@ -73,7 +73,7 @@ game:
   vip-order-error: "<prefix><red>Não deu para anotar a entrega <white><order></white>, então nada foi dado. Veja o console.</red>"
 
   # ---- Administração ----
-  admin-usage: "<prefix><gray>Uso: /geoanarchy reload, /geoanarchy status, /geoanarchy cafe <jogador> <qualidade>, /geoanarchy rebaixar <país> <níveis>, /geoanarchy semana (fecha a semana dos rankings agora), /geoanarchy marco <jogador> <tag>, /geoanarchy apoiador <jogador> (marca quem já comprou na loja) ou /geoanarchy playermode on|off (modo jogador)"
+  admin-usage: "<prefix><gray>Uso: /geoanarchy reload, /geoanarchy status, /geoanarchy cafe <jogador> <qualidade>, /geoanarchy rebaixar <país> <níveis>, /geoanarchy semana (fecha a semana dos rankings agora), /geoanarchy marco <jogador> <tag>, /geoanarchy apoiador <jogador> (marca quem já comprou na loja), /geoanarchy evento [<nome> iniciar|parar] (eventos sazonais), /geoanarchy suprimento agora ou /geoanarchy playermode on|off (modo jogador)"
 
   # ---- Apoiadores: quem comprou na loja ganha o cargo de apoiador no Discord vinculado (/geoanarchy apoiador) ----
   supporter-marked: "<prefix><green><white><player></white> agora é apoiador (guardado em supporters.yml).</green>"
@@ -177,6 +177,8 @@ game:
   # ---- t146 /ec (Geo Ultra+): o baú do Fim de qualquer lugar, nunca em combate nem em terra inimiga numa guerra ----
   ec-in-combat: "<prefix><red>Em combate o /ec não abre. Espere o combate acabar.</red>"
   ec-enemy-land: "<prefix><red>Em terra inimiga durante a guerra o /ec não abre. Saia de <white><country></white> primeiro.</red>"
+  # ---- t179 placas de direção: "[Lisboa]" na 1ª linha de uma placa; <lugar> é o nome que o jogador escreveu ----
+  placa-desconhecida: "<prefix><red>Lugar desconhecido: <white><lugar></white>. Use uma capital ou o nome de um país.</red>"
   # /reportar: a equipe online sempre recebe; para o Discord vai uma denúncia por jogador por minuto.
   report-wait: "<prefix><yellow>A equipe online recebeu, mas para o Discord vai uma denúncia por minuto. Espere um pouco para mandar outra."
   # t136 /feedback (ou /avaliar) <0-10> <texto>: vai para o Discord da equipe. <command> é /feedback ou /avaliar, como o
@@ -338,6 +340,66 @@ game:
   # Notícias para todos os jogadores online. Um texto vazio ("") desliga a notícia.
   news-upkeep-lost: "<prefix><white><country></white> <gray>não pagou a manutenção e perdeu <white><amount></white> chunk(s), que agora estão livres."
 
+  # ---- t73 Eventos sazonais (as datas, a bebida e a tag ficam no eventos.yml) ----
+  # Para todos online no começo e no fim. <event> Natal, <end> o último dia (dd/mm), <xp> o bônus de XP de skills,
+  # <tag> "Natal 2026", <drink> a bebida da festa.
+  event-start: "<prefix><gold><bold><event> no GeoAnarchy!</bold></gold> <gray>Até <white><end></white>: XP de skills <white>+<xp>%</white>, a tag <white><tag></white> para quem jogar e a bebida da festa, <white><drink></white>."
+  event-end: "<prefix><gold><event>: fim de festa!</gold> <gray>Quem jogou ganhou a tag <white><tag></white>. Até o ano que vem!"
+  # Para quem entra durante o evento. "" = nada.
+  event-join: "<prefix><gold><event> no GeoAnarchy</gold> <gray>até <white><end></white>: XP de skills <white>+<xp>%</white>, a tag <white><tag></white> e a bebida da festa, <white><drink></white>."
+  # Para a equipe: /geoanarchy evento [nome iniciar|parar]
+  event-list-head: "<prefix><gold>Eventos sazonais</gold> <gray>(as datas ficam no eventos.yml)"
+  event-list-line: "<dark_gray> • </dark_gray><white><key></white> <gray>· <event>: <from> a <to> de <year></gray><green><state>"
+  event-list-on: " (no ar até <end>)"
+  event-off: "<prefix><yellow>No eventos.yml, ligado: false: nenhum evento começa sozinho.</yellow>"
+  event-usage: "<prefix><gray>Teste: <white>/geoanarchy evento <nome> iniciar</white> (fora das datas, dura o mesmo que o evento) e <white>/geoanarchy evento <nome> parar</white> (nas datas dele, só volta sozinho no ano que vem)."
+  event-started: "<prefix><green><event> começou agora e vai até <end>.</green>"
+  event-stopped: "<prefix><gray><event> parou. Se estava nas datas dele, só volta sozinho no ano que vem."
+  event-not-running: "<prefix><gray><event> não está no ar."
+  event-unknown: "<prefix><red>Não existe o evento <white><key></white> no eventos.yml. Os eventos: <white><keys></white>.</red>"
+
+  # ---- t77 Suprimentos (os números e o que vem no baú ficam no suprimentos.yml) ----
+  # Para todos online, alguns minutos antes de cair, e quando cai.
+  supply-soon: "<prefix><gold>Um suprimento vai cair em <white><x>, <z></white> em <minutes> minutos.</gold> <gray>Está no mapa ao vivo (/mapa). Fora dos países vale tudo: chegue primeiro."
+  supply-fell: "<prefix><gold>O suprimento caiu em <white><x>, <y>, <z></white>!</gold> <gray>O baú some em <minutes> minutos ou quando esvaziar."
+  supply-cancelled: "<prefix><gray>O suprimento de <white><x>, <z></white> não caiu: o lugar deixou de estar livre."
+  # O nome do baú (e do ponto no mapa ao vivo).
+  supply-chest: "Suprimento"
+  # Para a equipe: /geoanarchy suprimento agora
+  supply-usage: "<prefix><gray>Uso: <white>/geoanarchy suprimento agora</white> solta um suprimento agora (sem esperar a hora nem o mínimo de jogadores)."
+  supply-searching: "<prefix><gray>Procurando um lugar seco e livre perto de <white><player></white>..."
+  supply-busy: "<prefix><gray>Já tem um suprimento a caminho ou no chão. Espere ele sumir."
+  supply-no-player: "<prefix><red>Ninguém online está fora dos países, no mundo da Terra e no Sobrevivência: não há de onde sortear o lugar.</red>"
+  supply-no-spot: "<prefix><red>Não achei um lugar seco e livre perto de <white><player></white>. Tente de novo.</red>"
+
+  # ---- t61 Recompensas: /recompensa (os números ficam no recompensas.yml) ----
+  bounty-usage: "<prefix><gray>Uso: <white>/recompensa <jogador> <valor></white> põe Geos pela cabeça de alguém (mínimo <min>); quem matar leva tudo. <white>/recompensa</white> mostra as maiores."
+  bounty-top-head: "<prefix><gold>Recompensas</gold> <gray>· quem matar leva tudo (menos o país do alvo e os aliados)"
+  bounty-top-line: "<gray><rank>.</gray> <white><player></white> <dark_gray>-</dark_gray> <gold><amount></gold>"
+  bounty-top-empty: "<prefix><gray>Ninguém tem recompensa pela cabeça agora. Ponha uma com <white>/recompensa <jogador> <valor></white>."
+  bounty-posted: "<prefix><green>Recompensa posta: <white><amount></white> pela cabeça de <white><player></white>.</green> <gray>Total agora: <gold><total></gold>. Se ninguém matar em <days> dias, ela volta para você, menos <fee>%."
+  # Para todos online, quando uma recompensa é do tamanho do "anuncio" do recompensas.yml ou maior. Quem pôs não aparece.
+  bounty-announce: "<prefix><gold>Recompensa!</gold> <gray>Puseram <gold><amount></gold> pela cabeça de <white><player></white> (total <gold><total></gold>). Quem matar leva: <white>/recompensa</white>"
+  bounty-too-low: "<prefix><red>Uma recompensa é de no mínimo <min>.</red>"
+  bounty-bad-amount: "<prefix><red><white><typed></white> não é um valor. Exemplos: 500, 1500, 2k.</red>"
+  bounty-unknown: "<prefix><red><white><player></white> nunca entrou no servidor.</red>"
+  bounty-self: "<prefix><red>Você não pode pôr recompensa pela sua própria cabeça.</red>"
+  bounty-own-country: "<prefix><red><white><player></white> é do seu país: não dá para pôr recompensa pela cabeça dele.</red>"
+  bounty-not-enough: "<prefix><red>Você não tem <amount>. Seu dinheiro: <balance>.</red>"
+  bounty-no-economy: "<prefix><red>A economia não está disponível agora. Tente daqui a pouco.</red>"
+  bounty-error: "<prefix><red>Não deu para salvar a recompensa. Se o dinheiro saiu, ela aparece sozinha em alguns minutos; se não saiu, tente de novo.</red>"
+  # Para quem matou o alvo.
+  bounty-claimed: "<prefix><gold>Você matou <white><player></white> e levou a recompensa: <amount>!</gold>"
+  # Para todos online, quando a recompensa levada é do tamanho do "anuncio" ou maior.
+  bounty-claimed-all: "<prefix><white><killer></white> <gray>matou <white><player></white> e levou a recompensa de <gold><amount></gold>!"
+  # Para quem matou, quando ele é do país do alvo, da nação dele ou de um país aliado.
+  bounty-kept: "<prefix><gray>A recompensa por <white><player></white> (<gold><amount></gold>) continua: quem é do país dele ou de um aliado não leva."
+  # Para quem pôs, se estiver online quando a recompensa vence.
+  bounty-expired: "<prefix><gray>Ninguém matou <white><player></white> em <days> dias: <gold><amount></gold> da sua recompensa voltaram para você (menos <fee>%)."
+  # Para a equipe: /recompensa remover <jogador>
+  bounty-removed: "<prefix><gray>As recompensas pela cabeça de <white><player></white> (<gold><amount></gold>) foram removidas e devolvidas inteiras a quem pôs."
+  bounty-none: "<prefix><gray><white><player></white> não tem recompensa pela cabeça."
+
 
 discord:
   error: "Algo deu errado. Tente de novo em instantes."
@@ -346,6 +408,8 @@ discord:
 
   status:
     online: "🟢 Servidor ligado · Minecraft {version} · {players} jogador(es) online"
+    # Quando o servidor liga em manutenção (plugin Maintenance).
+    maintenance: "🟡 Servidor ligado - Minecraft {version} - Servidor em manutenção, voltaremos em breve!"
 
   # ---- Vincular ----
   link:
@@ -487,6 +551,11 @@ discord:
   # ---- /reportar no jogo, no canal discord.channels.reports do config.yml ----
   # {reported} é a primeira palavra do texto quando ela é o nome de um jogador; {world} {x} {y} {z} é onde quem denunciou está.
   report: "🚨 **Denúncia** de **{reporter}**\nDenunciado: **{reported}**\nMotivo: {reason}\nOnde: {world} {x}, {y}, {z}"
+
+  # ---- t73 Eventos sazonais, no canal discord-canal do eventos.yml (0 = o canal de status) ----
+  event:
+    start: "🎉 **{event} no GeoAnarchy!** Até {end}: XP de skills **+{xp}%**, a tag **{tag}** para quem entrar no servidor e a bebida da festa, **{drink}**."
+    end: "🏁 **{event}: fim de festa!** Quem jogou ganhou a tag **{tag}**. Até o ano que vem!"
 
   # ---- /feedback (ou /avaliar) no jogo, no canal discord.channels.feedback do config.yml (t136) ----
   # {time} é o dia e a hora de São Paulo (dd/mm hh:mm); {score} é a nota, de 0 a 10.

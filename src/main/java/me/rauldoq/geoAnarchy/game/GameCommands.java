@@ -290,6 +290,10 @@ public final class GameCommands implements TabExecutor {
             }
             // t143 /geoanarchy apoiador <jogador>: a past buyer in the store marked by hand (the Discord role too)
             case "apoiador" -> supporter(sender, args);
+            // t73 /geoanarchy evento [nome iniciar|parar]: the seasonal events' dates, or a start or stop by hand
+            case "evento" -> plugin.seasonalEvents().command(sender, args);
+            // t77 /geoanarchy suprimento agora: a supply drop now
+            case "suprimento" -> plugin.supplyDrops().command(sender, args);
             default -> texts.send(sender, "admin-usage");
         }
     }
@@ -382,11 +386,21 @@ public final class GameCommands implements TabExecutor {
             options.addAll(List.of("on", "off"));
         } else if (name.equals("geoanarchy") && args.length == 1) {
             if (sender.hasPermission("geoanarchy.admin")) {
-                options.addAll(List.of("reload", "status", "cafe", "rebaixar", "semana", "marco", "apoiador"));
+                options.addAll(List.of("reload", "status", "cafe", "rebaixar", "semana", "marco", "apoiador", "evento", "suprimento"));
             }
             if (sender instanceof Player player && plugin.playerMode().allowed(player)) {
                 options.add("playermode");
             }
+        } else if (name.equals("geoanarchy") && args.length > 1 && args[0].equalsIgnoreCase("evento")
+                && sender.hasPermission("geoanarchy.admin")) {
+            if (args.length == 2) {
+                options.addAll(plugin.seasonalEvents().keys());
+            } else if (args.length == 3) {
+                options.addAll(List.of("iniciar", "parar"));
+            }
+        } else if (name.equals("geoanarchy") && args.length == 2 && args[0].equalsIgnoreCase("suprimento")
+                && sender.hasPermission("geoanarchy.admin")) {
+            options.add("agora");
         } else if (name.equals("geoanarchy") && args.length == 2 && args[0].equalsIgnoreCase("playermode")
                 && sender instanceof Player player && plugin.playerMode().allowed(player)) {
             options.addAll(List.of("on", "off"));

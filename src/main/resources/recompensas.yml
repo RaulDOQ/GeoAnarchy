@@ -1,0 +1,14 @@
+# Recompensas: /recompensa <jogador> <valor> põe Geos pela cabeça de um jogador, e quem matar leva tudo.
+# O dinheiro sai de quem pôs na hora. Recompensas pela mesma cabeça se somam. Quem é do país do alvo, da nação dele ou
+# de um país aliado não leva (a recompensa continua). Não dá para pôr na própria cabeça nem na de alguém do seu país.
+# A equipe remove as de um jogador com /recompensa remover <jogador> (devolvidas inteiras).
+# Este arquivo é lido de novo sozinho quando muda.
+
+# O mínimo de cada recompensa, em Geos.
+minimo: 500
+# Uma recompensa deste tamanho ou maior é anunciada no chat para todos (e quem receber uma deste tamanho também).
+anuncio: 1000
+# Se ninguém matar o alvo em tantos dias, cada recompensa volta para quem pôs...
+dias: 7
+# ...menos esta taxa, em %. Esse dinheiro sai da economia.
+taxa: 10
