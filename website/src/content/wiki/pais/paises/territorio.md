@@ -35,7 +35,7 @@ Um território longe do país, do outro lado do mar, é uma **colônia**, a part
 
 ## A capital
 
-- A capital é a chunk onde o país foi fundado. Quem morre volta na sua cama; sem cama, na **capital do seu país**.
+- A capital é a chunk onde o país foi fundado. Quem morre volta na sua cama; sem cama, no **ponto da capital**: onde o líder estava ao fundar o país ou ao usar `/pais capital` pela última vez, mesmo dentro de uma casa.
 - O líder muda a capital ficando na chunk nova: `/pais capital`. Uma vez a cada **7 dias**, nunca durante uma guerra, nunca para a chunk de um lote, nunca numa colônia.
 - Se a capital é capturada numa guerra, a capital passa a ser a chunk do país mais perto da antiga, e o líder pode escolher outra uma vez, na hora, ainda durante a guerra.
 - Quem não é do país vê só a região da capital, de 100 em 100 blocos: "perto de x 1.200, z -300".

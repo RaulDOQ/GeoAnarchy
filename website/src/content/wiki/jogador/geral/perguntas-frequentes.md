@@ -84,7 +84,7 @@ Não. Os seus itens e **{{tumulo.xp}} do seu XP** ficam num **túmulo** onde voc
 
 ### Onde eu renasço?
 
-Na sua cama, se dormiu numa. Senão, na capital do seu país, se você é de um. Senão, no lugar onde você pousou no primeiro dia.
+Na sua cama, se dormiu numa. Senão, no ponto da capital do seu país, se você é de um. Senão, no lugar onde você pousou no primeiro dia.
 
 ### Os itens que eu deixei no chão sumiram.
 

@@ -34,7 +34,7 @@ Dentro de qualquer país, **ninguém ataca jogadores de fora**, a não ser numa 
 
 ### Um país é mais forte
 
-Um país tem membros para lutar junto, um banco para anexar território, lojinhas onde os membros vendem e compram (veja [Ter uma lojinha](/wiki/economia/ter-uma-lojinha/)) e, a partir de certos níveis, prêmios como mais XP e mais drops dos mobs no território. Quem morre sem cama volta na **capital do seu país**. Entrar num país também vale **{{missoes.pais}}** nas [missões](/wiki/geral/primeiros-passos/).
+Um país tem membros para lutar junto, um banco para anexar território, lojinhas onde os membros vendem e compram (veja [Ter uma lojinha](/wiki/economia/ter-uma-lojinha/)) e, a partir de certos níveis, prêmios como mais XP e mais drops dos mobs no território. Quem morre sem cama volta no **ponto da capital** do seu país. Entrar num país também vale **{{missoes.pais}}** nas [missões](/wiki/geral/primeiros-passos/).
 
 ## Cada jogador, um país
 

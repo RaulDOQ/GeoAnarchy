@@ -1,6 +1,6 @@
 ---
 title: Guerras
-summary: Como declarar, a hora de aviso, os lados e quem entra junto, a bandeira de guerra e a captura de chunks, a capitulação aos 30%, a rendição, a paz, o fim em 72 horas, o escudo, o limite de quem está offline, a trégua e o reforço da defesa.
+summary: Como declarar, a hora de aviso, os lados e quem entra junto, a bandeira de guerra e a captura de chunks, a capitulação aos 30%, a rendição, a paz, o fim em 72 horas, o escudo, o limite de quem está offline, a trégua, o tratado de paz e o reforço da defesa.
 order: 8
 ---
 
@@ -12,7 +12,7 @@ order: 8
 2. Vem **1 hora de aviso**. Ninguém luta ainda.
 3. A guerra **começa**: os dois lados lutam e podem fazer no território do outro tudo o que um membro pode.
 4. Cada lado **toma chunks** do outro com a **bandeira de guerra**: ela precisa ficar de pé **{{guerra.bandeiraMinutos}} minutos**. Uma chunk tomada fica com quem tomou, também depois da guerra.
-5. A guerra acaba quando um país **capitula** (perdeu {{guerra.capitulacaoTerritorio}} do território), **se rende**, os dois fazem a **paz**, ou passam **{{guerra.horas}} horas**.
+5. A guerra acaba quando um país **capitula** (perdeu {{guerra.capitulacaoTerritorio}} do território), **se rende**, os dois fazem a **paz** ou um **tratado de paz**, ou passam **{{guerra.horas}} horas**.
 
 `/pais guerra` abre a página das guerras do país (no menu: Governo, Guerra), e `/pais guerra status` mostra as guerras no chat.
 
@@ -129,6 +129,7 @@ Um país sem **nenhum membro online** perde, por dia de guerra, no máximo **{{g
 | **Capitulação:** o inimigo capturou **{{guerra.capitulacaoTerritorio}} do território** que o país tinha no começo da guerra | Quem capitula paga ao vencedor **{{guerra.capitulacaoBanco}} do banco**, cada membro paga **{{guerra.capitulacaoMembros}} do dinheiro** que tinha quando a guerra começou, o país cai **1 nível** e ganha **escudo** por {{guerra.escudoHoras}} horas |
 | **Rendição:** `/pais guerra render`, depois de confirmar (só com a guerra começada) | O banco paga **{{guerra.rendicaoBanco}}**, cada membro **{{guerra.rendicaoMembros}}**, o país cai **{{guerra.rendicaoNiveis}} níveis** e ganha escudo por {{guerra.escudoHoras}} horas |
 | **Paz:** `/pais guerra paz` propõe; o outro lado aceita com o mesmo comando ou com **[Aceitar]** em 10 minutos | Ninguém paga nada, ninguém ganha escudo. Vale também na hora de aviso |
+| **Tratado de paz:** um país principal propõe termos (chunks, um valor, dias sem guerra); o outro aceita em 10 minutos | Tudo vale na hora: o valor passa de banco para banco, as chunks mudam de dono, os dias viram um pacto. Sem escudo. Veja [O tratado de paz](#o-tratado-de-paz) |
 | **Fim do prazo:** passaram **{{guerra.horas}} horas** desde o começo | Ninguém paga nada, sem escudo |
 
 - Os 30% são arredondados para cima, com pelo menos **{{guerra.capitulacaoMinimo}} chunks** (e nunca mais que todas menos uma). Vale para os dois lados: o defensor também pode fazer o atacante capitular. Um país que começou a guerra com uma chunk só não capitula.
@@ -151,6 +152,46 @@ O membro que não tem o dinheiro todo fica **devendo** ao país vencedor. A dív
 - Aceita, ela começa na hora: as bandeiras de pé caem sem capturar nada e, até ela acabar, não há bandeiras, capturas, PvP nem invasão entre os lados, nem reforço da defesa (como na hora de aviso).
 - O fim da guerra anda junto: uma trégua de 8 horas faz a guerra acabar 8 horas mais tarde.
 - Os membros de todos os países da guerra são avisados quando a trégua começa e quando acaba. `/pais guerra status` e a página da guerra mostram quanto falta.
+
+## O tratado de paz
+
+```text
+/pais guerra tratado [país]
+```
+
+Os dois países **principais** de uma guerra começada acabam com ela num tratado, com qualquer mistura de três termos:
+
+- **chunks** que um país dá ao outro (dos dois lados, se quiserem);
+- **um valor** pago do banco de um país ao banco do outro, uma vez, na hora;
+- **7, 14 ou 30 dias sem guerra** entre os dois: um [pacto de não agressão](/wiki/pais/paises/diplomacia/#pactos-de-não-agressão), que se quebra como qualquer pacto (o traidor paga ₲ 20.000).
+
+Quem pode: o líder ou um cargo com o interruptor **guerra** de um dos dois países principais. Os países que entraram em um lado não fazem tratado, e as chunks deles não entram em um.
+
+Cada país monta o seu **rascunho**. `/pais guerra tratado` mostra o rascunho, os botões e os tratados enviados e recebidos (também pelo botão **Tratado de paz** da página da guerra e por **[Tratado de paz]** em `/pais guerra status`):
+
+| Comando | O que faz |
+|---|---|
+| `/pais guerra tratado chunk` | Põe no tratado a chunk onde você está; de novo na mesma chunk, tira. Uma chunk do seu país o seu país dá; uma do inimigo, o inimigo dá. Até 20 chunks |
+| `/pais guerra tratado pagar <valor>` | O seu país paga esse valor (até ₲ 100.000; 0 tira) |
+| `/pais guerra tratado cobrar <valor>` | O inimigo paga esse valor |
+| `/pais guerra tratado dias <dias>` | 7, 14 ou 30 dias sem guerra (0 tira) |
+| `/pais guerra tratado limpar` | Começa o rascunho de novo |
+| `/pais guerra tratado propor` | Envia o rascunho ao outro país |
+
+O outro país principal responde com **[Aceitar]** ou **[Recusar]** em 10 minutos (ou `/pais guerra tratado aceitar` e `recusar`). Quem decide as guerras e estava fora do jogo vê a proposta ao entrar, se ela ainda vale. Um reinício do servidor apaga as propostas e os rascunhos.
+
+As chunks seguem as regras de [dar uma chunk](/wiki/pais/paises/diplomacia/) (`/pais transferir`):
+
+- a **capital** nunca entra, nem a chunk de um **lote**;
+- o que um país dá não pode **dividir** o território dele (comece pelas pontas);
+- cada chunk dada precisa **encostar** no território de quem recebe, direto ou por outra chunk que o tratado dá a ele;
+- quem recebe não pode passar do **limite de chunks** do nível dele.
+
+O tratado é conferido ao propor e de novo ao aceitar. Ele é recusado, e nada muda, se o banco de quem paga não tem o valor ou se uma chunk não pode mais ser dada.
+
+Aceito, **tudo vale na hora e de uma vez**: o valor passa de banco para banco, a guerra acaba como uma paz (ninguém perde nada além do tratado, e ninguém ganha escudo), as chunks mudam de dono com as proteções do novo país, e o pacto começa. O servidor inteiro fica sabendo dos termos:
+
+> "O Japão e a Coreia assinaram um tratado de paz, e a guerra acabou: a Coreia dá 2 chunks ao Japão, a Coreia paga ₲ 5.000 ao Japão e 14 dias sem guerra entre os dois (um pacto de não agressão)."
 
 ## O reforço da defesa
 
@@ -192,6 +233,7 @@ Um aviso em cima da barra de itens diz quando o reforço liga e desliga. Ele aca
 | `/pais guerra paz [país]` | Propõe a paz, ou aceita a que o outro propôs (ou só `/paz <país>`) |
 | `/pais guerra render [país]` | Rende-se, depois de confirmar |
 | `/pais guerra tregua <horas> [país]` | Propõe uma trégua de 1 a 12 horas |
+| `/pais guerra tratado [país]` | O tratado de paz: o rascunho, os botões e as propostas |
 
 Pactos de não agressão e ultimatos: veja [Diplomacia](/wiki/pais/paises/diplomacia/).
 

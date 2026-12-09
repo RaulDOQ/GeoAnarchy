@@ -39,8 +39,10 @@ Cada jogador pode ter até **5 túmulos** ao mesmo tempo. Se você morrer uma se
 ## Onde você renasce
 
 1. Na sua **cama**, se dormiu numa.
-2. Senão, se você é de um país, na **capital do seu país**.
+2. Senão, se você é de um país, no **ponto da capital** do seu país (onde o líder estava ao fundar o país ou ao usar `/pais capital`), mesmo dentro de uma casa.
 3. Senão, no lugar onde você **pousou** na [primeira entrada](/wiki/geral/primeira-entrada/).
+
+Se no ponto da capital não dá para ficar (um bloco foi posto ali, ou não há chão), você volta em cima do bloco mais alto daquele lugar. Com a capital capturada numa guerra, volta no meio da chunk do país mais perto dela.
 
 > **Dica:** antes de sair para explorar, durma numa cama perto da sua base. Assim, se morrer, você volta para perto de casa. No Java, aperte **F3** para ver as suas coordenadas e anote onde fica a base.
 

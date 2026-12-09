@@ -73,7 +73,7 @@ Ao entrar num país, o nome dele aparece em cima da barra de itens; ao sair, "Te
 Quando você morre, renasce:
 
 1. na sua **cama**, se dormiu numa;
-2. senão, se você é de um país, na **capital do seu país**;
+2. senão, se você é de um país, no **ponto da capital** do seu país, mesmo dentro de uma casa;
 3. senão, no **lugar do pouso**.
 
 Os seus itens ficam num túmulo onde você morreu. Veja [Morrer e túmulos](/wiki/geral/morte-e-tumulos/).

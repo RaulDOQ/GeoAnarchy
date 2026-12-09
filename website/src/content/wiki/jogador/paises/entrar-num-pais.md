@@ -57,7 +57,7 @@ O convite vale **24 horas**. `/pais recusar <país>` recusa, e `/pais convites` 
 
 - Você constrói, quebra blocos e abre baús no território do país. O que cada cargo pode fazer está em [O que você pode e não pode](/wiki/paises/o-que-pode-e-nao-pode/).
 - O nome do país aparece antes do seu nome no chat e no tab.
-- Quando você morre sem cama, volta na **capital** do país.
+- Quando você morre sem cama, volta no **ponto da capital** do país, o lugar que o líder escolheu.
 - Você pode pedir uma [lojinha](/wiki/economia/ter-uma-lojinha/) ao líder, ou um **lote** só seu dentro do país.
 - O país pode cobrar um **imposto diário**. Se você não tiver o dinheiro na hora da cobrança, fica devendo, e a dívida é cobrada quando você tiver.
 

@@ -98,7 +98,7 @@ Só o líder muda:
 | `/pais nome <nome>` | Muda o nome. É {{pais.renomear}}, uma vez por dia |
 | `/pais cor <cor>` | Muda a cor (bordas, mapa, títulos). Amarelo, vermelho e branco ficam para as bordas especiais |
 | `/pais frase <de\|do\|da\|dos\|das>` | Como o nome aparece numa frase: "do Japão", "da França", "de Portugal" |
-| `/pais capital` | Muda a capital para a chunk onde você está (uma vez a cada 7 dias, nunca numa guerra) |
+| `/pais capital` | Muda a capital para a chunk onde você está (uma vez a cada 7 dias, nunca numa guerra). Na própria chunk da capital, muda só o ponto onde os membros renascem, na hora |
 
 O nome tem de {{pais.nomeMin}} a {{pais.nomeMax}} letras, com cores, negrito e degradê. Monte as cores no [Gerador de cores](/wiki/ferramentas/), na aba **Nome de país**.
 
