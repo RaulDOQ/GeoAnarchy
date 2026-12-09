@@ -1,5 +1,7 @@
 node_modules/
 dist/
+# The update editor, built by npm run editor.
+dist-editor/
 .astro/
 .wrangler/
 .env*

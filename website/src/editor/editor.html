@@ -1,0 +1,118 @@
+<!doctype html>
+<!-- The update editor's page. `npm run editor` puts its style and script inside (scripts/editor.mjs). -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editor de atualizações | GeoAnarchy</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<header class="topo">
+  <p class="marca"><b>GeoAnarchy</b><span>Editor de atualizações</span></p>
+  <nav class="acoes" aria-label="Arquivo">
+    <button type="button" data-acao="nova">Nova</button>
+    <button type="button" data-acao="abrir-zip">Abrir .zip</button>
+    <button type="button" data-acao="abrir-pasta">Abrir pasta</button>
+    <button type="button" data-acao="ajuda">Como usar</button>
+    <button type="button" class="principal" data-acao="exportar">Exportar .zip</button>
+  </nav>
+</header>
+
+<p class="aviso" id="aviso" role="status" hidden><span id="aviso-texto"></span><button type="button" data-acao="fechar-aviso" aria-label="Fechar">✕</button></p>
+
+<section class="campos">
+  <label class="campo">Versão <small>obrigatória</small><input id="versao" placeholder="0.5.3" autocomplete="off" spellcheck="false"></label>
+  <label class="campo largo">Nome <small>opcional</small><input id="nome" placeholder="Barcos" autocomplete="off"></label>
+  <label class="campo">Data<input id="data" type="date"></label>
+  <p class="estado" id="estado" aria-live="polite"></p>
+</section>
+
+<div class="barra" role="toolbar" aria-label="Formatação">
+  <div class="grupo">
+    <button type="button" data-linha="## " title="Título de uma parte da atualização">Título</button>
+    <button type="button" data-linha="### " title="Título menor, dentro de uma parte">Subtítulo</button>
+    <button type="button" data-marca="**" title="Negrito (Ctrl+B)"><b>N</b></button>
+    <button type="button" data-marca="*" title="Itálico (Ctrl+I)"><i>I</i></button>
+    <button type="button" data-marca="~~" title="Riscado"><s>R</s></button>
+    <button type="button" data-marca="`" title="Comando, como /barco">/cmd</button>
+    <button type="button" data-acao="link" title="Link (Ctrl+K)">Link</button>
+  </div>
+  <div class="grupo">
+    <button type="button" data-linha="- " title="Lista com bolinhas">• Lista</button>
+    <button type="button" data-linha="1. " title="Lista numerada">1. Lista</button>
+    <button type="button" data-menu="caixa" title="Caixa de dica, atenção, exemplo ou nota">Caixa ▾</button>
+    <button type="button" data-acao="divisor" title="Linha que separa partes">Divisor</button>
+    <button type="button" data-acao="tabela" title="Tabela">Tabela</button>
+  </div>
+  <div class="grupo">
+    <button type="button" data-menu="cor" title="Cor do texto">Cor ▾</button>
+    <button type="button" data-menu="brilho" title="Brilho em volta das letras">Brilho ▾</button>
+    <button type="button" data-menu="degrade" title="Texto em degradê, como os nomes de países">Degradê ▾</button>
+    <button type="button" data-menu="marca" title="Marca-texto">Marca-texto ▾</button>
+    <button type="button" data-menu="selo" title="Selo, como NOVO">Selo ▾</button>
+    <button type="button" data-efeito="tecla" title="Tecla do teclado, como F3">Tecla</button>
+    <button type="button" data-efeito="item" title="Nome de item do jogo">Item</button>
+  </div>
+  <div class="grupo">
+    <button type="button" data-acao="imagem" title="Imagem entre os parágrafos (ou arraste, ou cole um print)">Imagem</button>
+    <button type="button" data-acao="icone" title="Imagem pequena no meio da frase">Ícone na frase</button>
+    <button type="button" data-acao="limpar" title="Tirar a formatação do trecho selecionado">Limpar</button>
+  </div>
+</div>
+
+<main class="mesa">
+  <section class="escrita">
+    <textarea id="texto" spellcheck="true" lang="pt-BR" aria-label="Texto da atualização" placeholder="Escreva aqui. Selecione um trecho e use os botões de cima para formatar. Para pôr uma imagem: botão Imagem, arrastar o arquivo ou colar um print (Ctrl+V)."></textarea>
+    <div class="imagens" id="imagens" aria-label="Imagens desta atualização"></div>
+  </section>
+  <section class="previa">
+    <div class="previa-topo">
+      <span>Prévia: assim fica no site</span>
+      <div class="alternar" role="group" aria-label="Largura da prévia">
+        <button type="button" data-largura="celular" aria-pressed="false">Celular</button>
+        <button type="button" data-largura="computador" aria-pressed="true">Computador</button>
+      </div>
+    </div>
+    <div class="moldura" id="moldura">
+      <iframe id="previa" title="Prévia da atualização"></iframe>
+      <div class="painel" id="painel" hidden>
+        <p class="painel-topo"><strong id="painel-nome"></strong><button type="button" data-acao="fechar-painel" aria-label="Fechar">✕</button></p>
+        <div class="tamanhos" role="group" aria-label="Tamanho">
+          <button type="button" data-tamanho="icone">Ícone na frase</button>
+          <button type="button" data-tamanho="pequena">Pequena</button>
+          <button type="button" data-tamanho="media">Média</button>
+          <button type="button" data-tamanho="grande">Grande</button>
+          <button type="button" data-tamanho="toda">Largura toda</button>
+        </div>
+        <label class="campo"><span id="painel-rotulo">Legenda</span><input id="painel-legenda" autocomplete="off"></label>
+        <button type="button" data-acao="tirar-imagem">Tirar esta imagem do texto</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="menu" id="menu" popover></div>
+
+<dialog class="ajuda" id="ajuda">
+  <h2>Como usar</h2>
+  <ol>
+    <li>Preencha a <b>versão</b> (como 0.5.3), o <b>nome</b> (se quiser, como Barcos) e a <b>data</b>. No site fica "GeoAnarchy 0.5.3 - Barcos".</li>
+    <li>Escreva à esquerda. A prévia à direita mostra a atualização exatamente como vai ficar no site; troque entre <b>Celular</b> e <b>Computador</b> em cima dela.</li>
+    <li>Para formatar, selecione um trecho e clique num botão. Para tirar, selecione de novo e clique no mesmo botão (ou em "Tirar ..." no menu dele); <b>Limpar</b> tira tudo do trecho. Ctrl+Z desfaz.</li>
+    <li><b>Imagens:</b> botão <b>Imagem</b>, arrastar o arquivo para cá, ou colar um print com Ctrl+V. Ela entra numa linha só dela, e o texto continua embaixo. Várias imagens na mesma linha ficam lado a lado. Prints grandes são diminuídos sozinhos.</li>
+    <li>Clique numa imagem na prévia para mudar o <b>tamanho</b> (pequena, média, grande, largura toda) ou a <b>legenda</b>.</li>
+    <li><b>Ícone na frase</b> põe uma imagem pequena no meio do texto: "clique no ícone [imagem] e depois vá para...".</li>
+    <li>Tudo fica salvo sozinho neste navegador: pode fechar e abrir de novo.</li>
+    <li>Ao terminar, clique em <b>Exportar .zip</b> e mande o arquivo <i>atualizacao-0.5.3.zip</i> no chat do GeoAnarchy. Para mudar uma atualização antiga: <b>Abrir .zip</b>, edite e exporte de novo.</li>
+  </ol>
+  <p class="nota">Clicar num trecho da prévia leva o cursor até ele no texto. Os botões só escrevem marcas no texto, como <code>**negrito**</code> ou <code>[NOVO]{selo}</code>; dá para escrevê-las à mão também.</p>
+  <form method="dialog"><button class="principal">Entendi</button></form>
+</dialog>
+
+<input type="file" id="escolher-imagem" accept="image/*" multiple hidden>
+<input type="file" id="escolher-zip" accept=".zip,application/zip" hidden>
+<input type="file" id="escolher-pasta" webkitdirectory hidden>
+<!--JS-->
+</body>
+</html>

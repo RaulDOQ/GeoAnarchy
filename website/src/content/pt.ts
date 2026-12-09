@@ -23,6 +23,7 @@ export const pt = {
       { id: 'home', label: 'Início', href: '/' },
       { id: 'about', label: 'Sobre nós', href: '/sobre/' },
       { id: 'countries', label: 'Países', href: '/paises/' },
+      { id: 'updates', label: 'Atualizações', href: '/atualizacoes/' },
       { id: 'store', label: 'Loja', href: '/loja/' },
       { id: 'wiki', label: 'GeoWiki', href: '/wiki/' },
     ],
@@ -44,6 +45,8 @@ export const pt = {
     ctaCopy: 'Copiar IP',
     ctaMap: 'Abrir o mapa',
     next: 'O mapa',
+    // Under the hero once there is an update: a link to it on /atualizacoes/.
+    latestUpdate: 'Última atualização:',
   },
 
   liveMap: {
@@ -839,6 +842,18 @@ export const pt = {
     warDefense: 'Defendendo-se de {pais} desde {data}',
     laws: 'Tem livro de leis',
     learn: 'Como funciona um país',
+  },
+
+  // The updates (/atualizacoes/): one card per version, newest first, written with the update editor (src/editor/).
+  updates: {
+    meta: {
+      title: 'Atualizações | GeoAnarchy',
+      description: 'O que mudou no GeoAnarchy, versão por versão: novidades, mudanças e correções do servidor.',
+    },
+    chapter: 'Atualizações',
+    title: ['Atualizações', 'do servidor'],
+    lead: 'O que mudou no GeoAnarchy, versão por versão. A mais recente vem primeiro.',
+    none: 'Nenhuma atualização publicada ainda.',
   },
 
   // The store's terms (/termos/), which every "Comprar" window links to; the text itself is src/legal/termos.md.

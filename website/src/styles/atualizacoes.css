@@ -1,0 +1,224 @@
+/*
+  The updates (/atualizacoes/), also inside the update editor's preview (src/editor/): every update is a card
+  that opens and closes. Its text is written like a wiki article (.prose, wiki.css), plus the effects, pictures
+  and icons of src/scripts/atualizacoes.ts. Colours come in as --ink, --paint, --brilho, --marca and --selo,
+  already lightened for the dark page.
+*/
+.atualizacoes {
+  gap: .75rem;
+  max-width: 52rem;
+  display: grid;
+}
+.atualizacao {
+  overflow: clip;
+}
+.atualizacao > summary {
+  cursor: pointer;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .2rem 1rem;
+  padding: 1.15rem 1.35rem;
+  list-style: none;
+  transition: background-color .2s;
+  display: grid;
+}
+.atualizacao > summary::-webkit-details-marker {
+  display: none;
+}
+.atualizacao > summary:hover {
+  background: #ffffff08;
+}
+.atualizacao h2 {
+  color: var(--color-text);
+  letter-spacing: -.025em;
+  font-size: clamp(1.15rem, 1rem + .6vw, 1.4rem);
+  line-height: 1.25;
+}
+.atualizacao h2 .nome {
+  color: var(--color-text-soft);
+  font-weight: 500;
+}
+.atualizacao time {
+  color: var(--color-text-faint);
+  font-variant-numeric: tabular-nums;
+  font-size: .875rem;
+  grid-row: 2;
+}
+/* The arrow: down when closed, up when open. */
+.atualizacao .seta {
+  color: var(--color-text-faint);
+  border-bottom: 2px solid;
+  border-right: 2px solid;
+  width: .6rem;
+  height: .6rem;
+  margin: -.3rem .3rem 0;
+  transition: transform .35s var(--spring-snappy), color .2s;
+  grid-area: 1 / 2 / 3;
+  transform: rotate(45deg);
+}
+.atualizacao[open] .seta {
+  margin-top: .3rem;
+  transform: rotate(-135deg);
+}
+.atualizacao > summary:hover .seta {
+  color: var(--color-text);
+}
+.atualizacao .corpo {
+  border-top: 1px solid var(--color-hairline);
+  padding: 1.4rem 1.35rem 1.8rem;
+}
+.atualizacao .prose h3 {
+  color: var(--color-text);
+  letter-spacing: -.025em;
+  margin-top: 2.2rem;
+  font-size: 1.3rem;
+  line-height: 1.2;
+}
+.atualizacao .prose h4 {
+  color: var(--color-text);
+  letter-spacing: -.015em;
+  margin-top: 1.6rem;
+  font-size: 1.08rem;
+  line-height: 1.3;
+}
+.atualizacao .prose h4 + * {
+  margin-top: .7rem;
+}
+.atualizacao .prose del {
+  color: var(--color-text-faint);
+}
+
+/* The effects. */
+.prose .cor {
+  color: var(--ink);
+}
+.prose .degrade {
+  color: #0000;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  background-image: var(--paint);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.prose .brilho {
+  text-shadow:
+    0 0 .1em var(--brilho, currentColor),
+    0 0 .45em color-mix(in srgb, var(--brilho, currentColor) 70%, #0000),
+    0 0 1em color-mix(in srgb, var(--brilho, currentColor) 40%, #0000);
+}
+/* A gradient is painted under the letters' shadow, so its glow goes around the letters instead. */
+.prose .degrade.brilho {
+  text-shadow: none;
+  filter: drop-shadow(0 0 .3em color-mix(in srgb, var(--brilho) 75%, #0000));
+}
+.prose mark {
+  color: var(--color-text);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  background: color-mix(in srgb, var(--marca, #ffe14d) 30%, #0000);
+  border-radius: .3em;
+  padding: .05em .2em;
+}
+.prose kbd {
+  font: 500 .8em var(--font-mono);
+  color: var(--color-text);
+  white-space: nowrap;
+  background: linear-gradient(#3d414a, #31343b);
+  border-radius: .4rem;
+  padding: .12em .5em;
+  box-shadow: inset 0 0 0 1px #ffffff26, inset 0 -2px #0000004d;
+}
+.prose .item {
+  color: var(--ink, var(--color-text));
+  font-variant: small-caps;
+  letter-spacing: .02em;
+  font-weight: 600;
+}
+.prose .selo {
+  color: var(--selo, var(--color-green-strong));
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  vertical-align: .12em;
+  background: color-mix(in srgb, var(--selo, var(--color-green)) 16%, #0000);
+  border-radius: 999px;
+  padding: .15em .65em;
+  font-size: .7em;
+  font-weight: 700;
+  line-height: 1.4;
+  display: inline-block;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--selo, var(--color-green)) 45%, #0000);
+}
+
+/* Pictures between paragraphs, in four sizes; a few side by side; and icons inside a sentence. */
+.prose .imagem {
+  width: min(100%, 26rem);
+}
+.prose .imagem.pequena {
+  width: min(100%, 16rem);
+}
+.prose .imagem.grande {
+  width: min(100%, 36rem);
+}
+.prose .imagem.toda {
+  width: 100%;
+  max-width: none;
+}
+.prose .imagem img {
+  box-shadow: var(--shadow-window);
+  border-radius: var(--radius-md);
+  width: 100%;
+  height: auto;
+}
+.prose figcaption {
+  color: var(--color-text-faint);
+  margin-top: .55rem;
+  font-size: .875rem;
+  line-height: 1.45;
+}
+/* Pictures side by side in equal columns; a last one alone keeps its column width. */
+.prose .galeria {
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  align-items: start;
+  gap: .75rem;
+  display: grid;
+}
+.prose .galeria > .imagem.toda {
+  max-width: none;
+}
+.prose .galeria > .imagem:not(.toda) {
+  max-width: 26rem;
+}
+.prose .galeria > .imagem.pequena {
+  max-width: 16rem;
+}
+.prose img.icone {
+  vertical-align: -.3em;
+  border-radius: .2rem;
+  width: auto;
+  height: 1.4em;
+  margin-inline: .1em;
+  display: inline-block;
+}
+/* Only the editor shows this: a picture its folder does not have. The site's build stops instead. */
+.prose .falta {
+  color: var(--color-warning);
+  border: 1px dashed;
+  border-radius: var(--radius-sm);
+  padding: .1em .5em;
+  font-size: .875rem;
+  display: inline-block;
+}
+
+@media (width <= 560px) {
+  .atualizacao > summary {
+    padding: 1rem 1.1rem;
+  }
+  .atualizacao .corpo {
+    padding: 1.2rem 1.1rem 1.5rem;
+  }
+  .prose .galeria {
+    grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr));
+    gap: .5rem;
+  }
+}

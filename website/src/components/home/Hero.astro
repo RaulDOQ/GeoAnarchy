@@ -7,9 +7,13 @@ import Icon from '../Icon.astro';
 import photo from '../../assets/home-background.webp';
 import Logo from '../Logo.astro';
 import { site } from '../../config/site';
+import { getCollection } from 'astro:content';
 import { pt } from '../../content/pt';
+import { ancora, maisNovaPrimeiro, titulo } from '../../scripts/atualizacoes';
 
 const c = pt.hero;
+// The newest update (/atualizacoes/), once there is one.
+const [ultima] = (await getCollection('atualizacoes')).map((a) => a.data).sort(maisNovaPrimeiro);
 ---
 
 <section class="hero-wrap" id="inicio" aria-labelledby="hero-title">
@@ -36,6 +40,14 @@ const c = pt.hero;
     <p class="hero-meta" data-in="dissolve" style="--d: 520ms">
       {c.facts.map((fact, i) => <span>{fact}{i < c.facts.length - 1 && ' ·'}</span>)}
     </p>
+    {
+      ultima && (
+        <a class="hero-update" href={`/atualizacoes/#${ancora(ultima.versao)}`} data-in="dissolve" style="--d: 600ms">
+          {c.latestUpdate} <strong>{titulo(ultima)}</strong>
+          <Icon name="arrowRight" />
+        </a>
+      )
+    }
     </div>
     <div class="hero-logo" data-in="dissolve" style="--d: 120ms">
       <div class="hero-logo-float"><Logo height={470} alt={site.name} /></div>
@@ -253,6 +265,37 @@ const c = pt.hero;
   }
   .hero-meta span {
     white-space: nowrap;
+  }
+  .hero-update {
+    width: fit-content;
+    color: var(--color-text-muted);
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .1rem .4rem;
+    margin-top: .6rem;
+    font-size: .8125rem;
+    font-weight: 500;
+    display: flex;
+  }
+  .hero-update strong {
+    color: var(--color-text);
+    text-underline-offset: .2em;
+    text-decoration: underline;
+    text-decoration-color: #0000;
+    font-weight: 600;
+    transition: text-decoration-color .2s;
+  }
+  .hero-update:hover strong {
+    text-decoration-color: currentColor;
+  }
+  .hero-update :global(svg) {
+    stroke-width: 2.2px;
+    width: .8rem;
+    height: .8rem;
+    transition: transform .4s var(--spring-snappy);
+  }
+  .hero-update:hover :global(svg) {
+    transform: translate(2px);
   }
   .hero-next-wrap {
     position: absolute;

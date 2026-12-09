@@ -1,0 +1,71 @@
+---
+// "Atualizações": every update of the server, newest first, each a card that opens and closes; the newest is
+// open, and /atualizacoes/#0-5-3 opens that one. The owner writes them in the update editor (src/editor/), the
+// lead puts its zip in src/content/atualizacoes/<versao>/. The text is laid out by src/scripts/atualizacoes.ts,
+// the same code as the editor's preview; Astro makes each picture's sizes for phones and computers.
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Closing from '../../components/home/Closing.astro';
+import { pt } from '../../content/pt';
+import { bloco, maisNovaPrimeiro, renderizar, type Imagem } from '../../scripts/atualizacoes';
+import '../../styles/wiki.css';
+import '../../styles/atualizacoes.css';
+
+const c = pt.updates;
+const fotos = import.meta.glob<ImageMetadata>('../../content/atualizacoes/*/*.{png,jpg,jpeg,webp,PNG,JPG,JPEG,WEBP}', { eager: true, import: 'default' });
+const LARGURAS = [320, 640, 960, 1280, 1600];
+
+const atualizacoes = (await getCollection('atualizacoes')).sort((a, b) => maisNovaPrimeiro(a.data, b.data));
+const cards = await Promise.all(
+  atualizacoes.map(async ({ id, data, body }, i) => {
+    if (id !== data.versao) throw new Error(`atualizacoes/${id}: a versão do index.md (${data.versao}) tem de ser o nome da pasta`);
+    const imagens = new Map<string, Imagem>();
+    for (const [caminho, foto] of Object.entries(fotos)) {
+      const [pasta, nome] = caminho.split('/').slice(-2);
+      if (pasta !== id) continue;
+      const widths = [...new Set([...LARGURAS.filter((w) => w < foto.width), Math.min(foto.width, 1600)])];
+      const copia = await getImage({ src: foto, widths, format: 'webp' });
+      imagens.set(nome, { src: copia.src, srcset: copia.srcSet.attribute, largura: foto.width, altura: foto.height });
+    }
+    const corpo = renderizar(body ?? '', {
+      imagem: (nome) => imagens.get(nome) ?? (() => { throw new Error(`atualizacoes/${id}: a imagem ${nome} não está na pasta`); })(),
+    });
+    return bloco(data, corpo, i === 0);
+  }),
+);
+---
+
+<Base title={c.meta.title} description={c.meta.description} page="updates">
+  <PageHead chapter={c.chapter} title={c.title} lead={c.lead} />
+
+  <section class="container lista-atualizacoes">
+    {cards.length ? <div class="atualizacoes" set:html={cards.join('')} /> : <p class="vazia">{c.none}</p>}
+  </section>
+
+  <Closing />
+</Base>
+
+<script>
+  // /atualizacoes/#0-5-3 opens that update and goes to it.
+  const abrir = () => {
+    const alvo = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (alvo instanceof HTMLDetailsElement) {
+      alvo.open = true;
+      alvo.scrollIntoView();
+    }
+  };
+  window.addEventListener('hashchange', abrir);
+  abrir();
+</script>
+
+<style>
+  .lista-atualizacoes {
+    padding-bottom: 3rem;
+  }
+  .vazia {
+    color: var(--color-text-faint);
+  }
+</style>
