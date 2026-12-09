@@ -23,7 +23,7 @@ export const pt = {
       { id: 'home', label: 'Início', href: '/' },
       { id: 'about', label: 'Sobre nós', href: '/sobre/' },
       { id: 'countries', label: 'Países', href: '/paises/' },
-      { id: 'updates', label: 'Atualizações', href: '/atualizacoes/' },
+      { id: 'updates', label: 'Novidades', href: '/atualizacoes/' },
       { id: 'store', label: 'Loja', href: '/loja/' },
       { id: 'wiki', label: 'GeoWiki', href: '/wiki/' },
     ],

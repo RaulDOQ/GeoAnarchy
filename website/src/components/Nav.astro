@@ -389,8 +389,15 @@ const c = pt.common;
     color: #fff;
     background: linear-gradient(var(--color-blue-bright), var(--color-blue));
   }
-  /* Six tabs need about 960 pixels next to the name and the buttons. */
-  @media (width <= 960px) {
+  /* Centred, the six tabs reach the buttons below about 940 pixels: there they sit in the row between the name and
+     the buttons instead, which fits down to 821. */
+  @media (width <= 940px) {
+    .tabs {
+      position: static;
+      transform: none;
+    }
+  }
+  @media (width <= 820px) {
     .tabs,
     .discord,
     .nav-cta {

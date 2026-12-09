@@ -140,7 +140,7 @@ O membro que não tem o dinheiro todo fica **devendo** ao país vencedor. A dív
 
 ## O reforço da defesa
 
-Os membros de um país ganham o reforço enquanto estão no território do **próprio país**, ou no de um país do seu lado, e o outro lado tem online **pelo menos o dobro** dos jogadores do seu lado (todos os países de cada lado contam).
+Os membros de um país ganham o reforço enquanto estão no território do **próprio país**, ou no de um país do seu lado, e o outro lado tem online **pelo menos 60% a mais** de jogadores que o seu lado (todos os países de cada lado contam). Quem saiu do jogo há menos de 10 minutos ainda conta para o lado que ganharia o reforço, para ninguém sair de propósito para ganhá-lo; um inimigo que sai do jogo deixa de contar na hora.
 
 | Nível do país dono do território | Reforço |
 |---|---|
@@ -155,7 +155,7 @@ Os membros de um país ganham o reforço enquanto estão no território do **pr�
 
 Um aviso em cima da barra de itens diz quando o reforço liga e desliga. Ele acaba quando o jogador sai do território, quando a conta de jogadores muda, no fim da guerra e ao sair do jogo.
 
-> **Exemplo:** dois países de 3 jogadores contra um país de 8: são 6 contra 8, e ninguém ganha o reforço. Se só um deles, com 3 jogadores, enfrenta os 8, os 3 ganham o reforço dentro do próprio território.
+> **Exemplo:** dois países de 3 jogadores contra um país de 8: são 6 contra 8, e ninguém ganha o reforço. Se só um deles, com 3 jogadores, enfrenta 5, os 3 ganham o reforço dentro do próprio território; contra 4, ninguém ganha.
 
 ## Um exemplo do começo ao fim
 
