@@ -10,7 +10,7 @@ export const pt = {
   meta: {
     title: 'GeoAnarchy | Geopolítica sem regras',
     description:
-      'Um servidor de Minecraft brasileiro que se passa no mapa real da Terra. Crie sua nação, forme alianças, declare guerras, conquiste territórios. No GeoAnarchy, quem controla são os jogadores.',
+      'Um servidor de Minecraft brasileiro que se passa no mapa real da Terra. Crie seu país, forme alianças, declare guerras, conquiste territórios. No GeoAnarchy, quem controla são os jogadores.',
   },
 
   common: {
@@ -39,7 +39,7 @@ export const pt = {
     announce: 'Veja o mapa em tempo real',
     facts: ['Minecraft survival', 'Java e Bedrock', `Terra em escala ${w.scale}`],
     title: ['Geopolítica', 'Sem regras'],
-    lead: 'Um servidor de Minecraft brasileiro que se passa no mapa real da Terra. Crie sua nação, forme alianças, declare guerras, conquiste territórios. No GeoAnarchy, quem controla são os jogadores.',
+    lead: 'Um servidor de Minecraft brasileiro que se passa no mapa real da Terra. Crie seu país, forme alianças, declare guerras, conquiste territórios. No GeoAnarchy, quem controla são os jogadores.',
     ctaCopy: 'Copiar IP',
     ctaMap: 'Abrir o mapa',
     next: 'O mapa',
@@ -65,7 +65,7 @@ export const pt = {
   anarchy: {
     chapter: 'Anarquia',
     title: ['Uma verdadeira', 'anarquia política'],
-    lead: `Um país pode declarar guerra a outro: basta o alvo ter 1 dia de vida e ${fato('guerra.minOnline')} jogadores online. Cada país pode ter o nome que quiser, onde quiser, ter suas próprias leis e filosofias. O servidor não impõe nenhuma regra de roleplay.`,
+    lead: `Um país pode declarar guerra a outro: basta os dois países terem ${fato('guerra.idadeDias')} dias de fundados e o atacado ter ${fato('guerra.minOnline')} membros online. Cada país pode ter o nome que quiser, onde quiser, ter suas próprias leis e filosofias. O servidor não impõe nenhuma regra de roleplay.`,
     paths: [
       {
         question: 'Quer um país focado em guerra e caos?',
@@ -168,11 +168,11 @@ export const pt = {
     items: [
       {
         q: 'O que é o GeoAnarchy?',
-        a: 'É um servidor de Minecraft brasileiro que se passa no mapa real da Terra. Os jogadores criam nações, formam alianças, declaram guerras e conquistam territórios.',
+        a: 'É um servidor de Minecraft brasileiro que se passa no mapa real da Terra. Os jogadores criam países, formam alianças, declaram guerras e conquistam territórios.',
       },
       {
         q: 'Preciso de permissão para declarar guerra?',
-        a: `Não. Um país pode declarar guerra a outro (basta o alvo ter 1 dia de vida e ${fato('guerra.minOnline')} jogadores online), e o servidor não impõe nenhuma regra de roleplay.`,
+        a: `Não. Um país pode declarar guerra a outro (basta os dois países terem ${fato('guerra.idadeDias')} dias de fundados e o atacado ter ${fato('guerra.minOnline')} membros online), e o servidor não impõe nenhuma regra de roleplay.`,
       },
       {
         q: 'Tem teleporte ou loja do servidor?',
@@ -207,7 +207,7 @@ export const pt = {
     },
     chapter: 'Sobre nós',
     title: ['Quem controla', 'são os jogadores'],
-    lead: 'O GeoAnarchy é um servidor de Minecraft brasileiro que se passa no mapa real da Terra. Crie sua nação, forme alianças, declare guerras, conquiste territórios.',
+    lead: 'O GeoAnarchy é um servidor de Minecraft brasileiro que se passa no mapa real da Terra. Crie seu país, forme alianças, declare guerras, conquiste territórios.',
     pillars: [
       {
         title: 'Baseado no mundo real',
@@ -216,7 +216,7 @@ export const pt = {
       },
       {
         title: 'Uma verdadeira anarquia política',
-        body: `Um país pode declarar guerra a outro: basta o alvo ter 1 dia de vida e ${fato('guerra.minOnline')} jogadores online. Cada país pode ter o nome que quiser, onde quiser, ter suas próprias leis e filosofias.`,
+        body: `Um país pode declarar guerra a outro: basta os dois países terem ${fato('guerra.idadeDias')} dias de fundados e o atacado ter ${fato('guerra.minOnline')} membros online. Cada país pode ter o nome que quiser, onde quiser, ter suas próprias leis e filosofias.`,
         href: '/#anarquia',
       },
       {
@@ -594,7 +594,7 @@ export const pt = {
     countries: {
       id: 'paises',
       title: 'Países',
-      intro: 'O que é um país, como achar um que esteja recrutando e entrar nele, e o que você pode e não pode fazer no seu país, no dos aliados e no dos outros. Para fundar um país, veja a Wiki do País.',
+      intro: 'O que é um país, como achar um que esteja recrutando e entrar nele, e o que você pode e não pode fazer no seu país e no dos outros. Para fundar um país, veja a Wiki do País.',
     },
     items: {
       id: 'itens',
@@ -647,15 +647,15 @@ export const pt = {
         copy: 'Copiar código',
         length: '{n} caracteres',
         countryMax: fatos['pais.nomeMax'].valor as number,
-        countryLimit: `Nomes de país aceitam até ${fato('pais.nomeMax')} caracteres, contando os códigos.`,
-        countryOver: `Passou de ${fato('pais.nomeMax')} caracteres: o nome do país não vai caber. Use menos partes, cores ou estilos.`,
+        countryLimit: `Nomes de país têm de ${fato('pais.nomeMin')} a ${fato('pais.nomeMax')} letras. As cores e os estilos não contam.`,
+        countryOver: `Passou de ${fato('pais.nomeMax')} letras: o nome do país não vai caber. Use um nome mais curto (as cores e os estilos não contam).`,
         formats: [
-          { id: 'mini', label: 'Nome de país', note: 'Para /pais criar e /pais renomear (formato MiniMessage)' },
+          { id: 'mini', label: 'Nome de país', note: 'Para /pais criar e /pais nome (formato MiniMessage)' },
           { id: 'amp', label: 'Chat e apelido', note: 'Para o /nome dos VIP e o chat (códigos & e &#RRGGBB)' },
           { id: 'bukkit', label: 'Outros plugins', note: 'Para plugins que só aceitam &x&R&R&G&G&B&B' },
         ],
         tips: [
-          `Renomear um país é ${fato('pais.renomear')} e só pode ser feito uma vez por dia: confira a prévia antes.`,
+          `Mudar o nome de um país é ${fato('pais.renomear')}, mas só pode ser feito uma vez por dia: confira a prévia antes.`,
           'O /nome é dos planos VIP e só aceita o seu próprio nome: as cores mudam, as letras (e as maiúsculas) não.',
           'Quem joga pelo Bedrock (celular e console) vê as cores RGB um pouco diferentes.',
         ],
@@ -726,10 +726,10 @@ export const pt = {
     country: {
       meta: {
         title: 'Wiki do País | GeoWiki',
-        description: 'O guia para quem funda e governa um país no GeoAnarchy: o passo a passo, cargos, níveis, território, guerras, o banco, as lojinhas e o imposto delas.',
+        description: 'O guia para quem funda e governa um país no GeoAnarchy: o passo a passo, cargos, níveis, território, governos, lotes e colônias, alianças, guerras, o banco, as lojinhas e o imposto delas.',
       },
       title: ['O guia do', 'fundador'],
-      lead: 'Para quem fundou um país ou quer fundar um: o passo a passo, território, guerras, o banco e as lojinhas.',
+      lead: 'Para quem fundou um país ou quer fundar um: o passo a passo, território, governos, alianças, guerras, o banco e as lojinhas.',
       intro: {
         id: 'para-quem',
         title: 'Para quem é esta wiki',
@@ -737,14 +737,14 @@ export const pt = {
         needsLabel: 'Antes de começar',
         needs: [
           `Fundar um país custa ${fato('pais.fundar')}. O Tutorial mostra cada passo, de /pais criar até a primeira guerra.`,
-          'Muita coisa fica só com o Fundador até ele liberar para um cargo, no menu de cargos do país: anexar território, sacar do banco, subir de nível e cuidar das guerras. Aprovar as lojinhas e escolher o imposto delas fica sempre com ele.',
-          'O Geo do país fica no banco do país. Use /depositar (ou /pais banco depositar) para guardar dinheiro lá.',
+          'Anexar território, sacar do banco e declarar guerras ficam só com o líder até ele ligar esse interruptor para um cargo (/pais cargos). Subir de nível, mudar o governo e aprovar as lojinhas ficam sempre com ele.',
+          'O Geo do país fica no banco do país, que começa vazio. Use /depositar (ou /pais depositar) para guardar dinheiro lá.',
         ],
       },
       countries: {
         id: 'paises',
         title: 'Seu país',
-        intro: 'Fundar, os cargos, os 10 níveis, território e manutenção, aliados e inimigos, e como funcionam as guerras.',
+        intro: 'Fundar, os cargos, os 10 níveis, território e manutenção, os governos, lotes e colônias, alianças, as guerras, as bordas e os mapas.',
       },
       economy: {
         id: 'economia',
@@ -775,8 +775,8 @@ export const pt = {
       intro: 'No GeoAnarchy, quem controla são os jogadores.',
       items: [
         'Fora dos países vale tudo: nada é protegido e qualquer um pode te atacar.',
-        'Dentro dos países, ninguém ataca jogadores, a não ser numa guerra entre os dois lados.',
-        `Um país pode declarar guerra a outro que exista há mais de ${fato('guerra.idadeDias', 24)} horas e tenha ${fato('guerra.minOnline')} ou mais jogadores online.`,
+        'Dentro dos países, ninguém ataca jogadores, a não ser numa guerra entre os dois lados, numa Arena PvP ou entre membros do mesmo país que ligou o PvP.',
+        `Um país pode declarar guerra a outro que tenha pelo menos ${fato('guerra.idadeDias')} dias de fundado e ${fato('guerra.minOnline')} membros online.`,
         'O servidor não impõe nenhuma regra de roleplay.',
         'Cada país pode ter o nome que quiser, onde quiser, e ter suas próprias leis e filosofias.',
         'O comércio é dos jogadores: o servidor só compra itens comuns e vende os do Nether e do End.',

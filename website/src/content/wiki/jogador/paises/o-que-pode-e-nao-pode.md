@@ -1,6 +1,6 @@
 ---
 title: O que você pode e não pode
-summary: O que cada um pode fazer dentro de um país, seja membro, aliado ou estrangeiro, onde vale PvP, o que muda durante uma guerra, e o que um membro paga.
+summary: O que cada um pode fazer dentro de um país, seja membro ou visitante, os lotes e as áreas, onde vale PvP, o que muda numa guerra, e o que um membro paga.
 order: 4
 ---
 
@@ -12,36 +12,44 @@ Como **Civil**, o cargo de quem acabou de entrar, você pode:
 - Abrir baús, barris, fornalhas e outros blocos com inventário.
 - Usar portas, alçapões, botões e alavancas.
 - Plantar, colher e cuidar dos animais.
-- Negociar com aldeões, usar barcos e carrinhos e jogar pérolas do End.
+- Negociar com aldeões e usar bancadas.
 - Depositar dinheiro no banco do país.
 
-O que um Civil **não** pode: convidar ou expulsar gente, anexar território, sacar do banco do país, mudar as regras do país, subir de nível ou cuidar das guerras. Isso é para o **Ministro** e o **Fundador**. O Fundador pode mudar o que cada cargo faz, então alguns países dão mais ou menos poder aos seus membros. Os cargos estão explicados em [Como um país funciona](/wiki/pais/paises/como-funciona/), na Wiki do País.
+O que um Civil **não** pode, no começo: convidar ou expulsar gente, anexar território, sacar do banco, mudar as regras do país ou cuidar das guerras. Isso é para o **Ministro** e o **líder**. O líder pode mudar o que cada cargo faz (são 19 interruptores), então alguns países dão mais ou menos poder aos seus membros. Os cargos estão em [Como um país funciona](/wiki/pais/paises/como-funciona/), na Wiki do País.
+
+### Lotes e áreas
+
+- Dentro de um **lote** com dono, só o dono e os amigos dele mexem em tudo. Para os outros membros, e até para o líder, ali vale o mesmo que para um visitante.
+- Uma **área** tem regras próprias: num **Armazém**, só o líder e os Ministros abrem os baús; numa **Fazenda pública**, visitantes colhem; numa **Arena PvP**, todo mundo luta.
+
+Veja [Lotes, áreas e colônias](/wiki/pais/paises/lotes-areas-colonias/).
 
 ## No país dos outros
 
-| | Aliado | Estrangeiro |
-|---|---|---|
-| Entrar e andar pelo território | Sim | Sim |
-| Pegar itens do chão | Sim | Sim |
-| Atacar monstros | Sim | Sim |
-| Atacar animais | Sim | Não |
-| Usar portas, alçapões, botões e alavancas | Sim | Não |
-| Negociar com aldeões e usar barcos e carrinhos | Sim | Não |
-| Usar pérolas do End | Sim | Não |
-| Construir, quebrar blocos ou abrir baús | Não | Não |
-| Comprar e vender nas lojinhas | Sim | Sim |
-| Atacar jogadores | Só numa guerra | Só numa guerra |
+Num país que não é o seu, você é **visitante**:
 
-Você é **Aliado** num país quando o seu país e ele fizeram uma aliança. Em qualquer outro país, você é **Estrangeiro**.
+| | Visitante |
+|---|---|
+| Entrar e andar pelo território | Sim (a não ser que o país te bana) |
+| Comprar e vender nas lojinhas | Sim |
+| Construir ou quebrar blocos | Não |
+| Abrir baús, usar portas, botões e alavancas, cuidar de animais e plantações, negociar com aldeões, usar bancadas | Não, a não ser que o país libere para visitantes |
+| Usar uma cama | Não, nunca |
+| Atacar jogadores | Só numa guerra começada, ou numa Arena PvP |
 
-> **Exemplo:** Portugal e Espanha são aliados. A Ana, de Portugal, passa por Madri: ela pode abrir as portas e negociar com os aldeões de lá, mas não consegue abrir os baús nem quebrar nada. Na França, que não é aliada, ela nem abre as portas.
+Pérolas do End e frutas do coro não levam visitantes para dentro de um país: a pérola volta para o inventário.
 
-Um país também pode **banir** um jogador com `/pais banir <jogador>` (e tirar o banimento com `/pais desbanir <jogador>`). Quem é banido não entra no território desse país.
+> **Exemplo:** a Ana, de Portugal, passa pela França. Ela anda pelas ruas e compra pão numa lojinha, mas não consegue abrir as portas das casas nem quebrar nada. Se a França tivesse uma **Fazenda pública**, a Ana poderia colher o trigo de lá.
+
+Um país também pode **banir** um jogador com `/pais ban <jogador>`. Quem é banido não entra no território, fora de guerra; quem já está dentro vai para a borda mais perto.
 
 ## PvP: onde dá para lutar
 
-- **Dentro de qualquer país** (o seu, o de um aliado ou o de um estranho), **ninguém ataca jogadores**. A única exceção é uma guerra: aí os dois lados podem lutar nos territórios dos dois países.
-- **Na Terra de ninguém**, fora dos países, **vale tudo**.
+- **Na terra livre**, fora dos países, **vale tudo**, menos entre membros do mesmo país com o `/pais pvp` desligado (o começo de todo país).
+- **Dentro de um país**, ninguém ataca jogadores, com três exceções:
+  - numa **guerra começada**, entre os dois lados, no território dos países dessa guerra;
+  - entre os membros do **mesmo país**, se o país ligou o `/pais pvp`;
+  - numa **Arena PvP**.
 
 Tudo sobre luta, o tempo "em combate" e sair do jogo no meio de uma briga está em [Combate e PvP](/wiki/geral/combate/).
 
@@ -51,28 +59,19 @@ Fora de qualquer país, **não há proteção nenhuma**: qualquer um pode constr
 
 ## Durante uma guerra
 
-Uma guerra é entre **dois países**. Ela só pode ser declarada contra um país que existe há **mais de {{guerra.idadeDias * 24}} horas** e que tem **{{guerra.minOnline}} ou mais jogadores online** na hora da declaração. Depois de declarada, ela começa **1 hora** depois.
+Uma guerra é entre **dois lados**, cada um liderado por um país, e outros países podem entrar junto (os da aliança e os que garantem um país). Ela só pode ser declarada contra um país com pelo menos **{{guerra.idadeDias}} dias** de fundado e **{{guerra.minOnline}} membros online** na hora. Depois de declarada, ela começa **1 hora** depois.
 
-Enquanto a guerra acontece, nos territórios dos dois países, os inimigos podem:
+Com a guerra começada, no território dos países dessa guerra, os inimigos podem fazer **tudo o que um membro pode**: lutar, construir, quebrar e abrir baús, inclusive os das lojinhas. Só não usam camas. Explosões nunca quebram blocos.
 
-- **atacar** os jogadores do outro lado;
-- **quebrar qualquer bloco** e **abrir baús**, inclusive os das lojinhas;
-- **pegar itens** do chão e **pôr fogo**;
-- colocar só **escadas, trepadeiras, andaimes e TNT**;
-- usar **TNT**: explosões de TNT e de creeper destroem blocos;
-- colocar **bandeiras de captura**, que tiram chunks do território do inimigo.
-
-Os **aliados** de cada lado também lutam: atacam os jogadores do outro lado e colocam bandeiras de captura, que contam para o amigo, mas só nos territórios dos dois países (e fora dos países). Os territórios dos aliados **não** viram campo de batalha. Um país aliado dos dois lados não luta por nenhum.
-
-Matar um inimigo **não dá pontos**: os pontos vêm das bandeiras de captura, e cada chunk capturado passa a ser do país que o capturou (até o país chegar a **{{guerra.chunksMinimos}} chunks**: daí a captura vale os pontos, mas o chunk fica). A guerra dura **{{guerra.dias}} dias**. No fim, quem tem menos pontos entrega **{{guerra.perdaBanco}} do banco** do país ao vencedor e cai **1 nível**; com {{guerra.empatePontos}} pontos ou menos de diferença, é empate. **Render-se é pior do que perder:** custa **{{guerra.rendicaoBanco}} do banco** e **{{guerra.rendicaoNiveis}} níveis**. Os detalhes estão em [Guerras](/wiki/pais/paises/guerras/), na Wiki do País.
+Cada lado toma chunks do outro com a **bandeira de guerra** (1 graveto + 1 bloco de ferro): ela precisa ficar de pé {{guerra.bandeiraMinutos}} minutos, e só os defensores podem quebrá-la. Quem perde **{{guerra.capitulacaoTerritorio}} do território** capitula: o banco do país paga {{guerra.capitulacaoBanco}}, e **cada membro paga {{guerra.capitulacaoMembros}} do dinheiro** que tinha quando a guerra começou. Os detalhes estão em [Guerras](/wiki/pais/paises/guerras/), na Wiki do País.
 
 > **Dica:** quando o seu país receber uma declaração de guerra, vocês têm 1 hora. Guardem os itens valiosos longe das bordas e avisem quem está offline.
 
 ## O que um membro paga
 
-O país pode cobrar de cada membro um **imposto diário de até {{pais.impostoMembroMax}}**, que vai para o banco do país. Cada país decide se cobra e quanto. A cobrança é todo dia às **{{pais.manutencaoHora}}**.
+O país pode cobrar de cada cargo um **imposto diário**, que vai para o banco do país. Cada país decide se cobra e quanto. A cobrança é todo dia às **{{pais.manutencaoHora}}**, e `/impostos` mostra quanto é.
 
-> **Atenção:** se você não tiver o dinheiro na hora da cobrança, você é **removido do país**. O jogo avisa antes, a cada 2 horas, quando falta dinheiro.
+Se você não tiver o dinheiro na hora da cobrança, **fica devendo**: a dívida é cobrada quando você entra no jogo e em toda cobrança. Quem sai do país deixa a dívida para trás.
 
 ## O que ninguém pode
 

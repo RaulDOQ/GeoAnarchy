@@ -1,6 +1,6 @@
 ---
 title: Rankings
-summary: Os rankings da semana e os de sempre (/ranks), os mais ricos (/ricos), os melhores nas skills (/skills top) e o ranking dos países (/pais ranking).
+summary: Os rankings da semana e os de sempre (/ranks), os mais ricos (/ricos), os melhores nas skills (/skills top) e a lista dos países (/paises).
 order: 13
 ---
 
@@ -13,7 +13,7 @@ order: 13
 | `/ricos` | Os jogadores com mais Geos, **10** por página (`/ricos 2` para a página 2) |
 | `/skills top` | Os **10** melhores somando o nível de todas as skills |
 | `/skills top <skill>` | Os **10** melhores numa skill só |
-| `/pais ranking` | O ranking dos países |
+| `/paises` | Os países, do nível mais alto para o mais baixo |
 
 `/ranking` é o mesmo que `/ranks`.
 
@@ -53,4 +53,4 @@ Logo depois que o servidor liga (como no [reinício diário](/wiki/geral/reinici
 
 ## Os países
 
-`/pais ranking` abre a lista dos países, em ordem. No menu dá para mudar o que conta: banco, nível, chunks, membros, abates/mortes ou vitórias/derrotas.
+`/paises` abre a lista dos países, do nível mais alto para o mais baixo; com o mesmo nível, primeiro os que têm mais membros. Um clique num país abre o cartão dele. O botão **PIB da semana** (o lingote de ouro), ou `/pais pib`, abre o ranking do que os membros de cada país venderam ao mercado nesta semana, de segunda a segunda, com a semana passada ao lado. Conta para o país em que o vendedor está na hora da venda.

@@ -1,6 +1,6 @@
 ---
 title: A primeira entrada
-summary: O mapa para escolher o continente, o pouso (o único teleporte do servidor), o kit inicial, as ferramentas do Lands e onde você renasce.
+summary: O mapa para escolher o continente, o pouso (o único teleporte do servidor), o kit inicial, como saber de quem é um lugar e onde você renasce.
 order: 2
 ---
 
@@ -62,14 +62,9 @@ Quando você pousa, ganha:
 
 O guia também abre a qualquer hora com `/guia`.
 
-## As ferramentas do Lands
+## De quem é este lugar?
 
-O Lands, o plugin dos países, tem duas ferramentas (o jogador novo **não** ganha essas ferramentas na entrada):
-
-| Item | Parece com | Para que serve |
-|---|---|---|
-| **Ferramenta de seleção** | Enxada de ouro | Marca uma área. Serve para quem cuida de um país anexar e liberar terreno |
-| **Ferramenta de informações** | Pena | Clique num lugar para ver de quem ele é |
+Ao entrar num país, o nome dele aparece em cima da barra de itens; ao sair, "Terra livre". No Java, as bordas dos países aparecem como uma parede transparente na cor do país; no Bedrock, como uma linha de partículas. `/pais mapa` mostra o dono de cada chunk em volta.
 
 > **Dica:** para guardar as suas coisas em segurança, entre num país (veja [Países recrutando](/wiki/paises/recrutamento/)). Fora dos países, qualquer um pode quebrar e abrir tudo.
 
@@ -78,7 +73,7 @@ O Lands, o plugin dos países, tem duas ferramentas (o jogador novo **não** gan
 Quando você morre, renasce:
 
 1. na sua **cama**, se dormiu numa;
-2. senão, se você é de um país, no **spawn do seu país**;
+2. senão, se você é de um país, na **capital do seu país**;
 3. senão, no **lugar do pouso**.
 
 Os seus itens ficam num túmulo onde você morreu. Veja [Morrer e túmulos](/wiki/geral/morte-e-tumulos/).

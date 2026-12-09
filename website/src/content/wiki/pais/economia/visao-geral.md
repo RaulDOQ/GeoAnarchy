@@ -1,15 +1,15 @@
 ---
 title: Visão geral
-summary: "O que o Fundador cuida na economia: o banco do país, as lojinhas e o imposto delas."
+summary: "O que o líder cuida na economia: o banco do país, as lojinhas e o imposto delas."
 order: 1
 ---
 
-O servidor tem uma moeda só, o **Geo**. Um país não cria moeda nem mercado próprio. A parte da economia que fica com o **Fundador** são três coisas:
+O servidor tem uma moeda só, o **Geo**. Um país não cria moeda nem mercado próprio. A parte da economia que fica com o **líder** do país são três coisas:
 
 | O quê | Para que serve | Onde ler |
 |---|---|---|
-| **O banco do país** | Paga a manutenção do território e recebe o imposto das lojinhas | [O banco do país](/wiki/pais/economia/banco/) |
-| **As lojinhas** | Os membros pedem lojinhas nas terras do país, e o Fundador aprova ou recusa | [Lojinhas no país](/wiki/pais/economia/lojinhas-do-pais/) |
+| **O banco do país** | Paga a manutenção do território e recebe os impostos, os aluguéis dos lotes e o imposto das lojinhas | [O banco do país](/wiki/pais/economia/banco/) |
+| **As lojinhas** | Os membros pedem lojinhas nas terras do país, e o líder aprova ou recusa | [Lojinhas no país](/wiki/pais/economia/lojinhas-do-pais/) |
 | **O imposto** | Uma parte de cada negócio das lojinhas, de 0 a {{lojinha.impostoMax}}, vai para o banco | [O imposto das lojinhas](/wiki/pais/economia/imposto/) |
 
 ## Por que ter lojinhas no país

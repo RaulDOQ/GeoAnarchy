@@ -39,7 +39,7 @@ Cada jogador pode ter até **5 túmulos** ao mesmo tempo. Se você morrer uma se
 ## Onde você renasce
 
 1. Na sua **cama**, se dormiu numa.
-2. Senão, se você é de um país, no **spawn do seu país**.
+2. Senão, se você é de um país, na **capital do seu país**.
 3. Senão, no lugar onde você **pousou** na [primeira entrada](/wiki/geral/primeira-entrada/).
 
 > **Dica:** antes de sair para explorar, durma numa cama perto da sua base. Assim, se morrer, você volta para perto de casa. No Java, aperte **F3** para ver as suas coordenadas e anote onde fica a base.

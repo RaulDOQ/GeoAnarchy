@@ -24,7 +24,7 @@ Mantenha o Minecraft **atualizado**: versões antigas do Bedrock podem não cons
 
 No servidor, o seu nick aparece com um **ponto na frente**: `.SeuNome`. Espaços no nome viram `_`. Sempre que alguém precisar do seu nick (para te pagar com `/pagar`, te convidar para um país ou numa compra na [Loja](/loja/)), use o nome **com o ponto**.
 
-> **Exemplo:** a Ana joga no celular com o nome "Ana Gamer". No servidor ela é `.Ana_Gamer`. Para convidá-la, o Fundador digita `/convidar .Ana_Gamer`.
+> **Exemplo:** a Ana joga no celular com o nome "Ana Gamer". No servidor ela é `.Ana_Gamer`. Para convidá-la, o líder do país digita `/convidar .Ana_Gamer`.
 
 ### Sem senha
 
@@ -35,7 +35,7 @@ Você entra com a sua conta da Microsoft (Xbox), então **não precisa** de `/re
 Muitos menus aparecem como **janelas do Bedrock**, com botões, em vez de um baú:
 
 - o mapa para escolher o continente na primeira entrada;
-- o menu do país (`/pais`);
+- todos os menus dos países, como o `/pais` e o `/paises` (só o `/pais mapa` continua um baú);
 - o menu do servidor (`/menu`) e o Menu VIP (`/vip`);
 - o `/shop`, o `/lojinhas` e o menu das lojinhas.
 
@@ -47,6 +47,8 @@ No Java, algumas ações usam **Shift + clique**. No Bedrock, essas ações apar
 - **Armas pesadas:** a Espada Pesada e o Machado Pesado têm uma aparência própria também no Bedrock, e batem igual. Veja [Armas pesadas](/wiki/itens/armas-pesadas/).
 - **Lista de jogadores e painel da direita:** aparecem em texto, sem as imagens do Java.
 - **Cores RGB** (nomes coloridos, tags em degradê) aparecem um pouco diferentes.
+- **Bordas dos países:** no Java são uma parede transparente; no Bedrock, uma linha de partículas na altura dos seus olhos.
+- **Botões no chat:** os avisos dos países com botões, como **[Aceitar]** ou **[Depositar]**, também mostram o comando, porque no Bedrock não dá para clicar no chat. Digite o comando que aparece.
 
 ### Tudo o resto é igual
 

@@ -1,46 +1,20 @@
 ---
 title: Guerras
-summary: As regras de guerra, o que é preciso para declarar, a 1 hora de preparação, o que vale durante a luta, as bandeiras de captura, os pontos, como uma guerra termina e o que cada lado perde.
-order: 6
+summary: Como declarar, a hora de aviso, os lados e quem entra junto, a bandeira de guerra e a captura de chunks, a capitulação aos 30%, a rendição, a paz, o fim em 72 horas, o escudo, o limite de quem está offline e o reforço da defesa.
+order: 8
 ---
 
-> **Render-se é pior do que perder.** Quem se rende entrega **{{guerra.rendicaoBanco}} do banco** do país ao inimigo e cai **{{guerra.rendicaoNiveis}} níveis**. Quem perde a guerra no fim dos {{guerra.dias}} dias entrega **{{guerra.perdaBanco}}** e cai **1 nível**.
+> **Render-se é pior do que capitular.** Quem capitula paga **{{guerra.capitulacaoBanco}} do banco** e cai **1 nível**. Quem se rende paga **{{guerra.rendicaoBanco}} do banco** e cai **{{guerra.rendicaoNiveis}} níveis**. Nos dois casos, cada membro também paga parte do próprio dinheiro: **{{guerra.capitulacaoMembros}}** ao capitular, **{{guerra.rendicaoMembros}}** ao se render.
 
 ## A guerra em 5 passos
 
-1. Um país marca o outro como **inimigo**.
-2. O país **declara guerra**. Todo o servidor fica sabendo, e o Discord também.
-3. Começa **1 hora de preparação**. Ninguém luta ainda.
-4. A **luta** dura **{{guerra.dias}} dias**: os dois países podem atacar os jogadores, os blocos e os baús um do outro. Os pontos vêm das **bandeiras de captura**: cada chunk tomado do inimigo vale {{guerra.pontosCaptura}} pontos e passa a ser de quem o tomou (mas um país nunca fica com menos de **{{guerra.chunksMinimos}} chunks**). Matar não dá pontos.
-5. No fim dos {{guerra.dias}} dias, vence quem tem **mais pontos**. Quem perde entrega **{{guerra.perdaBanco}} do banco** do país ao vencedor e cai **1 nível**. Com **{{guerra.empatePontos}} pontos ou menos** de diferença, é empate, e ninguém perde nada.
+1. Um país **declara guerra** a outro. O servidor inteiro fica sabendo, e o Discord também.
+2. Vem **1 hora de aviso**. Ninguém luta ainda.
+3. A guerra **começa**: os dois lados lutam e podem fazer no território do outro tudo o que um membro pode.
+4. Cada lado **toma chunks** do outro com a **bandeira de guerra**: ela precisa ficar de pé **{{guerra.bandeiraMinutos}} minutos**. Uma chunk tomada fica com quem tomou, também depois da guerra.
+5. A guerra acaba quando um país **capitula** (perdeu {{guerra.capitulacaoTerritorio}} do território), **se rende**, os dois fazem a **paz**, ou passam **{{guerra.horas}} horas**.
 
-## As regras
-
-- **Dentro dos países, só tem PvP numa guerra.** Fora de guerra, ninguém ataca jogadores dentro de um país. Numa guerra, os dois lados podem lutar nos territórios dos dois países.
-- **Só se declara guerra contra um país que existe há mais de {{guerra.idadeDias * 24}} horas.** Todo país novo também nasce com um **escudo de guerra** de 1 dia.
-- **Só se declara guerra contra um país que tem {{guerra.minOnline}} ou mais jogadores online** na hora da declaração.
-
-> **Atenção:** a conta dos jogadores online é feita **só na hora da declaração**. Depois, a guerra segue mesmo que os defensores saiam do jogo.
-
-## Antes de declarar
-
-Para declarar guerra, tudo isto precisa ser verdade:
-
-| O que | Por quê |
-|---|---|
-| Você tem a permissão **Gerenciar guerra** | No começo, só o Fundador tem (veja [Como um país funciona](/wiki/pais/paises/como-funciona/#o-que-fica-só-com-o-fundador)) |
-| O seu país marcou o outro como **inimigo** | Com `/pais inimigo <país>` (veja [Aliados, inimigos e nações](/wiki/pais/paises/diplomacia/)) |
-| O banco do **seu** país tem pelo menos **{{guerra.bancoMinimo}}** | Sem isso, a declaração é recusada. O dinheiro não é gasto, só precisa estar lá |
-| O outro país existe há **mais de {{guerra.idadeDias * 24}} horas** e não tem escudo | Regra do servidor |
-| O outro país tem **{{guerra.minOnline}} ou mais jogadores online** | Regra do servidor |
-| Nenhum dos dois países está em outra guerra | Cada país luta **uma guerra por vez** |
-| Os dois países **não são aliados** | Não dá para atacar um aliado |
-
-Dá para declarar em qualquer dia e a qualquer hora.
-
-### O seu próprio escudo
-
-Se o **seu** país ainda tem o escudo de guerra de país novo e declara uma guerra, ele **perde o escudo**. O jogo avisa e pergunta antes.
+`/pais guerra` abre a página das guerras do país (no menu: Governo, Guerra), e `/pais guerra status` mostra as guerras no chat.
 
 ## Declarar
 
@@ -48,135 +22,160 @@ Se o **seu** país ainda tem o escudo de guerra de país novo e declara uma guer
 /pais guerra declarar <país>
 ```
 
-O jogo pede para você confirmar. Toda guerra é do mesmo tipo, a **Escaramuça**: nenhuma guerra toma um país inteiro de uma vez. O menu da declaração mostra quanto do banco cada lado perde se for derrotado.
+Tudo isto precisa ser verdade:
 
-A declaração é anunciada no chat de todo mundo e no canal de guerras do [Discord](/wiki/geral/discord/). Os Fundadores dos dois países recebem um aviso por mensagem privada, se vincularam o Discord.
+| O que | Detalhe |
+|---|---|
+| Você é o líder, ou tem o interruptor **guerra** | No começo, só o líder tem (veja [Como um país funciona](/wiki/pais/paises/como-funciona/#os-interruptores)) |
+| Os dois países têm pelo menos **{{guerra.idadeDias}} dias** de fundados | Um país novo não declara nem recebe guerra |
+| O banco do **seu** país tem pelo menos **{{guerra.bancoMinimo}}** | Nada é cobrado: o dinheiro só precisa estar lá |
+| O outro país tem **{{guerra.minOnline}} membros online** | 1, se ele tem um membro só |
+| O outro país não está se defendendo de outra guerra | Um país se defende de uma guerra por vez. Atacar, pode mais de uma |
+| Os dois não lutaram nos últimos **{{guerra.entreGuerrasDias}} dias** | Depois de uma guerra, os mesmos dois esperam |
+| O outro país não tem **escudo** | Quem capitulou ou se rendeu ganha escudo por {{guerra.escudoHoras}} horas |
+| O outro país não é da sua aliança, nem um país que você garante | Veja [Alianças e garantias](/wiki/pais/paises/diplomacia/) |
 
-## A preparação: 1 hora
+Quem declara guerra **perde o próprio escudo**. Dá para declarar em qualquer dia e a qualquer hora.
 
-Depois da declaração, a luta só começa **1 hora** depois. Ninguém pode atacar ainda. É a hora de:
+> **Atenção:** a conta dos membros online é feita **só na hora da declaração**. Depois, a guerra segue mesmo que os defensores saiam do jogo (mas veja [Sem ninguém online](#sem-ninguém-online)).
+
+## A hora de aviso
+
+A guerra começa **1 hora** depois da declaração. Nessa hora ainda não há luta: sem PvP, sem invasão, sem bandeiras. É a hora de:
 
 - **chamar os membros** que estão offline (o Discord ajuda);
-- **guardar os itens valiosos** longe das bordas, ou em caixas de shulker;
-- **fazer bandeiras de captura** e juntar TNT, armas e comida;
-- combinar onde cada um vai estar.
+- **guardar os itens valiosos** longe das bordas;
+- **fazer bandeiras de guerra** e juntar armas e comida;
+- pedir ajuda a outros países.
 
-Da declaração até o fim da guerra, os dois países **não podem** anexar nem liberar chunks, aceitar membros novos, sacar do banco nem apagar o país. Quem quer reforços precisa aceitar os membros **antes** da declaração.
+Desde a declaração, os dois países **não podem** sacar do banco, mudar a capital ou o governo, nem encerrar o país. E ninguém troca de lado: quem sai de um país em guerra, ou é expulso dele, só entra num país do outro lado depois que a guerra acabar.
 
-## A luta
+## Os lados
 
-A luta dura **{{guerra.dias}} dias** ({{guerra.dias * 24}} horas), sempre até o fim. Nos territórios dos **dois** países em guerra, os inimigos podem:
+Cada lado é liderado pelo seu país principal (quem declarou e quem recebeu a guerra). Outros países entram como aliados:
 
-- **atacar** os jogadores do outro lado;
-- **quebrar qualquer bloco**;
-- **abrir baús**, barris e outros blocos com inventário, inclusive os das lojinhas;
-- **pegar itens** do chão e **pôr fogo**;
-- colocar só **escadas, trepadeiras, andaimes e TNT**;
-- acender **TNT**: as explosões de TNT e de creeper destroem blocos;
-- colocar **bandeiras de captura**.
+- os países da **aliança do atacado**, se a defesa mútua estiver ligada;
+- os países da **aliança de quem declarou**, se o ataque conjunto estiver ligado;
+- os países que **garantem** o atacado;
+- quem **pede para apoiar**.
 
-Os **aliados** de cada lado também lutam: atacam os jogadores do outro lado e colocam bandeiras de captura, que contam para o amigo, mas só nos territórios dos dois países em guerra (e fora dos países). O território dos aliados **não** entra na guerra. Um país aliado dos dois lados não luta por nenhum. Quem morre perde os itens para um túmulo, como em qualquer morte.
+Os aliados e os que garantem entram **na hora da declaração**. Um país nunca entra contra um país da própria aliança, nem contra um país que ele garante: ele fica fora, e o líder dele fica sabendo.
 
-Durante a guerra, os jogadores dos dois lados veem **INIMIGO** em cima da cabeça uns dos outros, e o chat lembra da guerra a cada 15 minutos. `/pais guerra info` mostra o placar e o tempo que falta.
+### Apoiar uma guerra
 
-## Bandeiras de captura
+```text
+/pais guerra apoiar <país>
+```
 
-A bandeira de captura serve para **tomar chunks** do inimigo.
+O líder, ou um cargo com "guerra", pede para lutar do lado desse país. O líder do país principal responde com **[Aceitar]** ou **[Recusar]** (ou `/pais guerra aceitar <país>`). O pedido vale 10 minutos. Quem apoia precisa do mesmo que quem declara: {{guerra.idadeDias}} dias de fundado e {{guerra.bancoMinimo}} no banco.
+
+Cada país de um lado luta como os principais: toma chunks do outro lado para si, perde as suas e quebra as bandeiras inimigas no território de qualquer país do seu lado. A luta é só no território dos países dessa guerra e na terra livre, **nunca dentro de um país de fora**.
+
+## A guerra começada
+
+No território dos países da guerra, os inimigos podem fazer **tudo o que um membro pode**: lutar, construir, quebrar, abrir baús (também os das lojinhas). Só não usam as **camas**. Explosões não quebram blocos em lugar nenhum, nem numa guerra.
+
+Quem morre perde os itens para um túmulo, como em qualquer morte.
+
+## A bandeira de guerra
 
 ### Fazer
 
-Na bancada, coloque **1 bloco de ferro** no **meio** e **1 graveto** logo abaixo dele:
-
-```text
-. . .
-. F .
-. G .
-```
-
-(F = bloco de ferro, G = graveto, o ponto é um espaço vazio.) `/pais guerra info captureflag` mostra a receita no jogo.
+Na bancada: **1 graveto + 1 bloco de ferro**, em qualquer posição. O estandarte sai na cor do seu país. Todo jogador já conhece a receita.
 
 ### Colocar
 
-- Só durante a **luta**, não na preparação.
-- **Dentro** do território inimigo, perto da **borda** dele.
-- Entre as alturas **Y 30** e **Y 127**.
-- Uma bandeira por chunk. Cada país pode ter até **10 bandeiras** colocadas ao mesmo tempo, sem espera entre uma e outra.
+- Só com a guerra **começada**, não na hora de aviso.
+- Numa chunk da **borda** do território inimigo: uma chunk que encosta, por um lado, em terra livre, no território do seu país ou no de um país do seu lado.
+- Uma bandeira por chunk. Cada país pode ter um número de bandeiras **de pé ao mesmo tempo**, pelo nível:
+
+| Nível | Bandeiras |
+|---|---|
+| Tribo | {{guerra.bandeirasTribo}} |
+| Território | 7 |
+| Microestado | 8 |
+| Estado | 10 |
+| País Emergente | 12 |
+| País Desenvolvido | 13 |
+| Potência Regional | 15 |
+| Potência | 17 |
+| Grande Potência | 18 |
+| Superpotência | {{guerra.bandeirasSuper}} |
 
 ### Capturar
 
-A bandeira captura **o chunk onde ela está**. Os atacantes precisam ficar **dentro desse chunk**, a até **16 blocos** acima ou abaixo da bandeira, durante **10 minutos**.
+A bandeira precisa ficar de pé por **{{guerra.bandeiraMinutos}} minutos**. Nesse tempo a chunk tem paredes vermelhas, aparece em vermelho no [mapa ao vivo](https://mapa.geoanarchy.net/), e os membros dos dois países veem no alto da tela uma barra com o lugar e o tempo que falta.
 
-- Mais atacantes que defensores ali: a captura **avança**.
-- Número igual: a captura **para**.
-- Mais defensores: a captura **volta**.
+- Só **quem defende** a chunk quebra a bandeira; quebrada, a captura para. Nada mais tira a bandeira do lugar: pistões, água, lava, fogo, explosões. A bandeira não volta como item.
+- Passados os {{guerra.bandeiraMinutos}} minutos, a chunk é do país que colocou a bandeira: sem custo, sem precisar encostar no território dele e mesmo acima do limite de chunks do nível. Ela sai do lote, da área ou da colônia de que fazia parte. Se havia uma lojinha nela, a lojinha fecha.
+- A **última chunk** de um país nunca é capturada: uma guerra não acaba com um país (menos a [guerra civil](/wiki/pais/paises/governo/#guerra-civil)).
+- Os membros dos dois países são avisados de cada bandeira e de cada captura: "Portugal capturou uma chunk da Espanha em x 1200, z -340. Faltam 4 para a capitulação."
 
-Uma barra no topo da tela mostra a porcentagem. Quando chega a 100%, o chunk **passa a ser do país que o capturou**, e ele ganha **{{guerra.pontosCaptura}} pontos**. Se havia uma lojinha nesse chunk, ela fecha. O chunk capturado **não volta** quando a guerra acaba.
+> **Exemplo:** três portugueses colocam uma bandeira na borda da Espanha, numa chunk com uma fazenda. A Ana, da Espanha, vê a barra no alto da tela e corre até lá. Se ela quebrar a bandeira antes dos {{guerra.bandeiraMinutos}} minutos, a captura para. Se não chegar a tempo, a chunk passa a ser de Portugal, com a fazenda.
 
-Um país nunca fica com menos de **{{guerra.chunksMinimos}} chunks** por causa de uma guerra: a partir daí, a captura ainda vale os {{guerra.pontosCaptura}} pontos, mas o chunk continua do país. Assim, uma guerra pode tirar terra de um país, mas nunca o deixa sem nada.
+## Sem ninguém online
 
-Os defensores podem **quebrar** a bandeira, mas só quando não há mais nenhum inimigo na área.
+Um país sem **nenhum membro online** perde, por dia de guerra, no máximo **{{guerra.offlinePorDia}} do território** que tinha no começo dela (arredondado para cima, pelo menos 1 chunk). Um dia de guerra são 24 horas contadas do começo da guerra.
 
-> **Exemplo:** três portugueses colocam uma bandeira na borda da Espanha, num chunk com uma fazenda. Só um espanhol está por perto: a captura avança. Depois de 10 minutos, o chunk passa a ser de Portugal, com a fazenda, e Portugal ganha {{guerra.pontosCaptura}} pontos. Se dois espanhóis tivessem chegado a tempo, seriam 3 contra 2, e a captura continuaria. Com quatro espanhóis, ela voltaria.
+- Quem sai do jogo ainda conta como online por **{{guerra.toleranciaMinutos}} minutos**.
+- Todas as capturas do dia contam, também as feitas com o país online. Com o limite atingido e ninguém online, bandeiras novas são recusadas; as que já estão de pé terminam.
 
-## Os pontos
+## Como a guerra acaba
 
-| O que aconteceu | Pontos |
+| Como | O que acontece |
 |---|---|
-| Matar um inimigo | **0**: matar não dá pontos |
-| Capturar um chunk com uma bandeira | {{guerra.pontosCaptura}} |
-| Quebrar uma bandeira do inimigo | {{guerra.pontosQuebrar}} |
-| Explodir uma bandeira do inimigo | {{guerra.pontosExplodir}} |
+| **Capitulação:** o inimigo capturou **{{guerra.capitulacaoTerritorio}} do território** que o país tinha no começo da guerra | Quem capitula paga ao vencedor **{{guerra.capitulacaoBanco}} do banco**, cada membro paga **{{guerra.capitulacaoMembros}} do dinheiro** que tinha quando a guerra começou, o país cai **1 nível** e ganha **escudo** por {{guerra.escudoHoras}} horas |
+| **Rendição:** `/pais guerra render`, depois de confirmar (só com a guerra começada) | O banco paga **{{guerra.rendicaoBanco}}**, cada membro **{{guerra.rendicaoMembros}}**, o país cai **{{guerra.rendicaoNiveis}} níveis** e ganha escudo por {{guerra.escudoHoras}} horas |
+| **Paz:** `/pais guerra paz` propõe; o outro lado aceita com o mesmo comando ou com **[Aceitar]** em 10 minutos | Ninguém paga nada, ninguém ganha escudo. Vale também na hora de aviso |
+| **Fim do prazo:** passaram **{{guerra.horas}} horas** desde o começo | Ninguém paga nada, sem escudo |
 
-Os pontos só contam **no fim**: não existe vitória antes do prazo. Toda guerra dura os {{guerra.dias}} dias inteiros, a não ser que um país se renda ou que os dois façam a paz.
+- Os 30% são arredondados para cima, com pelo menos **{{guerra.capitulacaoMinimo}} chunks** (e nunca mais que todas menos uma). Vale para os dois lados: o defensor também pode fazer o atacante capitular. Um país que começou a guerra com uma chunk só não capitula.
+- Em todos os casos, as chunks capturadas **ficam com quem capturou**, e o servidor inteiro é avisado do fim.
+- Com outros países na guerra, cada um capitula sozinho, aos 30% do território que ele mesmo tinha, sai da guerra e paga. A guerra acaba para todos quando um país **principal** capitula ou se rende, ou quando os dois principais fazem a paz.
+- Com mais de uma guerra, escreva o país: `/pais guerra paz <país>`, `/pais guerra render <país>`. `/paz <país>` é um atalho.
 
-O **defensor** também pode vencer: cada bandeira do atacante que ele quebra ou explode vale pontos para ele.
+### A dívida de guerra
 
-## Como a guerra termina
+O membro que não tem o dinheiro todo fica **devendo** ao país vencedor. A dívida é cobrada quando ele entra no jogo e a cada 5 minutos, e ele é avisado ("Você deve ₲ 300 de guerra ao Japão."). `/pais guerra status` mostra a dívida. Se o país vencedor acaba, a dívida acaba. Sair do país não apaga a dívida: quem era membro na declaração paga também.
 
-| Como | Resultado |
+## O reforço da defesa
+
+Os membros de um país ganham o reforço enquanto estão no território do **próprio país**, ou no de um país do seu lado, e o outro lado tem online **pelo menos o dobro** dos jogadores do seu lado (todos os países de cada lado contam).
+
+| Nível do país dono do território | Reforço |
 |---|---|
-| Passam os **{{guerra.dias}} dias**, e um país tem **mais de {{guerra.empatePontos}} pontos** de vantagem | Ele vence. O perdedor entrega **{{guerra.perdaBanco}} do banco** do país ao vencedor e cai **1 nível** |
-| Passam os {{guerra.dias}} dias, e a diferença é de **{{guerra.empatePontos}} pontos ou menos** | **Empate**: ninguém perde banco nem nível |
-| Um país **se rende** (no menu `/pais guerra menu`) | O outro vence. Quem se rende entrega **{{guerra.rendicaoBanco}} do banco** do país e cai **{{guerra.rendicaoNiveis}} níveis** |
-| Os dois países aceitam a **paz** (veja abaixo) | **Empate**: ninguém perde banco nem nível |
+| Tribo e Território | +2 corações, Resistência I, Força I, Regeneração I |
+| Microestado | +3 corações, Resistência I, Força I, Regeneração I |
+| Estado | O mesmo, e a fome não desce |
+| País Emergente | O mesmo, mais Velocidade I |
+| País Desenvolvido | +4 corações, Resistência I, Força I, Regeneração I, Velocidade I, a fome não desce |
+| Potência Regional | O mesmo, com Resistência II |
+| Potência | O mesmo, com Resistência II e Força II |
+| Grande Potência e Superpotência | +5 corações, Resistência II, Força II, Regeneração I, Velocidade I, a fome não desce |
 
-Os pontos feitos nos **últimos 5 segundos** da guerra não contam para a regra do empate.
+Um aviso em cima da barra de itens diz quando o reforço liga e desliga. Ele acaba quando o jogador sai do território, quando a conta de jogadores muda, no fim da guerra e ao sair do jogo.
 
-> **Render-se é pior do que perder:** custa {{guerra.rendicaoBanco}} do banco e {{guerra.rendicaoNiveis}} níveis; perder a guerra no fim do prazo custa {{guerra.perdaBanco}} e 1 nível. Para parar uma guerra sem perder nada, proponha a paz.
-
-O dinheiro sai sempre do **banco do país**, nunca do bolso dos jogadores. Os chunks capturados durante a guerra continuam com quem os capturou, seja qual for o resultado. Veja o que cada nível dá em [Fundar e evoluir](/wiki/pais/paises/fundar-e-evoluir/).
-
-**Não existe proteção depois de uma guerra.** Um país que acabou de perder pode receber outra declaração logo depois, se cumprir as regras de cima.
-
-### A paz
-
-Os dois países podem combinar de parar a guerra:
-
-```text
-/paz <país>
-```
-
-(`/peace <país>` também funciona.) O país é o **inimigo**. O Fundador, ou quem tem a permissão **Gerenciar guerra**, propõe a paz; o outro lado aceita com o **mesmo comando** em até **5 minutos**. A guerra acaba em **empate**: ninguém perde banco nem nível. Durante a hora de preparação, a paz simplesmente cancela a guerra.
+> **Exemplo:** dois países de 3 jogadores contra um país de 8: são 6 contra 8, e ninguém ganha o reforço. Se só um deles, com 3 jogadores, enfrenta os 8, os 3 ganham o reforço dentro do próprio território.
 
 ## Um exemplo do começo ao fim
 
-1. O Pedro, Fundador de Portugal, quer atacar a Espanha, fundada há 5 dias. O banco de Portugal tem ₲ 8.000.
-2. Ele digita `/pais inimigo Espanha`.
-3. A Ana e mais dois espanhóis estão online. O Pedro digita `/pais guerra declarar Espanha` e confirma.
-4. Todo o servidor vê o anúncio. A Ana chama os outros espanhóis pelo Discord e esconde os diamantes.
-5. Uma hora depois, a luta começa. Os portugueses matam muitos espanhóis, mas isso não dá pontos. Em {{guerra.dias}} dias, Portugal captura **12 chunks** ({{guerra.pontosCaptura * 12}} pontos), que passam a ser de Portugal. A Espanha quebra **4 bandeiras** portuguesas ({{guerra.pontosQuebrar * 4}} pontos).
-6. Fim do prazo: {{guerra.pontosCaptura * 12}} a {{guerra.pontosQuebrar * 4}}, mais de {{guerra.empatePontos}} pontos de vantagem. Portugal vence. A Espanha tinha ₲ 50.000 no banco: entrega **{{guerra.perdaBanco:geos * 500}}** ({{guerra.perdaBanco}}) a Portugal e cai **1 nível**.
-7. Se a Espanha tivesse se rendido no primeiro dia, teria entregado **{{guerra.rendicaoBanco:geos * 500}}** ({{guerra.rendicaoBanco}}) e caído **{{guerra.rendicaoNiveis}} níveis**. Se as duas tivessem feito a paz, ninguém perderia banco nem nível.
+1. O Pedro, Rei de Portugal, quer atacar a Espanha, fundada há 5 dias. Portugal tem ₲ 8.000 no banco, e a Espanha tem 10 chunks.
+2. A Ana e mais um espanhol estão online. O Pedro digita `/pais guerra declarar Espanha`. Todo o servidor vê "Começa em 1 hora."
+3. A Ana chama os outros espanhóis pelo Discord e esconde os diamantes.
+4. A guerra começa. Os portugueses colocam bandeiras na borda da Espanha. A Espanha quebra duas, mas Portugal captura **3 chunks**: 30% de 10.
+5. A Espanha **capitula**. Ela tinha ₲ 20.000 no banco: entrega {{guerra.capitulacaoBanco:geos * 200}} a Portugal. A Ana tinha ₲ 1.000 na carteira no começo da guerra e paga ₲ 300. A Espanha cai 1 nível e ganha escudo por {{guerra.escudoHoras}} horas. As 3 chunks ficam com Portugal.
+6. Se a Espanha tivesse se rendido logo, teria entregado {{guerra.rendicaoBanco:geos * 200}} e caído {{guerra.rendicaoNiveis}} níveis. Se os dois tivessem feito a paz, ninguém pagaria nada.
 
 ## Comandos
 
 | Comando | O que faz |
 |---|---|
-| `/pais inimigo <país>` | Marca um país como inimigo |
+| `/pais guerra` | Abre a página das guerras do país |
 | `/pais guerra declarar <país>` | Declara guerra |
-| `/pais guerra info` | Mostra o placar e o tempo que falta |
-| `/pais guerra info captureflag` | Mostra a receita da bandeira de captura |
-| `/pais guerra menu` | Abre o menu da guerra, onde também dá para se render |
-| `/paz <país>` | Propõe a paz ao inimigo, ou aceita a paz que ele propôs (em até 5 minutos) |
+| `/pais guerra apoiar <país>` | Pede para lutar do lado de um país |
+| `/pais guerra aceitar <país>` | Aceita quem pediu para apoiar |
+| `/pais guerra status` | As guerras no chat, os países de cada lado e a sua dívida de guerra |
+| `/pais guerra paz [país]` | Propõe a paz, ou aceita a que o outro propôs (ou só `/paz <país>`) |
+| `/pais guerra render [país]` | Rende-se, depois de confirmar |
 
-No Discord, `/guerra` mostra as guerras do seu país, quando começam e o placar.
+No Discord, `/guerra` mostra as guerras do seu país, quando começam e quando acabam sozinhas (veja [Discord e o bot](/wiki/geral/discord/)).

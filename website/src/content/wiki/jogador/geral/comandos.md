@@ -22,28 +22,34 @@ Veja [Missões e proteção](/wiki/geral/primeiros-passos/).
 
 | Comando | O que faz |
 |---|---|
-| `/pais` | Abre o menu do seu país |
-| `/pais ajuda` | Mostra todos os comandos de país, em português |
+| `/pais` | Abre o menu do seu país (sem país: fundar, Países recrutando, convites) |
+| `/pais ajuda` | Mostra todos os comandos de país |
 | `/paises` | Lista todos os países |
 | `/recrutando` | Mostra os países que procuram gente |
+| `/pais ver <país>` | Abre o cartão de um país |
+| `/pais entrar <país>` | Entra num país de entrada aberta, ou pede para entrar |
 | `/pais aceitar <país>` | Aceita um convite. `/pais recusar <país>` recusa |
 | `/pais sair` | Sai do país |
-| `/bordas` | Mostra as bordas dos países em volta |
-| `/pais mapa` | Mapa dos chunks em volta, no chat |
-| `/impostos` | Mostra os próximos impostos a pagar |
+| `/pais mapa` | Mapa das chunks em volta |
+| `/pais pib` | Ranking do PIB da semana dos países |
+| `/impostos` | Mostra os impostos do país e a sua dívida |
+| `/alianca` | Abre a página da aliança do seu país |
 
 ### Para quem lidera um país
 
 | Comando | O que faz |
 |---|---|
 | `/pais criar <nome>` | Funda um país ({{pais.fundar}}) |
-| `/anexar` | Anexa o chunk onde você está. Também: `/anexar auto` e `/anexar raio <número>` |
-| `/desanexar` | Libera o chunk onde você está |
+| `/anexar` | Anexa a chunk onde você está. Também: `/anexar auto` |
+| `/pais abandonar` | Devolve a chunk onde você está ao mundo (o mesmo que `/desanexar`) |
 | `/convidar <jogador>` | Convida um jogador |
 | `/expulsar <jogador>` | Tira um jogador do país |
-| `/recrutar ligar <mensagem>` | Põe o país na lista do `/recrutando` |
-| `/pais aliado <país>` | Pede aliança |
-| `/pais inimigo <país>` | Marca um país como inimigo |
+| `/pais recrutar <mensagem>` | Põe o país na lista dos Países recrutando |
+| `/pais nivel` | Mostra o próximo nível (`/pais nivel subir` sobe) |
+| `/pais governo` | Abre a página do governo |
+| `/pais lema <texto>` | Põe o lema do país (`limpar` tira). Também: `/pais capital nome <nome>`, `/pais boas-vindas <texto>` |
+| `/pais marcador criar <tipo> <nome>` | Põe um marcador no mapa ao vivo (porto, estacao, mercado, outro) |
+| `/alianca criar <nome>` | Cria uma aliança |
 | `/pais guerra declarar <país>` | Declara guerra |
 | `/paz <país>` | Propõe a paz numa guerra |
 
@@ -64,7 +70,7 @@ O passo a passo está no [Tutorial: o seu primeiro país](/wiki/pais/paises/tuto
 | `/depositar <valor>` | Guarda dinheiro no banco do seu país |
 | `/sacar <valor>` | Saca do banco do seu país |
 
-Todo membro do país (Civil e Ministro) pode depositar no banco do país. Sacar, no começo, só o Fundador: ele pode liberar isso para outros cargos. Mais em [Comandos da economia](/wiki/economia/comandos/).
+Todo membro do país pode depositar no banco do país. Sacar, só o líder e os cargos que ele deixar. Mais em [Comandos da economia](/wiki/economia/comandos/).
 
 ## Skills
 
@@ -99,6 +105,7 @@ Veja [Planos e o Menu VIP](/wiki/vip/planos-e-menu/).
 | `/msg <jogador> <mensagem>` | Manda uma mensagem privada |
 | `/r <mensagem>` | Responde a última mensagem privada |
 | `/pais chat <mensagem>` | Fala só com os membros do seu país |
+| `/alianca chat <mensagem>` | Fala com todos os países da sua aliança |
 | `/ignore <jogador>` | Para de ver as mensagens de alguém |
 | `/mail send <jogador> <mensagem>` | Deixa um recado para quem está offline |
 | `/helpop <mensagem>` | Chama a equipe |
@@ -118,4 +125,4 @@ Veja [Chat e mensagens](/wiki/geral/chat/).
 
 ## Em inglês
 
-Os nomes em inglês continuam funcionando: `/shop`, `/ranks`, `/sit`, os comandos do Lands como `/pais create` e `/lands claim`, e outros. Esta wiki usa os nomes em português.
+Alguns nomes em inglês continuam funcionando: `/shop`, `/ranks`, `/sit` e outros. Esta wiki usa os nomes em português. Os comandos de país são só em português.

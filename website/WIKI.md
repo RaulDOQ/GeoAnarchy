@@ -24,14 +24,15 @@ any wiki change. What players read is Brazilian Portuguese; this guide is Englis
   (GeoAnarchy `onboarding`, `newcomers`), chat (VentureChat), combat (CombatLogX), graves (AxGraves), the daily
   restart, Discord (GeoAnarchy `actions`), achievements (GeoUltra `conquistas.yml`), the rules, the FAQ.
 - `jogador/economia`: GeoEconomy (`config.yml`, `items.yml`, `shop.yml`): money, selling, prices, lojinhas.
-- `jogador/paises`: countries for players (Lands; GeoAnarchy for recruiting).
+- `jogador/paises`: countries for players (GeoCountries `config.yml`, `messages.yml` and `docs/REGRAS.md`).
 - `jogador/itens`: the heavy weapons and the drinks (BreweryX).
 - `jogador/skills`: GeoSkills (`config.yml`, `skills.yml`).
 - `jogador/encantamentos`: GeoEnchantments (`enchantments.yml`).
 - `jogador/vip`: GeoUltra (`config.yml`, `presets.yml`) and the store (`src/config/store.ts`).
-- `pais/paises`: founding and running a country: Lands `config.yml`, `levels.yml`, `player-limits.yml`,
-  `Modules/Wars/wars.yml` and `modes.yml`; GeoAnarchy `wars`.
-- `pais/economia`: the country's bank, taxes and lojinhas (Lands, GeoEconomy `lojinhas`).
+- `pais/paises`: founding and running a country, governments, lotes, alliances, wars: GeoCountries
+  `docs/REGRAS.md` (the rules), `config.yml` (the numbers) and `messages.yml` (the command words); GeoAnarchy for
+  the Discord alerts and the respawn.
+- `pais/economia`: the country's bank, taxes and lojinhas (GeoCountries, GeoEconomy `lojinhas`).
 
 Those files on the live server are the truth. The test server's copies (`smoke-server`) hold test values: never
 copy a number from them.
@@ -94,9 +95,11 @@ and `pt.ts`), for example `deposit` or `renasc`, and fix every hit. This is wher
 
 ## House rules
 
-- Brazilian Portuguese, plain and short, with in-game examples. The cast: Pedro, Fundador of Portugal (in Lisboa),
-  Ana, the Espanha.
-- Lands words: país, anexar, liberar, manutenção, banco, Terra de ninguém, Fundador / Ministro / Civil / Inquilino.
+- Brazilian Portuguese, plain and short, with in-game examples. The cast: Pedro, Rei of Portugal (in Lisboa),
+  Ana, the leader of Espanha.
+- Country words (as GeoCountries writes them): país, anexar, abandonar, manutenção, banco, terra livre, a chunk,
+  líder (its title comes from the government: Rei, Presidente...) / Ministro / Civil / visitante, interruptor, lote,
+  área, colônia, aliança, bandeira de guerra, capitular.
 - Portuguese commands first (`/pais criar`, `/depositar`); English ones only as "também funciona".
 - Money: `₲ 2.000`, `₲ 0,65`. Times: `15:00`.
 - Notes are quotes with a bold label: `> **Exemplo:**` (blue), `> **Dica:**` (green), `> **Atenção:**` (amber).
@@ -109,9 +112,9 @@ and `pt.ts`), for example `deposit` or `renasc`, and fix every hit. This is wher
 - `npm run build` ends with `scripts/wiki-links.mjs`: every link and `#anchor` inside the built site leads to a
   page, file or heading, and every article is on its front page and in the search. A problem stops the build.
 - `node scripts/wiki-fontes.mjs --pastas "D:/;<folder with the GeoAnarchy repo>"` (the lead, before a wiki push):
-  compares each fact with our plugins' repositories (GeoAnarchy, GeoEconomy, GeoUltra, GeoEnchantments) and prints
+  compares each fact with our plugins' repositories (GeoAnarchy, GeoCountries, GeoEconomy, GeoUltra, GeoEnchantments) and prints
   OK / DIFERENTE / ESPERADO, the facts kept by hand, and money written by hand that equals a fact (DICA). Exit 1 on
   a difference: change `fatos.json` or the plugin.
 - `tools/launch-2026-12-03/wiki_live_values.py` in HQ (the lead only; read-only): the same for the live server's
-  Lands, CombatLogX, AxGraves and GeoEconomy files. It never opens files with passwords or tokens (Lands
-  `config.yml`, AuthMe, VentureChat, GeoAnarchy `config.yml`): those facts stay checked by hand.
+  CombatLogX, AxGraves and GeoEconomy files (its Lands checks are out of date since the GeoCountries switch). It never
+  opens files with passwords or tokens (AuthMe, VentureChat, GeoAnarchy `config.yml`): those facts stay checked by hand.

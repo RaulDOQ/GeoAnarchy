@@ -84,7 +84,7 @@ Não. Os seus itens e **{{tumulo.xp}} do seu XP** ficam num **túmulo** onde voc
 
 ### Onde eu renasço?
 
-Na sua cama, se dormiu numa. Senão, no spawn do seu país, se você é de um. Senão, no lugar onde você pousou no primeiro dia.
+Na sua cama, se dormiu numa. Senão, na capital do seu país, se você é de um. Senão, no lugar onde você pousou no primeiro dia.
 
 ### Os itens que eu deixei no chão sumiram.
 
@@ -102,7 +102,7 @@ Quase tudo vale: atacar, invadir, roubar, mentir e trair fazem parte do jogo. O 
 
 ### Me atacaram fora de qualquer país. Pode isso?
 
-Pode. Na **Terra de ninguém**, fora dos países, vale tudo. Dentro dos países, ninguém ataca jogadores, a não ser numa guerra.
+Pode. Na **terra livre**, fora dos países, vale tudo. Dentro dos países, ninguém ataca jogadores, a não ser numa guerra começada, numa Arena PvP ou entre membros do mesmo país que ligou o `/pais pvp`.
 
 ### Como eu protejo a minha casa?
 
@@ -110,15 +110,15 @@ Construa **dentro de um país**: lá, só os membros constroem, quebram e abrem 
 
 ### Alguém pode atacar o meu país quando eu estou offline?
 
-Uma guerra só pode ser declarada contra um país que existe há mais de {{guerra.idadeDias * 24}} horas e que tem **{{guerra.minOnline}} ou mais jogadores online** na hora. Mas, depois de declarada, a guerra segue mesmo que vocês saiam do jogo. Veja [Guerras](/wiki/pais/paises/guerras/).
+Uma guerra só pode ser declarada contra um país com pelo menos {{guerra.idadeDias}} dias de fundado e **{{guerra.minOnline}} membros online** na hora. Depois de declarada, a guerra segue mesmo que vocês saiam do jogo, mas um país sem ninguém online perde no máximo **{{guerra.offlinePorDia}} do território** por dia de guerra. Veja [Guerras](/wiki/pais/paises/guerras/).
 
 ### Uma guerra pode acabar com o meu país?
 
-Não de uma vez. Toda guerra é uma **Escaramuça**: o inimigo só toma os chunks onde vence uma bandeira de captura, um de cada vez, e eles passam a ser dele. Um país nunca fica com menos de **{{guerra.chunksMinimos}} chunks** por causa de uma guerra: a partir daí, a captura ainda vale os {{guerra.pontosCaptura}} pontos, mas o chunk continua do país. No fim, quem perde entrega **{{guerra.perdaBanco}} do banco** do país e cai **1 nível**; quem se rende, **{{guerra.rendicaoBanco}}** e **{{guerra.rendicaoNiveis}} níveis**. O dinheiro na carteira dos jogadores nunca é tocado. Veja [Guerras](/wiki/pais/paises/guerras/).
+Não. O inimigo toma chunks com a **bandeira de guerra**, uma por vez, e elas passam a ser dele, mas a **última chunk** de um país nunca é capturada (menos numa guerra civil). Quando o inimigo toma **{{guerra.capitulacaoTerritorio}} do território**, o país **capitula**: entrega **{{guerra.capitulacaoBanco}} do banco**, cada membro paga **{{guerra.capitulacaoMembros}} do dinheiro** que tinha quando a guerra começou, e o país cai **1 nível**. Quem se rende entrega **{{guerra.rendicaoBanco}}** do banco e cai **{{guerra.rendicaoNiveis}} níveis**. Veja [Guerras](/wiki/pais/paises/guerras/).
 
-### Fui removido do meu país sem ninguém me expulsar.
+### O meu país cobra imposto e eu estou sem dinheiro.
 
-O seu país cobra um **imposto diário**, e você não tinha o dinheiro na hora da cobrança ({{pais.manutencaoHora}}). Quem não paga é removido. Peça um convite de novo e deixe uns Geos na carteira.
+O imposto é cobrado todo dia às {{pais.manutencaoHora}}. Sem o dinheiro, você **fica devendo**: a dívida é cobrada quando você entra no jogo e em toda cobrança. Ninguém é tirado do país por isso. `/impostos` mostra quanto é e quanto você deve.
 
 ### Posso estar em dois países?
 
@@ -166,7 +166,7 @@ Dá. Depois de 5 minutos parado, você aparece como AFK, mas não é desconectad
 
 ### Onde eu vejo os rankings?
 
-`/ranks` (os da semana; `/ranks geral` mostra os de sempre), `/ricos`, `/skills top` e `/pais ranking`. Veja [Rankings](/wiki/geral/rankings/).
+`/ranks` (os da semana; `/ranks geral` mostra os de sempre), `/ricos`, `/skills top` e `/paises`. Veja [Rankings](/wiki/geral/rankings/).
 
 ### O que são as conquistas?
 

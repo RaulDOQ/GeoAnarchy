@@ -1,6 +1,6 @@
 ---
 title: Ter uma lojinha
-summary: Pedir uma lojinha ao Fundador, montar o estoque, pôr itens à venda, comprar dos outros e aumentar a área.
+summary: Pedir uma lojinha ao líder do país, montar o estoque, pôr itens à venda, comprar dos outros e aumentar a área.
 order: 7
 ---
 
@@ -23,7 +23,7 @@ A área é de **10×10 blocos à sua volta**, do fundo do mundo até o céu. Ela
 - não pode haver **nenhum baú ou barril** dentro dela. Uma lojinha nunca fica com baús que já existiam: os baús da loja você coloca depois;
 - o nome tem de 1 a 24 caracteres.
 
-O pedido vai para o **Fundador** do país, que aprova ou recusa. Ele tem **{{lojinha.diasPedido}} dias** para responder. Quando ele aprova, você paga **{{lojinha.custo}}** na hora, mesmo que esteja offline. Se não tiver o dinheiro nesse momento, o pedido é apagado.
+O pedido vai para o **líder** do país, que aprova ou recusa. Ele tem **{{lojinha.diasPedido}} dias** para responder. Quando ele aprova, você paga **{{lojinha.custo}}** na hora, mesmo que esteja offline. Se não tiver o dinheiro nesse momento, o pedido é apagado.
 
 ## O estoque
 
@@ -61,7 +61,7 @@ Cada lojinha tem até **27 itens à venda e 27 ordens de compra**.
 
 ## A área é só sua
 
-Dentro da área, só **você e o Fundador** podem quebrar ou colocar blocos, abrir baús, usar baldes e mexer em molduras, suportes de armadura e estantes. Os outros membros do país negociam pelo `/lojinha`.
+Dentro da área, só **você e o líder do país** podem quebrar ou colocar blocos, abrir baús, usar baldes e mexer em molduras, suportes de armadura e estantes. Os outros membros do país negociam pelo `/lojinha`.
 
 - Funis, carrinhos com funil e liberadores **não tiram nada** dos baús da lojinha.
 - Um baú colocado do lado de fora da borda não se junta a um baú de dentro.
@@ -80,7 +80,7 @@ Dentro da sua lojinha:
 | 10×10 → 15×15 | {{lojinha.ampliar15}} |
 | 15×15 → 20×20 (o máximo) | {{lojinha.ampliar20}} |
 
-A área cresce em volta do mesmo centro. O Fundador também precisa aprovar, e a parte nova não pode ter baús nem barris.
+A área cresce em volta do mesmo centro. O líder também precisa aprovar, e a parte nova não pode ter baús nem barris.
 
 ## Avisos
 
@@ -97,4 +97,4 @@ O jogo pergunta antes. As ofertas são apagadas, **os baús ficam onde estão** 
 - você sai do país;
 - parte da área deixa de ser terra do país (abandonada ou tomada numa guerra);
 - o país acaba;
-- o Fundador fecha a lojinha.
+- o líder do país fecha a lojinha.

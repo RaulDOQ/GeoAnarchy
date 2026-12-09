@@ -59,7 +59,7 @@ Na página das ordens de compra do menu:
 
 ## O imposto do país
 
-O Fundador de cada país pode cobrar um imposto de **0 a {{lojinha.impostoMax}}** nas lojinhas das terras dele. Quem **recebe** o dinheiro paga o imposto, e ele vai para o banco do país. O menu da lojinha mostra a taxa.
+O líder de cada país pode cobrar um imposto de **0 a {{lojinha.impostoMax}}** nas lojinhas das terras dele. Quem **recebe** o dinheiro paga o imposto, e ele vai para o banco do país. O menu da lojinha mostra a taxa.
 
 > **Exemplo, com 10%:** você compra um diamante por ₲ 30. Você paga ₲ 30; o dono recebe 27 e o país 3. Se você vende um diamante para uma ordem de 30, o dono paga 30, você recebe 27 e o país 3.
 
@@ -67,6 +67,6 @@ O Fundador de cada país pode cobrar um imposto de **0 a {{lojinha.impostoMax}}*
 
 - Ninguém negocia **em combate**.
 - Você pode negociar em lojinhas de qualquer país, sendo membro dele ou não.
-- Dentro da área, só o dono e o Fundador mexem nos blocos e nos baús. Para negociar, use sempre o `/lojinha`.
+- Dentro da área, só o dono e o líder do país mexem nos blocos e nos baús. Para negociar, use sempre o `/lojinha`.
 
 Quer ter a sua? Veja [Ter uma lojinha](/wiki/economia/ter-uma-lojinha/).

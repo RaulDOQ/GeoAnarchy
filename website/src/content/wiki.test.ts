@@ -24,7 +24,7 @@ test('every fact has a value, a known format and where it comes from', () => {
 test('facts are written the Brazilian way', () => {
   assert.equal(preencher('{{pais.fundar}} e {{pais.manutencao * 30}}'), '₲ 2.000 e ₲ 600');
   assert.equal(preencher('{{shop.netherita:numero}}'), '50.000');
-  assert.equal(preencher('{{guerra.perdaBanco:geos * 500}} ({{guerra.perdaBanco}})'), '₲ 10.000 (20%)');
+  assert.equal(preencher('{{guerra.capitulacaoBanco:geos * 500}} ({{guerra.capitulacaoBanco}})'), '₲ 15.000 (30%)');
   assert.equal(preencher('{{pais.renomear}}'), 'grátis');
   assert.throws(() => preencher('{{pais.naoExiste}}'), /Fato desconhecido/);
   assert.throws(() => preencher('{{pais.fundar x 2}}'), /mal escrita/);

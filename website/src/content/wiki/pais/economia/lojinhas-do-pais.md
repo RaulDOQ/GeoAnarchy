@@ -6,7 +6,7 @@ order: 3
 
 ## Os pedidos
 
-Um membro pede uma lojinha com `/lojinha criar <nome>`: uma área de 10×10 blocos nas terras do país. Ele também pode pedir para aumentar a dele, para 15×15 e depois 20×20. Todo pedido passa pelo Fundador.
+Um membro pede uma lojinha com `/lojinha criar <nome>`: uma área de 10×10 blocos nas terras do país. Ele também pode pedir para aumentar a dele, para 15×15 e depois 20×20. Todo pedido passa pelo **líder** do país.
 
 - Se você estiver online, o pedido chega no chat com os botões **[Aprovar]** e **[Recusar]**.
 - Se estiver offline, você recebe um aviso ao entrar.
@@ -32,7 +32,7 @@ Os seus próprios pedidos são aprovados na hora.
 
 O jogo já recusa sozinho uma área que sai das terras do país, que encosta em outra lojinha ou que tem baús ou barris dentro, e confere tudo de novo no momento da aprovação.
 
-## O que o Fundador pode fazer numa lojinha
+## O que o líder pode fazer numa lojinha
 
 - **Abrir os baús, quebrar e colocar blocos** em qualquer lojinha do país, como o dono.
 - **Fechar uma lojinha**, dentro dela:
@@ -41,14 +41,14 @@ O jogo já recusa sozinho uma área que sai das terras do país, que encosta em 
 /lojinha fechar
 ```
 
-As ofertas são apagadas, os baús ficam onde estão com tudo dentro, e o dono não recebe nada de volta. Ele recebe um aviso dizendo que o Fundador fechou.
+As ofertas são apagadas, os baús ficam onde estão com tudo dentro, e o dono não recebe nada de volta. Ele recebe um aviso dizendo que o líder fechou.
 
 ## Quando uma lojinha fecha sozinha
 
 - O dono sai do país ou é removido dele.
-- Parte da área deixa de ser terra do país: abandonada, ou tomada numa guerra.
+- Parte da área deixa de ser terra do país: abandonada, perdida por falta de manutenção, ou tomada numa guerra.
 - O país acaba.
 
 ## Guerras
 
-Numa guerra valem as regras normais das terras: os inimigos podem saquear os baús das lojinhas como os de qualquer outro lugar do país. A regra de que só o dono mexe na área vale para os **membros do próprio país**.
+Numa guerra começada, os inimigos podem fazer no território tudo o que um membro pode: também saquear os baús das lojinhas. A regra de que só o dono mexe na área vale para os **membros do próprio país**.

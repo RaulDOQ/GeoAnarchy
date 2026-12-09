@@ -1,6 +1,6 @@
 ---
 title: Reinício e horários
-summary: O reinício diário das {{servidor.reinicio}}, os avisos antes dele, e os outros horários fixos do servidor (manutenção e impostos dos países, países abandonados, limpeza do chão).
+summary: O reinício diário das {{servidor.reinicio}}, os avisos antes dele, e os outros horários fixos do servidor (a cobrança diária dos países, limpeza do chão).
 order: 10
 ---
 
@@ -32,9 +32,8 @@ Quando o servidor volta, o bot avisa no [Discord](/wiki/geral/discord/).
 
 | Horário | O que acontece |
 |---|---|
-| **04:00** | O servidor procura países abandonados (veja [Território e manutenção](/wiki/pais/paises/territorio/#países-abandonados)) |
 | **{{servidor.reinicio}}** | Reinício diário |
-| **{{pais.manutencaoHora}}** | Cada país paga a **manutenção** do território, e os membros pagam o **imposto** do país, se ele cobrar |
+| **{{pais.manutencaoHora}}** | A cobrança diária dos países: cada país paga a **manutenção** do território, e os membros pagam o **imposto** e os **aluguéis** dos lotes (veja [Território e manutenção](/wiki/pais/paises/territorio/#manutenção)) |
 | **A cada {{chao.limpezaMinutos}} minutos** | Limpeza dos itens soltos no chão, com um aviso 1 minuto antes (veja [Morrer e túmulos](/wiki/geral/morte-e-tumulos/#a-limpeza-do-chão)) |
 
 ## Ficar parado (AFK)

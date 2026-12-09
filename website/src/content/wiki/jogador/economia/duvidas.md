@@ -46,7 +46,7 @@ O dono pode estar sem dinheiro, a ordem pode ter chegado ao limite ou os baús d
 
 ## A minha lojinha sumiu. O que houve?
 
-Uma lojinha fecha quando você sai do país, quando parte da área deixa de ser terra do país, quando o país acaba ou quando o Fundador a fecha. Os baús continuam onde estavam, com tudo dentro. Você recebe um aviso com o motivo.
+Uma lojinha fecha quando você sai do país, quando parte da área deixa de ser terra do país, quando o país acaba ou quando o líder do país a fecha. Os baús continuam onde estavam, com tudo dentro. Você recebe um aviso com o motivo.
 
 ## Posso pagar alguém pelo Discord?
 

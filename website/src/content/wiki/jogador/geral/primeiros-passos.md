@@ -17,7 +17,7 @@ São seis tarefas simples. Cada uma paga Geos **uma vez**, na hora em que você 
 | **Sobreviva à noite** | Fique online uma noite inteira sem morrer. Dormir até o dia nascer também vale | {{missoes.noite}} |
 | **Use /recrutando** | Digite `/recrutando` | {{missoes.recrutando}} |
 | **Venda algo: /vender** | Venda qualquer item com `/vender` | {{missoes.vender}} |
-| **Entre num país** | Peça para entrar num país e aceite o convite | {{missoes.pais}} |
+| **Entre num país** | Peça para entrar num país (`/pais entrar <país>`) ou aceite um convite | {{missoes.pais}} |
 
 > **Atenção:** se você morrer ou sair do jogo no meio da noite, a missão "Sobreviva à noite" começa de novo na próxima noite.
 

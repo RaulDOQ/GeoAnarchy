@@ -12,7 +12,7 @@ order: 4
 
 O valor vai de **0 a {{lojinha.impostoMax}}**. Começa em 0. Vale na hora, para todas as lojinhas das terras do país, e aparece no menu de cada uma.
 
-Só o Fundador pode mudar. Se você for Fundador de mais de um país, o comando vale para o país onde você está.
+Só o líder do país pode mudar.
 
 ## Quem paga
 
@@ -29,3 +29,5 @@ Os centavos são arredondados para baixo a favor de quem recebe.
 
 - **0%** deixa as lojinhas do país mais atraentes para quem vende e para quem compra.
 - **Um imposto alto** enche o banco, mas os donos podem subir os preços para compensar, e os clientes podem preferir as lojinhas de outro país.
+
+O imposto diário dos membros é outra coisa: veja [O banco do país](/wiki/pais/economia/banco/#impostos-dos-membros).

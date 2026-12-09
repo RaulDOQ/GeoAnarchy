@@ -78,7 +78,7 @@ A Sangria e o Quebra-guarda funcionam em mobs e em jogadores. O Ferido da Flecha
 
 O alvo perde **1 coração por segundo**. O sangramento ignora os pontos de armadura, mas a **Proteção** reduz. Um sangramento novo em quem já está sangrando **recomeça o tempo**; não soma.
 
-> **Exemplo:** a Ana (Espadas 1100) luta com o Bruno na Terra de ninguém. Cada golpe forte tem 10% de chance de fazer ele sangrar por 5 segundos. Ela agacha e clica com o botão direito ("Sangria pronta!"): o próximo golpe faz ele sangrar com certeza.
+> **Exemplo:** a Ana (Espadas 1100) luta com o Bruno na terra livre. Cada golpe forte tem 10% de chance de fazer ele sangrar por 5 segundos. Ela agacha e clica com o botão direito ("Sangria pronta!"): o próximo golpe faz ele sangrar com certeza.
 
 ### Quebra-guarda (Machados)
 

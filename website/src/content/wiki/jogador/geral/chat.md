@@ -49,7 +49,8 @@ Quem joga sem o pacote do servidor vê o texto, `:choro:`.
 
 | Comando | Quem lê |
 |---|---|
-| `/pais chat <mensagem>` | Só os membros do seu país |
+| `/pais chat <mensagem>` | Só os membros do seu país (`/pais chat` sozinho liga e desliga) |
+| `/alianca chat <mensagem>` | Só os países da sua aliança |
 | `/marry chat <mensagem>` | Só a pessoa com quem você casou (veja [Casamento](/wiki/geral/casamento/)) |
 
 ## Recados para quem está offline

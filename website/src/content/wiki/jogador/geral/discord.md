@@ -28,21 +28,21 @@ Para desfazer: **/desvincular** no Discord, ou **/desvincular** no jogo.
 - Os **avisos do seu país** por mensagem privada (veja abaixo).
 - Os **comandos do bot** que mostram o seu dinheiro e o seu país, e os que mexem no seu dinheiro.
 
-> **Dica:** quem funda um país deve vincular logo. Assim, se alguém declarar guerra ao seu país de madrugada, você fica sabendo na hora.
+> **Dica:** quem lidera um país deve vincular logo. Assim, se alguém declarar guerra ao seu país de madrugada, você fica sabendo na hora.
 
 ## Avisos do seu país
 
-Quem funda um país recebe avisos por **mensagem privada** do bot. Escolha quais com **/notificacoes** no Discord:
+O líder de um país recebe avisos por **mensagem privada** do bot. Escolha quais com **/notificacoes** no Discord:
 
 | Aviso | O que avisa |
 |---|---|
-| Guerra | Guerra declarada (com a hora em que começa), começo, fim e bandeiras capturadas |
-| Manutenção | Quando falta dinheiro no banco do país para a manutenção, ou quando ele perde chunks |
-| Diplomacia | Pedidos de aliança de outros países |
+| Guerra | Guerra declarada (com a hora em que começa), começo, fim (quem venceu, capitulou, se rendeu ou fez a paz) e cada bandeira de guerra que o inimigo põe no seu território |
+| Manutenção | Quando falta dinheiro no banco do país para a manutenção, quando o banco fica devendo e quando o país perde uma chunk |
+| Diplomacia | Convites do seu país para uma aliança |
 | Convites | Quando você é convidado para um país |
-| Países onde sou cidadão | Os avisos também dos países que você não fundou |
+| Países onde sou cidadão | Os avisos também dos países que você não lidera |
 
-Todos começam ligados, menos **Países onde sou cidadão**: um membro que não é Fundador precisa ligar esse.
+Todos começam ligados, menos **Países onde sou cidadão**: um membro que não é o líder precisa ligar esse.
 
 Para receber, deixe abertas as **mensagens privadas** do servidor do GeoAnarchy no Discord. Se o bot não conseguir te mandar mensagem, o jogo avisa.
 
@@ -50,7 +50,7 @@ Para receber, deixe abertas as **mensagens privadas** do servidor do GeoAnarchy 
 
 O bot também escreve num canal público do Discord, para todo mundo ver:
 
-- **Cada declaração de guerra:** quem declarou, contra quem e quando a luta começa.
+- **Cada declaração de guerra:** quem declarou, contra quem e quando a luta começa (com o grito de guerra de quem declarou, se ele for Geo Ultra+).
 - **Quando o servidor liga**, por exemplo depois do [reinício diário](/wiki/geral/reinicio-e-horarios/): a versão do Minecraft e quantos jogadores estão online.
 
 ## Comandos do bot
@@ -59,7 +59,7 @@ O bot também escreve num canal público do Discord, para todo mundo ver:
 |---|---|---|
 | `/saldo` | O seu dinheiro em Geos | Sim |
 | `/pais` | O banco, a próxima manutenção, o território e quem está online no seu país | Sim |
-| `/guerra` | As guerras do seu país: contra quem, quando começam e o placar | Sim |
+| `/guerra` | As guerras do seu país: contra quem, quando começam e quando acabam sozinhas | Sim |
 | `/preco <item>` | Quanto o mercado paga por um item agora, ou quanto ele custa no `/shop` | Não |
 | `/depositar <valor>` | Deposita Geos da sua carteira no banco do seu país | Sim |
 | `/pagar <jogador> <valor>` | Envia Geos da sua carteira para outro jogador, até **{{discord.pagarPorDia}} por dia** | Sim |

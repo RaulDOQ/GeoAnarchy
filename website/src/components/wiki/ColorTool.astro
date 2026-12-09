@@ -157,9 +157,11 @@ const t = pt.wiki.tools.colors;
       const count = Array.from(text).length;
       length.textContent = t.length.replace('{n}', String(count));
       if (format === 'mini') {
+        // A country's name counts its letters only: colours and styles are free (GeoCountries' nome.maximo).
+        const nameLength = Array.from(parts.map((part) => part.text).join('')).length;
         limit.hidden = false;
-        limit.textContent = count > t.countryMax ? t.countryOver : t.countryLimit;
-        limit.classList.toggle('is-over', count > t.countryMax);
+        limit.textContent = nameLength > t.countryMax ? t.countryOver : t.countryLimit;
+        limit.classList.toggle('is-over', nameLength > t.countryMax);
       } else {
         limit.hidden = true;
       }

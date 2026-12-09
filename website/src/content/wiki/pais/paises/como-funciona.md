@@ -1,84 +1,119 @@
 ---
 title: Como um país funciona
-summary: As partes de um país, os seis cargos (Fundador, Ministro, Civil, Inquilino, Aliado e Estrangeiro) e o que cada um pode fazer, o que fica só com o Fundador, membros e PvP.
+summary: As partes de um país, o líder, os cargos e os 19 interruptores, convites, pedidos, banimentos, o PvP entre membros, o chat do país, as configurações, o lema, o nome da capital e as boas-vindas.
 order: 2
 ---
 
 ## As partes de um país
 
-- **Território:** os chunks (quadrados de 16 × 16 blocos) que o país anexou. Dentro dele, quem é de fora não constrói, não quebra e não abre baús, a não ser durante uma guerra.
+- **Território:** as chunks (colunas de 16 × 16 blocos, do fundo do mundo até o céu) que o país anexou. Uma delas é a **capital**. Dentro do território, quem é de fora não constrói, não quebra e não abre nada, a não ser numa guerra.
 - **Membros:** cada um com um cargo. Um jogador só pode estar em **um país por vez**.
-- **Banco:** o dinheiro do país. Dele sai a manutenção do território, os chunks novos e a subida de nível. Nele entram os depósitos, os impostos, os aluguéis e o imposto das lojinhas.
-- **Nível:** de Tribo até Superpotência. Cada nível aumenta o limite de chunks e de membros, e alguns dão bônus. Veja [Fundar e evoluir](/wiki/pais/paises/fundar-e-evoluir/).
+- **Banco:** o dinheiro do país. Dele saem as chunks novas, a manutenção e a subida de nível. Nele entram os depósitos, os impostos, os aluguéis dos lotes e o imposto das lojinhas. Veja [O banco do país](/wiki/pais/economia/banco/).
+- **Nível:** de Tribo até Superpotência. Cada nível aumenta o limite de chunks e de membros, e alguns dão prêmios. Veja [Fundar e evoluir](/wiki/pais/paises/fundar-e-evoluir/).
+- **Governo:** Monarquia, Império, Ditadura, Junta Militar ou República. Ele dá o título do líder e diz como o líder muda. Veja [Governos e revoluções](/wiki/pais/paises/governo/).
 
-Os comandos de país começam com **/pais**, e **/pais** sozinho abre o menu do seu país. `/pais ajuda` mostra a lista deles no jogo. Os mais usados também têm atalho, sem o `/pais`: `/banco`, `/depositar`, `/anexar`, `/convidar`... (veja [Comandos](/wiki/geral/comandos/)). Para começar do zero, siga o [Tutorial](/wiki/pais/paises/tutorial/).
+**/pais** sozinho abre o menu do país, e tudo no menu também é um comando. `/pais ajuda` mostra a lista deles no jogo. Para começar do zero, siga o [Tutorial](/wiki/pais/paises/tutorial/).
 
 ## Os cargos
 
-O que cada cargo pode fazer quando o país é criado:
+Todo país tem três cargos prontos:
 
-| Cargo | Quem é | O que pode |
+| Cargo | Quem é | O que pode, no começo |
 |---|---|---|
-| **Fundador** | Quem criou o país | Tudo. Ninguém pode tirá-lo do país |
-| **Ministro** | Quem ajuda a governar | Tudo o que um Civil faz, e também convidar, remover e banir jogadores, mudar o cargo dos membros e mudar as configurações do país e dos cargos |
-| **Civil** | Membro comum, o cargo de quem acabou de entrar | Construir, quebrar, abrir baús, usar portas e mecanismos, plantar, colher, cuidar dos animais, negociar com aldeões, usar barcos e pérolas do End, depositar no banco do país |
-| **Inquilino** | Quem aluga um terreno no país | O mesmo que um Civil, mas só no terreno alugado. Também pode chamar outras pessoas para o terreno dele |
-| **Aliado** | Membro de um país aliado | Entrar, usar portas e mecanismos, negociar com aldeões, usar barcos e pérolas do End. Não constrói nem abre baús |
-| **Estrangeiro** | Qualquer outra pessoa | Só entrar, pegar itens do chão e atacar monstros |
+| **Líder** | Quem fundou, ou quem assumiu depois. O título vem do governo: Rei ou Rainha, Imperador, Presidente... | Tudo |
+| **Ministro** | Quem ajuda a governar | Tudo o que um Civil faz, e também convidar, expulsar e banir, aprovar lotes, mudar os cargos abaixo dele e as configurações do país |
+| **Civil** | Membro comum, o cargo de quem acabou de entrar | Construir, quebrar, abrir baús, usar portas e mecanismos, cuidar dos animais e das plantações, negociar com aldeões, usar bancadas e depositar no banco |
 
-Nenhum cargo ataca jogadores dentro do país fora de uma guerra. Veja [Combate](#combate) abaixo.
+Quem não é do país é **visitante**: pode andar pelo território e usar as lojinhas, e nada mais (veja [O que você pode e não pode](/wiki/paises/o-que-pode-e-nao-pode/)).
 
-### O que fica só com o Fundador
+### Os interruptores
 
-Estas permissões começam **só com o Fundador**. Ele pode liberar cada uma para um cargo, no menu de cargos dentro de **/pais**. No menu, elas aparecem com estes nomes:
+Cada cargo tem **19 interruptores**, cada um ligado ou desligado:
 
-| Permissão no menu | O que deixa fazer |
-|---|---|
-| **Anexar e liberar** | Anexar chunks novos e liberar chunks do país |
-| **Sacar dinheiro** | Tirar dinheiro do banco do país |
-| **Subir de nível** | Pagar a subida para o próximo nível |
-| **Gerenciar guerra** | Declarar guerra, se render e cuidar das guerras |
+- **Proteção:** construir, quebrar, baús, portas, mecanismos, animais, plantações, aldeões, bancadas.
+- **Governo:** convidar, expulsar (expulsar e banir), anexar, depositar, sacar, guerra, lotes, áreas, cargos, configurar.
 
-Duas coisas ficam **sempre** com o Fundador e não podem ser passadas: **aprovar as lojinhas** e **escolher o imposto** delas (veja [Lojinhas no país](/wiki/pais/economia/lojinhas-do-pais/)).
+`/pais cargos` mostra todos. Para mudar um:
 
-> **Exemplo:** o Pedro, Fundador de Portugal, quer que a Ana cuide do território enquanto ele viaja. Ele dá a ela o cargo de Ministro e, no menu de cargos, libera para os Ministros "Anexar e liberar". Ele não libera "Sacar dinheiro": assim ninguém esvazia o banco.
+```text
+/pais cargos <cargo> <interruptor> <ligar|desligar>
+```
 
-> **Atenção:** só dê permissões de banco e de guerra a quem você confia muito. Um Ministro com "Sacar dinheiro" pode esvaziar o banco, e um com "Gerenciar guerra" pode declarar uma guerra em nome do país.
+O cargo dos visitantes se chama `visitante`: o país pode abrir para eles baús, portas, mecanismos, animais, plantações, aldeões e bancadas (construir e quebrar, nunca).
+
+- `/pais cargo <jogador> <cargo>` dá um cargo a um membro.
+- Em **Avançado**, no menu, o líder cria até **10 cargos novos** (`/pais cargos criar <nome>`). Cada novo começa logo acima do Civil.
+- Um cargo só mexe nos cargos **abaixo** dele, e só passa adiante o que ele mesmo pode.
+
+Anexar, sacar, guerra e áreas começam **só com o líder**. Algumas coisas são **sempre** do líder: subir de nível, mudar o nome, a cor, a capital e o governo, o imposto dos membros, fundar colônias, encerrar o país e aprovar as lojinhas (veja [Lojinhas no país](/wiki/pais/economia/lojinhas-do-pais/)).
+
+> **Exemplo:** o Pedro, Rei de Portugal, quer que a Ana cuide do território enquanto ele viaja. Ele dá a ela o cargo de Ministro e liga para os Ministros o interruptor "anexar": `/pais cargos ministro anexar ligar`. Ele não liga "sacar": assim ninguém esvazia o banco.
+
+> **Atenção:** só dê "sacar" e "guerra" a quem você confia muito. Um cargo com "sacar" pode esvaziar o banco, e um com "guerra" pode declarar uma guerra em nome do país.
 
 ## Membros
 
 | Comando | O que faz |
 |---|---|
-| `/pais convidar <jogador>` | Convida um jogador. Ele aceita clicando no convite ou com `/pais aceitar <país>` |
-| `/pais expulsar <jogador>` | Tira um jogador do país |
-| `/pais banir <jogador>` | Bane um jogador: ele não pode entrar no território |
+| `/pais convidar <jogador>` | Convida um jogador. O convite vale 24 horas, e ele aceita com **[Aceitar]** ou `/pais aceitar <país>` |
+| `/pais pedidos` | Mostra quem pediu para entrar. `/pais pedidos aceitar <jogador>` ou `recusar <jogador>` responde |
+| `/pais expulsar <jogador>` | Tira um jogador de um cargo abaixo do seu |
+| `/pais ban <jogador>` | Bane um jogador: ele não entra no território (fora de guerra). Quem já está dentro vai para a borda mais perto |
 | `/pais desbanir <jogador>` | Tira o banimento |
+| `/pais sair` | Sai do país |
 
-`/convidar <jogador>` e `/expulsar <jogador>` também funcionam sem o `/pais`. Para mudar o cargo de alguém, abra `/pais` e vá em membros (ou direto com `/pais membros`).
+`/convidar <jogador>` e `/expulsar <jogador>` também funcionam sem o `/pais`. `/pais info` mostra os membros e os dados do país no chat.
 
 - O país começa com até **{{niveis.1.membros}} membros**, e o limite sobe com o nível.
-- Para achar gente, ponha o país na lista do `/recrutar`. Veja [Países recrutando](/wiki/paises/recrutamento/).
-- Durante uma **guerra**, o país não pode aceitar membros novos.
+- O líder não sai com `/pais sair`: antes ele deixa de ser líder (veja [Governos e revoluções](/wiki/pais/paises/governo/)) ou encerra o país com `/pais fim`.
 
-### Passar o país para outra pessoa
+### Entrada aberta ou só convite
 
-O Fundador pode passar o cargo de Fundador para outro **membro** do país:
+Todo país começa **só convite**: quem quer entrar digita `/pais entrar <país>`, e o país recebe um pedido. Com `/pais entrada aberta`, qualquer um que não tem país entra na hora com `/pais entrar`. `/pais entrada convite` volta ao começo. Precisa do interruptor "configurar".
+
+Para achar gente, ponha o país na lista dos que procuram membros com `/pais recrutar <mensagem>`. Veja [Países recrutando](/wiki/paises/recrutamento/).
+
+## PvP entre os membros
 
 ```text
-/pais transferir <jogador>
+/pais pvp
 ```
 
-1. O jogo pede para você confirmar.
-2. O jogador recebe um **convite** para ser o novo Fundador. Ele aceita clicando no convite ou com `/pais aceitar <país>`. Até ele aceitar, nada muda.
+Liga ou desliga a luta entre os membros do país (começa **desligado**; precisa de "configurar"). Ligado, os membros podem lutar entre si na terra livre e no território do próprio país, nunca no de outro país. Desligado, não se machucam em lugar nenhum.
 
-Custa **{{pais.transferir}}**, pagos pelo banco do país.
+Com visitantes, só há luta dentro de um país numa **guerra** ou numa **Arena PvP** (veja [Lotes, áreas e colônias](/wiki/pais/paises/lotes-areas-colonias/)). Na terra livre, fora dos países, o PvP vale sempre. Veja [Combate e PvP](/wiki/geral/combate/).
 
-## Combate
+## O chat do país
 
-Dentro de um país, **ninguém pode atacar jogadores**: nem os membros, nem os aliados, nem os estrangeiros. A única exceção é uma **guerra**: os dois países em guerra podem lutar nos territórios um do outro. Os **aliados** de cada lado também lutam: atacam os jogadores do outro lado e colocam bandeiras de captura, que contam para o amigo, mas só nos territórios dos dois países em guerra (e fora dos países). O território dos aliados **não** entra na guerra. Um país aliado dos dois lados não luta por nenhum.
+- `/pais chat <mensagem>` manda uma mensagem só para os membros online.
+- `/pais chat` sozinho liga o chat do país: tudo o que você escreve vai só para o país. Digite de novo para desligar.
+- `/alianca chat` faz o mesmo para todos os países da sua aliança.
 
-Isso vale para todos os países, e o Fundador não pode mudar. Na Terra de ninguém, fora dos países, o PvP vale sempre. Veja [Combate e PvP](/wiki/geral/combate/) e [Guerras](/wiki/pais/paises/guerras/).
+## Nome, cor e aparência
 
-## Aliados, inimigos e nações
+Só o líder muda:
 
-Países podem ser **aliados** ou **inimigos**. As nações (grupos de países) estão **desligadas**. Veja [Aliados, inimigos e nações](/wiki/pais/paises/diplomacia/).
+| Comando | O que faz |
+|---|---|
+| `/pais nome <nome>` | Muda o nome. É {{pais.renomear}}, uma vez por dia |
+| `/pais cor <cor>` | Muda a cor (bordas, mapa, títulos). Amarelo, vermelho e branco ficam para as bordas especiais |
+| `/pais frase <de\|do\|da\|dos\|das>` | Como o nome aparece numa frase: "do Japão", "da França", "de Portugal" |
+| `/pais capital` | Muda a capital para a chunk onde você está (uma vez a cada 7 dias, nunca numa guerra) |
+
+O nome tem de {{pais.nomeMin}} a {{pais.nomeMax}} letras, com cores, negrito e degradê. Monte as cores no [Gerador de cores](/wiki/ferramentas/), na aba **Nome de país**.
+
+### Lema, nome da capital e boas-vindas
+
+O líder, ou um cargo com o interruptor "configurar", escolhe também:
+
+| Comando | O que faz |
+|---|---|
+| `/pais lema <texto>` | O lema do país, até 60 letras. Aparece no cartão do país, no jogo e no mapa ao vivo |
+| `/pais capital nome <nome>` | O nome da capital, até 24 letras. No mapa ao vivo, a torre mostra o nome ("Lisboa" em vez de "Capital de Portugal"), e os cartões e menus dizem "Capital: Lisboa" |
+| `/pais boas-vindas <texto>` | Uma frase de até 80 letras. Um visitante que entra no território vê a frase em cinza no chat, no máximo uma vez a cada 10 minutos por país. Os membros nunca veem |
+
+- Digitado sozinho, cada comando mostra o texto de agora; com a palavra `limpar`, apaga (`/pais lema limpar`).
+- Os três também têm botões em **Configurações**, no menu do país.
+- As palavras proibidas valem também aqui.
+
+> **Exemplo:** o Pedro digita `/pais capital nome Lisboa` e `/pais boas-vindas Bem-vindo a Portugal! Compre vinho na praça.` A Ana, da Espanha, entra em Portugal e lê a frase no chat; o Pedro, que é membro, não vê nada.

@@ -58,7 +58,7 @@ Os nomes de itens são os do Minecraft em inglês (`diamond`, `iron_ingot`, `oak
 | `/depositar <valor>` | Guarda dinheiro no banco do seu país |
 | `/sacar <valor>` | Saca do banco do seu país |
 
-Todo membro do país (Civil e Ministro) pode depositar. Sacar, no começo, só o Fundador: ele pode liberar isso para outros cargos. Os outros comandos do Fundador estão na [Wiki do País](/wiki/pais/economia/comandos/), e todos os comandos do servidor em [Comandos](/wiki/geral/comandos/).
+Todo membro do país pode depositar. Sacar, só o líder e os cargos que ele deixar. Os outros comandos do líder estão na [Wiki do País](/wiki/pais/economia/comandos/), e todos os comandos do servidor em [Comandos](/wiki/geral/comandos/).
 
 ## Em inglês
 

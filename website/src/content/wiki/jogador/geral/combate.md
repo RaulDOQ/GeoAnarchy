@@ -8,13 +8,15 @@ order: 4
 
 | Lugar | Pode atacar jogadores? |
 |---|---|
-| **Terra de ninguém** (fora de qualquer país) | **Sim**, qualquer um, a qualquer hora |
+| **Terra livre** (fora de qualquer país) | **Sim**, qualquer um, a qualquer hora |
 | **Dentro de um país**, seja o seu ou o de outro | **Não** |
-| **Dentro dos dois países de uma guerra**, enquanto ela acontece | **Sim**, mas só contra os inimigos dessa guerra |
+| **Dentro dos países de uma guerra**, com ela começada | **Sim**, mas só contra os inimigos dessa guerra |
+| **Numa Arena PvP**, uma área que um país marcou para lutar | **Sim**, todo mundo que está dentro da arena |
+| **Entre membros do mesmo país**, se o país ligou o `/pais pvp` | **Sim**, no território do próprio país e na terra livre |
 
-Ou seja: **dentro dos países, só tem luta entre jogadores numa guerra.** Fora deles, vale tudo.
+Ou seja: **dentro dos países, só tem luta entre jogadores numa guerra, numa arena ou entre membros que combinaram.** Fora deles, vale tudo, menos entre membros do mesmo país: com o `/pais pvp` desligado (o começo de todo país), eles não se machucam em lugar nenhum.
 
-> **Exemplo:** o Pedro está minerando longe de tudo, na Terra de ninguém. Um jogador aparece e ataca: isso vale. Ele corre para dentro de Portugal, o país dele: ali ninguém pode atacá-lo. Mas se Portugal estiver em guerra com a Espanha, os espanhóis podem atacá-lo dentro de Portugal (e ele pode atacá-los dentro da Espanha).
+> **Exemplo:** o Pedro está minerando longe de tudo, na terra livre. Um jogador aparece e ataca: isso vale. Ele corre para dentro de Portugal, o país dele: ali ninguém pode atacá-lo. Mas se Portugal estiver em guerra com a Espanha, os espanhóis podem atacá-lo dentro de Portugal (e ele pode atacá-los dentro da Espanha).
 
 Os países e os seus limites aparecem no [mapa ao vivo](https://mapa.geoanarchy.net/). No jogo, o nome do país aparece na tela quando você entra nele.
 
@@ -26,7 +28,7 @@ Nos seus primeiros **{{novato.protecaoMinutos}} minutos** de jogo depois do pous
 
 Quando você bate num jogador ou apanha de um, os dois ficam **em combate** por **{{combate.segundos}} segundos**. Cada golpe novo zera o tempo.
 
-Uma luta que começou na Terra de ninguém **para na fronteira**: se um dos dois entra num país, ninguém consegue mais bater (a não ser que estejam em guerra um contra o outro). Atirar de dentro de um país em quem está fora também não vale.
+Uma luta que começou na terra livre **para na fronteira**: se um dos dois entra num país, ninguém consegue mais bater (a não ser que estejam em guerra um contra o outro). Um golpe vale onde o atacante está; uma flecha ou poção é parada se quem atirou, ou o lugar onde ela cai, está num país.
 
 Enquanto está em combate:
 
@@ -41,7 +43,9 @@ O reinício diário do servidor e a manutenção não contam: ser desconectado p
 
 ## Numa guerra
 
-Numa guerra entre dois países, os inimigos podem lutar dentro dos territórios desses dois países. Os aliados de cada lado lutam junto com o amigo, nesses mesmos lugares, mas os países deles **não** viram campo de batalha. Um país aliado dos dois lados não luta por nenhum. Matar um inimigo **não dá pontos**: a guerra se ganha tomando chunks com as bandeiras de captura.
+Numa guerra, cada lado é liderado por um país, e outros países podem entrar junto (os da aliança, os que garantem um país e os que pedem para apoiar). Com a guerra começada, os inimigos lutam no território de todos os países dessa guerra e na terra livre, nunca dentro de um país de fora. A guerra se ganha tomando chunks com a **bandeira de guerra**, não matando.
+
+No próprio território, quem está em muito menor número ganha o **reforço da defesa**: corações a mais, Resistência, Força e Regeneração, pelo nível do país.
 
 Morrer numa guerra é igual a morrer em qualquer outro lugar: os itens vão para um túmulo. Como funciona uma guerra inteira está em [Guerras](/wiki/pais/paises/guerras/), na Wiki do País.
 
