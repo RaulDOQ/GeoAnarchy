@@ -109,7 +109,7 @@ O nível 2 (Território) custa **{{niveis.2.custo}}**, pede **{{niveis.2.membros
 /alianca convidar Espanha
 ```
 
-Países da mesma aliança nunca lutam entre si, podem entrar juntos nas guerras e têm um chat só deles. Veja [Alianças e garantias](/wiki/pais/paises/diplomacia/).
+Países da mesma aliança nunca lutam entre si, podem entrar juntos nas guerras e têm um chat só deles. Veja [Diplomacia](/wiki/pais/paises/diplomacia/).
 
 ## 8. Declarar guerra
 

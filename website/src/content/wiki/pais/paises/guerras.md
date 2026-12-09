@@ -1,6 +1,6 @@
 ---
 title: Guerras
-summary: Como declarar, a hora de aviso, os lados e quem entra junto, a bandeira de guerra e a captura de chunks, a capitulação aos 30%, a rendição, a paz, o fim em 72 horas, o escudo, o limite de quem está offline e o reforço da defesa.
+summary: Como declarar, a hora de aviso, os lados e quem entra junto, a bandeira de guerra e a captura de chunks, a capitulação aos 30%, a rendição, a paz, o fim em 72 horas, o escudo, o limite de quem está offline, a trégua e o reforço da defesa.
 order: 8
 ---
 
@@ -33,9 +33,11 @@ Tudo isto precisa ser verdade:
 | O outro país não está se defendendo de outra guerra | Um país se defende de uma guerra por vez. Atacar, pode mais de uma |
 | Os dois não lutaram nos últimos **{{guerra.entreGuerrasDias}} dias** | Depois de uma guerra, os mesmos dois esperam |
 | O outro país não tem **escudo** | Quem capitulou ou se rendeu ganha escudo por {{guerra.escudoHoras}} horas |
-| O outro país não é da sua aliança, nem um país que você garante | Veja [Alianças e garantias](/wiki/pais/paises/diplomacia/) |
+| O outro país não é da sua aliança, nem um país que você garante | Veja [Diplomacia](/wiki/pais/paises/diplomacia/) |
 
 Quem declara guerra **perde o próprio escudo**. Dá para declarar em qualquer dia e a qualquer hora.
+
+Declarar guerra a um país com quem o seu tem um **pacto de não agressão** é trair o pacto: o comando pergunta antes, e o banco do seu país paga **₲ 20.000** ao país traído. Um **ultimato** recusado ou sem resposta também declara a guerra sozinho. Veja [Pactos de não agressão](/wiki/pais/paises/diplomacia/#pactos-de-não-agressão) e [Ultimatos](/wiki/pais/paises/diplomacia/#ultimatos).
 
 > **Atenção:** a conta dos membros online é feita **só na hora da declaração**. Depois, a guerra segue mesmo que os defensores saiam do jogo (mas veja [Sem ninguém online](#sem-ninguém-online)).
 
@@ -138,6 +140,18 @@ Um país sem **nenhum membro online** perde, por dia de guerra, no máximo **{{g
 
 O membro que não tem o dinheiro todo fica **devendo** ao país vencedor. A dívida é cobrada quando ele entra no jogo e a cada 5 minutos, e ele é avisado ("Você deve ₲ 300 de guerra ao Japão."). `/pais guerra status` mostra a dívida. Se o país vencedor acaba, a dívida acaba. Sair do país não apaga a dívida: quem era membro na declaração paga também.
 
+## A trégua
+
+```text
+/pais guerra tregua <horas> [país]
+```
+
+- O líder de um dos dois países **principais** (ou um cargo com o interruptor **guerra**) propõe parar a guerra por **1 a 12 horas**. O outro país principal responde com **[Aceitar]** ou **[Recusar]** em 10 minutos (ou `/pais guerra tregua aceitar [país]` e `recusar`). A página da guerra também tem o botão.
+- Só com a guerra começada, e **uma trégua por guerra**. Os países que entraram em um lado não propõem nem respondem, mas a trégua vale para a guerra inteira.
+- Aceita, ela começa na hora: as bandeiras de pé caem sem capturar nada e, até ela acabar, não há bandeiras, capturas, PvP nem invasão entre os lados, nem reforço da defesa (como na hora de aviso).
+- O fim da guerra anda junto: uma trégua de 8 horas faz a guerra acabar 8 horas mais tarde.
+- Os membros de todos os países da guerra são avisados quando a trégua começa e quando acaba. `/pais guerra status` e a página da guerra mostram quanto falta.
+
 ## O reforço da defesa
 
 Os membros de um país ganham o reforço enquanto estão no território do **próprio país**, ou no de um país do seu lado, e o outro lado tem online **pelo menos 60% a mais** de jogadores que o seu lado (todos os países de cada lado contam). Quem saiu do jogo há menos de 10 minutos ainda conta para o lado que ganharia o reforço, para ninguém sair de propósito para ganhá-lo; um inimigo que sai do jogo deixa de contar na hora.
@@ -177,5 +191,8 @@ Um aviso em cima da barra de itens diz quando o reforço liga e desliga. Ele aca
 | `/pais guerra status` | As guerras no chat, os países de cada lado e a sua dívida de guerra |
 | `/pais guerra paz [país]` | Propõe a paz, ou aceita a que o outro propôs (ou só `/paz <país>`) |
 | `/pais guerra render [país]` | Rende-se, depois de confirmar |
+| `/pais guerra tregua <horas> [país]` | Propõe uma trégua de 1 a 12 horas |
+
+Pactos de não agressão e ultimatos: veja [Diplomacia](/wiki/pais/paises/diplomacia/).
 
 No Discord, `/guerra` mostra as guerras do seu país, quando começam e quando acabam sozinhas (veja [Discord e o bot](/wiki/geral/discord/)).

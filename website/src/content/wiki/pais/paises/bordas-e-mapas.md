@@ -24,7 +24,7 @@ Abre um mapa de 9 × 5 chunks em volta de você, com o norte em cima. Cada chunk
 ## Os outros países
 
 - `/paises` abre a lista dos países, do nível mais alto para o mais baixo. Um clique num país abre o **cartão** dele. O botão **PIB da semana** (o lingote de ouro), ou `/pais pib`, abre o ranking do que os membros de cada país venderam ao mercado nesta semana, de segunda a segunda, com a semana passada ao lado. Conta para o país em que o vendedor está na hora da venda.
-- `/pais ver <país>` abre o cartão: o nome, o lema, o nível, o governo, o líder com o título, os membros (online e total), o território, o **PIB da semana**, a região da capital e, quando valem, a mensagem de recrutamento, a eleição, a aliança, quem garante o país e a guerra.
+- `/pais ver <país>` abre o cartão: o nome, o lema, o nível, o governo, o líder com o título, os membros (online e total), o território, o **PIB da semana**, a região da capital e, quando valem, a mensagem de recrutamento, a eleição, a aliança, quem garante o país, os pactos de não agressão e a guerra.
 - `/pais info [país]` mostra os mesmos dados no chat.
 
 Quem não tem país ganha um botão no cartão: **[Aceitar]** com um convite, **[Entrar]** num país de entrada aberta, **[Pedir para entrar]** num país só convite.

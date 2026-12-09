@@ -1,6 +1,6 @@
 ---
-title: Alianças e garantias
-summary: Como criar uma aliança, os tipos Liderada e Democrática, a defesa mútua e o ataque conjunto, o chat da aliança, as garantias a países menores e como dar uma chunk a um aliado.
+title: Diplomacia
+summary: Como criar uma aliança, os tipos Liderada e Democrática, a defesa mútua e o ataque conjunto, o chat da aliança, as garantias a países menores, os pactos de não agressão, os ultimatos e como dar uma chunk a um aliado.
 order: 7
 ---
 
@@ -60,6 +60,30 @@ Uma garantia protege um país, normalmente menor, sem uma aliança.
 - A garantia vai só num sentido, e não há limite: um país pode garantir vários e ser garantido por vários.
 - `/pais garantir cancelar <país>`: qualquer um dos dois líderes acaba com a garantia, nunca durante uma guerra do país garantido.
 - O cartão do país garantido mostra "Garantido por: Portugal".
+
+## Pactos de não agressão
+
+```text
+/pais pacto <país> <dias>
+```
+
+- O líder propõe um pacto de **7, 14 ou 30 dias**; o líder do outro país responde com **[Aceitar]** ou **[Recusar]** (vale 24 horas, ou `/pais pacto aceitar <país>` e `recusar`). Nada é cobrado. Não dá entre dois países em guerra.
+- O servidor inteiro fica sabendo do pacto. O cartão e o `/pais info` dos dois países mostram "Pacto de não agressão com: Coreia por mais 6 dias"; `/pais pacto` mostra os pactos do seu país.
+- O pacto acaba sozinho no fim do prazo, e os dois líderes são avisados. Não dá para cancelar antes.
+- Enquanto ele dura, nenhum dos dois entra em uma guerra contra o outro (pela aliança, pela garantia ou com `/pais guerra apoiar`), e o líder fica sabendo.
+- **Trair o pacto** é declarar guerra ao outro país enquanto ele dura. `/pais guerra declarar <país>` pergunta antes; confirmando, valem as regras de sempre da declaração e, além delas, o banco de quem trai paga **₲ 20.000** ao país traído na hora. Sem esse dinheiro no banco, a guerra não é declarada. O pacto acaba, e o servidor inteiro fica sabendo: "O Japão traiu o pacto de não agressão com a Coreia e pagou ₲ 20.000 à Coreia."
+
+## Ultimatos
+
+```text
+/pais ultimato <país> <horas> <exigência>
+```
+
+- O líder exige algo de outro país, com um prazo de **1 a 48 horas**. A exigência tem até 100 letras. Nada é cobrado. O servidor inteiro fica sabendo: "O Japão deu um ultimato à Coreia: "Devolva a ilha". Prazo: 24 horas. Recusado ou sem resposta, é guerra."
+- O líder do outro país responde com **[Aceitar]** ou **[Recusar]** (ou `/pais ultimato aceitar <país>` e `recusar`). O aviso chega também quando ele entra no jogo, e `/pais ultimato` mostra os ultimatos abertos do país.
+- **Aceito**, o ultimato acaba sem guerra. O que foi exigido os dois países combinam entre si: o servidor não cobra nada.
+- **Recusado, ou sem resposta no prazo**, a guerra de quem mandou é declarada na hora, com as regras de sempre (veja [Declarar](/wiki/pais/paises/guerras/#declarar)). Se uma regra impede, não há guerra, o ultimato acaba e o líder de quem mandou fica sabendo o motivo.
+- Um ultimato aberto por vez entre os mesmos dois países. Não dá para mandar ao próprio país, a um país da mesma aliança, a um país que o seu garante, a um país do pacto nem a um país com quem já está em guerra.
 
 ## Dar uma chunk a um aliado
 
