@@ -12,7 +12,7 @@ order: 2
 - **Nível:** de Tribo até Superpotência. Cada nível aumenta o limite de chunks e de membros, e alguns dão prêmios. Veja [Fundar e evoluir](/wiki/pais/paises/fundar-e-evoluir/).
 - **Governo:** Monarquia, Império, Ditadura, Junta Militar ou República. Ele dá o título do líder e diz como o líder muda. Veja [Governos e revoluções](/wiki/pais/paises/governo/).
 
-**/pais** sozinho abre o menu do país, e tudo no menu também é um comando. `/pais ajuda` mostra a lista deles no jogo. Para começar do zero, siga o [Tutorial](/wiki/pais/paises/tutorial/).
+**/pais** sozinho abre o menu do país, e tudo no menu também é um comando. `/pais ajuda` mostra a lista deles no jogo. Para começar do zero, siga o [Tutorial](/wiki/pais/paises/tutorial/). O que o cartão do seu país mostra no jogo também aparece no site, em [Países](/paises/).
 
 ## Os cargos
 

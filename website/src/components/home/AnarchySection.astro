@@ -7,6 +7,7 @@
 //   anarchy-order.(jpg|png|webp)   for order and peace
 // Until a file is there, the panel shows blocks instead: scattered for chaos, in
 // formation for order.
+import Icon from '../Icon.astro';
 import SectionHead from './SectionHead.astro';
 import { pt } from '../../content/pt';
 
@@ -51,7 +52,9 @@ for (let y = 0; y < ROWS; y++) {
 
 <section class="stage" id="anarquia">
   <div class="container">
-    <SectionHead num="02" chapter={c.chapter} title={c.title} lead={c.lead} />
+    <SectionHead num="02" chapter={c.chapter} title={c.title} lead={c.lead}>
+      <a class="learn" href="/paises/">{c.countries}<Icon name="arrowRight" /></a>
+    </SectionHead>
 
     <div class="paths">
       <article class:list={['path chaos', { photo: chaosPhoto }]} data-in="settle" style="--d: 100ms">
@@ -89,6 +92,9 @@ for (let y = 0; y < ROWS; y++) {
 </section>
 
 <style>
+  :global(.stage-side) .learn {
+    margin-top: 1.1rem;
+  }
   .paths {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;

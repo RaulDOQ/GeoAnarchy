@@ -35,6 +35,9 @@ export const site = {
       hidechat: 'true',
       nocompass: 'true',
     } as Record<string, string>,
+    /** Dynmap's zoom level for a link to one place (a country's capital, on /paises/):
+        about 2 blocks per pixel with the usual map, so the country and its neighbours fit. */
+    placeZoom: 6,
   },
 
   /** The server's Discord invite. Every Discord link on the site uses it. */
@@ -173,5 +176,12 @@ export function mapEmbedUrl(view: MapView): string {
     y: '64',
     z: String(view.z),
   }).toString();
+  return `${site.map.url}?${query}`;
+}
+
+/** A link to one place on the live map: Dynmap's own page, with its controls, centred there. */
+export function mapPlaceUrl(x: number, z: number): string {
+  const { worldname, mapname } = site.map.embedParams;
+  const query = new URLSearchParams({ worldname, mapname, zoom: String(site.map.placeZoom), x: String(Math.round(x)), y: '64', z: String(Math.round(z)) });
   return `${site.map.url}?${query}`;
 }

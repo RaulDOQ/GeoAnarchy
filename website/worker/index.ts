@@ -1,18 +1,21 @@
 // The website's Worker. The site itself is static files (dist/), served without running
-// this code. The Worker does two things, both about pictures of the live map:
+// this code. The Worker does three things:
 //   - every 30 minutes (the cron trigger in wrangler.jsonc) it photographs the map with
 //     Cloudflare's hosted browser and stores the pictures:
 //       1. the whole world (snapshots.ts), deleting the ones that are too old;
 //       2. once a day, the part of the world in the "Realismo" journey figure;
 //       3. a few sheets of the site's own zoomable copy of the map (copy.ts).
 //     The pages show these when the live map does not load;
-//   - it answers /api/map-snapshot.json and the pictures' own addresses (routes.ts).
+//   - it answers /api/map-snapshot.json and the pictures' own addresses (routes.ts);
+//   - it answers /api/paises.json, the countries for the /paises/ page, from the file
+//     GeoCountries writes on the map's site (paises.ts).
 // Any other address that is not a file goes back to the static files, which answer with
 // the 404 page.
 import { journeyShot, sheetShot, worldShot, type MapView } from '../src/config/site.ts';
 import generated from '../src/generated/map-view.json';
 import { WrongZoom, withCamera, type Camera } from './capture.ts';
 import { copyFraming, copyIndex, nextSheets, readSheets, readState, saveIndex, saveSheet, saveState, sheetName, type CopyState } from './copy.ts';
+import { handlePaisesRequest } from './paises.ts';
 import { handleSnapshotRequest } from './routes.ts';
 import { framingOf, isDue, JOURNEY, latestPicture, savePicture, WORLD } from './snapshots.ts';
 
@@ -89,7 +92,8 @@ async function takeSheets(camera: Camera, store: KVNamespace, state: CopyState):
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
-    const answer = await handleSnapshotRequest(new URL(request.url), env.SNAPSHOTS, view);
+    const url = new URL(request.url);
+    const answer = (await handlePaisesRequest(url, env.SNAPSHOTS, fetch, Date.now())) ?? (await handleSnapshotRequest(url, env.SNAPSHOTS, view));
     return answer ?? env.ASSETS.fetch(request);
   },
 

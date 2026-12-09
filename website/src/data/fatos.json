@@ -1,5 +1,5 @@
 {
-  "pais.fundar": { "valor": 2000, "formato": "geos", "fonte": { "plugin": "GeoCountries", "arquivo": "config.yml", "chave": "precos.fundar" } },
+  "pais.fundar": { "valor": 1000, "formato": "geos", "fonte": { "plugin": "GeoCountries", "arquivo": "config.yml", "chave": "precos.fundar" } },
   "pais.chunk": { "valor": 100, "formato": "geos", "fonte": { "plugin": "GeoCountries", "arquivo": "config.yml", "chave": "precos.anexar" } },
   "pais.manutencao": { "valor": 20, "formato": "geos", "fonte": { "plugin": "GeoCountries", "arquivo": "config.yml", "chave": "manutencao.por-chunk" }, "nota": "Por chunk e por dia, até 49 chunks (sobe ₲ 1 a cada manutencao.aumento-a-cada-chunks = 50). Os exemplos usam {{pais.manutencao * chunks}} só até 49 chunks; a tabela de territorio.md (₲ 21 com 60 chunks, ₲ 22 com 100) é escrita à mão." },
   "pais.manutencaoHora": { "valor": "15:00", "formato": "texto", "fonte": { "plugin": "GeoCountries", "arquivo": "config.yml", "chave": "cobranca.hora" }, "nota": "A cobrança diária: manutenção, impostos dos membros e aluguéis dos lotes." },

@@ -1,0 +1,376 @@
+---
+// "Países": every country of the server, with only what the in-game card shows, and a
+// country's own view at /paises/#<slug>. Countries change all the time, so the page is
+// one static shell that reads /api/paises.json (the Worker's copy of the file GeoCountries
+// writes on the map's site, worker/paises.ts) and draws the list in the browser. The
+// formatting is src/scripts/paises.ts; every text is pt.countries (src/content/pt.ts).
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Icon from '../../components/Icon.astro';
+import Closing from '../../components/home/Closing.astro';
+import { pt } from '../../content/pt';
+
+const c = pt.countries;
+---
+
+<Base title={c.meta.title} description={c.meta.description} page="countries">
+  <PageHead chapter={c.chapter} title={c.title} lead={c.lead}>
+    <a class="btn-line" href="/wiki/pais/paises/como-funciona/">{c.learn}<Icon name="arrowRight" class="arrow" /></a>
+  </PageHead>
+
+  <section class="container countries" data-countries data-texts={JSON.stringify(c)} data-title={c.meta.title}>
+    <p class="status" data-status aria-live="polite">{c.loading}</p>
+    <ul class="list" data-list></ul>
+    <div data-country></div>
+    <noscript><p class="status">{c.noData}</p></noscript>
+  </section>
+
+  <Closing />
+</Base>
+
+<script>
+  import { mapPlaceUrl } from '../../config/site';
+  import { data, geos, haQuanto, pintura, quantos, type Pais, type Paises } from '../../scripts/paises';
+
+  type Textos = {
+    loading: string;
+    updated: string;
+    none: string;
+    noData: string;
+    notFound: string;
+    back: string;
+    level: string;
+    members: [string, string];
+    chunks: [string, string];
+    online: string;
+    labels: Record<'leader' | 'members' | 'land' | 'founded' | 'capital' | 'gdp' | 'tax' | 'alliance' | 'wars', string>;
+    capitalAt: string;
+    seeOnMap: string;
+    warAttack: string;
+    warDefense: string;
+    laws: string;
+  };
+
+  const root = document.querySelector<HTMLElement>('[data-countries]');
+  if (root) {
+    const t = JSON.parse(root.dataset.texts!) as Textos;
+    const status = root.querySelector<HTMLElement>('[data-status]')!;
+    const list = root.querySelector<HTMLElement>('[data-list]')!;
+    const view = root.querySelector<HTMLElement>('[data-country]')!;
+    const pageTitle = root.dataset.title!;
+    let file: Paises | null = null;
+    let loaded = false;
+
+    const n = (value: number) => value.toLocaleString('pt-BR');
+    const el = <K extends keyof HTMLElementTagNameMap>(tag: K, className?: string, text?: string) => {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    };
+    /** A text with one {key} replaced by a node (a link), the rest as plain text. */
+    const withNode = (template: string, key: string, node: Node, values: Record<string, string>) => {
+      const span = el('span');
+      const [before, after = ''] = template.split(`{${key}}`);
+      const fill = (text: string) => text.replace(/\{(\w+)\}/g, (_, k: string) => values[k] ?? '');
+      span.append(fill(before), node, fill(after));
+      return span;
+    };
+    /** The country's name in its own colours. */
+    const name = (pais: Pais, tag: 'h2' | 'span') => {
+      const node = el(tag, 'name', pais.nome);
+      const paint = pintura(pais.cores ?? []);
+      if (paint) node.setAttribute('style', paint);
+      node.classList.toggle('gradient', paint.includes('--paint'));
+      return node;
+    };
+    const level = (pais: Pais) => t.level.replace('{n}', n(pais.nivel)).replace('{name}', pais.nivelNome);
+    const people = (pais: Pais) => {
+      const line = el('span', 'people', quantos(pais.membros, t.members));
+      if (pais.online > 0) line.append(' · ', el('span', 'online', t.online.replace('{n}', n(pais.online))));
+      return line;
+    };
+
+    function card(pais: Pais) {
+      const item = el('li');
+      const link = el('a', 'item card');
+      link.href = `#${encodeURIComponent(pais.slug)}`;
+      link.setAttribute('style', pintura(pais.cores ?? []));
+      link.append(name(pais, 'span'), el('span', 'level', level(pais)), el('span', 'government', pais.governo), people(pais));
+      item.append(link);
+      return item;
+    }
+
+    function fact(label: string, ...value: (Node | string)[]) {
+      const row = el('div');
+      const dd = el('dd');
+      dd.append(...value);
+      row.append(el('dt', '', label), dd);
+      return row;
+    }
+
+    function country(pais: Pais) {
+      const article = el('article', 'country card');
+      article.setAttribute('style', pintura(pais.cores ?? []));
+      const head = el('header', 'country-head');
+      head.append(name(pais, 'h2'));
+      if (pais.lema) head.append(el('p', 'motto', `“${pais.lema}”`));
+      head.append(el('p', 'level', `${level(pais)} · ${pais.governo}`));
+
+      const facts = el('dl', 'facts');
+      if (pais.lider) facts.append(fact(t.labels.leader, `${pais.lider.titulo} ${pais.lider.nome}`));
+      facts.append(fact(t.labels.members, people(pais)));
+      facts.append(fact(t.labels.land, quantos(pais.chunks, t.chunks)));
+      facts.append(fact(t.labels.founded, data(pais.fundado)));
+      if (pais.capital) {
+        const where = pais.capital.nome ?? t.capitalAt.replace('{x}', n(pais.capital.x)).replace('{z}', n(pais.capital.z));
+        const map = el('a', 'map-link', t.seeOnMap);
+        map.href = mapPlaceUrl(pais.capital.x, pais.capital.z);
+        map.target = '_blank';
+        map.rel = 'noopener';
+        facts.append(fact(t.labels.capital, el('span', '', where), map));
+      }
+      facts.append(fact(t.labels.gdp, geos(pais.pibSemana)));
+      if (pais.impostoVenda > 0) facts.append(fact(t.labels.tax, `${n(pais.impostoVenda)}%`));
+      if (pais.alianca) facts.append(fact(t.labels.alliance, pais.alianca));
+      if (pais.guerras?.length) {
+        const wars = el('ul', 'wars');
+        for (const war of pais.guerras) {
+          const other = el('a', '', war.contra);
+          other.href = `#${encodeURIComponent(war.contraSlug)}`;
+          wars.appendChild(el('li')).append(withNode(war.lado === 'defesa' ? t.warDefense : t.warAttack, 'pais', other, { data: data(war.desde) }));
+        }
+        const row = fact(t.labels.wars, wars);
+        row.className = 'wide';
+        facts.append(row);
+      }
+      article.append(head, facts);
+      if (pais.leis) article.append(el('p', 'laws', t.laws));
+      return article;
+    }
+
+    function render() {
+      const slug = decodeURIComponent(location.hash.slice(1));
+      document.body.toggleAttribute('data-country-open', slug !== '');
+      list.replaceChildren();
+      view.replaceChildren();
+      document.title = pageTitle;
+      if (!loaded) return;
+
+      const paises = file?.paises ?? [];
+      status.textContent = file?.atualizado ? t.updated.replace('{ago}', haQuanto(file.atualizado, Date.now())) : t.noData;
+      if (!slug) {
+        if (file?.atualizado && paises.length === 0) status.textContent = t.none;
+        list.append(...paises.map(card));
+        return;
+      }
+      const back = el('a', 'back', `← ${t.back}`);
+      back.href = '#';
+      const pais = paises.find((p) => p.slug === slug);
+      if (pais) document.title = `${pais.nome} | ${pageTitle}`;
+      view.append(back, pais ? country(pais) : el('p', 'status', t.notFound));
+    }
+
+    async function load() {
+      try {
+        const answer = await fetch('/api/paises.json', { cache: 'no-cache' });
+        if (answer.ok) file = (await answer.json()) as Paises;
+      } catch {
+        // Offline: the page keeps what it had.
+      }
+      loaded = true;
+      render();
+    }
+
+    window.addEventListener('hashchange', () => {
+      render();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    });
+    load();
+    // GeoCountries writes the file every 5 minutes; "há N minutos" moves every minute.
+    let minutes = 0;
+    setInterval(() => {
+      if (document.hidden) return;
+      if (++minutes % 5 === 0) load();
+      else if (file?.atualizado && !location.hash.slice(1)) status.textContent = t.updated.replace('{ago}', haQuanto(file.atualizado, Date.now()));
+    }, 60_000);
+  }
+</script>
+
+<style>
+  /* A country's own view takes the page's top: the list's title would only push it down. */
+  :global(body[data-country-open] .page-top) {
+    display: none;
+  }
+  .countries {
+    padding-bottom: 3rem;
+  }
+  :global(body[data-country-open]) .countries {
+    padding-top: clamp(2rem, 1rem + 4vw, 4rem);
+  }
+  .status {
+    color: var(--color-text-faint);
+    margin-bottom: 1rem;
+    font-size: .875rem;
+  }
+  :global(body[data-country-open]) .status[data-status] {
+    display: none;
+  }
+
+  /* The name in its own colours: one colour, or a gradient clipped to the letters (as
+     wide as the name, so every stop shows). */
+  .countries :global(.name) {
+    width: fit-content;
+    max-width: 100%;
+    color: var(--ink, var(--color-text));
+    letter-spacing: -.02em;
+    overflow-wrap: anywhere;
+    font-weight: 700;
+  }
+  .countries :global(.name.gradient) {
+    color: #0000;
+    -webkit-background-clip: text;
+    background-clip: text;
+    background-image: var(--paint);
+  }
+
+  .list {
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    gap: .75rem;
+    list-style: none;
+    display: grid;
+  }
+  .list :global(.item) {
+    gap: .3rem;
+    height: 100%;
+    padding: 1.1rem 1.2rem 1rem;
+    transition: background-color .2s, box-shadow .2s;
+    display: grid;
+    position: relative;
+    overflow: hidden;
+  }
+  /* The country's colours as a thin bar on top of its card. */
+  .list :global(.item)::before,
+  .countries :global(.country)::before {
+    content: '';
+    background: var(--paint, var(--ink, var(--color-hairline-strong)));
+    height: 3px;
+    position: absolute;
+    inset: 0 0 auto;
+  }
+  .list :global(.item:hover) {
+    box-shadow: var(--edge-strong);
+    background: var(--color-surface-hover);
+  }
+  .list :global(.item .name) {
+    margin-bottom: .2rem;
+    font-size: 1.25rem;
+  }
+  .countries :global(.level),
+  .countries :global(.government),
+  .countries :global(.people) {
+    color: var(--color-text-muted);
+    font-size: .875rem;
+  }
+  .countries :global(.facts .people) {
+    color: inherit;
+    font-size: inherit;
+  }
+  .countries :global(.online) {
+    color: var(--color-green-strong);
+    white-space: nowrap;
+  }
+
+  .countries :global(.back) {
+    color: var(--color-text-muted);
+    margin-bottom: 1rem;
+    font-size: .9rem;
+    font-weight: 500;
+    display: inline-block;
+  }
+  .countries :global(.back:hover) {
+    color: var(--color-text);
+  }
+  .countries :global(.country) {
+    max-width: 46rem;
+    padding: clamp(1.4rem, 1rem + 2vw, 2.2rem);
+    position: relative;
+    overflow: hidden;
+  }
+  .countries :global(.country::before) {
+    height: 5px;
+  }
+  .countries :global(.country h2.name) {
+    font-size: clamp(2rem, 1.4rem + 3vw, 3rem);
+    line-height: 1.1;
+  }
+  .countries :global(.motto) {
+    color: var(--color-text-soft);
+    margin-top: .5rem;
+    font-size: 1.05rem;
+    font-style: italic;
+  }
+  .countries :global(.country-head .level) {
+    margin-top: .6rem;
+    font-size: .95rem;
+  }
+  .countries :global(.facts) {
+    border-top: 1px solid var(--color-hairline);
+    grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+    gap: 1.1rem 1.5rem;
+    margin-top: 1.4rem;
+    padding-top: 1.4rem;
+    display: grid;
+  }
+  .countries :global(.facts .wide) {
+    grid-column: 1 / -1;
+  }
+  .countries :global(.facts dt) {
+    color: var(--color-text-faint);
+    letter-spacing: .02em;
+    margin-bottom: .2rem;
+    font-size: .8rem;
+    font-weight: 600;
+  }
+  .countries :global(.facts dd) {
+    color: var(--color-text);
+    margin: 0;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .25rem .75rem;
+    font-size: 1rem;
+    display: flex;
+  }
+  .countries :global(.facts a) {
+    color: var(--ink, var(--color-blue-strong));
+    text-underline-offset: 3px;
+    font-weight: 600;
+    text-decoration: underline;
+  }
+  .countries :global(.wars) {
+    gap: .3rem;
+    list-style: none;
+    display: grid;
+  }
+  .countries :global(.laws) {
+    border-top: 1px solid var(--color-hairline);
+    color: var(--color-text-soft);
+    margin-top: 1.4rem;
+    padding-top: 1rem;
+    font-size: .95rem;
+  }
+  .countries :global(.laws)::before {
+    content: '§ ';
+    color: var(--ink, var(--color-blue));
+    font-weight: 700;
+  }
+
+  @media (width <= 560px) {
+    .list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .countries :global(.facts) {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+  }
+</style>

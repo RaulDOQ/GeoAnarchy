@@ -1,6 +1,6 @@
 // The server's numbers that the site repeats (prices, limits, times, VIP counts): each one lives once, in
 // src/data/fatos.json, with where it comes from. A wiki article writes the key, {{pais.fundar}}, and the build
-// writes the number, "₲ 2.000" (the Markdown plugin in astro.config.mjs, and the titles and summaries in
+// writes the number, "₲ 1.000" (the Markdown plugin in astro.config.mjs, and the titles and summaries in
 // src/content.config.ts). pt.ts and the components call fato() directly. See WIKI.md.
 import dados from '../data/fatos.json' with { type: 'json' };
 
@@ -21,7 +21,7 @@ export const fatos: Record<string, Fato> = dados as Record<string, Fato>;
 
 const numero = (value: number) => value.toLocaleString('pt-BR', { maximumFractionDigits: 3 });
 
-/** A fact as the site writes it: fato('pais.fundar') is "₲ 2.000"; fato('pais.manutencao', 30) is "₲ 600". */
+/** A fact as the site writes it: fato('pais.fundar') is "₲ 1.000"; fato('pais.manutencao', 30) is "₲ 600". */
 export function fato(chave: string, vezes = 1, formato?: Formato): string {
   const f = fatos[chave];
   if (!f) throw new Error(`Fato desconhecido: ${chave} (as chaves estão em src/data/fatos.json)`);

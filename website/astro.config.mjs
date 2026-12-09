@@ -3,6 +3,7 @@ import { defineConfig } from 'astro/config';
 // Astro's own Markdown processor. The package comes with Astro (it is not in package.json),
 // so this is always the version Astro itself uses.
 import { satteri, satteriHeadingIdsPlugin } from '@astrojs/markdown-satteri';
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { preencher } from './src/scripts/fatos.ts';
 
@@ -65,7 +66,7 @@ const wikiTables = {
 };
 
 // The server's numbers (prices, limits, times) live once, in src/data/fatos.json. An article writes the
-// key, {{pais.fundar}}, and this writes the number, "₲ 2.000" (src/scripts/fatos.ts). It runs before the
+// key, {{pais.fundar}}, and this writes the number, "₲ 1.000" (src/scripts/fatos.ts). It runs before the
 // other plugins see the text, and an unknown key stops the build with the article's name. Keys never go in a
 // heading: a heading's words are its address.
 /** @type {import('satteri').HastPluginDefinition} */
@@ -75,6 +76,23 @@ const wikiFacts = {
     if (!node.value.includes('{{')) return;
     const where = ctx.fileURL ? fileURLToPath(ctx.fileURL) : '';
     return { ...node, value: preencher(node.value, where) };
+  },
+};
+
+// /api/paises.json is answered by the Worker (worker/paises.ts), which `npm run dev` does not run.
+// In dev only, the same address answers the sample file, written a few minutes ago, so the
+// /paises/ page can be tried. The build never sees this.
+/** @type {import('vite').Plugin} */
+const paisesDeExemplo = {
+  name: 'paises-de-exemplo',
+  apply: 'serve',
+  configureServer(server) {
+    server.middlewares.use('/api/paises.json', (_request, response) => {
+      const file = JSON.parse(readFileSync(new URL('./worker/paises.exemplo.json', import.meta.url), 'utf8'));
+      file.atualizado = new Date(Date.now() - 3 * 60_000).toISOString();
+      response.setHeader('content-type', 'application/json; charset=utf-8');
+      response.end(JSON.stringify(file));
+    });
   },
 };
 
@@ -112,6 +130,8 @@ export default defineConfig({
     // The heavy weapons moved to the new "Itens e bebidas" section (2026-11-30).
     '/wiki/geral/armas-pesadas': '/wiki/itens/armas-pesadas/',
   },
+  // The sample countries for the dev server (above).
+  vite: { plugins: [paisesDeExemplo] },
   // The wiki's articles are Markdown. Their code blocks are commands a player types, so
   // they are left as plain text for the site's own styles (src/styles/wiki.css).
   markdown: {

@@ -10,7 +10,7 @@
     "build": "node scripts/detect-map.mjs && npm run check && astro build --force && node scripts/wiki-links.mjs",
     "preview": "astro preview",
     "check": "astro check && tsc -p worker && npm test",
-    "test": "node --test worker/snapshots.test.ts worker/copy.test.ts src/config/store.test.ts src/scripts/wiki-search.test.ts src/scripts/crafting.test.ts src/content/wiki.test.ts"
+    "test": "node --test worker/snapshots.test.ts worker/copy.test.ts worker/paises.test.ts src/config/store.test.ts src/scripts/wiki-search.test.ts src/scripts/crafting.test.ts src/scripts/paises.test.ts src/content/wiki.test.ts"
   },
   "dependencies": {
     "@cloudflare/puppeteer": "2.0.1",

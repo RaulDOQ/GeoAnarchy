@@ -16,6 +16,8 @@ No GeoAnarchy, um **país** é um pedaço do mapa da Terra que um grupo de jogad
 
 Os países são criados e governados pelos próprios jogadores. O servidor não escolhe quem manda e não faz leis: isso é com os jogadores. Fora dos países, o lugar se chama **terra livre**.
 
+A lista de todos os países, com o nível, o líder, os membros e as guerras de cada um, fica na página [Países](/paises/).
+
 ## Por que entrar num país
 
 ### Os seus blocos ficam protegidos

@@ -22,6 +22,7 @@ export const pt = {
     nav: [
       { id: 'home', label: 'Início', href: '/' },
       { id: 'about', label: 'Sobre nós', href: '/sobre/' },
+      { id: 'countries', label: 'Países', href: '/paises/' },
       { id: 'store', label: 'Loja', href: '/loja/' },
       { id: 'wiki', label: 'GeoWiki', href: '/wiki/' },
     ],
@@ -65,6 +66,7 @@ export const pt = {
   anarchy: {
     chapter: 'Anarquia',
     title: ['Uma verdadeira', 'anarquia política'],
+    countries: 'Ver os países do servidor',
     lead: `Um país pode declarar guerra a outro: basta os dois países terem ${fato('guerra.idadeDias')} dias de fundados e o atacado ter ${fato('guerra.minOnline')} membros online. Cada país pode ter o nome que quiser, onde quiser, ter suas próprias leis e filosofias. O servidor não impõe nenhuma regra de roleplay.`,
     paths: [
       {
@@ -796,6 +798,47 @@ export const pt = {
     title: ['Página não', 'encontrada'],
     lead: 'Este endereço não existe no site.',
     back: 'Voltar ao início',
+  },
+
+  // The countries (/paises/): the list and one country's own view (/paises/#<slug>), from
+  // the file GeoCountries writes every 5 minutes (worker/paises.ts). Only what the in-game
+  // card shows. {n}, {name}, {pais}, {ago} and {data} are filled in by the page.
+  countries: {
+    meta: {
+      title: 'Países | GeoAnarchy',
+      description: 'Todos os países do GeoAnarchy: nível, governo, líder, membros, capital, alianças e guerras.',
+    },
+    chapter: 'Países',
+    title: ['Os países', 'do servidor'],
+    lead: 'Todos os países do GeoAnarchy, com o que o cartão do país mostra no jogo. A lista se atualiza a cada 5 minutos.',
+    loading: 'Carregando os países…',
+    updated: 'Atualizado {ago}',
+    none: 'Nenhum país foi fundado ainda.',
+    noData: 'A lista de países não chegou do servidor. Tente de novo em alguns minutos.',
+    notFound: 'Este país não está na lista. Ele pode ter mudado de nome ou deixado de existir.',
+    back: 'Todos os países',
+    level: 'Nível {n} · {name}',
+    members: ['membro', 'membros'],
+    chunks: ['chunk', 'chunks'],
+    online: '{n} online',
+    labels: {
+      leader: 'Líder',
+      members: 'Membros',
+      land: 'Território',
+      founded: 'Fundado em',
+      capital: 'Capital',
+      gdp: 'PIB da semana',
+      tax: 'Imposto de venda',
+      alliance: 'Aliança',
+      wars: 'Guerras',
+    },
+    // A capital with no name: where it is, never broken between a letter and its number.
+    capitalAt: 'X {x} · Z {z}',
+    seeOnMap: 'Ver no mapa',
+    warAttack: 'Atacando {pais} desde {data}',
+    warDefense: 'Defendendo-se de {pais} desde {data}',
+    laws: 'Tem livro de leis',
+    learn: 'Como funciona um país',
   },
 
   // The store's terms (/termos/), which every "Comprar" window links to; the text itself is src/legal/termos.md.

@@ -10,6 +10,7 @@ JavaScript that any static host can serve.
 |---|---|---|
 | `/` | `src/pages/index.astro` | Home: the pitch, the live map, the server's ideas, how to join, questions |
 | `/sobre/` | `src/pages/sobre/index.astro` | Sobre nós: the three ideas of the home page, then the server's story (2024 to 2026) as a timeline. Texts in `pt.about`. |
+| `/paises/` | `src/pages/paises/index.astro` | Países: every country of the server with what its in-game card shows, and one country's own view at `/paises/#<slug>`. The page reads `/api/paises.json` in the browser (no page per country, since countries change all the time); formatting in `src/scripts/paises.ts`, texts in `pt.countries`. `npm run dev` answers that address with the sample `worker/paises.exemplo.json` (`astro.config.mjs`). |
 | `/loja/` | `src/pages/loja/index.astro` | Loja, category VIP: the three plans with a switch for paying every month, every 3 months or every 6 months. They cannot be bought yet; the page says so. Every store page has the category tabs on top and, at the side, the monthly goal (what keeps the server running, and how much is missing) and where to hear when the store opens (`src/components/store/StoreShell.astro`). |
 | `/loja/skins/` | `src/pages/loja/skins.astro` | Loja, category Skins: GeoUltra's skin packs, the plan that includes each, its nine items (icons in `public/loja/skins/<pack>/`, copied from GeoUltra) and the four ways to buy skins on their own: one item, sword and tools, armour, the whole pack. Prices go in `skinPacks` in `src/config/store.ts`; until set they say "Em breve". In-game screenshots go in `src/assets/skins/<pack>/` and appear by themselves. |
 | `/loja/tags/` | `src/pages/loja/tags.astro` | Loja, category Tags: the 30 tags of the game, grouped by the plan that includes them, each in its own colours. Each will also be sold on its own, for good; until it has a price it says "Em breve". |
@@ -193,6 +194,7 @@ notices and the copy ends where the map does.
 | `/api/map-journey/<time>.jpg`, `/api/map-journey/latest.jpg` | A journey picture; the newest one |
 | `/api/map-copy/<level>/<col>_<row>.jpg` | One sheet of the copy |
 | `/api/map-view.json` | What the last build found out about the map (tiles, framing) |
+| `/api/paises.json` | The countries, from the file GeoCountries writes on the map's site every 5 minutes (`worker/paises.ts`): asked again at most every 5 minutes, the last good copy kept in KV when the map is down or the file is bad, an empty list when there was never a good one |
 
 On Cloudflare's free plan the hosted browser may run 10 minutes a day. One browser
 serves a whole run. The snapshot always comes first; the copy's sheets get at most five

@@ -53,7 +53,7 @@ and `pt.ts`), for example `deposit` or `renasc`, and fix every hit. This is wher
 
 ## Writing facts
 
-- In an article (text, tables, `title`, `summary`): `{{pais.fundar}}` is "₲ 2.000";
+- In an article (text, tables, `title`, `summary`): `{{pais.fundar}}` is "₲ 1.000";
   `{{pais.manutencao * 30}}` is "₲ 600" (worked examples follow the value); `{{shop.netherita:numero}}` is "50.000"
   (another format: `geos`, `pct`, `numero`, `texto`); `{{guerra.perdaBanco:geos * 500}}` is "₲ 10.000". Only
   "key × numbers". Write ` * ` with spaces.
