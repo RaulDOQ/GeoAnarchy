@@ -20,6 +20,8 @@ import java.util.Locale;
  *       For the name above the head, which the game paints in one of the 16 colours only.</li>
  *   <li>%geoanarchy_player%: the player's account name</li>
  *   <li>%geoanarchy_prefix%: the rank prefix from LuckPerms (through Vault), or nothing</li>
+ *   <li>%geoanarchy_missions%: a new player's missions done, "3/6", or nothing (t199, GeoUltra's /menu)</li>
+ *   <li>%geoanarchy_missions_next%: the name of their next mission, or nothing</li>
  * </ul>
  * Only loaded when PlaceholderAPI is installed.
  */
@@ -27,15 +29,18 @@ public final class GeoPlaceholders extends PlaceholderExpansion {
 
     private final Plugin plugin;
     private final ChatTags tags;
+    /** The newcomers' missions; null while onboarding is off. */
+    private final java.util.function.Supplier<me.rauldoq.geoAnarchy.onboarding.Newcomers> newcomers;
 
-    private GeoPlaceholders(Plugin plugin, ChatTags tags) {
+    private GeoPlaceholders(Plugin plugin, ChatTags tags, java.util.function.Supplier<me.rauldoq.geoAnarchy.onboarding.Newcomers> newcomers) {
         this.plugin = plugin;
         this.tags = tags;
+        this.newcomers = newcomers;
     }
 
     /** Registers the placeholders. Call only when PlaceholderAPI is enabled. */
-    public static boolean register(Plugin plugin, ChatTags tags) {
-        return new GeoPlaceholders(plugin, tags).register();
+    public static boolean register(Plugin plugin, ChatTags tags, java.util.function.Supplier<me.rauldoq.geoAnarchy.onboarding.Newcomers> newcomers) {
+        return new GeoPlaceholders(plugin, tags, newcomers).register();
     }
 
     @Override
@@ -72,6 +77,8 @@ public final class GeoPlaceholders extends PlaceholderExpansion {
             case "name_color" -> player instanceof Player online ? LegacyColors.nearestCode(online.displayName()) : "";
             case "player" -> player.getName() == null ? "" : player.getName();
             case "prefix" -> prefix(player);
+            case "missions" -> player instanceof Player online && newcomers.get() != null ? newcomers.get().missions(online) : "";
+            case "missions_next" -> player instanceof Player online && newcomers.get() != null ? newcomers.get().nextMission(online) : "";
             default -> null;
         };
     }

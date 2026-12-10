@@ -51,46 +51,8 @@ linking:
 
 # Avisos por mensagem privada no Discord.
 alerts:
-  # Quantos minutos depois da declaração a guerra começa. Tem que ser igual ao
-  # "preparation_time" de plugins/Lands/Modules/Wars/wars.yml (hoje: 1h).
-  war-preparation-minutes: 60
-  # No máximo um aviso de bandeira capturada por país a cada tantos minutos.
+  # No máximo um aviso de bandeira de guerra por país a cada tantos minutos.
   flag-cooldown-minutes: 5
-  # No máximo um aviso de "falta dinheiro para a manutenção" por país a cada tantas horas.
-  upkeep-cooldown-hours: 12
-
-# Regras de guerra e de luta dentro dos países. Precisam do Lands.
-wars:
-  # Só dá para declarar guerra a um país com pelo menos tantos jogadores dele online (o fundador conta).
-  # Numa nação contam os jogadores de todos os países dela.
-  # Com menos, a declaração é recusada e quem tentou é avisado. 0 = sem exigência.
-  declare-min-online: 2
-  # true = dentro de um país (e de acampamentos e terras de admin) um jogador só acerta outro se os dois
-  # estiverem em lados opostos de uma guerra que já começou. A 1 hora de preparação ainda não conta.
-  # Vale quando quem ataca OU quem apanha está dentro de um país, com espada, flecha ou outro projétil.
-  # Fora dos países nada muda. false = o PvP segue só as regras do Lands.
-  pvp-only-in-war: true
-  # No fim do prazo da guerra, uma diferença de pontos deste tamanho ou menor é empate: ninguém paga nem perde
-  # nível. 0 = só o placar igual empata. (Fica aqui porque o Lands apaga essa opção do modes.yml da Escaramuça.)
-  draw-margin: 10
-  # Na guerra, dentro de países só se luta nos dois países em guerra (no mundo selvagem, em qualquer lugar). Vale para
-  # todos: dois inimigos dentro de um país neutro não se acertam lá.
-  # Aliados: o Lands põe os países aliados de cada lado no time desse lado (e não deixa mudar alianças até a guerra
-  # acabar). true = quem é de um país aliado luta pelo seu lado, com a mesma regra de lugar; um país aliado dos dois
-  # lados não luta por nenhum. false = os aliados não lutam, só os dois países em guerra.
-  allies-fight: true
-  # Numa guerra, um país nunca perde os últimos chunks: com este número de chunks ou menos, a bandeira capturada
-  # ainda dá os pontos, mas o chunk continua do país. 9 = o tamanho de um país novo. 0 = desligado.
-  min-chunks-kept: 9
-  # Enquanto nenhum membro de um país está online, numa guerra só dá para capturar este tanto (% dos chunks que ele
-  # tinha quando a guerra começou, no mínimo 1 chunk) por dia de guerra (24 h contadas do começo dela). Contam as
-  # capturas feitas com o país vazio e as bandeiras inimigas de pé nele; com alguém do país online não há limite.
-  # 0 = sem limite.
-  offline-capture-cap-percent: 10
-  # A vantagem de defesa vale quando o país atacado tem online metade ou menos dos jogadores online do atacante.
-  # Quem do país atacado sai do jogo ainda conta como online por tantos minutos (para sair no meio da luta não ligar
-  # a vantagem). 0 = conta só quem está online agora.
-  advantage-offline-grace-minutes: 10
 
 # Coisas que mexem em dinheiro pelo Discord: /depositar e /pagar.
 actions:
@@ -131,6 +93,7 @@ coffee:
   worst-seconds: 15
   best-seconds: 1200
   # Quão rápido a fome cai enquanto dura: 0.5 = metade da velocidade normal.
+  # Só a fome de andar, correr, nadar, pular e minerar; curar a vida, lutar e levar dano gastam o normal.
   hunger-multiplier: 0.5
 
 drunk:
@@ -164,6 +127,33 @@ drunk:
     # A força do pulinho do soluço (um pulo normal é 0.42). 0 = sem pulinho.
     hop: 0.12
 
+dishes:
+  # Pratos brasileiros (t168): feitos na mesa de trabalho com comida do jogo, cada um com um efeito pequeno.
+  # Nenhum efeito sai em combate (com a marca do CombatLogX): aí o prato só mata a fome.
+  # false = sem as receitas e sem os efeitos (os pratos que já existem só matam a fome).
+  enabled: true
+  # true = cada prato usa a sua imagem do pacote do GeoRoster 2.22.0+ (geoanarchy:dish_<prato>). Sem o pacote o
+  # jogo mostraria um quadrado roxo e preto; com false o prato parece pão ou ensopado, com o seu nome. Só vale para
+  # pratos feitos depois de mudar (e de um /geoanarchy reload).
+  pictures: true
+  # Por prato: hunger = pontos de fome (pão = 5, máximo 20), saturation = saturação (pão = 6.0, máximo 14.4,
+  # a da cenoura dourada), seconds = quanto dura o efeito (30 a 120), level = nível do efeito (1 ou 2).
+  # Os números de fome valem para pratos feitos depois de mudar; os do efeito valem na hora.
+  # feijoada: sem fome ao andar, correr, nadar, pular e minerar (curar, lutar e levar dano gastam o normal).
+  feijoada: {hunger: 10, saturation: 12.0, seconds: 120}
+  # pão de queijo: visão noturna.
+  pao_de_queijo: {hunger: 6, saturation: 7.2, seconds: 90}
+  # brigadeiro: super pulo.
+  brigadeiro: {hunger: 6, saturation: 7.2, seconds: 30, level: 1}
+  # coxinha: queda lenta.
+  coxinha: {hunger: 7, saturation: 8.4, seconds: 30}
+  # tapioca: graça do golfinho (nadar mais rápido).
+  tapioca: {hunger: 7, saturation: 8.4, seconds: 45}
+  # churrasco: sorte (pesca e baús melhores).
+  churrasco: {hunger: 9, saturation: 12.8, seconds: 120, level: 1}
+  # açaí: velocidade.
+  acai: {hunger: 7, saturation: 8.4, seconds: 30, level: 1}
+
 # A primeira entrada de um jogador: logo depois do login, ele escolhe o continente onde começa, chega num
 # lugar seguro de lá e ganha o livro "Guia do GeoAnarchy". É o único teleporte do servidor, uma vez só.
 onboarding:
@@ -173,8 +163,7 @@ onboarding:
   # A escolha só aparece (e o /comecar só funciona) nestes primeiros minutos de jogo, e só até ser feita.
   first-minutes: 30
   # Até chegar no continente o jogador não pega itens nem abre baús, para o teleporte não levar um inventário cheio.
-  # E só pousa de mãos vazias: com qualquer item (de um túmulo, de uma compra) o pouso é recusado. (Os itens do
-  # próprio Lands passariam, mas o Lands não dá nenhum na primeira entrada.)
+  # E só pousa de mãos vazias: com qualquer item (de um túmulo, de uma compra) o pouso é recusado.
   empty-handed-landing: true
   # Segundos sem levar dano de nada enquanto o menu de escolha está aberto. Acaba ao escolher ou fechar o menu.
   menu-shield-seconds: 120
@@ -212,14 +201,43 @@ newcomers:
   # Segundos entre uma dica e a próxima.
   tip-gap-seconds: 90
 
-# /recrutar e /recrutando: países procurando gente. Nada é automático: o líder responde e convida pelo Lands.
-recruiting:
-  # Além do fundador, quem tem estes cargos do Lands conta como líder (pode usar /recrutar e recebe os pedidos).
-  leader-roles:
-    - Ministro
-  # Por quantos dias um pedido para entrar fica guardado.
-  request-days: 3
-  # Um jogador pode pedir para entrar no mesmo país uma vez a cada tantas horas.
-  request-cooldown-hours: 24
-  # Tamanho máximo da mensagem do /recrutar ligar.
-  message-max: 80
+# t180 As missões da semana (/missoes): três por semana, iguais para todos, uma de cada dificuldade e cada uma de um
+# tipo. Trocam toda segunda às 00:00 (São Paulo), junto com os rankings da semana: o progresso zera e cada lista
+# passa para a próxima missão (nunca a mesma duas semanas seguidas; um restart não muda nada).
+# Cada missão paga uma vez por semana, na hora em que termina: os Geos e o XP de skill abaixo.
+# Só conta jogo de verdade:
+#   minerios   minérios que ninguém colocou (o GeoSkills marca os blocos colocados)
+#   troncos    troncos que ninguém colocou
+#   monstros   monstros que nasceram sozinhos (nada de spawner ou ovo), mortos pelo jogador
+#   colheitas  plantações maduras colhidas à mão (trigo, cenoura, batata, beterraba, fungo do Nether, cacau)
+#   chunks     chunks de terra nova em que o jogador entra a pé ou a cavalo (de barco não conta), cada uma uma vez:
+#              só conta se quase ninguém passou perto dela antes (new-chunk-seconds), então andar no mesmo lugar,
+#              corrente de água ou voltar pelo mesmo caminho não contam
+# Só no Sobrevivência. A equipe testa com /geoanarchy missao <jogador> <facil|media|dificil> <quantidade>.
+missions:
+  enabled: true
+  # pool: as missões da lista, "tipo meta". A semana N pega a N-ésima de cada lista, em roda.
+  # As três listas têm os mesmos tipos em ordem deslocada, para a semana nunca repetir um tipo.
+  # Tempo pensado: fácil uns 30 a 60 minutos de jogo, média 1h30 a 2h, difícil 4 a 5 horas na semana.
+  facil:
+    geos: 1000
+    xp: 4000
+    pool: [minerios 120, troncos 400, monstros 50, colheitas 300, chunks 400]
+  media:
+    geos: 2500
+    xp: 10000
+    pool: [monstros 130, colheitas 1200, chunks 1100, minerios 350, troncos 1000]
+  dificil:
+    geos: 5000
+    xp: 20000
+    pool: [chunks 2800, minerios 900, troncos 2500, monstros 350, colheitas 3500]
+  # A skill do GeoSkills que ganha o XP de cada tipo. "" = sem XP.
+  skills:
+    minerios: mineracao
+    troncos: lenhador
+    monstros: espadas
+    colheitas: agricultura
+    chunks: defesa
+  # Uma chunk é "terra nova" enquanto jogadores passaram menos que tantos segundos perto dela (até 8 chunks).
+  # Andando a pé, a chunk à frente junta uns 30 segundos antes de o jogador entrar nela.
+  new-chunk-seconds: 60

@@ -13,9 +13,7 @@ public record Settings(
         long reportsChannel, long feedbackChannel, long supporterRole,
         String invite, String map, String site,
         int codeMinutes, int maxAttempts, int lockMinutes, String linkRole, boolean syncNickname,
-        int warPreparationMinutes, int flagCooldownMinutes, int upkeepCooldownHours,
-        int warDeclareMinOnline, boolean pvpOnlyInWar, int warDrawMargin, boolean warAllies, int warMinChunksKept,
-        int warOfflineCapPercent, int warAdvantageGraceMinutes,
+        int flagCooldownMinutes,
         boolean actionsEnabled, double payDailyLimit, int confirmSeconds,
         int ranksRefreshMinutes, List<VipPlan> vipPlans, int vipDaysPerMonth, Coffee coffee, Drunk drunk) {
 
@@ -68,18 +66,7 @@ public record Settings(
                 Math.max(1, c.getInt("linking.lock-minutes", 5)),
                 c.getString("linking.role", "Vinculado").trim(),
                 c.getBoolean("linking.sync-nickname", true),
-                Math.max(0, c.getInt("alerts.war-preparation-minutes", 60)),
                 Math.max(0, c.getInt("alerts.flag-cooldown-minutes", 5)),
-                Math.max(0, c.getInt("alerts.upkeep-cooldown-hours", 12)),
-                Math.max(0, c.getInt("wars.declare-min-online", 2)),
-                c.getBoolean("wars.pvp-only-in-war", true),
-                Math.max(0, c.getInt("wars.draw-margin", 10)),
-                c.getBoolean("wars.allies-fight", true),
-                Math.max(0, c.getInt("wars.min-chunks-kept", 9)),
-                // t139: captures in a country with nobody online, per war day (0 = no limit), and how long a defender who
-                // left still counts as online for the defence advantage (0 = only who is online now)
-                Math.max(0, Math.min(100, c.getInt("wars.offline-capture-cap-percent", 10))),
-                Math.max(0, c.getInt("wars.advantage-offline-grace-minutes", 10)),
                 c.getBoolean("actions.enabled", true),
                 Math.max(0, c.getDouble("actions.pay-daily-limit", 10_000)),
                 Math.max(10, c.getInt("actions.confirm-seconds", 60)),

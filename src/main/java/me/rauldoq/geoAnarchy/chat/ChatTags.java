@@ -20,8 +20,8 @@ import java.util.function.Supplier;
 
 /**
  * The country shown before a player's name in chat: "[Portugal] " in the country's own colors, or nothing for a
- * player without a country. Lands is asked on the server thread every few seconds and when a player joins;
- * chat plugins read the answer from any thread, so a message never waits on Lands.
+ * player without a country. GeoCountries is asked on the server thread every few seconds and when a player joins;
+ * chat plugins read the answer from any thread, so a message never waits on GeoCountries.
  */
 public final class ChatTags implements Listener {
 
@@ -29,7 +29,7 @@ public final class ChatTags implements Listener {
     static final String DEFAULT_COLOR = "&2";
     /** What a player without a country sorts as: after every letter and number, so they come last. */
     static final String NO_COUNTRY_SORT = "~";
-    /** t140: the country's name as chat shows it (with its gradient), left on the player for GeoRoster's tab list. */
+    /** t140: the country's name as chat shows it ("&" codes, a gradient letter by letter: GeoRoster reads no MiniMessage), left on the player for GeoRoster's tab list. */
     public static final String NAME_KEY = "geoanarchy-country-name";
     private static final Pattern CODES = Pattern.compile("(?i)&x(&[0-9a-f]){6}|&#[0-9a-f]{6}|&[0-9a-fk-or]");
 
@@ -80,7 +80,7 @@ public final class ChatTags implements Listener {
         return plain.isEmpty() ? NO_COUNTRY_SORT : plain;
     }
 
-    /** A Lands name as chat shows it: "&" codes, and dark green when it has no color of its own. */
+    /** A country name (MiniMessage) as chat shows it: "&" codes, and dark green when it has no color of its own. */
     static String display(String landName) {
         String legacy = LegacyColors.toLegacy(landName).strip();
         if (legacy.isEmpty()) {
@@ -96,19 +96,22 @@ public final class ChatTags implements Listener {
     }
 
     private void refresh(Player player) {
-        String raw = null;
+        String raw = null, chat = null;
         try {
             raw = countries.get().coloredName(player.getUniqueId()).orElse(null);
-        } catch (RuntimeException | LinkageError lands) {
-            // as a player without a country
+            chat = countries.get().chatName(player.getUniqueId()).orElse(null);
+        } catch (RuntimeException | LinkageError gone) {
+            // as a player without a country; an older GeoCountries without chatName leaves chat in the real colour
+            chat = raw;
         }
         String name = raw == null ? "" : display(raw);
         if (name.isEmpty()) {
             names.remove(player.getUniqueId());
             player.removeMetadata(NAME_KEY, plugin);
         } else {
-            names.put(player.getUniqueId(), name);
-            player.setMetadata(NAME_KEY, new FixedMetadataValue(plugin, raw));
+            // t188: chat gets the readable colour; GeoRoster's tab, sidebar and nametag keep the real one
+            names.put(player.getUniqueId(), chat == null ? name : display(chat));
+            player.setMetadata(NAME_KEY, new FixedMetadataValue(plugin, name));
         }
     }
 

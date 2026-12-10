@@ -123,8 +123,8 @@ class MessagesTest {
             assertTrue(file.isString("discord.notify." + id + ".name"), id);
             assertTrue(file.isString("discord.notify." + id + ".about"), id);
         }
-        // The diplomacy alert picks its text from the kind of request.
-        for (String kind : new String[]{"ally", "enemy", "neutral", "title"}) {
+        // The diplomacy alert: an alliance invite (GeoCountries).
+        for (String kind : new String[]{"alliance", "title"}) {
             assertTrue(file.isString("discord.alert.relation." + kind), kind);
         }
     }
@@ -136,7 +136,7 @@ class MessagesTest {
             assertTrue(file.isString("game.step-" + step + "-name"), step);
             assertTrue(file.isString("game.step-" + step + "-how"), step);
         }
-        for (String tip : new String[]{"noite", "morte", "pais", "teleporte", "minerio", "chat", "recrutar"}) {
+        for (String tip : new String[]{"noite", "morte", "pais", "teleporte", "minerio", "chat", "recrutar", "missoes"}) {
             assertTrue(file.isString("game.tip-" + tip), tip);
         }
         for (String ending : new String[]{"protection-ended-country", "protection-turned-off"}) {

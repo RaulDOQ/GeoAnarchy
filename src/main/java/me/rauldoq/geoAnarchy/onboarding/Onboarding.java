@@ -1,6 +1,7 @@
 package me.rauldoq.geoAnarchy.onboarding;
 
 import me.rauldoq.geoAnarchy.GeoAnarchy;
+import me.rauldoq.geoAnarchy.country.Country;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextDecoration;
 import net.kyori.adventure.title.Title;
@@ -52,6 +53,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -78,10 +80,7 @@ public final class Onboarding implements Listener, TabExecutor {
     private final NamespacedKey kitKey;
     /** Set by /comecar reiniciar: the play time (ticks) at the reset, so a tester counts as just arrived. */
     private final NamespacedKey resetKey;
-    /** Lands' own tag on every item it makes (selection tool, info tool, camp...): how Lands itself knows them. */
-    private final NamespacedKey landsItem = new NamespacedKey("lands", "type");
     private Newcomers newcomers;
-    private Recruiting recruiting;
     /** Players whose landing spot is being searched (one search at a time each). */
     private final Set<UUID> searching = ConcurrentHashMap.newKeySet();
     /** Players who pressed a button: their menu closing is not "closed without choosing". */
@@ -106,10 +105,9 @@ public final class Onboarding implements Listener, TabExecutor {
         this.resetKey = new NamespacedKey(plugin, "start_reset");
     }
 
-    /** The first hours after landing (steps, protection, tips) and recruiting. */
-    void connect(Newcomers newcomers, Recruiting recruiting) {
+    /** The first hours after landing (steps, protection, tips). */
+    void connect(Newcomers newcomers) {
         this.newcomers = newcomers;
-        this.recruiting = recruiting;
     }
 
     /** Null when ui.json is missing from the jar (then there is no selector). */
@@ -127,19 +125,16 @@ public final class Onboarding implements Listener, TabExecutor {
     }
 
     /**
-     * Builds and registers everything that follows the landing: the first steps, protection, tips, recruiting and
-     * their commands. Returns what onDisable hands back to {@link #stopNewcomers}.
+     * Builds and registers everything that follows the landing: the first steps, protection, tips and their
+     * commands. Returns what onDisable hands back to {@link #stopNewcomers}.
      */
     public static Newcomers startNewcomers(GeoAnarchy plugin, Onboarding onboarding) {
-        Recruiting recruiting = new Recruiting(plugin, onboarding.ui);
-        Newcomers newcomers = new Newcomers(plugin, onboarding, recruiting);
-        recruiting.setNewcomers(newcomers);
-        onboarding.connect(newcomers, recruiting);
+        Newcomers newcomers = new Newcomers(plugin, onboarding);
+        onboarding.connect(newcomers);
         var events = plugin.getServer().getPluginManager();
         events.registerEvents(newcomers, plugin);
         events.registerEvents(new Protection(newcomers), plugin);
         events.registerEvents(new Tips(plugin, newcomers), plugin);
-        events.registerEvents(recruiting, plugin);
         for (String name : List.of("guia", "passos", "dicas", "protecao")) {
             org.bukkit.command.PluginCommand command = plugin.getCommand(name);
             if (command != null) {
@@ -147,15 +142,7 @@ public final class Onboarding implements Listener, TabExecutor {
                 command.setTabCompleter(newcomers);
             }
         }
-        for (String name : List.of("recrutar", "recrutando")) {
-            org.bukkit.command.PluginCommand command = plugin.getCommand(name);
-            if (command != null) {
-                command.setExecutor(recruiting);
-                command.setTabCompleter(recruiting);
-            }
-        }
         newcomers.start();
-        recruiting.start();
         return newcomers;
     }
 
@@ -272,25 +259,34 @@ public final class Onboarding implements Listener, TabExecutor {
             if (!p.getPersistentDataContainer().has(chosenKey)) {
                 continue;
             }
-            double lon = Continent.lon(p.getLocation().getX());
-            double lat = Continent.lat(p.getLocation().getZ());
-            for (Continent c : ui.continents()) {
-                if (c.contains(lon, lat)) {
-                    counts.merge(c.id(), 1, Integer::sum);
-                    break;
-                }
-            }
+            continentAt(p.getLocation().getX(), p.getLocation().getZ()).ifPresent(c -> counts.merge(c, 1, Integer::sum));
         }
         return counts;
     }
 
-    /** Continent id to {countries there, of which recruiting} (shown on the buttons). */
+    /** The continent a block x, z of the world is on. */
+    private Optional<String> continentAt(double x, double z) {
+        double lon = Continent.lon(x);
+        double lat = Continent.lat(z);
+        return ui.continents().stream().filter(c -> c.contains(lon, lat)).map(Continent::id).findFirst();
+    }
+
+    /** Continent id to {countries there (by their capital), of which recruiting} (shown on the buttons). */
     Map<String, int[]> countriesPerContinent() {
+        Map<String, int[]> counts = new HashMap<>();
+        World world = world();
         try {
-            return recruiting == null ? Map.of() : recruiting.perContinent();
+            for (Country country : world == null ? List.<Country>of() : plugin.countries().all()) {
+                plugin.countries().home(country.id(), world).flatMap(at -> continentAt(at[0], at[1])).ifPresent(continent -> {
+                    int[] there = counts.computeIfAbsent(continent, k -> new int[2]);
+                    there[0]++;
+                    there[1] += plugin.countries().recruiting(country.id()) ? 1 : 0;
+                });
+            }
         } catch (RuntimeException | LinkageError error) {
             return Map.of();
         }
+        return counts;
     }
 
     private World world() {
@@ -460,7 +456,7 @@ public final class Onboarding implements Listener, TabExecutor {
      * True while this is a player who has not landed yet: until then they can't gain items in the world, and are
      * told why (at most every 10 seconds). Otherwise a fresh account at the spawn could be handed a full inventory
      * (items a clanmate drops, a stash chest) and use its one teleport to carry it to another continent in seconds.
-     * What they already hold (the tools Lands gives on the first join) stays with them.
+     * What they already hold stays with them.
      */
     private boolean emptyHanded(Entity entity) {
         if (!(entity instanceof Player player) || !eligible(player) || !config().getBoolean("empty-handed-landing", true)) {
@@ -475,8 +471,8 @@ public final class Onboarding implements Listener, TabExecutor {
     }
 
     /**
-     * True (and says why) while a player about to land carries anything but Lands' tools: graves and shop purchases
-     * still put items in a new account's hands. Closing the inventory first hands back what is on the cursor or in
+     * True (and says why) while a player about to land carries anything: graves and shop purchases still put items
+     * in a new account's hands. Closing the inventory first hands back what is on the cursor or in
      * a crafting grid, so those count too.
      */
     private boolean carrying(Player player) {
@@ -485,7 +481,7 @@ public final class Onboarding implements Listener, TabExecutor {
         }
         player.closeInventory();
         for (ItemStack item : player.getInventory().getContents()) { // main inventory, armor and off hand
-            if (item != null && !item.isEmpty() && !item.getPersistentDataContainer().has(landsItem)) {
+            if (item != null && !item.isEmpty()) {
                 player.sendMessage(game("start-carrying"));
                 return true;
             }

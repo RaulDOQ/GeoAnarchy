@@ -7,22 +7,28 @@ import org.bukkit.event.Cancellable;
 import org.bukkit.event.Event;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerCommandPreprocessEvent;
 import org.bukkit.plugin.Plugin;
 
 import java.lang.reflect.Method;
 import java.util.Collection;
+import java.util.Locale;
+import java.util.Set;
 import java.util.UUID;
 
 /**
- * A muted player can't talk in the side chats either (t48): Lands' country chat (/pais chat, /lands chat and its
- * chat mode) and MarriageMaster's /marry chat. Muted = Essentials' /emute, or VentureChat's /mute in any channel or
- * /muteall. Every plugin is looked up by name, so a missing one only switches its own part off.
+ * A muted player can't talk in the side chats either (t48): GeoCountries' country and alliance chats (/pais chat,
+ * /alianca chat) and MarriageMaster's /marry chat. Muted = Essentials' /emute, or VentureChat's /mute in any channel or
+ * /muteall. Every plugin is looked up by name, so a missing one only switches its own part off. t190: Essentials'
+ * /mail obeys only Essentials' own mute, so a muted player's /mail send is refused here too.
  */
 public final class MutedChat {
 
     private final GeoAnarchy plugin;
     private final Plugin essentials;
     private final Plugin ventureChat;
+    /** Essentials' /mail and its aliases. */
+    private static final Set<String> MAIL = Set.of("mail", "email", "eemail", "memo", "ememo");
 
     private MutedChat(GeoAnarchy plugin, Plugin essentials, Plugin ventureChat) {
         this.plugin = plugin;
@@ -37,9 +43,35 @@ public final class MutedChat {
             return;
         }
         MutedChat chat = new MutedChat(plugin, essentials, ventureChat);
-        chat.block("me.angeschossen.lands.api.events.LandChatEvent", "getPlayerUUID");
+        chat.block("me.rauldoq.geocountries.api.event.CountryChatEvent", "getPlayer", "getUniqueId");
+        chat.block("me.rauldoq.geocountries.api.event.AllianceChatEvent", "getPlayer", "getUniqueId");
         chat.block("at.pcgamingfreaks.MarriageMaster.Bukkit.API.Events.MarryChatEvent", "getSender", "getUUID");
         chat.block("at.pcgamingfreaks.MarriageMaster.Bukkit.API.Events.MarryChatMultiTargetEvent", "getSender", "getUUID");
+        if (essentials != null) {
+            Bukkit.getPluginManager().registerEvent(PlayerCommandPreprocessEvent.class, new Listener() { }, EventPriority.LOWEST,
+                    (listener, event) -> {
+                        if (event instanceof PlayerCommandPreprocessEvent command && sendsMail(command.getMessage())) {
+                            try {
+                                if (chat.muted(command.getPlayer())) {
+                                    command.setCancelled(true);
+                                    plugin.messages().send(command.getPlayer(), "muted-mail");
+                                }
+                            } catch (ReflectiveOperationException | RuntimeException error) {
+                                plugin.getLogger().warning("Could not check a mute for /mail: " + error);
+                            }
+                        }
+                    }, plugin, true);
+        }
+    }
+
+    /** "/mail send ...", "/essentials:email sendall ...", "/memo sendtemp ...": a command that sends mail. */
+    static boolean sendsMail(String command) {
+        String[] words = command.strip().toLowerCase(Locale.ROOT).split("\\s+", 3);
+        if (words.length < 2) {
+            return false;
+        }
+        String name = words[0].startsWith("/") ? words[0].substring(1) : words[0];
+        return MAIL.contains(name.substring(name.indexOf(':') + 1)) && words[1].startsWith("send");
     }
 
     /** Cancels the event when its sender is muted; the sender's UUID is reached by calling the getters in order. */

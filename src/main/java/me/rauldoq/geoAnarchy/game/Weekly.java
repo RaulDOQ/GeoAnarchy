@@ -47,7 +47,7 @@ import java.util.stream.Stream;
  * A week's gain is the number now minus the number when the week began. Those numbers, when the week began and the
  * tags given are kept in geoanarchy.db (table weekly), so the daily restart changes nothing. Where the numbers come
  * from: GeoSkills' own skills.db (it saves every two minutes), GeoEconomy's record of every sale, {@link Ranks} for
- * time and kills, Lands for the countries. Server thread only, except reading the two files.
+ * time and kills, GeoCountries for the countries. Server thread only, except reading the two files.
  */
 public final class Weekly {
 

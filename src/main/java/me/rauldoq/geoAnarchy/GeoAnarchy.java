@@ -13,7 +13,7 @@ import me.rauldoq.geoAnarchy.bot.UpdateNotifications;
 import me.rauldoq.geoAnarchy.config.Messages;
 import me.rauldoq.geoAnarchy.config.Settings;
 import me.rauldoq.geoAnarchy.country.Countries;
-import me.rauldoq.geoAnarchy.country.LandsHook;
+import me.rauldoq.geoAnarchy.country.GeoCountriesHook;
 import me.rauldoq.geoAnarchy.economy.Economy;
 import me.rauldoq.geoAnarchy.economy.GeoEconomyBridge;
 import me.rauldoq.geoAnarchy.economy.OwedRefunds;
@@ -57,9 +57,9 @@ import java.util.logging.Level;
  *   <li><b>alerts</b>: private messages in Discord about your country (war, upkeep, invites).</li>
  *   <li><b>bot</b>: the Discord commands, buttons and panels.</li>
  *   <li><b>game</b>: the Minecraft commands (/vincular, /discord, /mapa, /ranks, VIP).</li>
- *   <li><b>country</b> and <b>economy</b>: the only places that talk to Lands and GeoEconomy.</li>
+ *   <li><b>country</b> and <b>economy</b>: the only places that talk to GeoCountries and GeoEconomy.</li>
  * </ul>
- * Lands, GeoEconomy and even Discord are optional: whatever is missing switches its part off and the rest runs.
+ * GeoCountries, GeoEconomy and even Discord are optional: whatever is missing switches its part off and the rest runs.
  */
 public final class GeoAnarchy extends JavaPlugin {
 
@@ -80,6 +80,7 @@ public final class GeoAnarchy extends JavaPlugin {
     private VipOrders vipOrders;
     private Supporters supporters;
     private Coffee coffee;
+    private me.rauldoq.geoAnarchy.game.Dishes dishes;
     private Payments payments;
     private PlayerMode playerMode;
     private volatile Countries countries = Countries.NONE;
@@ -90,6 +91,7 @@ public final class GeoAnarchy extends JavaPlugin {
     private me.rauldoq.geoAnarchy.game.WarCries warCries;
     private me.rauldoq.geoAnarchy.game.SeasonalEvents seasonalEvents;
     private me.rauldoq.geoAnarchy.game.SupplyDrops supplyDrops;
+    private me.rauldoq.geoAnarchy.game.Missions missions;
 
     @Override
     public void onEnable() {
@@ -114,7 +116,7 @@ public final class GeoAnarchy extends JavaPlugin {
                 () -> Math.round(settings.payDailyLimit() * 100), getLogger());
         owedRefunds = new OwedRefunds(database, this::economy, getLogger());
 
-        // t146: the Ultra+ war cries, read when a war is declared (so before Lands is connected)
+        // t146: the Ultra+ war cries, read when a war is declared (so before GeoCountries is connected)
         // t146: the blocked words for the war cry (and GeoUltra's /bio, its own copy); staff edit the file, read again when changed
         File words = new File(getDataFolder(), "palavras-bloqueadas.txt");
         if (!words.exists()) {
@@ -150,8 +152,6 @@ public final class GeoAnarchy extends JavaPlugin {
                 command.setTabCompleter(commands);
             }
         }
-        // t127: /pais, its shortcuts (/banco, /anexar...) and /comandos: Portuguese words for Lands' commands
-        me.rauldoq.geoAnarchy.country.PaisCommands.register(this);
         // t146: /gritodeguerra (/grito), and /ec's limits (never in combat, never on enemy land in a war)
         PluginCommand cry = getCommand("gritodeguerra");
         if (cry != null) {
@@ -168,6 +168,8 @@ public final class GeoAnarchy extends JavaPlugin {
         getServer().getPluginManager().registerEvents(bounties, this);
         Bukkit.getScheduler().runTaskTimer(this, bounties::run, 20L * 60, 20L * 300);
         getServer().getPluginManager().registerEvents(new me.rauldoq.geoAnarchy.game.EnderChestRule(this, this::messages, () -> countries), this);
+        // t156: explosions never break blocks (Lands' old rule, now ours)
+        getServer().getPluginManager().registerEvents(new me.rauldoq.geoAnarchy.game.Explosions(), this);
         // t179: road signs: "[Lisboa]" on a sign's first line shows the way and the distance (lugares.txt + countries)
         try {
             getServer().getPluginManager().registerEvents(new me.rauldoq.geoAnarchy.game.DirectionSigns(this::messages,
@@ -185,13 +187,23 @@ public final class GeoAnarchy extends JavaPlugin {
                 start.setExecutor(onboarding);
                 start.setTabCompleter(onboarding);
             }
-            // after landing: the first steps, protection, tips, and recruiting (/guia, /passos, /recrutar...)
+            // after landing: the first steps, protection and tips (/guia, /passos, /dicas...)
             newcomers = me.rauldoq.geoAnarchy.onboarding.Onboarding.startNewcomers(this, onboarding);
         }
         getServer().getPluginManager().registerEvents(ranks, this);
         // The weekly rankings: worked out every few minutes, and the week ends on Monday at 00:00 (São Paulo).
         weekly = new Weekly(this, ranks, System::currentTimeMillis);
         Bukkit.getScheduler().runTaskTimer(this, weekly::tick, 20L * 30, 20L * 60);
+        // t180: the weekly missions (/missoes), counted from what players do; the week turns with the rankings' week
+        try {
+            missions = new me.rauldoq.geoAnarchy.game.Missions(this);
+            getServer().getPluginManager().registerEvents(missions, this);
+            Bukkit.getScheduler().runTaskTimer(this, missions::tick, 20L, 20L);
+            getLogger().info("Weekly missions: " + missions.describe() + ".");
+        } catch (RuntimeException error) {
+            missions = null;
+            getLogger().log(Level.WARNING, "Could not start the weekly missions. /missoes is off.", error);
+        }
         // t73: the seasonal events of eventos.yml (Natal, Carnaval, Festa Junina), checked every minute
         seasonalEvents = new me.rauldoq.geoAnarchy.game.SeasonalEvents(this, System::currentTimeMillis);
         getServer().getPluginManager().registerEvents(seasonalEvents, this);
@@ -201,6 +213,10 @@ public final class GeoAnarchy extends JavaPlugin {
         Bukkit.getScheduler().runTaskTimer(this, supplyDrops::tick, 20L * 30, 40L);
         coffee = new Coffee(this);
         getServer().getPluginManager().registerEvents(coffee, this);
+        // t168: the Brazilian dishes (recipes, their effects, feijoada's no-hunger)
+        dishes = new me.rauldoq.geoAnarchy.game.Dishes(this);
+        getServer().getPluginManager().registerEvents(dishes, this);
+        dishes.register();
         // the drunk look of BreweryX drinks: a warped screen, falls and hiccups
         Drunk.start(this);
 
@@ -209,7 +225,7 @@ public final class GeoAnarchy extends JavaPlugin {
         chatTags.start();
         if (getServer().getPluginManager().isPluginEnabled("PlaceholderAPI")) {
             try {
-                if (GeoPlaceholders.register(this, chatTags)) {
+                if (GeoPlaceholders.register(this, chatTags, () -> newcomers)) {
                     getLogger().info("Chat placeholders ready: %geoanarchy_country%, %geoanarchy_name%, %geoanarchy_prefix%.");
                 }
             } catch (Throwable error) {
@@ -233,22 +249,22 @@ public final class GeoAnarchy extends JavaPlugin {
         Bukkit.getScheduler().runTaskTimerAsynchronously(this, links::tidy, 20L * 300, 20L * 300);
 
         bot.start(settings);
-        getLogger().info("Loaded " + links.size() + " linked account(s). Lands: "
+        getLogger().info("Loaded " + links.size() + " linked account(s). GeoCountries: "
                 + (countries.available() ? "connected" : "not found") + ". GeoEconomy: "
                 + (economy != Economy.NONE ? "connected" : "not found") + ".");
     }
 
     /** Each connection is tried on its own, so one missing or changed plugin never stops the others. */
     private void connectToOtherPlugins() {
-        Plugin lands = getServer().getPluginManager().getPlugin("Lands");
-        if (lands != null) {
+        if (getServer().getPluginManager().isPluginEnabled("GeoCountries")) {
             try {
-                LandsHook hook = new LandsHook(this, alerts, this::settings, this::messages, this::economy,
-                        text -> bot.announce(settings.warChannel(), text), database::stopRecruiting, database, warCries::of);
-                hook.listen();
-                countries = hook;
+                GeoCountriesHook hook = GeoCountriesHook.connect(this, alerts, this::settings, this::messages, this::economy,
+                        text -> bot.announce(settings.warChannel(), text), warCries::of);
+                if (hook != null) {
+                    countries = hook;
+                }
             } catch (Throwable error) {
-                getLogger().log(Level.WARNING, "Could not connect to Lands. Country alerts and /pais are off.", error);
+                getLogger().log(Level.WARNING, "Could not connect to GeoCountries. Country alerts are off.", error);
             }
         }
         Plugin geoEconomy = getServer().getPluginManager().getPlugin("GeoEconomy");
@@ -297,6 +313,9 @@ public final class GeoAnarchy extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        if (dishes != null) {
+            dishes.unregister();
+        }
         if (supplyDrops != null) {
             supplyDrops.stop();
         }
@@ -309,6 +328,9 @@ public final class GeoAnarchy extends JavaPlugin {
         if (bot != null) {
             bot.stop();
         }
+        if (missions != null) {
+            missions.flush();
+        }
         bankWriter.close(); // drain confirmed bank outcomes before closing SQLite
         if (database != null) {
             database.close();
@@ -319,6 +341,9 @@ public final class GeoAnarchy extends JavaPlugin {
     public void reload() {
         reloadConfig();
         loadTexts();
+        if (dishes != null) {
+            dishes.register();
+        }
     }
 
     private void loadTexts() {
@@ -423,6 +448,10 @@ public final class GeoAnarchy extends JavaPlugin {
         return coffee;
     }
 
+    public me.rauldoq.geoAnarchy.game.Dishes dishes() {
+        return dishes;
+    }
+
     public Countries countries() {
         return countries;
     }
@@ -449,5 +478,10 @@ public final class GeoAnarchy extends JavaPlugin {
 
     public me.rauldoq.geoAnarchy.game.SupplyDrops supplyDrops() {
         return supplyDrops;
+    }
+
+    /** t180: null if they could not start. */
+    public me.rauldoq.geoAnarchy.game.Missions missions() {
+        return missions;
     }
 }

@@ -15,6 +15,7 @@ import net.dv8tion.jda.api.entities.User;
 import net.dv8tion.jda.api.entities.UserSnowflake;
 import net.dv8tion.jda.api.entities.channel.concrete.TextChannel;
 import net.dv8tion.jda.api.events.interaction.ModalInteractionEvent;
+import net.dv8tion.jda.api.events.interaction.command.CommandAutoCompleteInteractionEvent;
 import net.dv8tion.jda.api.events.interaction.command.SlashCommandInteractionEvent;
 import net.dv8tion.jda.api.events.interaction.component.ButtonInteractionEvent;
 import net.dv8tion.jda.api.events.session.ReadyEvent;
@@ -50,6 +51,7 @@ public final class Bot extends ListenerAdapter implements AlertService.Sender {
     private final List<ICommand> commands = new ArrayList<>();
     private final Map<String, Consumer<ButtonInteractionEvent>> buttons = new LinkedHashMap<>();
     private final Map<String, Consumer<ModalInteractionEvent>> modals = new LinkedHashMap<>();
+    private final Map<String, Consumer<CommandAutoCompleteInteractionEvent>> suggestions = new LinkedHashMap<>();
     private final List<Object> listeners = new ArrayList<>();
     private volatile JDA jda;
     private volatile boolean stopping;
@@ -74,6 +76,11 @@ public final class Bot extends ListenerAdapter implements AlertService.Sender {
     /** Windows (modals) whose id starts with this prefix go to this handler. */
     public void onModal(String prefix, Consumer<ModalInteractionEvent> handler) {
         modals.put(prefix, handler);
+    }
+
+    /** t182: the suggestions Discord shows while someone types an option of this command (one set up with autocomplete). */
+    public void onSuggest(String command, Consumer<CommandAutoCompleteInteractionEvent> handler) {
+        suggestions.put(command, handler);
     }
 
     /** For the parts that listen to Discord by themselves, like the update notifications. */
@@ -259,6 +266,18 @@ public final class Bot extends ListenerAdapter implements AlertService.Sender {
                 }
                 return;
             }
+        }
+    }
+
+    /** Without an answer Discord just shows no suggestions, so a failure is only logged. */
+    @Override
+    public synchronized void onCommandAutoCompleteInteraction(CommandAutoCompleteInteractionEvent event) {
+        Consumer<CommandAutoCompleteInteractionEvent> handler = suggestions.get(event.getName());
+        if (stopping || handler == null) return;
+        try {
+            handler.accept(event);
+        } catch (RuntimeException error) {
+            failed(error);
         }
     }
 

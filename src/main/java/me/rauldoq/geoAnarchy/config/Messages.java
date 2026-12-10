@@ -7,7 +7,9 @@ import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.ConfigurationSection;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -59,6 +61,36 @@ public final class Messages {
             resolver.resolver(Placeholder.unparsed(placeholders[i], placeholders[i + 1] == null ? "" : placeholders[i + 1]));
         }
         return MINI.deserialize(raw("game." + key), resolver.build());
+    }
+
+    /**
+     * A game message cut at spaces into tooltip lines of at most {@code width} letters (tags not counted). Every line
+     * starts with the colour tag the text starts with ("<gray>..."); a tag must open and close inside one word.
+     */
+    public List<Component> lines(String key, int width) {
+        String text = raw("game." + key);
+        String colour = text.matches("<[a-z_]+>.*") ? text.substring(0, text.indexOf('>') + 1) : "";
+        List<Component> lines = new ArrayList<>();
+        StringBuilder line = new StringBuilder();
+        int letters = 0;
+        for (String word : text.substring(colour.length()).split(" ")) {
+            int size = word.replaceAll("<[^>]*>", "").length();
+            if (letters > 0 && letters + 1 + size > width) {
+                lines.add(MINI.deserialize(colour + line));
+                line.setLength(0);
+                letters = 0;
+            }
+            if (letters > 0) {
+                line.append(' ');
+                letters++;
+            }
+            line.append(word);
+            letters += size;
+        }
+        if (!line.isEmpty()) {
+            lines.add(MINI.deserialize(colour + line));
+        }
+        return lines;
     }
 
     public void send(CommandSender to, String key, String... placeholders) {

@@ -16,8 +16,8 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Turns colored text from other plugins (Lands names, prefixes) into the "&" codes chat plugins read.
- * Lands keeps names in MiniMessage, so this understands MiniMessage colors, styles, gradients and rainbows,
+ * Turns colored text from other plugins (country names, prefixes) into the "&" codes chat plugins read.
+ * GeoCountries keeps names in MiniMessage, so this understands MiniMessage colors, styles, gradients and rainbows,
  * as well as "&" and "§" codes and "&#RRGGBB":
  * <ul>
  *   <li>a color becomes "&c", or Bukkit's "&x&R&R&G&G&B&B" for hex colors;</li>

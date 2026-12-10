@@ -2,9 +2,11 @@ package me.rauldoq.geoAnarchy.game;
 
 import me.rauldoq.geoAnarchy.config.Settings;
 import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.event.entity.EntityExhaustionEvent;
 import org.junit.jupiter.api.Test;
 
 import java.io.File;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -36,6 +38,21 @@ class CoffeeTest {
     void qualitiesOutsideOneToTenAreKeptInside() {
         assertEquals(Coffee.seconds(SHIPPED, 1), Coffee.seconds(SHIPPED, 0));
         assertEquals(Coffee.seconds(SHIPPED, 10), Coffee.seconds(SHIPPED, 42));
+    }
+
+    @Test
+    void coffeeSlowsOnlyTheHungerOfMovingAndMining() {
+        for (EntityExhaustionEvent.ExhaustionReason reason : List.of(EntityExhaustionEvent.ExhaustionReason.WALK,
+                EntityExhaustionEvent.ExhaustionReason.SPRINT, EntityExhaustionEvent.ExhaustionReason.SWIM,
+                EntityExhaustionEvent.ExhaustionReason.JUMP_SPRINT, EntityExhaustionEvent.ExhaustionReason.BLOCK_MINED)) {
+            assertEquals(0.05f, Coffee.exhaustion(reason, 0.1f, 0.5), 1e-6, reason.name());
+        }
+        // healing, fighting, damage and the Hunger effect cost as without coffee
+        for (EntityExhaustionEvent.ExhaustionReason reason : List.of(EntityExhaustionEvent.ExhaustionReason.REGEN,
+                EntityExhaustionEvent.ExhaustionReason.ATTACK, EntityExhaustionEvent.ExhaustionReason.DAMAGED,
+                EntityExhaustionEvent.ExhaustionReason.HUNGER_EFFECT)) {
+            assertEquals(6.0f, Coffee.exhaustion(reason, 6.0f, 0.5), reason.name());
+        }
     }
 
     @Test

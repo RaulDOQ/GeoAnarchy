@@ -30,6 +30,16 @@ public interface Economy {
     record Price(boolean shop, double geos) {
     }
 
+    /**
+     * t182: an item's prices for the Discord /preco, in Geos.
+     * @param id   its Minecraft name: "wheat"
+     * @param name the game's pt-BR name: "Trigo"
+     * @param sell what the market pays for one now; below zero while it is full or blocked; NaN when it never buys it
+     * @param buy  what /shop sells one for; NaN when /shop doesn't sell it
+     */
+    record Quote(String id, String name, double sell, double buy) {
+    }
+
     boolean available();
 
     /** Reads an amount a player typed, such as "250", "12,5" or "3k". Empty if it is not a valid amount. */
@@ -73,6 +83,16 @@ public interface Economy {
 
     /** The server's price for an item, or empty if it neither buys nor sells it. The item is its Minecraft name. */
     Optional<Price> price(String item);
+
+    /** t182: an item's prices by its Minecraft name ("wheat", "iron ingot"); empty if the server neither buys nor sells it. */
+    default Optional<Quote> quote(String item) {
+        return Optional.empty();
+    }
+
+    /** t182: every item the market buys or /shop sells: Minecraft name to pt-BR name, for /preco's suggestions. */
+    default java.util.Map<String, String> items() {
+        return java.util.Map.of();
+    }
 
     /**
      * True once this player has sold anything to the market. Read from the economy's history in the background:

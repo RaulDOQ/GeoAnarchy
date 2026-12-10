@@ -24,6 +24,7 @@ import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryDragEvent;
 import org.bukkit.event.player.PlayerBedEnterEvent;
+import org.bukkit.event.player.PlayerCommandPreprocessEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
@@ -63,7 +64,6 @@ public final class Newcomers implements Listener, TabExecutor {
 
     private final GeoAnarchy plugin;
     private final Onboarding onboarding;
-    private final Recruiting recruiting;
     /** When they landed (epoch millis): the mark of a new player. */
     private final NamespacedKey newKey;
     /** Their play time (in ticks) when they landed. */
@@ -85,10 +85,9 @@ public final class Newcomers implements Listener, TabExecutor {
     private final Set<UUID> checkedMarket = ConcurrentHashMap.newKeySet();
     private long seconds;
 
-    Newcomers(GeoAnarchy plugin, Onboarding onboarding, Recruiting recruiting) {
+    Newcomers(GeoAnarchy plugin, Onboarding onboarding) {
         this.plugin = plugin;
         this.onboarding = onboarding;
-        this.recruiting = recruiting;
         this.newKey = new NamespacedKey(plugin, "newcomer");
         this.landedPlayKey = new NamespacedKey(plugin, "landed_play");
         this.shieldKey = new NamespacedKey(plugin, "shield");
@@ -128,6 +127,11 @@ public final class Newcomers implements Listener, TabExecutor {
         return onboarding.game(key, placeholders);
     }
 
+    /** A game text cut into short tooltip lines. */
+    List<Component> lines(String key) {
+        return plugin.messages().lines(key, 30);
+    }
+
     static String plain(Component text) {
         return PlainTextComponentSerializer.plainText().serialize(text);
     }
@@ -153,7 +157,6 @@ public final class Newcomers implements Listener, TabExecutor {
         if (protection > 0) {
             player.sendMessage(game("protection-start", "minutes", String.valueOf(protection / 60)));
         }
-        recruiting.announceNewPlayer(player, continent);
         Bukkit.getScheduler().runTaskLater(plugin, () -> {
             if (player.isOnline()) {
                 player.sendMessage(game("steps-intro", "geos", whole(totalCents())));
@@ -436,7 +439,6 @@ public final class Newcomers implements Listener, TabExecutor {
         if (citizen) {
             complete(player, Step.PAIS);
             endShield(player, "protection-ended-country");
-            recruiting.joined(id);
         }
 
         World world = player.getWorld();
@@ -463,6 +465,9 @@ public final class Newcomers implements Listener, TabExecutor {
         }
         if (!citizen && playedTicksSinceLanding(player) >= 30 * 1200) {
             tip(player, Tip.RECRUTAR);
+        }
+        if (playedTicksSinceLanding(player) >= 15 * 1200 && plugin.missions() != null && plugin.getConfig().getBoolean("missions.enabled")) {
+            tip(player, Tip.MISSOES);
         }
         if (seconds % 30 == 0) {
             checkMarket(player);
@@ -539,6 +544,15 @@ public final class Newcomers implements Listener, TabExecutor {
         }
     }
 
+    /** t156: /recrutando is GeoCountries' command now ("Países recrutando"); using it still counts as the step. */
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onCommand(PlayerCommandPreprocessEvent event) {
+        String typed = event.getMessage().toLowerCase(Locale.ROOT);
+        if (typed.equals("/recrutando") || typed.startsWith("/recrutando ")) {
+            complete(event.getPlayer(), Step.RECRUTANDO);
+        }
+    }
+
     /** Opening the guide book from the inventory counts as reading it. */
     @EventHandler(priority = EventPriority.MONITOR)
     public void onInteract(PlayerInteractEvent event) {
@@ -554,11 +568,35 @@ public final class Newcomers implements Listener, TabExecutor {
             return;
         }
         event.setCancelled(true);
-        if (event.getClickedInventory() == event.getInventory() && event.getSlot() == StepsMenu.TOGGLE_SLOT && isNew(player)) {
+        if (event.getClickedInventory() != event.getInventory()) {
+            return;
+        }
+        if (event.getSlot() == StepsMenu.TOGGLE_SLOT && isNew(player)) {
             setHidden(player, !hidden(player));
+            player.playSound(player.getLocation(), Sound.UI_BUTTON_CLICK, 0.5f, hidden(player) ? 0.8f : 1.2f);
             player.sendMessage(game(hidden(player) ? "steps-hidden" : "steps-shown"));
             Bukkit.getScheduler().runTask(plugin, () -> player.openInventory(new StepsMenu(this, player).getInventory()));
+        } else if (event.getSlot() == StepsMenu.CLOSE_SLOT) {
+            player.playSound(player.getLocation(), Sound.UI_BUTTON_CLICK, 0.5f, 1f);
+            Bukkit.getScheduler().runTask(plugin, () -> player.closeInventory());
         }
+    }
+
+    /** %geoanarchy_missions% (t199, for GeoUltra's /menu): "3/6" for a new player, nothing for anyone else. */
+    public String missions(Player player) {
+        return isNew(player) ? doneCount(player) + "/" + Step.values().length : "";
+    }
+
+    /** %geoanarchy_missions_next%: the name of the next step to do, or nothing. */
+    public String nextMission(Player player) {
+        if (isNew(player)) {
+            for (Step step : Step.values()) {
+                if (!done(player, step)) {
+                    return stepName(step);
+                }
+            }
+        }
+        return "";
     }
 
     @EventHandler

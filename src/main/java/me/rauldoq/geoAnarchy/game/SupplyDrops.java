@@ -34,7 +34,7 @@ import java.util.logging.Level;
 
 /**
  * t77: supply drops. Every few hours, while enough players are online, a chest falls in open land: a spot 300 to 1,500
- * blocks from a random player who is outside every country, itself outside every country (Lands), inside the world
+ * blocks from a random player who is outside every country, itself outside every country, inside the world
  * border, on dry ground and in air (never in place of a block). It is announced, with its x and z and a marker on the
  * live map (Dynmap's own /dmarker), some minutes before it falls; it holds a small loot from suprimentos.yml and
  * vanishes, items and all, after half an hour or once emptied. The chest is marked as ours, so only that chest is

@@ -11,7 +11,7 @@
 # Um texto que faltar aqui usa o que vem dentro do plugin.
 
 game:
-  prefix: "<dark_gray>[<green>GeoAnarchy</green>]</dark_gray> "
+  prefix: "<b><dark_gray>[<#6FA8FF>GeoAnarchy</#6FA8FF>]</dark_gray></b> "
   players-only: "<prefix><red>Só jogadores podem usar este comando.</red>"
   no-permission: "<prefix><red>Você não tem permissão para fazer isso.</red>"
 
@@ -37,18 +37,18 @@ game:
   # ---- O que foi feito pelo Discord ----
   login-log-header: "<prefix><gray>Pelo Discord, desde a sua última visita, a sua conta:"
   login-log-line: "<dark_gray> -</dark_gray> <white><text></white>"
-  pay-received: "<prefix><gray>Você recebeu <gold><amount></gold> de <white><player></white> <dark_gray>(enviado pelo Discord)</dark_gray>."
+  pay-received: "<prefix><gray>Você recebeu <b><green><amount></green></b> de <white><player></white> <dark_gray>(enviado pelo Discord)</dark_gray>."
 
   # ---- /ranks ----
-  ranks-header-time: "<prefix><gold>Quem mais jogou</gold>"
-  ranks-header-kills: "<prefix><gold>Quem mais matou jogadores</gold>"
+  ranks-header-time: "<prefix><#6FA8FF>Quem mais jogou</#6FA8FF>"
+  ranks-header-kills: "<prefix><#6FA8FF>Quem mais matou jogadores</#6FA8FF>"
   ranks-line: "<gray><rank>.</gray> <white><player></white> <dark_gray>-</dark_gray> <gold><value></gold>"
   ranks-empty: "<dark_gray> -</dark_gray> <gray>Ninguém ainda."
   ranks-loading: "<prefix><gray>Os ranks ainda estão sendo calculados (<percent>%). A lista abaixo pode estar incompleta."
 
   # ---- /ranks: os rankings da semana (zeram toda segunda às 00:00) ----
   # Os nomes dos rankings ficam em discord.rankings.name, no fim do arquivo (valem no jogo e no Discord).
-  week-header: "<prefix><gold>Rankings da semana</gold> <gray>· zeram em <white><left></white>, na segunda às 00:00"
+  week-header: "<prefix><#6FA8FF>Rankings da semana</#6FA8FF> <gray>· zeram em <white><left></white>, na segunda às 00:00"
   week-line: "<yellow><ranking>:</yellow> "
   week-first: "<gray><rank>º</gray> <white><who></white> <dark_gray>(<value>)</dark_gray>"
   week-place: "<dark_gray> · </dark_gray><gray><rank>º</gray> <white><who></white> <dark_gray>(<value>)</dark_gray>"
@@ -56,8 +56,8 @@ game:
   week-countries: "<gold>Países</gold>"
   week-footer: "<gray>Os 3 primeiros de cada ranking de jogador ganham uma tag até a outra segunda. Os de sempre: <white>/ranks geral</white>"
   week-loading: "<prefix><gray>Os rankings da semana ainda estão sendo calculados. Tente de novo em um minuto."
-  week-ended: "<prefix><gold>Os rankings da semana zeraram!</gold> <gray>Os 3 primeiros de cada um ganharam uma tag até a próxima segunda. O resultado está no Discord, e a nova semana no <white>/ranks</white>."
-  week-won: "<prefix><gold>Você ficou em <rank>º em <ranking> na semana!</gold> <gray>A tag é sua até a próxima segunda-feira."
+  week-ended: "<prefix><#6FA8FF>Os rankings da semana zeraram!</#6FA8FF> <gray>Os 3 primeiros de cada um ganharam uma tag até a próxima segunda. O resultado está no Discord, e a nova semana no <white>/ranks</white>."
+  week-won: "<prefix><green>Você ficou em <white><rank>º</white> em <white><ranking></white> na semana!</green> <gray>A tag é sua até a próxima segunda-feira."
   week-ending: "<prefix><gray>A semana vai ser fechada agora: o resultado sai em instantes."
 
   # ---- VIP ----
@@ -67,13 +67,13 @@ game:
   vip-bad-months: "<prefix><red>Os meses precisam ser um número de 1 a 120.</red>"
   vip-unknown-player: "<prefix><red><white><player></white> nunca entrou no servidor.</red>"
   vip-given: "<prefix><green><white><player></white> recebeu <months> mês(es) de <white><plan></white> (<days> dias, somados ao que já tinha).</green>"
-  vip-received: "<prefix><gold>Você recebeu <white><days></white> dias de <white><plan></white>! Abra o Menu VIP com <white>/vip</white>.</gold>"
+  vip-received: "<prefix><green>Você recebeu <b><days></b> dias de <white><plan></white>!</green> <gray>Abra o Menu VIP com <white>/vip</white>.</gray>"
   # Uma entrega da loja que chega de novo com o mesmo id (o "cc..." no fim do comando).
   vip-order-done: "<prefix><gray>A entrega <white><order></white> já foi feita, nada foi dado.</gray>"
   vip-order-error: "<prefix><red>Não deu para anotar a entrega <white><order></white>, então nada foi dado. Veja o console.</red>"
 
   # ---- Administração ----
-  admin-usage: "<prefix><gray>Uso: /geoanarchy reload, /geoanarchy status, /geoanarchy cafe <jogador> <qualidade>, /geoanarchy rebaixar <país> <níveis>, /geoanarchy semana (fecha a semana dos rankings agora), /geoanarchy marco <jogador> <tag>, /geoanarchy apoiador <jogador> (marca quem já comprou na loja), /geoanarchy evento [<nome> iniciar|parar] (eventos sazonais), /geoanarchy suprimento agora ou /geoanarchy playermode on|off (modo jogador)"
+  admin-usage: "<prefix><gray>Uso: /geoanarchy reload, /geoanarchy status, /geoanarchy cafe <jogador> <qualidade>, /geoanarchy semana (fecha a semana dos rankings agora), /geoanarchy marco <jogador> <tag>, /geoanarchy apoiador <jogador> (marca quem já comprou na loja), /geoanarchy evento [<nome> iniciar|parar] (eventos sazonais), /geoanarchy suprimento agora, /geoanarchy missao <jogador> <facil|media|dificil> <quantidade> (missões da semana), /geoanarchy prato <jogador> <prato> [quantidade] (pratos brasileiros) ou /geoanarchy playermode on|off (modo jogador)"
 
   # ---- Apoiadores: quem comprou na loja ganha o cargo de apoiador no Discord vinculado (/geoanarchy apoiador) ----
   supporter-marked: "<prefix><green><white><player></white> agora é apoiador (guardado em supporters.yml).</green>"
@@ -97,14 +97,57 @@ game:
 
   # ---- Café (bebida do BreweryX) ----
   coffee-usage: "<prefix><gray>Uso: /geoanarchy cafe <jogador online> <qualidade de 1 a 10>. O BreweryX usa isso quando alguém bebe café."
-  coffee-drunk: "<prefix><gold>O café bateu!</gold> <gray>Mais rapidez e menos fome por <white><time></white>.</gray>"
+  coffee-drunk: "<prefix><#6FA8FF>O café bateu!</#6FA8FF> <gray>Mais rapidez e menos fome por <white><time></white>.</gray>"
 
   # ---- Bêbado (as outras bebidas do BreweryX) ----
   # Aparecem em cima da barra de itens quando o jogador cai ou senta de bêbado.
   drunk-fell: "<gold>Você tropeçou e caiu…</gold>"
   drunk-sat: "<gold>Você sentou no chão sem querer…</gold>"
+
+  # ---- Pratos brasileiros (t168) ----
+  # O nome e as três linhas embaixo de cada prato: a origem, o efeito e uma frase.
+  dish:
+    feijoada:
+      name: "Feijoada"
+      origin: "<gray>Brasil"
+      effect: "<gold>Sem fome por 2 min"
+      note: "<gray>Feijão preto com porco, prato de sábado."
+    pao_de_queijo:
+      name: "Pão de Queijo"
+      origin: "<gray>Minas Gerais"
+      effect: "<gold>Visão noturna por 1:30"
+      note: "<gray>Quentinho, para levar à mina."
+    brigadeiro:
+      name: "Brigadeiro"
+      origin: "<gray>Rio de Janeiro"
+      effect: "<gold>Super pulo por 30 s"
+      note: "<gray>Doce de festa de aniversário."
+    coxinha:
+      name: "Coxinha"
+      origin: "<gray>São Paulo"
+      effect: "<gold>Queda lenta por 30 s"
+      note: "<gray>Frango desfiado na massa frita."
+    tapioca:
+      name: "Tapioca"
+      origin: "<gray>Nordeste"
+      effect: "<gold>Graça do golfinho por 45 s"
+      note: "<gray>Goma de mandioca com recheio doce."
+    churrasco:
+      name: "Churrasco"
+      origin: "<gray>Rio Grande do Sul"
+      effect: "<gold>Sorte por 2 min"
+      note: "<gray>Espeto na brasa: a vila toda aparece."
+    acai:
+      name: "Açaí"
+      origin: "<gray>Pará"
+      effect: "<gold>Velocidade por 30 s"
+      note: "<gray>Na tigela, com banana e granola."
+  # Quando alguém come um prato com a marca de combate.
+  dish-in-combat: "<prefix><gray>Em combate, o prato só mata a fome."
+  dish-usage: "<prefix><gray>Uso: /geoanarchy prato <jogador online> <prato> [quantidade de 1 a 64]. Pratos: <white><dishes></white>"
+  dish-given: "<prefix><green>Entregue:</green> <white><amount>x <dish></white> <gray>para <player>."
   reloaded: "<prefix><green>config.yml e messages.yml recarregados.</green> <gray>Trocar o token ou os canais do Discord pede um restart."
-  status: "<prefix><gold>GeoAnarchy</gold><newline><gray>Bot do Discord: <white><bot></white><newline>Contas vinculadas: <white><links></white><newline>Lands: <white><lands></white><newline>GeoEconomy: <white><economy></white>"
+  status: "<prefix><#6FA8FF>GeoAnarchy</#6FA8FF><newline><gray>Bot do Discord: <white><bot></white><newline>Contas vinculadas: <white><links></white><newline>GeoCountries: <white><countries></white><newline>GeoEconomy: <white><economy></white>"
 
   # ---- Primeira entrada: onde começar ----
   start-title: "Onde você quer começar?"
@@ -112,7 +155,7 @@ game:
   start-line-1: "Escolha um continente."
   start-line-2: "Longe dos países, em paz."
   start-lore-players: "<gray>Jogadores aqui agora: <white><players></white>"
-  start-lore-click: "<yellow>Clique para começar aqui."
+  start-lore-click: "<yellow>Clique para nascer em <white><continent>"
   start-random: "<white>Aleatório"
   start-random-lore: "<gray>Um continente qualquer."
   start-searching: "<prefix><gray>Procurando um lugar seguro em <white><continent></white>..."
@@ -134,37 +177,20 @@ game:
   guide-author: "GeoAnarchy"
   guide-page-1: "<bold><dark_green>GEO</dark_green><dark_aqua>ANARCHY</dark_aqua></bold><newline><newline>O mundo é a Terra, em escala.<newline><newline>Aqui vale tudo: <bold>fora dos países nada é protegido</bold>.<newline><newline><dark_gray>Vire a página para os primeiros passos."
   guide-page-2: "<bold>Missões</bold><newline><newline>No painel da direita estão as suas missões. Cada uma paga Geos: veja todas com <dark_aqua>/passos</dark_aqua>.<newline><newline>Nos seus primeiros 20 minutos de jogo nenhum jogador pode te machucar: <dark_aqua>/protecao</dark_aqua>."
-  guide-page-3: "<bold>Países</bold><newline><newline>Um país protege as suas terras e tem banco próprio.<newline><newline>Entre num com <dark_aqua>/recrutando</dark_aqua>, ou funde o seu.<newline><newline>Guerra só contra países com 1 dia de vida e 2 pessoas online."
+  guide-page-3: "<bold>Países</bold><newline><newline>Um país protege as suas terras e tem banco próprio.<newline><newline>Entre em um com <dark_aqua>/recrutando</dark_aqua>, ou funde o seu.<newline><newline>Guerra só contra países com 3 dias de vida e 2 pessoas online."
   guide-page-4: "<bold>Sem teleporte</bold><newline><newline>Não existe /tpa nem /home: aqui você anda, navega ou cavalga.<newline><newline>O Nether e o End estão fechados por enquanto."
   guide-page-5: "<bold>Dinheiro</bold><newline><newline>Venda o que tiver com <dark_aqua>/vender</dark_aqua>, de onde estiver. As <bold>plantações</bold> pagam mais.<newline><newline>Preços: <dark_aqua>/mercado</dark_aqua>, ou passe o mouse num item.<newline><newline>Itens do Nether e do End: <dark_aqua>/shop</dark_aqua>."
   guide-page-6: "<bold>Lojinhas</bold><newline><newline>Jogadores vendem e compram nas lojinhas, nas terras dos países.<newline><newline>Veja o que cada uma vende com <dark_aqua>/lojinhas</dark_aqua> e vá até lá.<newline><newline>É de um país? Peça a sua com <dark_aqua>/lojinha criar</dark_aqua>."
   guide-page-7: "<bold>Discord</bold><newline><newline>Vincule a sua conta com <dark_aqua>/vincular</dark_aqua> e receba os avisos do seu país.<newline><newline><click:open_url:'https://discord.gg/nXdhtMD8Cx'><blue><underlined>discord.gg/nXdhtMD8Cx</underlined></blue></click>"
   guide-page-8: "<bold>Mais</bold><newline><newline><dark_aqua>/menu</dark_aqua>: o menu do servidor.<newline><dark_aqua>/vip</dark_aqua>: tags, skins e mais.<newline><newline>A wiki explica tudo:<newline><click:open_url:'https://geoanarchy.net/wiki'><blue><underlined>geoanarchy.net/wiki</underlined></blue></click><newline><newline>Mapa ao vivo:<newline><click:open_url:'https://mapa.geoanarchy.net'><blue><underlined>mapa.geoanarchy.net</underlined></blue></click>"
 
-  # ---- Regras de guerra (os números ficam em "wars" no config.yml) ----
-  # No chat de quem tentou declarar a guerra.
-  war-needs-online: "<prefix><red>Só dá para declarar guerra contra <white><country></white> com pelo menos <needed> jogadores dele online (agora: <online>).</red>"
-  # Na barra de ação de quem tenta atacar um jogador dentro de um país, fora de guerra.
-  pvp-only-in-war: "<red>Dentro de um país só se luta em guerra."
-  # t135: /pais pvp, o PvP entre membros do mesmo país (ligado até o fundador, ou um cargo que pode mudar as
-  # configurações do país, desligar). Na barra de ação de quem tenta atacar alguém do próprio país com ele desligado:
-  country-pvp-blocked: "<red>O PvP entre membros do seu país está desligado."
-  country-pvp-on: "<prefix><gray>O PvP entre membros de <white><country></white> está <green>ligado</green>: fora dos países, vocês podem se machucar.<newline><gray>O fundador ou quem pode mudar as configurações do país desliga com <click:suggest_command:'/pais pvp desligar'><white>/pais pvp desligar</white></click>."
-  country-pvp-off: "<prefix><gray>O PvP entre membros de <white><country></white> está <red>desligado</red>: vocês não se machucam em lugar nenhum.<newline><gray>O fundador ou quem pode mudar as configurações do país liga com <click:suggest_command:'/pais pvp ligar'><white>/pais pvp ligar</white></click>."
-  country-pvp-not-allowed: "<prefix><red>Só o fundador de <white><country></white> ou quem pode mudar as configurações do país liga ou desliga o PvP entre membros.</red>"
-  country-pvp-no-country: "<prefix><red>Você não está em nenhum país.</red>"
-  # Para todos os membros online do país.
-  country-pvp-switched-on: "<prefix><white><player></white> <gray>ligou o PvP entre membros de <white><country></white>: fora dos países, vocês voltam a poder se machucar."
-  country-pvp-switched-off: "<prefix><white><player></white> <gray>desligou o PvP entre membros de <white><country></white>: vocês não se machucam mais em lugar nenhum."
-  # Guerra: o país já está no tamanho mínimo (wars.min-chunks-kept); a captura conta os pontos, o chunk fica.
-  war-min-chunks: "<prefix><yellow><country> está no tamanho mínimo (<chunks> chunks): a captura vale os pontos, mas o chunk continua de <country>."
   # ---- t146 Grito de guerra (Geo Ultra+): /grito <texto> fecha o anúncio das guerras que o jogador declarar ----
-  # Para todos, logo depois da linha do Lands "<attacker> declarou guerra contra <defender>". <player> é quem declarou.
+  # Para todos, logo depois da linha do GeoCountries que anuncia a guerra. <player> é quem declarou.
   war-cry: "<gold>⚔</gold> <white><player></white> <gray>(<attacker>):</gray> <gold><bold>\"<cry>\"</bold></gold>"
   war-cry-help: "<prefix><gray>Quando você declarar uma guerra, o anúncio no chat e no Discord termina com o seu grito.<newline><click:suggest_command:'/grito '><white>/grito <texto></white></click> <dark_gray>-</dark_gray> <gray>até <max> letras</gray> <dark_gray>·</dark_gray> <click:suggest_command:'/grito limpar'><white>/grito limpar</white></click> <dark_gray>-</dark_gray> <gray>apaga</gray>"
-  war-cry-current: "<prefix><gray>Seu grito de guerra: <gold>\"<cry>\"</gold>"
+  war-cry-current: "<prefix><gray>Seu grito de guerra: <white>\"<cry>\"</white>"
   war-cry-none: "<prefix><gray>Você não tem grito de guerra."
-  war-cry-set: "<prefix><green>Pronto! As guerras que você declarar terminam com:</green> <gold>\"<cry>\"</gold>"
+  war-cry-set: "<prefix><green>Pronto! As guerras que você declarar terminam com:</green> <white>\"<cry>\"</white>"
   war-cry-cleared: "<prefix><gray>Seu grito de guerra foi apagado."
   war-cry-not-vip: "<prefix><red>O grito de guerra vem com o <gold>Geo Ultra+</gold>.</red>"
   war-cry-too-long: "<prefix><red>O grito de guerra tem no máximo <max> letras.</red>"
@@ -189,43 +215,14 @@ game:
   feedback-wait: "<prefix><yellow>Você mandou uma avaliação há pouco. Dá para mandar outra 5 minutos depois da última."
   feedback-sent: "<prefix><green>Obrigado! Sua avaliação foi enviada à equipe."
   feedback-not-sent: "<prefix><yellow>Não deu para enviar a sua avaliação agora. Tente de novo mais tarde."
-  # Quem está silenciado (/emute do Essentials ou /mute do VentureChat) tentou falar no chat do país ou no /marry chat.
+  # Quem está silenciado (/emute do Essentials ou /mute do VentureChat) tentou falar no chat do país, no da aliança ou no /marry chat.
   muted-chat: "<red>Você está silenciado e não pode falar neste chat."
-  # /paz: paz branca, só se os dois países quiserem. <country> é o país de quem propôs, <enemy> o outro.
-  peace-usage: "<prefix><gray>Uso: <white>/paz <país></white>. Propõe a paz ao país em guerra com o seu, ou aceita a proposta dele. A guerra só acaba se os dois lados quiserem: termina empatada, sem perdas para ninguém."
-  peace-no-war: "<prefix><red>Nenhum país seu está em guerra contra <white><country></white>.</red>"
-  peace-not-allowed: "<prefix><red>Só quem pode gerenciar as guerras de <white><country></white> pode propor ou aceitar a paz.</red>"
-  peace-offered: "<prefix><gray>Você propôs a paz a <white><enemy></white>. Se alguém que gerencia as guerras de lá aceitar com <white>/paz <country></white> em até <minutes> minutos, a guerra acaba empatada, sem perdas para ninguém."
-  peace-offer: "<prefix><gold><country> propõe a paz.</gold> <gray>A guerra acabaria empatada: ninguém paga nada nem perde nível. Quem gerencia as guerras do seu país aceita com <white>/paz <country></white> (vale por <minutes> minutos)."
-  peace-made: "<prefix><green>Paz feita entre <white><attacker></white> e <white><defender></white>: a guerra acabou empatada, sem perdas para ninguém.</green>"
-  peace-failed: "<prefix><red>Não deu para terminar a guerra agora. Avise a administração.</red>"
-  # Quando um país perde ou se rende numa guerra (o Lands roda /geoanarchy rebaixar): para ele e para o vencedor.
-  level-lost: "<prefix><red>Pela derrota na guerra, <white><country></white> caiu <levels> nível(is): agora é <white><level></white>.</red>"
-  level-lost-enemy: "<prefix><gold>Pela derrota na guerra, <white><country></white> caiu <levels> nível(is): agora é <white><level></white>.</gold>"
-  # ---- t139: o que uma guerra custa (os números ficam em "wars" no config.yml) ----
-  # Para todos online. Um país capturou 30% dos chunks que o outro tinha no começo da guerra (no mínimo 3) e venceu
-  # na hora. <bank>: o que o banco do perdedor pagou ao vencedor (30%); <members>: o que os membros do perdedor pagaram
-  # agora (30% do dinheiro que cada um tinha no começo da guerra, até o que tem hoje).
-  war-won-capture: "<prefix><gold><winner></gold> <gray>capturou <white><captured></white> chunks de <white><loser></white> e venceu a guerra! O banco de <white><loser></white> pagou <gold><bank></gold> e os membros dele pagaram <gold><members></gold>."
-  # A mesma notícia quando um país se rende (o banco paga 50%; os membros, 30% como acima).
-  war-won-surrender: "<prefix><white><loser></white> <gray>se rendeu a <gold><winner></gold>. O banco de <white><loser></white> pagou <gold><bank></gold> e os membros dele pagaram <gold><members></gold>."
-  # Junto da notícia, quando algum membro não tinha todo o dinheiro: o resto sai do dinheiro dele aos poucos.
-  war-won-owing: " <gray>Ainda faltam <gold><debt></gold>, que saem do dinheiro deles conforme ganham."
-  # Para cada membro do país que perdeu (na hora, ou quando entrar no jogo): o que saiu do dinheiro dele.
-  war-member-lost: "<prefix><red><loser> perdeu a guerra para <white><winner></white>: <white><paid></white> do seu dinheiro foram para o banco de <white><winner></white> (30% do que você tinha no começo da guerra).</red>"
-  # ...e, se ele não tinha tudo, quanto ainda deve (repetido a cada entrada até pagar).
-  war-member-debt: "<prefix><yellow>Você ainda deve <white><debt></white> ao banco de <white><winner></white>. Sai do seu dinheiro a cada 5 minutos, conforme você ganha.</yellow>"
-  war-debt-paid: "<prefix><green>Você terminou de pagar a dívida da guerra com <white><winner></white>.</green>"
-  # Quem tentou pôr uma bandeira de captura num país sem ninguém online, depois do limite do dia de guerra.
-  war-offline-cap: "<prefix><red>Ninguém de <white><country></white> está online: por dia de guerra, só dá para tomar <cap> chunk(s) dele assim (<percent>% dos chunks), contando as bandeiras já colocadas. Espere alguém de lá entrar, ou o próximo dia de guerra (daqui a <next>).</red>"
-  # Vantagem de defesa: na barra de ação (e no chat, no máximo uma vez por minuto).
-  war-advantage-on: "<green>Vantagem de defesa: vocês estão em menor número no seu país (Resistência, Regeneração, Força, +2 corações)."
-  war-advantage-off: "<gray>Vantagem de defesa desligada."
+  muted-mail: "<red>Você está silenciado e não pode mandar /mail."
 
   # ---- Quem acabou de chegar: proteção contra jogadores ----
   protection-start: "<prefix><gray>Por <white><minutes> minutos</white> de jogo nenhum jogador pode te machucar, e você também não pode atacar jogadores. Veja quanto falta com <white>/protecao</white>."
   protection-warning: "<prefix><yellow>Sua proteção contra jogadores acaba em <time>.</yellow>"
-  protection-ended: "<prefix><gold>Sua proteção acabou.</gold> <gray>Agora qualquer jogador pode te atacar, e você pode lutar."
+  protection-ended: "<prefix><#6FA8FF>Sua proteção acabou.</#6FA8FF> <gray>Agora qualquer jogador pode te atacar, e você pode lutar."
   protection-ended-country: "<prefix><gray>Você entrou num país, então a sua proteção de novato acabou."
   protection-turned-off: "<prefix><gray>Você desligou a sua proteção. Agora você pode lutar, e qualquer jogador pode te atacar."
   protection-confirm: "<prefix><gray>Desligar a proteção não tem volta. Para confirmar: <white>/protecao desligar confirmar</white>"
@@ -236,21 +233,31 @@ game:
   protection-self: "<gray>Você ainda está protegido e não pode atacar jogadores. Veja <white>/protecao</white>."
 
   # ---- Missões de quem chegou (o /passos; os Geos de cada uma ficam no config.yml) ----
-  steps-intro: "<prefix><gray>Suas <white>missões</white> estão no painel da direita: cada uma paga Geos, até <white>₲ <geos></white> no total. Veja todas com <white>/passos</white>."
-  step-done: "<prefix><green>Missão cumprida: <white><step></white>!</green> <gray>+<white>₲ <geos></white>"
-  steps-all-done: "<prefix><gold>Todas as missões cumpridas!</gold> <gray>Você ganhou <white>₲ <geos></white>. Boa sorte na Terra."
-  steps-not-new: "<prefix><gray>As missões são para quem acabou de chegar."
+  steps-intro: "<prefix><gray>Suas <white>missões</white> estão no painel da direita: cada uma paga Geos, até <b><green>₲ <geos></green></b> no total. Veja todas com <white>/passos</white>."
+  step-done: "<prefix><green>Missão cumprida: <white><step></white>!</green> <b><green>+₲ <geos></green></b>"
+  steps-all-done: "<prefix><b><green>Todas as missões cumpridas!</green></b> <gray>Você ganhou <b><green>₲ <geos></green></b>. Boa sorte na Terra."
+  steps-not-new: "<prefix><gray>Os passos são para quem acabou de chegar."
   steps-hidden: "<prefix><gray>As missões saíram do painel. <white>/passos mostrar</white> traz de volta."
   steps-shown: "<prefix><gray>As missões voltaram para o painel."
-  steps-title: "Missões <done>/<total>"
+  steps-title: "Missões · <done>/<total>"
   steps-name-done: "<green>✔ <step>"
-  steps-name-todo: "<white><step>"
-  steps-lore-reward: "<gray>Recompensa: <gold>₲ <geos>"
-  steps-lore-done: "<green>Feito!"
-  steps-lore-todo: "<yellow>Ainda falta."
-  steps-toggle-hide: "<white>Tirar do painel"
-  steps-toggle-show: "<white>Mostrar no painel"
+  steps-name-todo: "<gold><step>"
+  # t200: what a mission pays and what was earned are gains: bold green; the total is a plain value.
+  steps-lore-reward: "<gray>Recompensa: <b><green>₲ <geos></green></b>"
+  steps-lore-next: "<yellow>A próxima"
+  # O item do topo do /passos: <earned> é o que já ganhou, <geos> o total.
+  steps-info-name: "<gold>Missões: <done> de <total>"
+  steps-info-earned: "<gray>Ganhou <b><green>₲ <earned></green></b> de <white>₲ <geos>"
+  steps-info-left: "<gray>Primeira noite à esquerda,"
+  steps-info-right: "<gray>o resto à direita."
+  steps-close: "<red>Fechar"
+  # O interruptor do painel: o estado e o que um clique faz.
+  steps-toggle-name: "<gold>Missões no painel"
   steps-toggle-lore: "<gray>O painel da direita mostra as missões que faltam."
+  steps-toggle-on: "<green>Ligado"
+  steps-toggle-off: "<gray>Desligado"
+  steps-toggle-click-on: "<yellow>Clique para desligar"
+  steps-toggle-click-off: "<yellow>Clique para ligar"
   # No painel da direita (sem cores: o GeoRoster pinta).
   side-protection: "Proteção"
   side-steps: "Missões"
@@ -275,80 +282,28 @@ game:
   tip-minerio: "<prefix><aqua>Dica:</aqua> <gray>minérios valem Geos, mas as <white>plantações</white> pagam mais. Venda com <white>/vender</white>, de onde você estiver, e veja os preços em <white>/mercado</white>."
   tip-chat: "<prefix><aqua>Dica:</aqua> <gray>no chat Global todos te veem. <white>/l</white> fala só com quem está a até 230 blocos, e <white>/g</white> volta para o Global."
   tip-recrutar: "<prefix><aqua>Dica:</aqua> <gray>sozinho é difícil. Veja os países que procuram gente com <white>/recrutando</white>."
+  tip-missoes: "<prefix><aqua>Dica:</aqua> <gray>toda semana há 3 <white>missões da semana</white> para todos, que pagam Geos e XP de skill. Veja em <white>/missoes</white>."
   tips-off: "<prefix><gray>Dicas desligadas. <white>/dicas</white> liga de novo."
   tips-on: "<prefix><gray>Dicas ligadas."
   tips-not-new: "<prefix><gray>As dicas são para quem acabou de chegar."
 
-  # ---- Países recrutando (/recrutar e /recrutando) ----
+  # ---- Países recrutando: os números do seletor de continente (pelas capitais) ----
   start-lore-countries: "<gray>Países aqui: <white><countries></white> <dark_gray>·</dark_gray> <gray>recrutando: <white><recruiting></white>"
-  recruit-title: "Países recrutando"
-  recruit-empty: "<white>Nenhum país recrutando agora"
-  recruit-empty-lore: "<gray>Os líderes entram na lista com <white>/recrutar ligar</white>."
-  recruit-item-name: "<green><country>"
-  recruit-lore-level: "<gray>Nível: <white><level>"
-  recruit-lore-citizens: "<gray>Cidadãos: <white><citizens>"
-  recruit-lore-continent: "<gray>Continente: <white><continent>"
-  recruit-lore-leaders: "<gray>Líderes online agora: <white><online>"
-  recruit-lore-message: "<white><message>"
-  recruit-lore-click: "<yellow>Clique para pedir para entrar."
-  recruit-lore-member: "<green>Você já é deste país."
-  recruit-request: "<prefix><white><player></white> <gray>quer entrar em <white><country></white> (está em <continent>)."
-  recruit-new-player: "<prefix><gray>Jogador novo: <white><player></white> acabou de chegar em <white><continent></white>."
-  recruit-somewhere: "algum lugar"
-  recruit-sent: "<prefix><gray>Pedido enviado para <white><country></white>: <white><online></white> líder(es) online viram. Eles podem te responder ou mandar um convite."
-  recruit-sent-offline: "<prefix><gray>Pedido guardado para <white><country></white>. Nenhum líder está online agora: eles veem quando entrarem (o pedido vale <days> dias)."
-  recruit-wait: "<prefix><gray>Você já pediu para entrar em <white><country></white> há pouco. Dá para pedir de novo depois de <hours> horas."
-  recruit-member: "<prefix><gray>Você já é de <white><country></white>."
-  recruit-gone: "<prefix><red>Esse país não existe mais."
-  recruit-not-leader: "<prefix><gray>Só o fundador ou um Ministro de um país pode usar <white>/recrutar</white>. Para procurar um país: <white>/recrutando</white>."
-  recruit-default-message: "Procuramos novos cidadãos!"
-  recruit-on: "<prefix><green><country> está na lista de países recrutando.</green> <gray>Mensagem: <white><message></white>"
-  recruit-off: "<prefix><gray><white><country></white> saiu da lista de países recrutando."
-  recruit-status-on: "<prefix><gray><white><country></white> está recrutando. Mensagem: <white><message></white>"
-  recruit-status-off: "<prefix><gray><white><country></white> não está na lista de países recrutando."
-  recruit-usage: "<gray>/recrutar ligar <mensagem> <dark_gray>·</dark_gray> <gray>/recrutar desligar <dark_gray>·</dark_gray> <gray>/recrutar pedidos <dark_gray>·</dark_gray> <gray>/recrutar avisos"
-  recruit-alerts-on: "<prefix><gray>Você volta a receber os avisos de jogadores novos."
-  recruit-alerts-off: "<prefix><gray>Avisos de jogadores novos desligados. <white>/recrutar avisos</white> liga de novo."
-  recruit-pending-head: "<prefix><gray>Pedidos para entrar em <white><country></white> (<count>):"
-  recruit-pending-line: "<dark_gray> • </dark_gray><white><player></white> <gray>(<when>)"
-  recruit-no-requests: "<prefix><gray>Nenhum pedido para entrar agora."
-  recruit-dismissed: "<prefix><gray>Pedido de <white><player></white> dispensado."
-  recruit-no-such-request: "<prefix><gray><white><player></white> não tem pedido para os seus países."
-  button-reply: "<aqua>[Responder]"
-  button-reply-hover: "<gray>Escrever para <white><player></white>"
-  button-invite: "<green>[Convidar]"
-  button-invite-hover: "<gray>Preparar o convite do Lands para <white><player></white> (você só aperta Enter)"
-  button-dismiss: "<dark_gray>[Dispensar]"
-  button-dismiss-hover: "<gray>Tirar o pedido de <white><player></white> da lista"
-  ago-now: "agora"
-  ago-minutes: "há <n> min"
-  ago-hours: "há <n> h"
-  ago-days: "há <n> dias"
 
-  # ---- /pais em português (t127; as palavras ficam no comandos.yml) ----
-  # /pais ajuda <página>: uma página por texto, pais-help-1, -2... sem pular número.
-  pais-help-1: "<prefix><gold>Comandos do país</gold> <dark_gray>(1/4)</dark_gray> <yellow>Entrar e sair</yellow> <dark_gray>·</dark_gray> <gray>clique num comando para escrevê-lo</gray><newline> <click:suggest_command:'/pais criar '><white>/pais criar <nome></white></click> <dark_gray>-</dark_gray> <gray>funda o seu país</gray><newline> <click:suggest_command:'/pais convites'><white>/pais convites</white></click> <dark_gray>-</dark_gray> <gray>os convites que você recebeu</gray><newline> <click:suggest_command:'/pais aceitar '><white>/pais aceitar <país></white></click> <dark_gray>-</dark_gray> <gray>entra no país que te convidou</gray><newline> <click:suggest_command:'/pais recusar '><white>/pais recusar <país></white></click> <dark_gray>-</dark_gray> <gray>recusa um convite</gray><newline> <click:suggest_command:'/pais sair'><white>/pais sair</white></click> <dark_gray>-</dark_gray> <gray>sai do país</gray><newline> <click:suggest_command:'/pais info '><white>/pais info <país></white></click> <dark_gray>-</dark_gray> <gray>os dados de um país</gray><newline> <click:suggest_command:'/paises'><white>/paises</white></click> <dark_gray>-</dark_gray> <gray>todos os países, do banco mais rico ao mais pobre</gray><newline> <click:suggest_command:'/pais'><white>/pais</white></click> <dark_gray>-</dark_gray> <gray>o menu do seu país</gray> <dark_gray>·</dark_gray> <click:suggest_command:'/pais nivel'><white>/pais nivel</white></click> <dark_gray>-</dark_gray> <gray>o que falta para subir de nível</gray><newline><click:run_command:'/pais ajuda 2'><aqua>[Próxima página »]</aqua></click>"
-  pais-help-2: "<prefix><gold>Comandos do país</gold> <dark_gray>(2/4)</dark_gray> <yellow>Membros e território</yellow> <dark_gray>·</dark_gray> <gray>clique num comando para escrevê-lo</gray><newline> <click:suggest_command:'/convidar '><white>/convidar <nick></white></click> <dark_gray>-</dark_gray> <gray>convida alguém para o país</gray><newline> <click:suggest_command:'/expulsar '><white>/expulsar <nick></white></click> <dark_gray>-</dark_gray> <gray>tira alguém do país</gray><newline> <click:suggest_command:'/pais membros'><white>/pais membros</white></click> <dark_gray>-</dark_gray> <gray>os membros e os cargos</gray><newline> <click:suggest_command:'/pais pvp'><white>/pais pvp</white></click> <dark_gray>-</dark_gray> <gray>o PvP entre membros do país</gray> <dark_gray>·</dark_gray> <click:suggest_command:'/pais pvp desligar'><white>desligar</white></click> <dark_gray>·</dark_gray> <click:suggest_command:'/pais pvp ligar'><white>ligar</white></click><newline> <click:suggest_command:'/pais banir '><white>/pais banir <nick></white></click> <dark_gray>·</dark_gray> <click:suggest_command:'/pais desbanir '><white>/pais desbanir <nick></white></click><newline> <click:suggest_command:'/pais transferir '><white>/pais transferir <nick></white></click> <dark_gray>-</dark_gray> <gray>passa o país a outro fundador</gray><newline> <click:suggest_command:'/anexar'><white>/anexar</white></click> <dark_gray>-</dark_gray> <gray>anexa o chunk onde você está (também: auto, raio <n>, lista)</gray><newline> <click:suggest_command:'/desanexar'><white>/desanexar</white></click> <dark_gray>-</dark_gray> <gray>libera o chunk onde você está (também: auto, raio <n>, tudo)</gray><newline> <click:suggest_command:'/bordas'><white>/bordas</white></click> <dark_gray>-</dark_gray> <gray>mostra as bordas dos chunks anexados</gray> <dark_gray>·</dark_gray> <click:suggest_command:'/pais bordas desligar'><white>desligar</white></click><newline> <click:suggest_command:'/pais definirspawn'><white>/pais definirspawn</white></click> <dark_gray>-</dark_gray> <gray>o spawn do país fica onde você está</gray><newline><click:run_command:'/pais ajuda 1'><aqua>[« Página anterior]</aqua></click> <click:run_command:'/pais ajuda 3'><aqua>[Próxima página »]</aqua></click>"
-  pais-help-3: "<prefix><gold>Comandos do país</gold> <dark_gray>(3/4)</dark_gray> <yellow>Dinheiro, aliados e guerra</yellow> <dark_gray>·</dark_gray> <gray>clique num comando para escrevê-lo</gray><newline> <click:suggest_command:'/banco'><white>/banco</white></click> <dark_gray>-</dark_gray> <gray>o banco do país</gray><newline> <click:suggest_command:'/depositar '><white>/depositar <valor></white></click> <dark_gray>-</dark_gray> <gray>põe Geos no banco do país</gray><newline> <click:suggest_command:'/sacar '><white>/sacar <valor></white></click> <dark_gray>-</dark_gray> <gray>tira Geos do banco do país</gray><newline> <click:suggest_command:'/impostos'><white>/impostos</white></click> <dark_gray>-</dark_gray> <gray>os seus impostos</gray> <dark_gray>·</dark_gray> <click:suggest_command:'/pais manutencao'><white>/pais manutencao</white></click> <dark_gray>-</dark_gray> <gray>a manutenção do país</gray><newline> <click:suggest_command:'/pais aliado '><white>/pais aliado <país></white></click> <dark_gray>-</dark_gray> <gray>pede uma aliança</gray> <dark_gray>(<click:suggest_command:'/pais aliado remover '><white>aliado remover <país></white></click><dark_gray>)</dark_gray><newline> <click:suggest_command:'/pais inimigo '><white>/pais inimigo <país></white></click> <dark_gray>-</dark_gray> <gray>vira inimigo</gray> <dark_gray>(<click:suggest_command:'/pais inimigo remover '><white>inimigo remover <país></white></click><dark_gray>)</dark_gray><newline> <click:suggest_command:'/pais guerra declarar '><white>/pais guerra declarar <país></white></click> <dark_gray>-</dark_gray> <gray>declara guerra</gray><newline> <click:suggest_command:'/pais guerra info'><white>/pais guerra info</white></click> <dark_gray>-</dark_gray> <gray>a guerra do seu país</gray> <dark_gray>·</dark_gray> <click:suggest_command:'/pais guerra menu'><white>/pais guerra menu</white></click> <dark_gray>-</dark_gray> <gray>placar e rendição</gray><newline> <click:suggest_command:'/paz '><white>/paz <país></white></click> <dark_gray>-</dark_gray> <gray>propõe ou aceita a paz numa guerra</gray><newline><click:run_command:'/pais ajuda 2'><aqua>[« Página anterior]</aqua></click> <click:run_command:'/pais ajuda 4'><aqua>[Próxima página »]</aqua></click>"
-  pais-help-4: "<prefix><gold>Comandos do país</gold> <dark_gray>(4/4)</dark_gray> <yellow>Mais</yellow> <dark_gray>·</dark_gray> <gray>clique num comando para escrevê-lo</gray><newline> <click:suggest_command:'/pais chat '><white>/pais chat <mensagem></white></click> <dark_gray>-</dark_gray> <gray>fala só com o seu país</gray><newline> <click:suggest_command:'/pais mapa'><white>/pais mapa</white></click> <dark_gray>-</dark_gray> <gray>os países em volta</gray><newline> <click:suggest_command:'/pais renomear '><white>/pais renomear <nome></white></click> <dark_gray>-</dark_gray> <gray>muda o nome do país</gray><newline> <click:suggest_command:'/pais usar '><white>/pais usar <país></white></click> <dark_gray>-</dark_gray> <gray>escolhe em qual dos seus países os comandos valem</gray><newline> <click:suggest_command:'/pais area '><white>/pais area <área> menu</white></click> <dark_gray>-</dark_gray> <gray>o menu de uma área do país</gray><newline> <click:suggest_command:'/pais alugueis'><white>/pais alugueis</white></click> <dark_gray>-</dark_gray> <gray>as áreas para alugar</gray><newline> <click:suggest_command:'/pais apagar'><white>/pais apagar</white></click> <dark_gray>-</dark_gray> <gray>apaga o país</gray><newline> <dark_gray>Os comandos do Lands em inglês (/pais create, /lands ...) também funcionam.</dark_gray><newline><click:run_command:'/pais ajuda 3'><aqua>[« Página anterior]</aqua></click>"
   # /comandos: os principais comandos do servidor, por assunto.
-  comandos: "<prefix><gold>Comandos do GeoAnarchy</gold> <dark_gray>·</dark_gray> <gray>clique num comando para escrevê-lo</gray><newline><yellow>País:</yellow> <click:suggest_command:'/pais ajuda'><white>/pais ajuda</white></click> <dark_gray>·</dark_gray> <click:suggest_command:'/pais criar '><white>/pais criar</white></click> <dark_gray>·</dark_gray> <click:suggest_command:'/recrutando'><white>/recrutando</white></click> <dark_gray>·</dark_gray> <click:suggest_command:'/convidar '><white>/convidar</white></click> <dark_gray>·</dark_gray> <click:suggest_command:'/anexar'><white>/anexar</white></click> <dark_gray>·</dark_gray> <click:suggest_command:'/bordas'><white>/bordas</white></click> <dark_gray>·</dark_gray> <click:suggest_command:'/banco'><white>/banco</white></click> <dark_gray>·</dark_gray> <click:suggest_command:'/paz '><white>/paz</white></click> <dark_gray>·</dark_gray> <click:suggest_command:'/pais pvp'><white>/pais pvp</white></click><newline><yellow>Dinheiro:</yellow> <click:suggest_command:'/saldo'><white>/saldo</white></click> <dark_gray>·</dark_gray> <click:suggest_command:'/pagar '><white>/pagar</white></click> <dark_gray>·</dark_gray> <click:suggest_command:'/vender'><white>/vender</white></click> <dark_gray>·</dark_gray> <click:suggest_command:'/mercado'><white>/mercado</white></click> <dark_gray>·</dark_gray> <click:suggest_command:'/comprar'><white>/comprar</white></click> <dark_gray>·</dark_gray> <click:suggest_command:'/lojinhas'><white>/lojinhas</white></click> <dark_gray>·</dark_gray> <click:suggest_command:'/ricos'><white>/ricos</white></click><newline><yellow>Skills:</yellow> <click:suggest_command:'/skills'><white>/skills</white></click> <dark_gray>·</dark_gray> <click:suggest_command:'/encantamentos'><white>/encantamentos</white></click><newline><yellow>VIP:</yellow> <click:suggest_command:'/vip'><white>/vip</white></click> <dark_gray>·</dark_gray> <click:suggest_command:'/nome '><white>/nome</white></click> <dark_gray>·</dark_gray> <click:suggest_command:'/tagcor'><white>/tagcor</white></click> <dark_gray>·</dark_gray> <click:suggest_command:'/sentar'><white>/sentar</white></click> <dark_gray>·</dark_gray> <click:suggest_command:'/deitar'><white>/deitar</white></click> <dark_gray>·</dark_gray> <click:suggest_command:'/particulas'><white>/particulas</white></click> <dark_gray>·</dark_gray> <click:suggest_command:'/brilho'><white>/brilho</white></click><newline><yellow>Chat:</yellow> <click:suggest_command:'/g'><white>/g</white></click> <dark_gray>·</dark_gray> <click:suggest_command:'/l'><white>/l</white></click> <dark_gray>·</dark_gray> <click:suggest_command:'/mensagem '><white>/mensagem</white></click> <dark_gray>·</dark_gray> <click:suggest_command:'/responder '><white>/responder</white></click> <dark_gray>·</dark_gray> <click:suggest_command:'/ignorar '><white>/ignorar</white></click> <dark_gray>·</dark_gray> <click:suggest_command:'/pais chat '><white>/pais chat</white></click><newline><yellow>Ajuda:</yellow> <click:suggest_command:'/menu'><white>/menu</white></click> <dark_gray>·</dark_gray> <click:suggest_command:'/guia'><white>/guia</white></click> <dark_gray>·</dark_gray> <click:suggest_command:'/passos'><white>/passos</white></click> <dark_gray>·</dark_gray> <click:suggest_command:'/ranks'><white>/ranks</white></click> <dark_gray>·</dark_gray> <click:suggest_command:'/mapa'><white>/mapa</white></click> <dark_gray>·</dark_gray> <click:suggest_command:'/discord'><white>/discord</white></click> <dark_gray>·</dark_gray> <click:suggest_command:'/regras'><white>/regras</white></click> <dark_gray>·</dark_gray> <click:suggest_command:'/reportar '><white>/reportar</white></click> <dark_gray>·</dark_gray> <click:suggest_command:'/feedback '><white>/feedback</white></click> <dark_gray>ou</dark_gray> <click:suggest_command:'/avaliar '><white>/avaliar</white></click>"
-  # /banco (ou /depositar, /sacar) de quem não tem país.
-  bank-no-country: "<prefix><gray>Você ainda não está num país, então não tem banco de país. Seu dinheiro: <gold><balance></gold>.<newline><gray>Para entrar num país: <click:run_command:'/recrutando'><white>/recrutando</white></click>, ou aceite um convite com <click:suggest_command:'/pais aceitar '><white>/pais aceitar <país></white></click>. Para fundar o seu: <click:suggest_command:'/pais criar '><white>/pais criar <nome></white></click>."
-  # t140: depois de /pais criar ou /pais renomear com degradê (ou arco-íris), quando o Lands aceitou o nome.
-  country-name-styled: "<prefix><gray>O degradê do nome do seu país aparece na lista do Tab, na barra lateral e no chat. Nos menus e avisos do Lands o nome fica na primeira cor."
+  comandos: "<prefix><#6FA8FF>Comandos do GeoAnarchy</#6FA8FF> <gray>·</gray> <gray>clique num comando para escrevê-lo</gray><newline><#6FA8FF>País:</#6FA8FF> <click:suggest_command:'/pais'><white>/pais</white></click> <gray>·</gray> <click:suggest_command:'/pais ajuda'><white>/pais ajuda</white></click> <gray>·</gray> <click:suggest_command:'/pais criar '><white>/pais criar</white></click> <gray>·</gray> <click:suggest_command:'/recrutando'><white>/recrutando</white></click> <gray>·</gray> <click:suggest_command:'/pais convidar '><white>/pais convidar</white></click> <gray>·</gray> <click:suggest_command:'/pais anexar'><white>/pais anexar</white></click> <gray>·</gray> <click:suggest_command:'/banco'><white>/banco</white></click> <gray>·</gray> <click:suggest_command:'/pais guerra'><white>/pais guerra</white></click> <gray>·</gray> <click:suggest_command:'/alianca'><white>/alianca</white></click><newline><#6FA8FF>Dinheiro:</#6FA8FF> <click:suggest_command:'/saldo'><white>/saldo</white></click> <gray>·</gray> <click:suggest_command:'/pagar '><white>/pagar</white></click> <gray>·</gray> <click:suggest_command:'/vender'><white>/vender</white></click> <gray>·</gray> <click:suggest_command:'/mercado'><white>/mercado</white></click> <gray>·</gray> <click:suggest_command:'/comprar'><white>/comprar</white></click> <gray>·</gray> <click:suggest_command:'/lojinhas'><white>/lojinhas</white></click> <gray>·</gray> <click:suggest_command:'/ricos'><white>/ricos</white></click><newline><#6FA8FF>Skills:</#6FA8FF> <click:suggest_command:'/skills'><white>/skills</white></click> <gray>·</gray> <click:suggest_command:'/encantamentos'><white>/encantamentos</white></click><newline><#6FA8FF>VIP:</#6FA8FF> <click:suggest_command:'/vip'><white>/vip</white></click> <gray>·</gray> <click:suggest_command:'/nome '><white>/nome</white></click> <gray>·</gray> <click:suggest_command:'/tagcor'><white>/tagcor</white></click> <gray>·</gray> <click:suggest_command:'/sentar'><white>/sentar</white></click> <gray>·</gray> <click:suggest_command:'/deitar'><white>/deitar</white></click> <gray>·</gray> <click:suggest_command:'/particulas'><white>/particulas</white></click> <gray>·</gray> <click:suggest_command:'/brilho'><white>/brilho</white></click><newline><#6FA8FF>Chat:</#6FA8FF> <click:suggest_command:'/g'><white>/g</white></click> <gray>·</gray> <click:suggest_command:'/l'><white>/l</white></click> <gray>·</gray> <click:suggest_command:'/mensagem '><white>/mensagem</white></click> <gray>·</gray> <click:suggest_command:'/responder '><white>/responder</white></click> <gray>·</gray> <click:suggest_command:'/ignorar '><white>/ignorar</white></click> <gray>·</gray> <click:suggest_command:'/pais chat '><white>/pais chat</white></click><newline><#6FA8FF>Ajuda:</#6FA8FF> <click:suggest_command:'/menu'><white>/menu</white></click> <gray>·</gray> <click:suggest_command:'/guia'><white>/guia</white></click> <gray>·</gray> <click:suggest_command:'/passos'><white>/passos</white></click> <gray>·</gray> <click:suggest_command:'/missoes'><white>/missoes</white></click> <gray>·</gray> <click:suggest_command:'/ranks'><white>/ranks</white></click> <gray>·</gray> <click:suggest_command:'/mapa'><white>/mapa</white></click> <gray>·</gray> <click:suggest_command:'/discord'><white>/discord</white></click> <gray>·</gray> <click:suggest_command:'/regras'><white>/regras</white></click> <gray>·</gray> <click:suggest_command:'/reportar '><white>/reportar</white></click> <gray>·</gray> <click:suggest_command:'/feedback '><white>/feedback</white></click> <dark_gray>ou</dark_gray> <click:suggest_command:'/avaliar '><white>/avaliar</white></click>"
   # Notícias para todos os jogadores online. Um texto vazio ("") desliga a notícia.
   news-upkeep-lost: "<prefix><white><country></white> <gray>não pagou a manutenção e perdeu <white><amount></white> chunk(s), que agora estão livres."
 
   # ---- t73 Eventos sazonais (as datas, a bebida e a tag ficam no eventos.yml) ----
   # Para todos online no começo e no fim. <event> Natal, <end> o último dia (dd/mm), <xp> o bônus de XP de skills,
   # <tag> "Natal 2026", <drink> a bebida da festa.
-  event-start: "<prefix><gold><bold><event> no GeoAnarchy!</bold></gold> <gray>Até <white><end></white>: XP de skills <white>+<xp>%</white>, a tag <white><tag></white> para quem jogar e a bebida da festa, <white><drink></white>."
-  event-end: "<prefix><gold><event>: fim de festa!</gold> <gray>Quem jogou ganhou a tag <white><tag></white>. Até o ano que vem!"
+  event-start: "<prefix><#6FA8FF><bold><event> no GeoAnarchy!</bold></#6FA8FF> <gray>Até <white><end></white>: XP de skills <white>+<xp>%</white>, a tag <white><tag></white> para quem jogar e a bebida da festa, <white><drink></white>."
+  event-end: "<prefix><#6FA8FF><event>: fim de festa!</#6FA8FF> <gray>Quem jogou ganhou a tag <white><tag></white>. Até o ano que vem!"
   # Para quem entra durante o evento. "" = nada.
-  event-join: "<prefix><gold><event> no GeoAnarchy</gold> <gray>até <white><end></white>: XP de skills <white>+<xp>%</white>, a tag <white><tag></white> e a bebida da festa, <white><drink></white>."
+  event-join: "<prefix><#6FA8FF><event> no GeoAnarchy</#6FA8FF> <gray>até <white><end></white>: XP de skills <white>+<xp>%</white>, a tag <white><tag></white> e a bebida da festa, <white><drink></white>."
   # Para a equipe: /geoanarchy evento [nome iniciar|parar]
-  event-list-head: "<prefix><gold>Eventos sazonais</gold> <gray>(as datas ficam no eventos.yml)"
+  event-list-head: "<prefix><#6FA8FF>Eventos sazonais</#6FA8FF> <gray>(as datas ficam no eventos.yml)"
   event-list-line: "<dark_gray> • </dark_gray><white><key></white> <gray>· <event>: <from> a <to> de <year></gray><green><state>"
   event-list-on: " (no ar até <end>)"
   event-off: "<prefix><yellow>No eventos.yml, ligado: false: nenhum evento começa sozinho.</yellow>"
@@ -360,8 +315,8 @@ game:
 
   # ---- t77 Suprimentos (os números e o que vem no baú ficam no suprimentos.yml) ----
   # Para todos online, alguns minutos antes de cair, e quando cai.
-  supply-soon: "<prefix><gold>Um suprimento vai cair em <white><x>, <z></white> em <minutes> minutos.</gold> <gray>Está no mapa ao vivo (/mapa). Fora dos países vale tudo: chegue primeiro."
-  supply-fell: "<prefix><gold>O suprimento caiu em <white><x>, <y>, <z></white>!</gold> <gray>O baú some em <minutes> minutos ou quando esvaziar."
+  supply-soon: "<prefix><#6FA8FF>Um suprimento vai cair em <white><x>, <z></white> em <minutes> minutos.</#6FA8FF> <gray>Está no mapa ao vivo (/mapa). Fora dos países vale tudo: chegue primeiro."
+  supply-fell: "<prefix><#6FA8FF>O suprimento caiu em <white><x>, <y>, <z></white>!</#6FA8FF> <gray>O baú some em <minutes> minutos ou quando esvaziar."
   supply-cancelled: "<prefix><gray>O suprimento de <white><x>, <z></white> não caiu: o lugar deixou de estar livre."
   # O nome do baú (e do ponto no mapa ao vivo).
   supply-chest: "Suprimento"
@@ -374,12 +329,12 @@ game:
 
   # ---- t61 Recompensas: /recompensa (os números ficam no recompensas.yml) ----
   bounty-usage: "<prefix><gray>Uso: <white>/recompensa <jogador> <valor></white> põe Geos pela cabeça de alguém (mínimo <min>); quem matar leva tudo. <white>/recompensa</white> mostra as maiores."
-  bounty-top-head: "<prefix><gold>Recompensas</gold> <gray>· quem matar leva tudo (menos o país do alvo e os aliados)"
-  bounty-top-line: "<gray><rank>.</gray> <white><player></white> <dark_gray>-</dark_gray> <gold><amount></gold>"
+  bounty-top-head: "<prefix><#6FA8FF>Recompensas</#6FA8FF> <gray>· quem matar leva tudo (menos o país do alvo e os aliados)"
+  bounty-top-line: "<gray><rank>.</gray> <white><player></white> <dark_gray>-</dark_gray> <white><amount></white>"
   bounty-top-empty: "<prefix><gray>Ninguém tem recompensa pela cabeça agora. Ponha uma com <white>/recompensa <jogador> <valor></white>."
-  bounty-posted: "<prefix><green>Recompensa posta: <white><amount></white> pela cabeça de <white><player></white>.</green> <gray>Total agora: <gold><total></gold>. Se ninguém matar em <days> dias, ela volta para você, menos <fee>%."
+  bounty-posted: "<prefix><green>Recompensa posta: <b><red><amount></red></b> pela cabeça de <white><player></white>.</green> <gray>Total agora: <white><total></white>. Se ninguém matar em <days> dias, ela volta para você, menos <fee>%."
   # Para todos online, quando uma recompensa é do tamanho do "anuncio" do recompensas.yml ou maior. Quem pôs não aparece.
-  bounty-announce: "<prefix><gold>Recompensa!</gold> <gray>Puseram <gold><amount></gold> pela cabeça de <white><player></white> (total <gold><total></gold>). Quem matar leva: <white>/recompensa</white>"
+  bounty-announce: "<prefix><#6FA8FF>Recompensa!</#6FA8FF> <gray>Puseram <#6FA8FF><amount></#6FA8FF> pela cabeça de <white><player></white> (total <#6FA8FF><total></#6FA8FF>). Quem matar leva: <white>/recompensa</white>"
   bounty-too-low: "<prefix><red>Uma recompensa é de no mínimo <min>.</red>"
   bounty-bad-amount: "<prefix><red><white><typed></white> não é um valor. Exemplos: 500, 1500, 2k.</red>"
   bounty-unknown: "<prefix><red><white><player></white> nunca entrou no servidor.</red>"
@@ -389,16 +344,57 @@ game:
   bounty-no-economy: "<prefix><red>A economia não está disponível agora. Tente daqui a pouco.</red>"
   bounty-error: "<prefix><red>Não deu para salvar a recompensa. Se o dinheiro saiu, ela aparece sozinha em alguns minutos; se não saiu, tente de novo.</red>"
   # Para quem matou o alvo.
-  bounty-claimed: "<prefix><gold>Você matou <white><player></white> e levou a recompensa: <amount>!</gold>"
+  bounty-claimed: "<prefix><green>Você matou <white><player></white> e levou a recompensa: <b><amount></b>!</green>"
   # Para todos online, quando a recompensa levada é do tamanho do "anuncio" ou maior.
-  bounty-claimed-all: "<prefix><white><killer></white> <gray>matou <white><player></white> e levou a recompensa de <gold><amount></gold>!"
+  bounty-claimed-all: "<prefix><b><white><killer></white></b> <gray>matou <white><player></white> e levou a recompensa de <white><amount></white>!"
   # Para quem matou, quando ele é do país do alvo, da nação dele ou de um país aliado.
-  bounty-kept: "<prefix><gray>A recompensa por <white><player></white> (<gold><amount></gold>) continua: quem é do país dele ou de um aliado não leva."
+  bounty-kept: "<prefix><gray>A recompensa por <white><player></white> (<white><amount></white>) continua: quem é do país dele ou de um aliado não leva."
   # Para quem pôs, se estiver online quando a recompensa vence.
-  bounty-expired: "<prefix><gray>Ninguém matou <white><player></white> em <days> dias: <gold><amount></gold> da sua recompensa voltaram para você (menos <fee>%)."
+  bounty-expired: "<prefix><gray>Ninguém matou <white><player></white> em <days> dias: <b><green><amount></green></b> da sua recompensa voltaram para você (menos <fee>%)."
   # Para a equipe: /recompensa remover <jogador>
-  bounty-removed: "<prefix><gray>As recompensas pela cabeça de <white><player></white> (<gold><amount></gold>) foram removidas e devolvidas inteiras a quem pôs."
+  bounty-removed: "<prefix><gray>As recompensas pela cabeça de <white><player></white> (<white><amount></white>) foram removidas e devolvidas inteiras a quem pôs."
   bounty-none: "<prefix><gray><white><player></white> não tem recompensa pela cabeça."
+
+  # ---- t180 Missões da semana: /missoes (as metas, os Geos e o XP ficam no config.yml, em missions) ----
+  missions:
+    # O topo do /missoes. <left> quanto falta para trocarem ("3d 4h").
+    header: "<prefix><#6FA8FF>Missões da semana</#6FA8FF> <gray>· trocam em <white><left></white>, na segunda às 00:00"
+    # Uma linha por missão: <level> Fácil, Média ou Difícil; <task> o que fazer; <done> de <target>; o prêmio em
+    # <geos> e <xp>; <skill> a skill que ganha o XP.
+    line: "<yellow><level>:</yellow> <white><task></white> <dark_gray>·</dark_gray> <white><done>/<target></white> <dark_gray>·</dark_gray> <gold>₲ <geos></gold> <gray>+ <xp> XP de <skill>"
+    line-done: "<green><level>: ✔ <task></green> <dark_gray>· feita, prêmio recebido"
+    footer: "<gray>Só conta o que é natural: minérios e troncos que ninguém colocou, monstros que nasceram sozinhos (não de spawner), plantações maduras colhidas à mão e chunks onde quase ninguém andou (de barco não conta). Cada uma paga uma vez por semana."
+    disabled: "<prefix><gray>As missões da semana estão desligadas."
+    level:
+      facil: "Fácil"
+      media: "Média"
+      dificil: "Difícil"
+    # <target> a meta, já com os pontos ("2.800").
+    task:
+      minerios: "Minere <target> minérios"
+      troncos: "Corte <target> troncos"
+      monstros: "Mate <target> monstros"
+      colheitas: "Colha <target> plantações maduras"
+      chunks: "Explore <target> chunks de terra nova"
+    skill:
+      mineracao: "Mineração"
+      lenhador: "Lenhador"
+      escavacao: "Escavação"
+      agricultura: "Agricultura"
+      pesca: "Pesca"
+      espadas: "Espadas"
+      machados: "Machados"
+      arquearia: "Arquearia"
+      defesa: "Defesa"
+    # Para quem acaba de cumprir uma, com um som.
+    done: "<prefix><green>Missão da semana cumprida: <white><task></white>!</green> <gray>+<b><green>₲ <geos></green></b> e <white><xp> XP</white> de <skill>."
+    # Ao entrar no servidor, no máximo uma vez por dia, enquanto faltar alguma. <left> quantas faltam, de <total>.
+    join: "<prefix><gray>Missões da semana: falta(m) <white><left></white> de <white><total></white>, valendo até <b><green>₲ <geos></green></b>. Veja com <click:run_command:'/missoes'><white><u>/missoes</u></white></click>."
+    # Para todos online quando a semana troca (segunda, 00:00).
+    new-week: "<prefix><#6FA8FF>Missões novas!</#6FA8FF> <gray>As missões da semana trocaram: <white>/missoes</white>"
+    # Para a equipe: /geoanarchy missao <jogador> <facil|media|dificil> <quantidade>
+    usage: "<prefix><gray>Teste: <white>/geoanarchy missao <jogador> <facil|media|dificil> <quantidade></white> soma progresso na missão da semana daquele nível (jogador online). Ao chegar na meta, ele recebe o prêmio."
+    added: "<prefix><gray><white><player></white>: <task>, agora <white><done>/<target></white>."
 
 
 discord:
@@ -428,7 +424,7 @@ discord:
     title: "💰 Dinheiro de {player}"
   pais:
     title: "🏳️ Seu país"
-    none: "Você não fundou nem faz parte de nenhum país."
+    none: "Você não faz parte de nenhum país."
     bank: "Banco"
     upkeep: "Próxima manutenção"
     upkeep-ok: "✅ o banco cobre"
@@ -439,19 +435,33 @@ discord:
     nobody-online: "Ninguém online agora."
     online: "Online: {players}"
     war: "Guerra"
-    founder: "Você é o fundador deste país."
+    founder: "Você é o líder deste país."
+    # t182: /pais <nome> mostra o cartão de qualquer país, como o cartão do jogo (sem o banco).
+    leader: "Líder"
+    government: "Governo"
+    founded: "Fundado em"
+    members: "Membros"
+    members-count: "{online} online de {amount}"
+    not-found: "Não existe país chamado `{name}`. Comece a digitar o nome e escolha um da lista."
   guerra:
     title: "⚔️ Guerras"
     none: "Nenhum país seu está em guerra."
     declared-on-us: "**{enemy}** declarou guerra. A luta começa {when}."
     declared-by-us: "Guerra declarada contra **{enemy}**. A luta começa {when}."
-    running: "Em guerra contra **{enemy}**. Placar: {points} a {enemy-points}. A guerra vai até o fim do prazo: vence quem tiver mais pontos, e uma diferença de 10 pontos ou menos é empate."
+    running: "Em guerra contra **{enemy}**. A guerra acaba sozinha {when}, se não acabar antes."
   preco:
     title: "🏷️ Preço de {item}"
     none: "O servidor não compra nem vende `{item}`.\nUse o nome do item como no Minecraft em inglês: `diamond`, `iron_ingot`, `oak_log`."
     sell: "O mercado paga **₲ {price}** por unidade agora.\nVenda no jogo com `/vender`, de onde você estiver. O preço cai a cada venda e volta ao normal com o tempo."
     full: "O mercado está cheio deste item e não compra mais agora. Ele volta a comprar com o tempo."
     shop: "À venda no `/shop` por **₲ {price}** cada, a preço fixo.\nO mercado não compra este item."
+    # t182: quando o mercado compra o item e o /shop também vende.
+    also-shop: "Também à venda no `/shop` por **₲ {price}** cada, a preço fixo."
+    # t182: /preco sem item mostra as principais plantações.
+    crops-title: "🌾 Preços das plantações"
+    crop-line: "**{item}**: ₲ {price}"
+    crop-full: "**{item}**: mercado cheio agora"
+    crops-hint: "Para outro item, use `/preco` e comece a digitar o nome (em português ou em inglês)."
 
   # ---- Ações com dinheiro ----
   action:
@@ -464,7 +474,7 @@ discord:
     not-yours: "Esse botão é de outra pessoa."
     already: "Esse pedido já está sendo feito."
   deposit:
-    no-country: "Você não tem um país onde possa depositar. É preciso ser o fundador, ou ter no país a permissão de depositar no banco."
+    no-country: "Você não tem um país onde possa depositar. É preciso ter no país um cargo que pode depositar no banco."
     confirm: "Depositar **{amount}** no banco de **{country}**?\nSua carteira tem {balance}."
     done: "✅ Depositado: **{amount}** no banco de **{country}**.\nSua carteira agora tem {balance}."
     failed: "O depósito não foi concluído. O valor volta para a sua carteira."
@@ -490,13 +500,13 @@ discord:
     dm-closed: "Da última vez o bot não conseguiu te mandar mensagem privada. Abra as mensagens privadas deste servidor."
     guerra:
       name: "Guerra"
-      about: "guerra declarada, começo, fim e bandeiras capturadas."
+      about: "guerra declarada, começo, fim e bandeiras de guerra."
     manutencao:
       name: "Manutenção"
       about: "quando falta dinheiro no banco do país ou ele perde chunks."
     diplomacia:
       name: "Diplomacia"
-      about: "pedidos de aliança de outros países."
+      about: "convites do seu país para uma aliança."
     convites:
       name: "Convites"
       about: "quando você é convidado para um país."
@@ -527,15 +537,20 @@ discord:
       surrendered-lost: "**{country}** se rendeu a **{enemy}**."
       draw: "A guerra entre **{attacker}** e **{defender}** terminou empatada."
       admin: "A guerra entre **{attacker}** e **{defender}** foi encerrada pela administração."
+      # Guerra civil (revolução): quem toma todo o território do outro vence, e o outro país acaba.
+      conquest-won: "**{country}** tomou todo o território de **{enemy}** e venceu a guerra. **{enemy}** acabou."
+      conquest-lost: "**{enemy}** tomou todo o território de **{country}**. **{country}** acabou."
+      # Um dos dois países acabou no meio da guerra.
+      gone: "A guerra entre **{attacker}** e **{defender}** acabou: um dos dois países deixou de existir."
     flag:
-      title: "🚩 Bandeira capturada"
-      text: "**{enemy}** capturou uma bandeira no território de **{country}**."
+      title: "🚩 Bandeira de guerra"
+      text: "**{enemy}** pôs uma bandeira de guerra no território de **{country}**."
     upkeep-short:
       title: "💰 Falta dinheiro para a manutenção"
-      text: "O banco de **{country}** tem {bank} e a próxima manutenção custa {upkeep}.\nFaltam **{missing}**. Use `/depositar` aqui ou no jogo antes da cobrança, ou o país perde os chunks mais novos."
+      text: "O banco de **{country}** tem {bank} e a próxima manutenção custa {upkeep}.\nFaltam **{missing}**. Use `/depositar` aqui ou no jogo antes da cobrança, ou o banco fica devendo."
     upkeep-unpaid:
       title: "💸 Manutenção não paga"
-      text: "**{country}** não conseguiu pagar a manutenção de {upkeep}: o banco tinha {bank}.\nO país perde os chunks mais novos até a conta fechar."
+      text: "**{country}** não conseguiu pagar a manutenção de {upkeep}: o banco está em {bank} (dia {days} devendo).\nDepois de {limit} dias devendo, o país perde um chunk por dia, o mais longe da capital, até pagar."
     chunks-lost:
       title: "🗺️ Território perdido"
       text: "**{country}** perdeu {amount} chunk(s) por falta de pagamento da manutenção."
@@ -544,9 +559,7 @@ discord:
       text: "Você foi convidado para o país **{country}**.\nEntre no servidor e use `/pais convites` para responder."
     relation:
       title: "🤝 Diplomacia"
-      ally: "**{sender}** pediu uma aliança com **{country}**.\nResponda no jogo, no menu do país."
-      enemy: "**{sender}** quer mudar a relação com **{country}** para inimigo."
-      neutral: "**{sender}** propôs neutralidade a **{country}**.\nResponda no jogo, no menu do país."
+      alliance: "A aliança **{alliance}** convidou **{country}** para entrar.\nResponda no jogo com `/alianca`."
 
   # ---- /reportar no jogo, no canal discord.channels.reports do config.yml ----
   # {reported} é a primeira palavra do texto quando ela é o nome de um jogador; {world} {x} {y} {z} é onde quem denunciou está.

@@ -40,8 +40,12 @@ final class StartMenu implements InventoryHolder {
         this.inventory = Bukkit.createInventory(this, ui.rows() * 9, title);
         this.randomSlot = ui.randomSlot();
         if (!art) {
-            ItemStack filler = new ItemStack(Material.BLACK_STAINED_GLASS_PANE);
-            filler.editMeta(meta -> meta.setHideTooltip(true));
+            // t199: grey glass where no picture is drawn, as in every menu of the server
+            ItemStack filler = new ItemStack(Material.GRAY_STAINED_GLASS_PANE);
+            filler.editMeta(meta -> {
+                meta.displayName(Component.text(" "));
+                meta.setHideTooltip(true);
+            });
             for (int slot = 0; slot < inventory.getSize(); slot++) {
                 inventory.setItem(slot, filler);
             }
@@ -51,11 +55,11 @@ final class StartMenu implements InventoryHolder {
         for (Continent c : ui.continents()) {
             ItemStack item = new ItemStack(art ? Material.PAPER : PLAIN.getOrDefault(c.id(), Material.WHITE_WOOL));
             int[] there = countries.getOrDefault(c.id(), new int[2]);
+            // t199: what a click does first (the one thing this page asks), then the countries and the players there
             dress(item, art, "start_" + c.id(), Component.text(c.name(), c.colour()), List.of(
-                    onboarding.game("start-lore-players", "players", String.valueOf(here.getOrDefault(c.id(), 0))),
+                    onboarding.game("start-lore-click", "continent", c.name()),
                     onboarding.game("start-lore-countries", "countries", String.valueOf(there[0]), "recruiting", String.valueOf(there[1])),
-                    Component.empty(),
-                    onboarding.game("start-lore-click")));
+                    onboarding.game("start-lore-players", "players", String.valueOf(here.getOrDefault(c.id(), 0)))));
             inventory.setItem(c.slot(), item);
             buttons.put(c.slot(), c);
         }

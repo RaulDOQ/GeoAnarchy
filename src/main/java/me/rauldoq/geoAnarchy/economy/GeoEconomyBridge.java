@@ -6,6 +6,7 @@ import me.rauldoq.geoeconomy.ledger.Result;
 import me.rauldoq.geoeconomy.market.MarketItem;
 import me.rauldoq.geoeconomy.money.Money;
 import me.rauldoq.geoeconomy.storage.TransactionType;
+import me.rauldoq.geoeconomy.util.Text;
 import org.bukkit.Material;
 import org.bukkit.plugin.Plugin;
 
@@ -189,5 +190,29 @@ public final class GeoEconomyBridge implements Economy {
         Optional<MarketItem> bought = geo.markets().catalog().get(material);
         return bought.map(marketItem -> new Price(false,
                 geo.markets().capacity(marketItem) > 0 ? geo.markets().sellPrice(marketItem) : -1));
+    }
+
+    /** t182: the market's side is what its tooltips show (worth: -1 while full or blocked). */
+    @Override
+    public Optional<Quote> quote(String item) {
+        Material material = Material.matchMaterial(item.trim().replace(' ', '_'));
+        if (material == null) {
+            return Optional.empty();
+        }
+        Long inShop = geo.shop().prices().get(material);
+        boolean bought = geo.markets().catalog().get(material).isPresent();
+        if (inShop == null && !bought) {
+            return Optional.empty();
+        }
+        return Optional.of(new Quote(material.getKey().getKey(), Text.formName(material),
+                bought ? geo.markets().worth(material) : Double.NaN, inShop == null ? Double.NaN : Money.toDouble(inShop)));
+    }
+
+    @Override
+    public java.util.Map<String, String> items() {
+        java.util.Map<String, String> names = new java.util.TreeMap<>();
+        geo.markets().catalog().items().forEach(item -> names.put(item.material().getKey().getKey(), Text.formName(item.material())));
+        geo.shop().prices().keySet().forEach(material -> names.put(material.getKey().getKey(), Text.formName(material)));
+        return names;
     }
 }

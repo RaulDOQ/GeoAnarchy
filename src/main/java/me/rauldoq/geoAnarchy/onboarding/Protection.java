@@ -23,7 +23,7 @@ import org.bukkit.projectiles.ProjectileSource;
  * players either, so a fresh account can't be used as a fighter nobody can kill. Mobs, falls, lava and the rest
  * still hurt. Lava or fire a player placed can't be traced back to them, so those still hurt too.
  * <p>
- * The damage is cancelled late (HIGHEST), after Lands has had its say, so CombatLogX never sees a hit.
+ * The damage is cancelled late (HIGHEST), after GeoCountries has had its say, so CombatLogX never sees a hit.
  */
 final class Protection implements Listener {
 

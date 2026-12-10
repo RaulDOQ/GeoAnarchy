@@ -201,7 +201,7 @@ public final class Drunk {
     }
 
     /** CombatLogX's tag, asked by name as GeoEconomy does. Without CombatLogX nobody counts as in combat. */
-    private static boolean inCombat(Player player) {
+    static boolean inCombat(Player player) {
         Plugin combatLogX = Bukkit.getPluginManager().getPlugin("CombatLogX");
         if (combatLogX == null || !combatLogX.isEnabled()) {
             return false;

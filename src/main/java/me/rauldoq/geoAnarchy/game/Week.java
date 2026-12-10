@@ -46,6 +46,12 @@ public final class Week {
                 .atStartOfDay(ZONE).toInstant().toEpochMilli();
     }
 
+    /** t180: the Monday that began the week this moment is in (the week runs from its 00:00 in São Paulo). */
+    public static java.time.LocalDate monday(long millis) {
+        return Instant.ofEpochMilli(millis).atZone(ZONE).toLocalDate()
+                .with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY));
+    }
+
     /**
      * Places 1 to 3, best first, only numbers above zero. A tie shares the place and the next place is skipped, as
      * in sport: two players tied first are both 1st, and the next one is 3rd. Within a place, names in order.

@@ -33,7 +33,7 @@ import java.util.function.Supplier;
  * <ul>
  *   <li>Nothing happens until the person presses Confirmar, and the button only works for them, for a minute.</li>
  *   <li>/pagar has a daily limit per player (config.yml).</li>
- *   <li>/depositar follows the country's own permissions, the same as /lands deposit in game.</li>
+ *   <li>/depositar follows the country's own permissions, the same as /depositar in game (GeoCountries).</li>
  *   <li>Everything done here is shown to the player the next time they log in.</li>
  *   <li>A player can switch all of this off for themselves in game: /discord acoes off.</li>
  * </ul>

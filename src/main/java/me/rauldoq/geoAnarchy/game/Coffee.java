@@ -19,7 +19,8 @@ import org.bukkit.potion.PotionEffectType;
  * lasts the whole time (20 minutes by default). The time grows with the square of the quality, so only the
  * best coffee is worth the effort.
  * <p>
- * The slower hunger lasts while the player still has Haste and the coffee's time hasn't run out, so milk,
+ * The slower hunger is only the hunger of moving and mining (walking, sprinting, swimming, jumping, mining), never
+ * that of healing or fighting. It lasts while the player still has Haste and the coffee's time hasn't run out, so milk,
  * dying, or simply time ends both together. The end time is kept on the player, so it survives a relog.
  */
 public final class Coffee implements Listener {
@@ -61,10 +62,19 @@ public final class Coffee implements Listener {
         return end != null && end > System.currentTimeMillis() && player.hasPotionEffect(PotionEffectType.HASTE);
     }
 
+    /**
+     * The hunger a player loses with coffee: slower only for moving and mining. Healing, fighting, taking damage and
+     * the Hunger effect cost as usual, so coffee never makes healing in a fight cheaper.
+     */
+    static float exhaustion(EntityExhaustionEvent.ExhaustionReason reason, float exhaustion, double multiplier) {
+        return Dishes.movingOrMining(reason) ? exhaustion * (float) multiplier : exhaustion;
+    }
+
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onExhaustion(EntityExhaustionEvent event) {
         if (event.getEntity() instanceof Player player && active(player)) {
-            event.setExhaustion(event.getExhaustion() * (float) plugin.settings().coffee().hungerMultiplier());
+            event.setExhaustion(exhaustion(event.getExhaustionReason(), event.getExhaustion(),
+                    plugin.settings().coffee().hungerMultiplier()));
         }
     }
 }

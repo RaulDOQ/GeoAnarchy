@@ -43,7 +43,11 @@ public final class GameCommands implements TabExecutor {
             }
             case "darvip" -> darVip(sender, args);
             case "vanishcomaura" -> vanishComAura(sender);
-            case "paz" -> paz(sender, args);
+            case "comandos" -> plugin.messages().send(sender, "comandos");
+            case "missoes" -> {
+                if (plugin.missions() == null) plugin.messages().send(sender, "missions.disabled");
+                else plugin.missions().show(sender);
+            }
             case "feedback" -> me.rauldoq.geoAnarchy.bot.Feedback.command(plugin, sender, label, args);
             case "geoanarchy" -> admin(sender, args);
             default -> {
@@ -230,21 +234,6 @@ public final class GameCommands implements TabExecutor {
         Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "vanish " + player.getName());
     }
 
-    /** /paz <país>: offers a white peace to the country at war with yours, or accepts its offer. */
-    private void paz(CommandSender sender, String[] args) {
-        Player player = player(sender);
-        if (player == null) {
-            return;
-        }
-        if (args.length == 0) {
-            plugin.messages().send(player, "peace-usage");
-        } else if (!plugin.countries().available()) {
-            plugin.messages().send(player, "peace-no-war", "country", String.join(" ", args));
-        } else {
-            plugin.countries().peace(player, String.join(" ", args));
-        }
-    }
-
     private void admin(CommandSender sender, String[] args) {
         Messages texts = plugin.messages();
         String action = args.length == 0 ? "" : args[0].toLowerCase(Locale.ROOT);
@@ -265,18 +254,9 @@ public final class GameCommands implements TabExecutor {
             case "status" -> texts.send(sender, "status",
                     "bot", plugin.bot().status(),
                     "links", String.valueOf(plugin.links().size()),
-                    "lands", plugin.countries().available() ? "conectado" : "não instalado",
+                    "countries", plugin.countries().available() ? "conectado" : "não instalado",
                     "economy", plugin.economy().available() ? "conectado" : "não instalado");
             case "cafe" -> coffee(sender, args);
-            // /geoanarchy rebaixar <país> <níveis> [vencedor]: Lands runs it when a country loses or surrenders a war
-            case "rebaixar" -> {
-                int levels = args.length >= 3 && args[2].matches("[1-9]") ? Integer.parseInt(args[2]) : 0;
-                if (levels == 0) {
-                    texts.send(sender, "admin-usage");
-                } else {
-                    plugin.countries().lowerLevel(args[1], levels, args.length > 3 ? args[3] : "");
-                }
-            }
             // /geoanarchy semana: ends the week now (results, Discord post, tags), as on Monday at 00:00
             case "semana" -> {
                 plugin.weekly().endNow();
@@ -294,6 +274,13 @@ public final class GameCommands implements TabExecutor {
             case "evento" -> plugin.seasonalEvents().command(sender, args);
             // t77 /geoanarchy suprimento agora: a supply drop now
             case "suprimento" -> plugin.supplyDrops().command(sender, args);
+            // t180 /geoanarchy missao <jogador> <facil|media|dificil> <quantidade>: weekly mission progress by hand, to test
+            case "missao" -> {
+                if (plugin.missions() == null) texts.send(sender, "missions.disabled");
+                else plugin.missions().command(sender, args);
+            }
+            // t168 /geoanarchy prato <jogador> <prato> [quantidade]: Brazilian dishes, for tests or event prizes
+            case "prato" -> plugin.dishes().command(sender, args);
             default -> texts.send(sender, "admin-usage");
         }
     }
@@ -386,7 +373,7 @@ public final class GameCommands implements TabExecutor {
             options.addAll(List.of("on", "off"));
         } else if (name.equals("geoanarchy") && args.length == 1) {
             if (sender.hasPermission("geoanarchy.admin")) {
-                options.addAll(List.of("reload", "status", "cafe", "rebaixar", "semana", "marco", "apoiador", "evento", "suprimento"));
+                options.addAll(List.of("reload", "status", "cafe", "semana", "marco", "apoiador", "evento", "suprimento", "missao", "prato"));
             }
             if (sender instanceof Player player && plugin.playerMode().allowed(player)) {
                 options.add("playermode");
@@ -397,6 +384,20 @@ public final class GameCommands implements TabExecutor {
                 options.addAll(plugin.seasonalEvents().keys());
             } else if (args.length == 3) {
                 options.addAll(List.of("iniciar", "parar"));
+            }
+        } else if (name.equals("geoanarchy") && args.length > 1 && args[0].equalsIgnoreCase("missao")
+                && sender.hasPermission("geoanarchy.admin")) {
+            if (args.length == 2) {
+                Bukkit.getOnlinePlayers().forEach(online -> options.add(online.getName()));
+            } else if (args.length == 3) {
+                options.addAll(List.of("facil", "media", "dificil"));
+            }
+        } else if (name.equals("geoanarchy") && args.length > 1 && args[0].equalsIgnoreCase("prato")
+                && sender.hasPermission("geoanarchy.admin")) {
+            if (args.length == 2) {
+                Bukkit.getOnlinePlayers().forEach(online -> options.add(online.getName()));
+            } else if (args.length == 3) {
+                options.addAll(List.of(Dishes.ids().split(", ")));
             }
         } else if (name.equals("geoanarchy") && args.length == 2 && args[0].equalsIgnoreCase("suprimento")
                 && sender.hasPermission("geoanarchy.admin")) {

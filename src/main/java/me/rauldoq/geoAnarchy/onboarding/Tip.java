@@ -18,7 +18,9 @@ enum Tip {
     /** Said something in chat. */
     CHAT("chat"),
     /** Half an hour in, still without a country. */
-    RECRUTAR("recrutar");
+    RECRUTAR("recrutar"),
+    /** t180: a quarter of an hour in, the weekly missions (/missoes). */
+    MISSOES("missoes");
 
     final String id;
 
