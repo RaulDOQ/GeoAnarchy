@@ -19,7 +19,7 @@ data: "2026-12-10"
 
 
 Como usar? 
-Para fazer um barco, primeiro faça um barco normal do minecraft, fique proximo dele e use o comando `/veleiro evoluir`. os 3 tipos de barco aparecerão, cada um tem seus requisitos. o barco grande demora 1 hora pra construir e tem que ficar perto do barco, se não a construção pausa. quando pais pessoas proximas ao barco, mais rapido constroi.
+Para fazer um barco, primeiro faça um barco normal do minecraft, fique proximo dele e use o comando `/veleiro evoluir`. os 3 tipos de barco aparecerão, cada um tem seus requisitos. o barco grande demora 1 hora pra construir e o médio 30 minutos, nos dois tem que ficar perto do barco, se não a construção pausa. quando pais pessoas proximas ao barco, mais rapido constroi.
 [NOVO]{selo=verde} Comidas [brasileiras]{cor=verde brilho=verde} adicionadas ao servidor, como feijoada, pão de queijo, coxinha e outros.
 [NOVO]{selo=verde} Agora paises podem assinar [tratados de paz]{cor=azul}, e tendo a opção de adicionar demandas como dinheiro ou territorio. `/pais guerra tratado`
 [NOVO]{selo=verde} Tratados de paz agora são anunciados no discord.
@@ -45,11 +45,11 @@ Para fazer um barco, primeiro faça um barco normal do minecraft, fique proximo 
 [NOVO]{selo=verde} Chapeis adicionados para jogadores VIP. `/chapeu`
 [NOVO]{selo=verde} Nova opção de formatar texto no chat adicionado para vips, segure um item e digite `[item]` no chat, o item será mostrado para todos que colocarem o mouse em cima.
 [NOVO]{selo=verde} Paises podem criar alianças, que são grupos de paises aliados, por exemplo alguém pode criar a OTAN e convidar varios membros, quando um membro é atacado qualquer um pode entrar, e alianças podem fazer ataques coordenados. Alianças podem ser autoritarias (um pais escolhe tudo), ou democratica (todos paises votam em decisões)
-[NOVO]{selo=verde} Membros de paises podem iniciar revoluções secretas, um membro pode criar um grupo rebelde dentro do pais, sem o lider saber, apenas esse membro convida participantes, quando 50% ou mais membros de um pais estão nesse grupo, o lider pode iniciar uma revolução, separa o pais em 2, a guerra só acaba quando um pais dominar o outro completamente, ou um tratado de paz for assinado. `/pais revolucao criar`
+[NOVO]{selo=verde} Membros de paises podem iniciar revoluções secretas, um membro pode criar um grupo rebelde dentro do pais, sem o lider saber, apenas esse membro convida participantes, quando mais da metade dos membros de um pais estão nesse grupo, o criador do grupo pode iniciar a revolução, separa o pais em 2, a guerra acaba quando um pais dominar o outro completamente, quando um tratado de paz for assinado, ou sozinha depois de 4 dias. `/pais revolucao criar`
 [MUDANÇA]{selo=amarelo}   Mapa do servidor agora é um globo
 ![](imagem.png){pequeno}
 
 [MUDANÇA]{selo=amarelo} Novo sistema de guerra: um pais perde quando 30% de seu territorio é conquistado, quando o pais se rende, ou quando um tratado de paz é assinado. ao perder uma guerra, o pais diminui 1 nivel, e perde 30% de todo seu dinheiro, incluindo dos bancos de membros.
 [MUDANÇA]{selo=amarelo} Menus de mais plugins seguem um estilo consistente.
-[MUDANÇA]{selo=amarelo} Agora apenas jogadores acima da `1.21.11` podem entrar no servidor.
+[MUDANÇA]{selo=amarelo} Agora apenas jogadores na `1.21.11` ou mais nova podem entrar no servidor.
 [CORRIGIDO]{selo=dourado} Mapa no navegador não mostra mais chunks pretas quando carrega, e a velocidade do carregamento do mapa foi melhorado.
