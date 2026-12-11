@@ -31,7 +31,7 @@ Quem não tem país ganha um botão no cartão: **[Aceitar]** com um convite, **
 
 ## O mapa ao vivo
 
-No [mapa ao vivo](https://mapa.geoanarchy.net/), a camada **Países** mostra cada país na cor dele:
+O [mapa ao vivo](https://mapa.geoanarchy.net/) abre num **globo**, com os países nas cores deles, os nomes e as capitais (toque numa capital para ver os detalhes). Chegue perto, ou use o botão **Mapa plano**, e ele vira o mapa plano naquele lugar; o botão **Globo** volta. No mapa plano, a camada **Países** mostra cada país na cor dele:
 
 - a borda é uma linha na cor do país, mais escura, que acompanha o território e a costa; onde dois países se encostam, fica uma linha escura só;
 - o **nome** do país vai escrito sobre a maior terra dele, curvado pela forma dela, e cresce e diminui com o zoom; de longe, o nome de um país pequeno aparece reto e pequeno sobre o meio dele, e onde dois nomes se cobririam fica o do país maior (o outro aparece mais de perto);
@@ -55,7 +55,7 @@ O marcador fica onde você está. Também dá para fazer em `/pais` → Territó
 
 ## Avisos no Discord
 
-Quem vinculou a conta (`/vincular`) recebe por mensagem privada os avisos do país: guerra declarada, começo e fim, bandeiras de guerra no seu território, falta de dinheiro para a manutenção, banco devendo, chunk perdida, convites para uma aliança e convites para um país. O líder recebe todos; os outros membros ligam **Países onde sou cidadão** em `/notificacoes`. Cada declaração de guerra também sai no canal público. Veja [Discord e o bot](/wiki/geral/discord/).
+Quem vinculou a conta (`/vincular`) recebe por mensagem privada os avisos do país: guerra declarada, começo e fim, bandeiras de guerra no seu território, falta de dinheiro para a manutenção, banco devendo, chunk perdida, convites para uma aliança e convites para um país. Quando uma guerra acaba num tratado de paz, o aviso diz os termos (as chunks, o valor e os dias sem guerra). O líder recebe todos; os outros membros ligam **Países onde sou cidadão** em `/notificacoes`. Cada declaração de guerra também sai no canal público. Veja [Discord e o bot](/wiki/geral/discord/).
 
 ## No Bedrock
 

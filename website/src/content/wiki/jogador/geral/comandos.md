@@ -11,7 +11,8 @@ No jogo, **`/comandos`** mostra esta lista, e dá para clicar em cada comando. O
 | Comando | O que faz |
 |---|---|
 | `/comecar` | Abre o mapa para escolher o continente (só nos seus primeiros {{novato.escolhaMinutos}} minutos) |
-| `/missoes` | As missões que pagam Geos (o mesmo que `/passos`) |
+| `/passos` | As missões de quem acabou de chegar, que pagam Geos uma vez |
+| `/missoes` | As [missões da semana](/wiki/geral/missoes-da-semana/), para todos |
 | `/guia` | Abre o Guia do GeoAnarchy |
 | `/protecao` | Mostra quanto falta da sua proteção de novato |
 | `/menu` | Abre o menu do servidor |
@@ -32,6 +33,7 @@ Veja [Missões e proteção](/wiki/geral/primeiros-passos/).
 | `/pais sair` | Sai do país |
 | `/pais mapa` | Mapa das chunks em volta |
 | `/pais pib` | Ranking do PIB da semana dos países |
+| `/pais leis [país]` | Lê as leis de um país (sozinho, as do seu) |
 | `/impostos` | Mostra os impostos do país e a sua dívida |
 | `/alianca` | Abre a página da aliança do seu país |
 
@@ -48,6 +50,9 @@ Veja [Missões e proteção](/wiki/geral/primeiros-passos/).
 | `/pais nivel` | Mostra o próximo nível (`/pais nivel subir` sobe) |
 | `/pais governo` | Abre a página do governo |
 | `/pais lema <texto>` | Põe o lema do país (`limpar` tira). Também: `/pais capital nome <nome>`, `/pais boas-vindas <texto>` |
+| `/pais cor <cor>` | Troca a cor do país nas bordas e no mapa |
+| `/pais leis` | Com um livro assinado na mão, faz dele as leis do país |
+| `/pais imposto venda <0-10>` | A parte de cada venda dos membros que vai para o banco |
 | `/pais marcador criar <tipo> <nome>` | Põe um marcador no mapa ao vivo (porto, estacao, mercado, outro) |
 | `/alianca criar <nome>` | Cria uma aliança |
 | `/pais guerra declarar <país>` | Declara guerra |
@@ -69,6 +74,7 @@ O passo a passo está no [Tutorial: o seu primeiro país](/wiki/pais/paises/tuto
 | `/banco` | Mostra o banco do seu país |
 | `/depositar <valor>` | Guarda dinheiro no banco do seu país |
 | `/sacar <valor>` | Saca do banco do seu país |
+| `/recompensa <jogador> <valor>` | Põe uma [recompensa](/wiki/geral/recompensas/) pela cabeça de alguém. Sozinho, mostra as maiores |
 
 Todo membro do país pode depositar no banco do país. Sacar, só o líder e os cargos que ele deixar. Mais em [Comandos da economia](/wiki/economia/comandos/).
 
@@ -93,7 +99,16 @@ Todo membro do país pode depositar no banco do país. Sacar, só o líder e os 
 | `/nomeitem <nome>` | Dá um nome colorido ao item da sua mão (Geo Ultra+) |
 | `/craft` | Abre uma mesa de trabalho em qualquer lugar (Geo Ultra+) |
 | `/anvil` | Abre uma bigorna em qualquer lugar (Geo Ultra+) |
+| `/cortador`, `/tear` e `/cartografia` | Abrem um cortador de pedra, um tear ou uma mesa de cartografia em qualquer lugar (Geo Ultra e Geo Ultra+) |
+| `/rebolo` e `/ferraria` | Abrem um rebolo ou uma mesa de ferraria em qualquer lugar (Geo Ultra+) |
 | `/impulso` | O impulso de XP para todo mundo online (Geo Ultra+) |
+| `/perfil [jogador]` | Abre o seu perfil ou o de quem está online (todos) |
+| `/tag` | Abre as suas tags (todos) |
+| `/selo` | Esconde ou mostra o selo do seu plano (todos os planos) |
+| `/emoji` | Mostra os emojis do chat (todos) |
+| `/chapeu` | Escolhe um chapéu (Geo Ultra e Geo Ultra+) |
+| `/grito <frase>` | O seu grito de guerra (Geo Ultra+) |
+| `/alertapreco <item> <preço>` | Avisa quando o mercado pagar esse preço (Geo Ultra+) |
 
 Veja [Planos e o Menu VIP](/wiki/vip/planos-e-menu/).
 
@@ -118,6 +133,9 @@ Veja [Chat e mensagens](/wiki/geral/chat/).
 | Comando | O que faz |
 |---|---|
 | `/ranking` | Os rankings da semana (o mesmo que `/ranks`) |
+| `/mapa` | O link do mapa ao vivo |
+| `/veleiro evoluir` | Transforma um barco num [veleiro](/wiki/itens/veleiros/) (só no Java) |
+| `/feedback <0-10> <texto>` | Manda a sua nota e opinião sobre o servidor (o mesmo que `/avaliar`) |
 | `/ricos` | Os jogadores mais ricos |
 | `/vincular` | Vincula a sua conta ao Discord |
 | `/lista` | Os jogadores online |

@@ -11,13 +11,13 @@ order: 1
 | **Java Edition** | `jogar.geoanarchy.net` | não precisa |
 | **Bedrock Edition** (celular, tablet, Windows) | `jogar.geoanarchy.net` | `10109` |
 
-No Java, o servidor roda a versão **1.21.11**. Versões a partir da **1.12** também entram. Abaixo da 1.12 o jogo recusa a entrada. As skins dos itens e os visuais do servidor só aparecem a partir da **1.21.4**.
+No Java, o servidor roda a versão **1.21.11**, e só entra quem joga na **1.21.11 ou numa versão mais nova**. Quem tenta entrar com uma versão mais antiga recebe uma mensagem pedindo para trocar a versão no launcher.
 
 Quem joga no celular, no tablet ou no Minecraft do Windows usa o Bedrock. O que muda para eles está em [Jogar no Bedrock](/wiki/geral/bedrock/).
 
 ## A primeira vez
 
-1. **Aceite o pacote de recursos.** O jogo pergunta enquanto conecta. É ele que mostra a lista de jogadores, o painel da direita, os menus desenhados e as skins dos itens. Ele só baixa uma vez.
+1. **Aceite o pacote de recursos.** O jogo pergunta enquanto conecta. É ele que mostra a lista de jogadores, o painel da direita, os menus desenhados, as skins dos itens e os [veleiros](/wiki/itens/veleiros/) em 3D. Ele só baixa uma vez.
 2. **Crie uma senha.** Na primeira entrada, digite `/register <senha> <senha>` (a mesma senha duas vezes). A senha precisa ter de **8 a 64** caracteres, e senhas fáceis demais, como `12345678`, são recusadas.
 3. **Entre com a senha.** Das próximas vezes, digite `/login <senha>`. O servidor não lembra de você: a senha é pedida em toda entrada.
 4. **Escolha o seu continente.** Logo depois do login, abre um mapa para você escolher onde começar. Tudo sobre isso está em [A primeira entrada](/wiki/geral/primeira-entrada/).
@@ -33,7 +33,7 @@ Quem joga no celular, no tablet ou no Minecraft do Windows usa o Bedrock. O que 
 
 ### O pacote de recursos é obrigatório
 
-No Java 1.21.4 ou mais novo, quem **recusa** o pacote do GeoAnarchy é desconectado. Se recusou sem querer, entre de novo e aceite. Se o pacote só falhar ao baixar (internet ruim), você entra mesmo assim, e a lista de jogadores e o painel aparecem em texto simples.
+No Java, quem **recusa** o pacote do GeoAnarchy é desconectado. Se recusou sem querer, entre de novo e aceite. Se o pacote só falhar ao baixar (internet ruim), você entra mesmo assim, e a lista de jogadores e o painel aparecem em texto simples.
 
 ## A sua senha
 

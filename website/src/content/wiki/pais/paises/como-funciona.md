@@ -1,6 +1,6 @@
 ---
 title: Como um país funciona
-summary: As partes de um país, o líder, os cargos e os 19 interruptores, convites, pedidos, banimentos, o PvP entre membros, o chat do país, as configurações, o lema, o nome da capital e as boas-vindas.
+summary: As partes de um país, o líder, os cargos e os 19 interruptores, convites, pedidos, banimentos, o PvP entre membros, o chat do país, as configurações, as cores, o lema, o nome da capital, as boas-vindas e as leis.
 order: 2
 ---
 
@@ -95,10 +95,12 @@ Só o líder muda:
 
 | Comando | O que faz |
 |---|---|
-| `/pais nome <nome>` | Muda o nome. É {{pais.renomear}}, uma vez por dia |
-| `/pais cor <cor>` | Muda a cor (bordas, mapa, títulos). Amarelo, vermelho e branco ficam para as bordas especiais |
+| `/pais nome <nome>` | Muda o nome. É {{pais.renomear}}, quantas vezes quiser |
+| `/pais cor <cor>` | Muda a cor das bordas, do país no mapa ao vivo e do nome na borda. Veja as cores abaixo |
 | `/pais frase <de\|do\|da\|dos\|das>` | Como o nome aparece numa frase: "do Japão", "da França", "de Portugal" |
 | `/pais capital` | Muda a capital para a chunk onde você está (uma vez a cada 7 dias, nunca numa guerra). Na própria chunk da capital, muda só o ponto onde os membros renascem, na hora |
+
+As cores do `/pais cor`: azul, azul-escuro, ciano, turquesa, verde, verde-escuro, lima, laranja, marrom, vermelho-escuro, rosa, magenta, roxo, violeta, cinza e preto. O **vermelho** forte fica para as chunks sendo capturadas numa guerra, e o **amarelo** e o **branco** ficam para as bordas especiais.
 
 O nome tem de {{pais.nomeMin}} a {{pais.nomeMax}} letras, com cores, negrito e degradê. Monte as cores no [Gerador de cores](/wiki/ferramentas/), na aba **Nome de país**.
 
@@ -117,3 +119,15 @@ O líder, ou um cargo com o interruptor "configurar", escolhe também:
 - As palavras proibidas valem também aqui.
 
 > **Exemplo:** o Pedro digita `/pais capital nome Lisboa` e `/pais boas-vindas Bem-vindo a Portugal! Compre vinho na praça.` A Ana, da Espanha, entra em Portugal e lê a frase no chat; o Pedro, que é membro, não vê nada.
+
+## As leis
+
+As leis do país são um **livro**. O líder, ou um cargo com o interruptor "configurar", escreve um livro e pena, assina e usa **`/pais leis`** com o livro na mão. O título e as páginas viram as leis do país, até **50 páginas**. Um livro novo troca as leis antigas, e `/pais leis limpar` tira as leis.
+
+- **Qualquer um lê** as leis de um país com `/pais leis <país>` (sozinho, as do seu país) ou no botão **Leis** do cartão do país.
+- No Java, as leis abrem como um livro; no Bedrock, numa janela com o texto.
+- As palavras proibidas valem também nas leis.
+
+As leis são só texto: o jogo não obriga ninguém a cumprir. Quem quebra as leis de um país não é punido pelo servidor, mas o líder pode expulsar quem é membro.
+
+> **Exemplo:** o Pedro escreve no livro "Leis de Portugal: 1. Não roube das plantações da praça. 2. Quem desmatar, replanta.", assina e usa `/pais leis`. A Ana, da Espanha, lê com `/pais leis Portugal` antes de visitar.

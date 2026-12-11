@@ -25,7 +25,17 @@ Se você falar no Local e ninguém estiver perto, o jogo avisa que ninguém ouvi
 [Global] [Brasil] [Geo+] Pedro: oi
 ```
 
-Primeiro o canal, depois o **país** de quem escreveu (se tiver um), a **tag** (se tiver uma, veja [Tags e mensagens](/wiki/vip/tags-e-mensagens/)) e o nome. Clique no nome de alguém no chat para começar uma mensagem privada para ele.
+Primeiro o canal, depois o **país** de quem escreveu (se tiver um), a **tag** (se tiver uma, veja [Tags e mensagens](/wiki/vip/tags-e-mensagens/)) e o nome. Quem tem um plano VIP tem também o **selo** do plano antes do nome (veja [O selo do plano](/wiki/vip/planos-e-menu/#o-selo-e-o-cartão)). Clique no nome de alguém no chat para começar uma mensagem privada para ele.
+
+### O cartão e o perfil
+
+Passe o mouse no nome de um jogador **Geo+ ou maior** no chat e aparece o **cartão** dele: o plano, o país, o nível somado das skills e o tempo de jogo. Quem é Geo Ultra ou Geo Ultra+ também mostra a **bio**, uma frase de até 40 letras (`/bio`).
+
+Para ver tudo de alguém, use **`/perfil <jogador>`** (só quem está online). Sozinho, `/perfil` abre o seu: o plano, o país, as skills, o tempo de jogo, abates e mortes, as tags conquistadas, as conquistas e com quem você é casado.
+
+### Mostrar um item: [item]
+
+Quem é **Geo+ ou maior** pode escrever `[item]` numa mensagem: no lugar aparece o item da sua mão, e quem passar o mouse vê tudo dele (encantamentos, durabilidade, nome).
 
 ## Emojis
 

@@ -21,7 +21,7 @@ O preço não muda sozinho: é sempre o que o dono escreveu.
 /lojinhas
 ```
 
-Mostra tudo o que as lojinhas vendem e compram: o item, o preço, a lojinha, o dono, o país, as coordenadas e o estoque visto da última vez. Para um item só:
+Mostra tudo o que as lojinhas vendem e compram, em duas abas: **À venda** e **Comprando**. Cada oferta diz o item, o preço, a lojinha, o dono, o país, as coordenadas e o estoque visto da última vez. Para um item só:
 
 ```text
 /lojinhas diamond

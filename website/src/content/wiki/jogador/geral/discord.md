@@ -59,14 +59,15 @@ O bot também escreve num canal público do Discord, para todo mundo ver:
 |---|---|---|
 | `/saldo` | O seu dinheiro em Geos | Sim |
 | `/pais` | O banco, a próxima manutenção, o território e quem está online no seu país | Sim |
+| `/pais nome:<país>` | O cartão de qualquer país | Não |
 | `/guerra` | As guerras do seu país: contra quem, quando começam e quando acabam sozinhas | Sim |
-| `/preco <item>` | Quanto o mercado paga por um item agora, ou quanto ele custa no `/shop` | Não |
+| `/preco [item]` | Quanto o mercado paga por um item agora, ou quanto ele custa no `/shop`. Sem item, mostra os preços das plantações | Não |
 | `/depositar <valor>` | Deposita Geos da sua carteira no banco do seu país | Sim |
 | `/pagar <jogador> <valor>` | Envia Geos da sua carteira para outro jogador, até **{{discord.pagarPorDia}} por dia** | Sim |
 | `/notificacoes` | Escolhe os avisos que chegam por mensagem privada | Sim |
 | `/vincular` e `/desvincular` | Vincula ou desvincula a sua conta | |
 
-No `/preco`, use o nome do item em inglês, como no Minecraft: `diamond`, `iron_ingot`, `oak_log`.
+No `/preco` e no `/pais nome:`, comece a escrever e o Discord sugere os nomes. No `/preco` vale o nome em português ou em inglês: `diamante` ou `diamond`.
 
 ### Depositar e pagar pelo Discord
 

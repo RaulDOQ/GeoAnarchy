@@ -1,6 +1,6 @@
 ---
 title: Bebidas
-summary: As 20 bebidas do servidor, do café brasileiro à vodka russa. Como preparar no caldeirão, destilar, envelhecer no barril, e o que cada uma faz.
+summary: As 22 bebidas do servidor, do café brasileiro à vodka russa, com o ponche de Natal e o quentão. Como preparar no caldeirão, destilar, envelhecer no barril, e o que cada uma faz.
 order: 2
 ---
 
@@ -52,7 +52,7 @@ Se você sair do jogo ainda bêbado, ao voltar vem a **ressaca**: Lentidão e Fo
 
 ## O café
 
-O café não tem álcool. Ele dá **Pressa** (minera mais rápido) e faz a **fome cair pela metade da velocidade**, pelo mesmo tempo. Quanto melhor o café, mais dura: **15 segundos** no pior, **20 minutos** no Café Brasileiro perfeito.
+O café não tem álcool. Ele dá **Pressa** (minera mais rápido) e faz a **fome cair pela metade da velocidade**, pelo mesmo tempo. Isso vale para a fome de andar, correr, nadar, pular e minerar; curar a vida e lutar gastam a fome normal. Quanto melhor o café, mais dura: **15 segundos** no pior, **20 minutos** no Café Brasileiro perfeito.
 
 ## Todas as bebidas
 
@@ -100,6 +100,17 @@ O café não tem álcool. Ele dá **Pressa** (minera mais rápido) e faz a **fom
 
 > **Dica:** a Caipirinha leva uma **Cachaça pronta** no caldeirão. Faça a cachaça primeiro.
 
+### Bebidas de festa
+
+As duas bebidas das [festas do ano](/wiki/geral/eventos/). Dá para fazer o ano todo.
+
+| Bebida | Ingredientes | Caldeirão | Destilar | Barril | Álcool |
+|---|---|---|---|---|---|
+| **Ponche de Natal** | 3 maçãs, 3 fatias de melancia, 3 bagas doces, 2 açúcar | 3 min | não | não | 0 |
+| **Quentão** (festa junina) | 1 Cachaça, 2 cenouras, 2 açúcar | 4 min | não | não | 8 |
+
+> **Dica:** a Cachaça do quentão é uma garrafa de Cachaça pronta, feita antes no caldeirão.
+
 ## Os efeitos de cada bebida
 
 Além do álcool, algumas bebidas têm um efeito próprio. Os efeitos curtos diminuem quanto melhor a bebida, e os que dizem "até" somem numa bebida perfeita.
@@ -120,7 +131,7 @@ As outras bebidas não têm efeito além do álcool.
 
 ## Conquistas
 
-Beber uma bebida do servidor vale a conquista **Primeiro Gole** (₲ 20). Beber as **20**, de qualquer qualidade, vale a **Sommelier**: ₲ 300 e a tag **[SOMMELIER]**. Veja [Conquistas](/wiki/geral/conquistas/#bebidas).
+Beber uma bebida do servidor vale a conquista **Primeiro Gole** (₲ 20). Beber as **20** bebidas de sempre (o ponche e o quentão não contam), de qualquer qualidade, vale a **Sommelier**: ₲ 300 e a tag **[SOMMELIER]**. Veja [Conquistas](/wiki/geral/conquistas/#bebidas).
 
 ## Vender e trocar
 

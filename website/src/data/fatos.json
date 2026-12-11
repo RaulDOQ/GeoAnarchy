@@ -6,7 +6,7 @@
   "pais.semManutencaoDias": { "valor": 2, "fonte": { "plugin": "GeoCountries", "arquivo": "config.yml", "chave": "manutencao.dias-gratis" } },
   "pais.manutencaoDividaDias": { "valor": 3, "fonte": { "plugin": "GeoCountries", "arquivo": "config.yml", "chave": "manutencao.dias-de-divida" } },
   "pais.diasSemNinguem": { "valor": 30, "fonte": { "plugin": "GeoCountries", "arquivo": "config.yml", "chave": "fim.dias-sem-ninguem" } },
-  "pais.renomear": { "valor": 0, "formato": "geos", "fonte": { "plugin": "GeoCountries", "nota": "Mudar o nome é grátis no código (/pais nome, Countries.rename), uma vez a cada renomear.horas-entre-mudancas (24). 0 aparece como \"grátis\"; o teste do wiki.test.ts usa esta chave." } },
+  "pais.renomear": { "valor": 0, "formato": "geos", "fonte": { "plugin": "GeoCountries", "nota": "Mudar o nome é grátis no código (/pais nome, Countries.rename), sem espera desde 2026-12-11 (renomear.horas-entre-mudancas 0, t219). 0 aparece como \"grátis\"; o teste do wiki.test.ts usa esta chave." } },
   "pais.impostoConfirmar": { "valor": 1000, "formato": "geos", "fonte": { "plugin": "GeoCountries", "arquivo": "config.yml", "chave": "impostos.confirmar-acima-de" }, "nota": "O imposto dos membros não tem limite: acima disto por dia o jogo pergunta \"Tem certeza?\"." },
   "pais.nomeMin": { "valor": 3, "fonte": { "plugin": "GeoCountries", "arquivo": "config.yml", "chave": "nome.minimo" } },
   "pais.nomeMax": { "valor": 32, "fonte": { "plugin": "GeoCountries", "arquivo": "config.yml", "chave": "nome.maximo" }, "nota": "Conta só as letras, sem as cores. O Gerador de cores usa este número (countryMax em pt.ts)." },

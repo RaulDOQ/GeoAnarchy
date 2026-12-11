@@ -24,9 +24,9 @@ Fale com a equipe no [Discord](/wiki/geral/discord/), dizendo o nick da conta. N
 
 Os motivos mais comuns:
 
-- você **recusou o pacote de recursos**: ele é obrigatório no Java 1.21.4 ou mais novo;
+- você **recusou o pacote de recursos**: ele é obrigatório no Java;
 - você **demorou mais de {{login.segundos}} segundos** para digitar o `/register` ou o `/login`;
-- a sua versão do Minecraft é **mais antiga que a 1.12**.
+- o seu Java é **mais antigo que a 1.21.11**: troque a versão no launcher para a 1.21.11 ou mais nova.
 
 ### Posso ter mais de uma conta?
 
@@ -62,11 +62,19 @@ Contra jogadores, sim: depois do pouso, por **{{novato.protecaoMinutos}} minutos
 
 ### Tem /tpa, /home, /spawn ou /warp?
 
-Não. **Não existe teleporte** no servidor. Tudo é a pé, a cavalo ou de barco. O único teleporte é o pouso da primeira entrada, uma vez só.
+Não. **Não existe teleporte** no servidor. Tudo é a pé, a cavalo ou de barco. O único teleporte é o pouso da primeira entrada, uma vez só. Veja [Viajar pelo mundo](/wiki/geral/viajar/).
 
 ### O mundo é muito grande. Como eu me acho?
 
-O mundo é o mapa da Terra. Use o [mapa ao vivo](https://mapa.geoanarchy.net/) para ver onde você está e onde ficam os países. No Java, **F3** mostra as suas coordenadas. Leve um barco: o mar é o caminho mais rápido entre continentes.
+O mundo é o mapa da Terra. O [mapa ao vivo](https://mapa.geoanarchy.net/) abre num globo: chegue perto para ver onde você está e onde ficam os países. No Java, **F3** mostra as suas coordenadas. Uma placa com o nome de uma capital entre colchetes, como `[Lisboa]`, mostra a direção e a distância até ela. Leve um barco: o mar é o caminho mais rápido entre continentes.
+
+### Dá para dar a volta ao mundo?
+
+Dá. Quem passa da borda leste do mapa, depois da linha da data, sai no extremo oeste, e o contrário também. Veja [Viajar pelo mundo](/wiki/geral/viajar/).
+
+### Como eu faço um veleiro?
+
+Fique ao lado de um barco comum vazio na água e use `/veleiro evoluir`. O menu mostra os três tamanhos e o que falta de material. Só funciona no Java. Veja [Veleiros](/wiki/itens/veleiros/).
 
 ### Os outros me veem no mapa ao vivo?
 
@@ -128,7 +136,7 @@ Não. Um país por vez. Para trocar, saia com `/pais sair`.
 
 ### Como eu ganho dinheiro?
 
-Venda itens com `/vender`, de onde estiver. As **plantações** são o que mais paga. Veja [Visão geral da economia](/wiki/economia/visao-geral/).
+Venda itens com `/vender`, de onde estiver. As **plantações** são o que mais paga. Também pagam as [missões da semana](/wiki/geral/missoes-da-semana/) (`/missoes`) e as [recompensas](/wiki/geral/recompensas/) pela cabeça de outros jogadores. Veja [Visão geral da economia](/wiki/economia/visao-geral/).
 
 ### Onde eu compro diamantes, ferro ou comida?
 
@@ -174,7 +182,7 @@ Uma aba **GeoAnarchy** na tela de Progressos (tecla **L**): pisar nos continente
 
 ### Como eu faço as bebidas?
 
-No caldeirão com água e fogo embaixo; algumas também vão ao suporte de poções e ao barril. As 20 receitas estão em [Bebidas](/wiki/itens/bebidas/).
+No caldeirão com água e fogo embaixo; algumas também vão ao suporte de poções e ao barril. As receitas estão em [Bebidas](/wiki/itens/bebidas/). Os pratos brasileiros, como a feijoada e o brigadeiro, saem da bancada: veja [Pratos](/wiki/itens/pratos/).
 
 ### Onde eu vejo tudo o que o VIP dá?
 

@@ -1,6 +1,6 @@
 ---
 title: Como os preços funcionam
-summary: Por que o preço de um item cai quando muita gente vende, como ele volta ao normal, e por que as plantações pagam mais.
+summary: Por que o preço de um item cai quando muita gente vende, como ele volta ao normal, por que as plantações pagam mais e a falta da semana.
 order: 4
 ---
 
@@ -32,6 +32,17 @@ Todas as plantações pagam mais ou menos o mesmo por planta e por hora. Por iss
 | 1.000 | ₲ 0,20 | cerca de ₲ 450 |
 
 Ou seja: são precisos **centenas de inventários** vendidos pelo servidor todo para a cana ficar barata. Quando isso acontece, vender batata ou trigo, que continuam no preço normal, passa a pagar mais.
+
+## A falta da semana
+
+Toda **segunda-feira**, uma plantação fica **em falta** por 7 dias: o mercado passa a pagar **50% a mais** por ela. É sempre uma destas: trigo, cenoura, batata, beterraba, cana-de-açúcar, cacto, abóbora, fatia de melancia, bambu, alga, semente de cacau ou baga doce, e nunca a mesma da semana anterior.
+
+- O chat avisa quando a falta começa ("Falta de ... esta semana: o /mercado paga mais.") e de novo quando você entra no jogo.
+- O `/mercado` e o botão Mercado do `/economia` mostram no canto o item **Em falta**.
+- Cada venda faz o preço cair, como sempre. Quem vende primeiro ganha mais.
+- Depois dos 7 dias, o estoque volta ao normal.
+
+> **Exemplo:** na segunda, o chat avisa: falta de batata. O Pedro tinha um baú cheio de batatas guardadas e vende tudo logo cedo, antes que o resto do servidor faça o mesmo.
 
 ## Um exemplo raro: diamantes
 

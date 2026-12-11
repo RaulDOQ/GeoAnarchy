@@ -62,4 +62,4 @@ Para aplicar: em **/vip**, abra **Skins** e depois **Skins compradas**, segure o
 
 ## Para ver as skins
 
-As skins precisam do **pacote de recursos do servidor**: aceite quando o jogo perguntar, ao entrar. Funciona no **Java Edition 1.21.4 ou mais novo**. Em versões mais antigas, os itens aparecem normais. No **Bedrock**, a skin aparece no ícone do item (espada, ferramentas e armadura).
+As skins precisam do **pacote de recursos do servidor**: aceite quando o jogo perguntar, ao entrar. No **Java**, que entra na 1.21.11 ou mais nova, a skin aparece no item. No **Bedrock**, a skin aparece no ícone do item (espada, ferramentas e armadura).

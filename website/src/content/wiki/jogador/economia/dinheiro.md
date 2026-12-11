@@ -56,6 +56,9 @@ O jogo mostra os valores do jeito brasileiro, com o símbolo do Geo, **₲**: `�
 - **Vendendo para outros jogadores**, na sua [lojinha](/wiki/economia/ter-uma-lojinha/) ou para as ordens de compra das lojinhas deles.
 - **Recebendo de outros jogadores**, por serviços, trocas ou salário do seu país.
 - **Cumprindo as missões** de quem acabou de chegar, que pagam {{missoes.total}} no total. Veja [Missões e proteção](/wiki/geral/primeiros-passos/).
+- **Cumprindo as [missões da semana](/wiki/geral/missoes-da-semana/)** (`/missoes`): até ₲ 8.500 por semana, para todos.
+- **Levando uma [recompensa](/wiki/geral/recompensas/)**: mate quem tem Geos pela cabeça.
+- **Vendendo uma plantação em falta**: toda segunda, uma plantação paga 50% a mais. Veja [A falta da semana](/wiki/economia/precos/#a-falta-da-semana).
 
 ## Quem tem mais
 

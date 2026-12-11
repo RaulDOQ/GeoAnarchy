@@ -14,7 +14,7 @@ No GeoAnarchy, um **país** é um pedaço do mapa da Terra que um grupo de jogad
 - **Um banco**, com o dinheiro do país. É dele que sai a manutenção do território.
 - **Um nível**, de Tribo até Superpotência. Quanto maior o nível, maior o país pode ficar.
 
-Os países são criados e governados pelos próprios jogadores. O servidor não escolhe quem manda e não faz leis: isso é com os jogadores. Fora dos países, o lugar se chama **terra livre**.
+Os países são criados e governados pelos próprios jogadores. O servidor não escolhe quem manda e não faz leis: isso é com os jogadores. Cada país pode escrever as próprias leis num livro, que qualquer um lê com `/pais leis <país>`. Fora dos países, o lugar se chama **terra livre**.
 
 A lista de todos os países, com o nível, o líder, os membros e as guerras de cada um, fica na página [Países](/paises/).
 

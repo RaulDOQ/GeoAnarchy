@@ -1,6 +1,6 @@
 ---
 title: Planos e o Menu VIP
-summary: Os três planos VIP, o Menu VIP (/vip), o nome colorido, o nome de item, o XP a mais, o impulso de XP e o que cada plano libera.
+summary: Os três planos VIP, o Menu VIP (/vip), o que cada plano libera, o selo e o cartão, o perfil, os chapéus, o nome colorido, o nome de item, o XP a mais e o impulso de XP.
 order: 1
 ---
 
@@ -14,18 +14,7 @@ Quase tudo o que os planos liberam é visual e de conforto; o Geo Ultra+ também
 
 **/vip** (ou /menuvip) abre o Menu VIP. Ele abre para qualquer jogador, com ou sem plano. Ele também é o botão **VIP** do menu do servidor (**/menu**).
 
-No menu:
-
-- **Skins**: mude a aparência das suas espadas, ferramentas e armaduras (veja [Skins](/wiki/vip/skins/)).
-- **Nome colorido**: a sua cabeça, com o seu nome do jeito que ele aparece hoje. Clique para ver como pintar o nome.
-- **Tags**: troque a tag do seu plano por outra, como [EGO] ou [SIGMA] (veja [Tags e mensagens](/wiki/vip/tags-e-mensagens/)).
-- **Nome de item**: explica o /nomeitem, para dar um nome colorido ao item da sua mão.
-- **Mensagens de kill**: o que todos leem no chat quando você mata alguém.
-- **Mensagens de morte**: o que todos leem quando você morre.
-- **Mensagens de entrada**: o que todos leem quando você entra no servidor.
-- **Impulso de XP**: o seu impulso do mês, e se tem um rodando agora.
-- **Efeitos de kill** e **Efeitos de morte**: o show onde alguém cai (veja [Tags e mensagens](/wiki/vip/tags-e-mensagens/)).
-- **Seu plano**: qual é, e quantos dias faltam. Sem plano, o botão mostra onde ver os planos.
+O menu é uma página só. No topo ficam os **três planos**: o seu mostra quantos dias faltam. Embaixo de cada plano, um **ícone para cada benefício** dele: skins, tags, mensagens, efeitos, chapéus, impulso de XP e o resto da tabela abaixo. Clique num benefício para usar ou escolher. Clique num plano e o link da [Loja](/loja/) aparece no chat.
 
 Um botão que é de um plano que você não tem continua aparecendo, com a indicação do plano que ele precisa. Clicar nele avisa: *“Essa funcionalidade é apenas para Geo+.”*
 
@@ -70,12 +59,65 @@ Letras embaralhadas (&k) não são aceitas: ninguém conseguiria ler o seu nome.
 | Mensagens de morte para escolher | Não | Não | {{vip.mensagensMorte}} |
 | Efeitos de morte para escolher | Não | {{vip.efeitosMorte.ultra}} | {{vip.efeitosMorte.ultraPlus}} |
 | Efeitos de kill para escolher | Não | Não | {{vip.efeitosKill}} |
+| Selo do plano antes do nome (/selo) | Folha | Gota | Estrela |
+| Cartão ao passar o mouse no nome | Sim | Sim | Sim |
+| Mostrar o item da mão no chat ([item]) | Sim | Sim | Sim |
+| Cor do perfil (/perfil) | 1 cor | 1 cor | Degradê de 2 cores |
+| Bio no cartão (/bio) | Não | Sim | Sim |
+| Recados para a vítima (/recados) | Não | 6 | 12 |
+| Mensagens de saída para escolher | Não | 6 | 10 |
+| Chapéus (/chapeu) | Não | 6 | 12 |
 | Nome colorido em itens (/nomeitem) | Não | Não | Sim |
 | Mesa de trabalho em qualquer lugar (/craft) | Não | Não | Sim |
 | Bigorna em qualquer lugar (/anvil) | Não | Não | Sim |
+| Cortador de pedra, tear e mesa de cartografia em qualquer lugar (/cortador, /tear, /cartografia) | Não | Sim | Sim |
+| Rebolo e mesa de ferraria em qualquer lugar (/rebolo, /ferraria) | Não | Não | Sim |
+| Colheita automática (replanta e guarda no inventário) | Não | Não | Sim |
 | XP a mais | Não | Não | +{{vip.xp}} |
 | XP de habilidades a mais | Não | Não | +{{vip.xpSkills}} |
 | Impulso de XP do mês (/impulso) | Não | Não | 1 por mês |
+| Contador de abates na arma (/contador) | Não | Não | Sim |
+| Frasco de XP (/frasco) | Não | Não | Sim |
+| Grito de guerra (/grito) | Não | Não | Sim |
+| Alerta de preço do mercado (/alertapreco) | Não | Não | Sim |
+
+## O selo e o cartão
+
+O **selo** do seu plano aparece antes do seu nome no chat, no TAB e acima da cabeça: uma **folha** no Geo+, uma **gota** no Geo Ultra e uma **estrela** no Geo Ultra+. Para esconder ou mostrar: **/selo**.
+
+Quando alguém passa o mouse no seu nome no chat, aparece o seu **cartão**: o plano, o país, o nível somado das skills e o tempo de jogo. No Geo Ultra e no Geo Ultra+, o cartão também mostra a sua **bio**: escreva uma frase de até 40 letras com **/bio**.
+
+Com o Geo+, você também pode escrever **[item]** numa mensagem do chat: aparece o item da sua mão, e quem passar o mouse vê tudo dele.
+
+## O perfil
+
+**/perfil** abre o seu perfil, e **/perfil <jogador>** o de quem está online. Qualquer um pode abrir. O perfil mostra o plano, o país, as skills, o tempo de jogo, abates e mortes, as tags conquistadas, as conquistas, com quem a pessoa é casada e a bio.
+
+Com um plano, o botão **Cor do perfil** pinta o seu perfil. No Geo+ e no Geo Ultra, uma cor: vermelho, laranja, amarelo, verde, azul ou roxo. No Geo Ultra+, um degradê de uma cor para outra.
+
+## Chapéus
+
+**/chapeu** abre os chapéus, que você usa por cima do seu personagem. O Geo Ultra usa os 6 primeiros e o Geo Ultra+ todos os 12:
+
+- **Geo Ultra:** Boné, Touca de lã, Chapéu de pescador, Boina, Chapéu de palha e Capacete de mineiro.
+- **Geo Ultra+:** também o Chapéu de cangaceiro, a Cartola, o Chapéu de pirata, o Chapéu de gaúcho, a Coroa de flores e o Quepe de capitão.
+
+A **Coroa do Beta** é um chapéu à parte, dos vencedores dos rankings do beta (veja [Os prêmios do beta](/wiki/vip/tags-e-mensagens/#os-prêmios-do-beta)).
+
+O chapéu some se você tirar ou morrer: é só pôr de novo com /chapeu. Ele não vai junto com um capacete (tire o capacete antes), e **/chapeu tirar** tira. Os chapéus só aparecem no Java.
+
+## Recados e mensagens de saída
+
+- **Recados para a vítima** (Geo Ultra e Geo Ultra+): uma frase que só quem você mata lê, logo depois de morrer. Escolha no /vip, ou deixe sortear. Não quer ler os recados de quem te mata? **/recados** desliga (para todos os jogadores, com ou sem plano).
+- **Mensagens de saída** (Geo Ultra e Geo Ultra+): o que todos leem quando você sai do servidor. O Geo Ultra+ tem mais 4, em degradê.
+
+## Só no Geo Ultra+
+
+- **/contador**: segure uma arma e use: ela ganha a linha **Abates: 0** e conta cada jogador que você derrubar com ela. A contagem fica na arma, mesmo se ela mudar de dono.
+- **/frasco**: os seus níveis de XP viram um **Frasco de XP** com 90% dos pontos. Só você pode beber.
+- **/grito <frase>**: um grito de guerra de até 40 letras, que fecha o anúncio de toda guerra que você declarar, no chat e no Discord. `/grito limpar` tira.
+- **/alertapreco <item> <preço>**: o jogo avisa uma vez quando o mercado pagar esse preço pelo item, como `/alertapreco cana 0,60`. `/alertapreco` sozinho mostra os seus alertas, e `/alertapreco remover <item>` tira um.
+- **Colheita automática**: quebre uma plantação madura (trigo, cenoura, batata, beterraba ou fungo do Nether) e ela é replantada sozinha, com a colheita indo direto para o inventário. Numa cana-de-açúcar de 3 blocos ou mais, o bloco de baixo fica e o resto vai para o inventário. Funciona sozinha, sem comando. Se o inventário estiver cheio, o que não couber cai no chão.
 
 ## Nome de item
 

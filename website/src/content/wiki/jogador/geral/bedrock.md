@@ -48,6 +48,8 @@ No Java, algumas ações usam **Shift + clique**. No Bedrock, essas ações apar
 - **Lista de jogadores e painel da direita:** aparecem em texto, sem as imagens do Java.
 - **Cores RGB** (nomes coloridos, tags em degradê) aparecem um pouco diferentes.
 - **Bordas dos países:** no Java são uma parede transparente; no Bedrock, uma linha de partículas na altura dos seus olhos.
+- **Veleiros:** ainda não funcionam no Bedrock. Fazer, subir, sentar ou pilotar um veleiro mostra "Os veleiros ainda não funcionam no Bedrock. Entre pelo Java para navegar." Veja [Veleiros](/wiki/itens/veleiros/).
+- **Chapéus dos planos VIP:** só aparecem no Java.
 - **Botões no chat:** os avisos dos países com botões, como **[Aceitar]** ou **[Depositar]**, também mostram o comando, porque no Bedrock não dá para clicar no chat. Digite o comando que aparece.
 
 ### Tudo o resto é igual

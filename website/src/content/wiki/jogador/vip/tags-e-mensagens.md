@@ -1,12 +1,12 @@
 ---
 title: Tags e mensagens
-summary: As tags que trocam a tag do plano, as mensagens de kill, de entrada e de morte, os efeitos de kill e de morte, e o que cada plano pode escolher.
+summary: As tags que trocam a tag do plano, as tags exclusivas e das festas, as mensagens de kill, de entrada, de saída e de morte, os recados, os efeitos de kill e de morte, e o que cada plano pode escolher.
 order: 3
 ---
 
 ## Como escolher
 
-Abra o **/vip** e clique em **Tags**, **Mensagens de kill**, **Mensagens de entrada**, **Mensagens de morte**, **Efeitos de kill** ou **Efeitos de morte**. Cada botão mostra o texto com o seu nome, do jeito que os outros vão ler. Clique em um para usar. O que você está usando brilha.
+Abra o **/vip** e clique em **Tags**, **Mensagens de kill**, **Mensagens de entrada**, **Mensagens de saída**, **Mensagens de morte**, **Recados para a vítima**, **Efeitos de kill** ou **Efeitos de morte**. Cada botão mostra o texto com o seu nome, do jeito que os outros vão ler. Clique em um para usar. O que você está usando brilha.
 
 As opções de um plano que você não tem continuam aparecendo, com o plano que elas precisam. Quem tem um plano pode escolher também tudo o que os planos de baixo dão.
 
@@ -16,6 +16,8 @@ Nas mensagens, dois botões embaixo:
 - **Desligar**: volta à mensagem normal do jogo, ou a nenhum efeito.
 
 ## Tags
+
+**/tag** (ou /tags, /minhastags) abre **Minhas tags**: só as tags que você tem. Clique numa para usar; clique com o botão direito para mudar o estilo de uma tag do seu plano. No Bedrock, o segundo botão, **Mudar o estilo**, faz isso.
 
 A tag que você escolhe aparece **no lugar da tag do plano**: no chat, no /msg, no TAB e acima da cabeça.
 
@@ -67,10 +69,19 @@ Algumas tags não vêm com nenhum plano e não estão à venda: só a equipe pod
 
 | Tag | Para quem |
 |---|---|
-| **[TESTER]** prateada | Quem testou o servidor no beta |
-| **[TESTER]** dourada | Os caçadores de bugs que acharam mais de 5 bugs no beta |
+| **[TESTER]** cinza | Para quem testou o beta |
+| **[TESTER]** dourada | Para quem ajudou a testar o beta |
+| **[TESTER]** diamante (azul-claro) | Para os caçadores de bugs que acharam mais de 5 no beta |
 
 Quem ganha uma fica com ela para sempre, com ou sem plano.
+
+### Os prêmios do beta
+
+Os **3 primeiros** de cada um dos 8 rankings do beta ganham **₲ 15.000**, **₲ 10.000** ou **₲ 7.000** (1º, 2º e 3º), a tag **[TESTER]** e o chapéu **Coroa do Beta** (`/chapeu`, só no Java). Todos os outros que jogaram o beta por **1 hora ou mais** ganham **₲ 3.000** e a tag **[TESTER]**. O prêmio chega na primeira entrada depois do lançamento, mesmo para quem entra dias depois.
+
+### Tags das festas
+
+Quem joga durante uma das [festas do ano](/wiki/geral/eventos/) ganha a tag daquele ano: **[NATAL 2026]**, **[CARNAVAL 2027]**, **[FESTA JUNINA 2027]** e assim por diante. Elas também ficam para sempre e não mudam de estilo.
 
 ## Mensagens de kill
 
@@ -88,6 +99,18 @@ No fim, a mensagem diz **como foi**, como a mensagem normal do jogo: a arma, do 
 | Geo Ultra (mais 4, 10 no total) | Pedro amassou Ana · Pedro deu um baile em Ana · Pedro mostrou pra Ana quem manda no mapa · Pedro anexou Ana ao seu território |
 | Geo Ultra+ (mais 10, 20 no total, coloridas) | Pedro humilhou Ana · Pedro mandou Ana de volta pro spawn · Pedro botou Ana pra dormir · Pedro sambou na cara de Ana · Pedro jantou Ana · Ana foi de base. Culpa de Pedro. · Pedro moggou Ana sem esforço · Pedro farmou aura em cima de Ana · Pedro deixou Ana no chinelo · Pedro deu aula de PvP pra Ana |
 
+## Recados para a vítima
+
+Uma frase que **só quem você mata** lê, no chat, logo depois de morrer. São do **Geo Ultra** (6) e do **Geo Ultra+** (mais 6, em degradê). Alguns:
+
+- GG, volta pro spawn!
+- A mão escorregou? Acontece.
+- Nem suei.
+- Bem-vindo à anarquia. (Geo Ultra+)
+- Sem ressentimentos, foi só negócio. (Geo Ultra+)
+
+Não quer ler recados? **/recados** desliga os recados de quem te mata, para qualquer jogador. Digite de novo para ligar.
+
 ## Mensagens de entrada
 
 Trocam o “entrou no jogo” que todos leem quando você entra. São do **Geo Ultra** e do **Geo Ultra+**, todas coloridas:
@@ -100,6 +123,23 @@ Trocam o “entrou no jogo” que todos leem quando você entra. São do **Geo U
 - Pedro voltou pra farmar aura.
 
 Para não encher o chat, a sua mensagem aparece **no máximo uma vez a cada 10 minutos**. Se você sair e entrar de novo antes disso, aparece a mensagem normal.
+
+Só quem tem um plano aparece no chat ao entrar e ao sair: quando alguém sem plano entra ou sai, o chat não mostra nada. Escolher **Desligado** nas mensagens de entrada do /vip esconde a sua entrada também.
+
+## Mensagens de saída
+
+Trocam o "saiu do jogo" que todos leem quando você sai. São do **Geo Ultra** (6) e do **Geo Ultra+** (mais 4, em degradê):
+
+- Pedro foi dormir. Os baús estão seguros... por enquanto.
+- Pedro saiu de fininho.
+- Pedro saiu, mas volta já.
+- Podem respirar: Pedro saiu.
+- Pedro saiu. O mapa ficou mais calmo.
+- Pedro foi tomar um café.
+- Pedro saiu. A lenda volta amanhã. (Geo Ultra+)
+- Pedro saiu com a aura no máximo. (Geo Ultra+)
+- Pedro saiu da guerra... por hoje. (Geo Ultra+)
+- Pedro desconectou. Já bateu a saudade? (Geo Ultra+)
 
 ## Mensagens de morte
 

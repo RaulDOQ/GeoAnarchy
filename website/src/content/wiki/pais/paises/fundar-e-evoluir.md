@@ -28,7 +28,7 @@ Cada jogador pode ter **um** país. O passo a passo completo está no [Tutorial]
 - Nomes da equipe, palavras proibidas e o nome de outro país são recusados.
 - O jogo adivinha como o nome aparece numa frase ("do Japão", "da França", "de Portugal") e o líder corrige com `/pais frase`.
 
-Para trocar o nome: `/pais nome <nome novo>`. É **{{pais.renomear}}** e só pode ser feito **uma vez por dia**.
+Para trocar o nome: `/pais nome <nome novo>`. É **{{pais.renomear}}** e pode ser feito quantas vezes quiser.
 
 ## Os 10 níveis
 

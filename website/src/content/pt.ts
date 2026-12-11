@@ -604,7 +604,7 @@ export const pt = {
     items: {
       id: 'itens',
       title: 'Itens e bebidas',
-      intro: 'O que só existe no GeoAnarchy: as armas pesadas, que batem mais forte e mais devagar, e as 20 bebidas do BreweryX, do café brasileiro à vodka russa.',
+      intro: 'O que só existe no GeoAnarchy: as armas pesadas, que batem mais forte e mais devagar, os veleiros, os sete pratos brasileiros e as 22 bebidas do BreweryX, do café brasileiro à vodka russa.',
     },
     skills: {
       id: 'skills',
@@ -660,7 +660,7 @@ export const pt = {
           { id: 'bukkit', label: 'Outros plugins', note: 'Para plugins que só aceitam &x&R&R&G&G&B&B' },
         ],
         tips: [
-          `Mudar o nome de um país é ${fato('pais.renomear')}, mas só pode ser feito uma vez por dia: confira a prévia antes.`,
+          `Mudar o nome de um país é ${fato('pais.renomear')} e pode ser feito quantas vezes quiser.`,
           'O /nome é dos planos VIP e só aceita o seu próprio nome: as cores mudam, as letras (e as maiúsculas) não.',
           'Quem joga pelo Bedrock (celular e console) vê as cores RGB um pouco diferentes.',
         ],

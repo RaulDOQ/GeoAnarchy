@@ -73,6 +73,14 @@ O país pode cobrar de cada cargo um **imposto diário**, que vai para o banco d
 
 Se você não tiver o dinheiro na hora da cobrança, **fica devendo**: a dívida é cobrada quando você entra no jogo e em toda cobrança. Quem sai do país deixa a dívida para trás.
 
+O país também pode ficar com **até 10%** de cada venda sua ao mercado (`/vender`). Se o seu país cobra, o chat mostra quanto foi para o banco a cada venda.
+
+## As leis do país
+
+Cada país pode ter as suas **leis**, escritas num livro pelo líder. Leia com `/pais leis` (as do seu país) ou `/pais leis <país>`, ou no botão **Leis** do cartão do país.
+
+As leis são só texto: o servidor não pune quem quebra as leis de um país. Mas, se você é membro, o líder pode te expulsar. Veja [As leis](/wiki/pais/paises/como-funciona/#as-leis).
+
 ## O que ninguém pode
 
 - **Teleportar.** Não existe teleporte no servidor, nem para o seu país. Tudo é a pé, a cavalo ou de barco. O único teleporte é o pouso da [primeira entrada](/wiki/geral/primeira-entrada/), uma vez só.

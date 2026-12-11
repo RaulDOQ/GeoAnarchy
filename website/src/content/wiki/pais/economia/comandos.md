@@ -26,6 +26,7 @@ Só o líder do país:
 | `/pais sacar <valor>` | Saca do banco do país (ou só `/sacar <valor>`) |
 | `/pais historico [página]` | Quem pôs ou tirou quanto, e quando |
 | `/pais imposto <cargo> <valor>` | Define o imposto diário de um cargo (só o líder). `/pais imposto` sozinho mostra os impostos |
+| `/pais imposto venda <0-10>` | A parte de cada venda dos membros ao mercado que vai para o banco (só o líder) |
 | `/pais lotes precos <compra> <aluguel>` | Os preços dos lotes do país, por chunk (só o líder) |
 
 Os comandos de território, cargos e guerras estão na seção [Seu país](/wiki/pais/paises/como-funciona/). Os comandos de economia de todo jogador estão em [Comandos da economia](/wiki/economia/comandos/), e todos os comandos do servidor em [Comandos](/wiki/geral/comandos/).

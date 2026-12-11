@@ -24,10 +24,12 @@ São seis tarefas simples. Cada uma paga Geos **uma vez**, na hora em que você 
 ### Onde ver
 
 - **No painel da direita** da tela aparecem as suas missões: um quadradinho vazio em cada uma que falta e um ✔ nas que você já fez. Elas ficam lá nas suas primeiras **5 horas** de jogo.
-- **`/passos`** (ou **`/missoes`**) abre um menu com todas as missões, o que falta e quanto cada uma paga. Ele funciona sempre, mesmo depois das 5 horas.
+- **`/passos`** abre um menu com todas as missões, o que falta e quanto cada uma paga. Ele funciona sempre, mesmo depois das 5 horas.
 - **`/passos esconder`** tira as missões do painel, e **`/passos mostrar`** traz de volta. O botão do menu faz o mesmo.
 
 > **Exemplo:** o Pedro abre o guia ({{missoes.guia}}), vende um monte de cana com `/vender` ({{missoes.vender}} mais o valor da cana), dorme numa cama ({{missoes.cama}}), olha o `/recrutando` ({{missoes.recrutando}}) e entra num país ({{missoes.pais}}). Só falta sobreviver à noite.
+
+> **Dica:** estas missões são só do começo. Depois, todo mundo tem as **missões da semana**, que trocam toda segunda: veja em `/missoes` e em [Missões da semana](/wiki/geral/missoes-da-semana/).
 
 ## A proteção de novato
 
@@ -69,6 +71,7 @@ Nas primeiras horas, o jogo dá dicas curtas no chat, na hora certa. Cada dica a
 | Você tenta um comando de teleporte (`/tpa`, `/home`, `/spawn`...) | Aqui não existe teleporte |
 | Você minera ferro, ouro ou diamante pela primeira vez | As plantações pagam mais que os minérios |
 | Você escreve no chat pela primeira vez | O chat Global e o Local |
+| 15 minutos de jogo | As [missões da semana](/wiki/geral/missoes-da-semana/) (`/missoes`) |
 | Meia hora de jogo sem país | Os países que estão recrutando |
 
 Não quer dicas? **`/dicas`** desliga. Digite de novo para ligar.

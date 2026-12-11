@@ -20,6 +20,10 @@ Ou seja: **dentro dos países, só tem luta entre jogadores numa guerra, numa ar
 
 Os países e os seus limites aparecem no [mapa ao vivo](https://mapa.geoanarchy.net/). No jogo, o nome do país aparece na tela quando você entra nele.
 
+**Explosões** (TNT, creeper, cama, cristal do End) não quebram blocos em lugar nenhum, nem na terra livre, nem numa guerra. Mas ainda machucam.
+
+> **Dica:** na terra livre, quem tem uma [recompensa](/wiki/geral/recompensas/) pela cabeça vira alvo. E os baús de [suprimentos](/wiki/geral/suprimentos/) caem sempre na terra livre, onde vale tudo.
+
 ## Proteção de novato
 
 Nos seus primeiros **{{novato.protecaoMinutos}} minutos** de jogo depois do pouso, ninguém pode te atacar e você não pode atacar ninguém. Veja [Missões e proteção](/wiki/geral/primeiros-passos/).

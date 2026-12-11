@@ -43,7 +43,9 @@ O nome do item é o do Minecraft em inglês: `diamond`, `iron_ingot`, `oak_log`.
 /mercado
 ```
 
-Mostra quanto o mercado paga **agora** por cada item, separado por categoria, e quanto valem os que você tem. O baú do menu abre o menu de venda.
+Mostra quanto o mercado paga **agora** por cada item, em abas por categoria (e a aba **Tudo**), e quanto valem os que você tem. O baú do menu abre o menu de venda. No canto aparece o item **em falta** da semana, que paga mais: veja [A falta da semana](/wiki/economia/precos/#a-falta-da-semana).
+
+Se o seu país cobra imposto sobre vendas, uma parte de cada venda (até 10%) vai para o banco do país, e o chat mostra quanto foi.
 
 O preço de um item cai quando muita gente vende e volta ao normal com o tempo. As **plantações** são o que mais paga. Veja [Como os preços funcionam](/wiki/economia/precos/).
 

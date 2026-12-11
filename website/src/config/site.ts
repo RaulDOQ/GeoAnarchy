@@ -11,7 +11,7 @@ export const site = {
   java: {
     address: 'jogar.geoanarchy.net',
     /** Oldest Java client the server is meant to accept (ViaBackwards). */
-    minVersion: '1.12',
+    minVersion: '1.21.11',
     /** The version the server itself runs. */
     serverVersion: '1.21.11',
   },

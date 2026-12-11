@@ -85,7 +85,7 @@ O país antigo fica com o resto do território, a capital, o nível e a aliança
 Na hora em que a revolução é lançada, o novo país declara guerra ao antigo. Ela começa **1 hora** depois e funciona como qualquer guerra (veja [Guerras](/wiki/pais/paises/guerras/)), com estas diferenças:
 
 - ninguém capitula e ninguém se rende;
-- ela acaba em **paz** (`/pais guerra paz`), ou sozinha **4 dias** depois de começar. Ninguém paga nada;
+- ela acaba em **paz** (`/pais guerra paz`), num [tratado de paz](/wiki/pais/paises/guerras/#o-tratado-de-paz) ou sozinha **4 dias** depois de começar. Fora o que um tratado disser, ninguém paga nada;
 - a última chunk e a capital **também** são capturadas: o país que fica sem território acaba, os membros ficam sem país e o banco dele vai para o vencedor;
 - nem a aliança nem quem garante um dos dois entra sozinho: outro país só entra pedindo, com `/pais guerra apoiar`;
 - nada impede a guerra civil: nem os dias de fundado, nem o banco, nem o escudo.
