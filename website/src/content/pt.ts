@@ -366,6 +366,7 @@ export const pt = {
         'Nomes coloridos nos itens (/nomeitem)',
         'Mesa de trabalho em qualquer lugar, para craftar sem colocar uma (/craft)',
         'Bigorna em qualquer lugar, para consertar e renomear sem colocar uma (/anvil)',
+        'Seu baú de ender em qualquer lugar, sem colocar um (/ec)',
         `Mensagens de kill coloridas: escolha entre ${fato('vip.kills.ultraPlus')}`,
         `Mensagens de morte coloridas: escolha entre ${fato('vip.mensagensMorte')}`,
         `Efeitos de kill: escolha entre ${fato('vip.efeitosKill')}, com raio, fogos de artifício e coroa. Efeitos de morte: escolha entre ${fato('vip.efeitosMorte.ultraPlus')}`,

@@ -99,6 +99,7 @@ Todo membro do país pode depositar no banco do país. Sacar, só o líder e os 
 | `/nomeitem <nome>` | Dá um nome colorido ao item da sua mão (Geo Ultra+) |
 | `/craft` | Abre uma mesa de trabalho em qualquer lugar (Geo Ultra+) |
 | `/anvil` | Abre uma bigorna em qualquer lugar (Geo Ultra+) |
+| `/ec` | Abre o seu baú de ender em qualquer lugar (Geo Ultra+) |
 | `/cortador`, `/tear` e `/cartografia` | Abrem um cortador de pedra, um tear ou uma mesa de cartografia em qualquer lugar (Geo Ultra e Geo Ultra+) |
 | `/rebolo` e `/ferraria` | Abrem um rebolo ou uma mesa de ferraria em qualquer lugar (Geo Ultra+) |
 | `/impulso` | O impulso de XP para todo mundo online (Geo Ultra+) |

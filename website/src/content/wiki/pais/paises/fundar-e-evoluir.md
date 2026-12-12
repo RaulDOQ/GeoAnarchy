@@ -30,6 +30,8 @@ Cada jogador pode ter **um** país. O passo a passo completo está no [Tutorial]
 
 Para trocar o nome: `/pais nome <nome novo>`. É **{{pais.renomear}}** e pode ser feito quantas vezes quiser.
 
+No chat e no tab, um nome com mais de 15 letras aparece cortado, com "…" (como "República Feder…"), a não ser que o líder dê ao país um **nome curto**: `/pais nomecurto <nome>`, de 2 a 15 letras, com as mesmas cores e estilos.
+
 ## Os 10 níveis
 
 Subir de nível custa dinheiro, pago **uma vez** pelo banco do país. Cada nível também pede um número de **membros** (o líder conta).

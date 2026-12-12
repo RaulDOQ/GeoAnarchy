@@ -41,6 +41,8 @@ Cada cargo tem **19 interruptores**, cada um ligado ou desligado:
 
 O cargo dos visitantes se chama `visitante`: o país pode abrir para eles baús, portas, mecanismos, animais, plantações, aldeões e bancadas (construir e quebrar, nunca).
 
+**Aliados.** Quem é de um país da mesma aliança que o seu é *aliado*: por padrão pode só o que os visitantes podem, mas quem tem o interruptor configurar pode liberar para os aliados construir, quebrar, baús, portas, mecanismos, animais, plantações, aldeões e bancadas, com `/pais cargos aliado <interruptor> ligar` ou no menu, em Cargos → Aliados. Nas áreas (como um Armazém) e nos lotes com dono, aliados seguem só as regras dos visitantes, e camas continuam só dos membros. Quem sai da aliança perde tudo isso na hora; países garantidores não contam como aliados.
+
 - `/pais cargo <jogador> <cargo>` dá um cargo a um membro.
 - Em **Avançado**, no menu, o líder cria até **10 cargos novos** (`/pais cargos criar <nome>`). Cada novo começa logo acima do Civil.
 - Um cargo só mexe nos cargos **abaixo** dele, e só passa adiante o que ele mesmo pode.
@@ -96,6 +98,7 @@ Só o líder muda:
 | Comando | O que faz |
 |---|---|
 | `/pais nome <nome>` | Muda o nome. É {{pais.renomear}}, quantas vezes quiser |
+| `/pais nomecurto <nome>` | Um nome curto, de 2 a 15 letras, com cores e degradê, que o chat e o tab mostram no lugar do nome. Sem ele, um nome maior aparece ali cortado depois de 15 letras, com "…" (como "República Feder…"). `/pais nomecurto apagar` tira |
 | `/pais cor <cor>` | Muda a cor das bordas, do país no mapa ao vivo e do nome na borda. Veja as cores abaixo |
 | `/pais frase <de\|do\|da\|dos\|das>` | Como o nome aparece numa frase: "do Japão", "da França", "de Portugal" |
 | `/pais capital` | Muda a capital para a chunk onde você está (uma vez a cada 7 dias, nunca numa guerra). Na própria chunk da capital, muda só o ponto onde os membros renascem, na hora |

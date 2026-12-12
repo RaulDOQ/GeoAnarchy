@@ -18,9 +18,9 @@ O estoque normal é grande: o preço só cai de verdade quando **muita gente** v
 
 ## As plantações pagam mais
 
-A economia do GeoAnarchy gira em torno das **plantações**. Cana-de-açúcar, trigo, batata, cenoura, beterraba, abóbora, melancia, cacau, cacto, bambu, algas e bagas pagam mais por hora do que minerar, cortar árvores ou caçar.
+A economia do GeoAnarchy gira em torno das **plantações**. Cana-de-açúcar, trigo, batata, cenoura, beterraba, abóbora, melancia, cacau, bambu, algas e bagas pagam mais por hora do que minerar, cortar árvores ou caçar.
 
-Todas as plantações pagam mais ou menos o mesmo por planta e por hora. Por isso vale **trocar de plantação** quando uma fica barata.
+Todas as plantações pagam mais ou menos o mesmo por planta e por hora. Por isso vale **trocar de plantação** quando uma fica barata. A exceção é o **cacto**: ele cresce sozinho em fazendas enormes, então o mercado paga bem menos por ele, e pelo corante verde que sai dele.
 
 > **Exemplo: cana-de-açúcar.** O preço normal é **₲ 0,65** e o estoque normal é de 660.000 canas. Um inventário cheio (2.304 canas) paga cerca de **₲ 1.500**.
 

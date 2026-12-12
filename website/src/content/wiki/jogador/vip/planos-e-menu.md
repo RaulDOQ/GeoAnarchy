@@ -70,6 +70,7 @@ Letras embaralhadas (&k) não são aceitas: ninguém conseguiria ler o seu nome.
 | Nome colorido em itens (/nomeitem) | Não | Não | Sim |
 | Mesa de trabalho em qualquer lugar (/craft) | Não | Não | Sim |
 | Bigorna em qualquer lugar (/anvil) | Não | Não | Sim |
+| Baú de ender em qualquer lugar (/ec) | Não | Não | Sim |
 | Cortador de pedra, tear e mesa de cartografia em qualquer lugar (/cortador, /tear, /cartografia) | Não | Sim | Sim |
 | Rebolo e mesa de ferraria em qualquer lugar (/rebolo, /ferraria) | Não | Não | Sim |
 | Colheita automática (replanta e guarda no inventário) | Não | Não | Sim |
@@ -117,7 +118,8 @@ O chapéu some se você tirar ou morrer: é só pôr de novo com /chapeu. Ele n�
 - **/frasco**: os seus níveis de XP viram um **Frasco de XP** com 90% dos pontos. Só você pode beber.
 - **/grito <frase>**: um grito de guerra de até 40 letras, que fecha o anúncio de toda guerra que você declarar, no chat e no Discord. `/grito limpar` tira.
 - **/alertapreco <item> <preço>**: o jogo avisa uma vez quando o mercado pagar esse preço pelo item, como `/alertapreco cana 0,60`. `/alertapreco` sozinho mostra os seus alertas, e `/alertapreco remover <item>` tira um.
-- **Colheita automática**: quebre uma plantação madura (trigo, cenoura, batata, beterraba ou fungo do Nether) e ela é replantada sozinha, com a colheita indo direto para o inventário. Numa cana-de-açúcar de 3 blocos ou mais, o bloco de baixo fica e o resto vai para o inventário. Funciona sozinha, sem comando. Se o inventário estiver cheio, o que não couber cai no chão.
+- **/ec**: abre o seu baú de ender em qualquer lugar, sem precisar de um. Não abre em combate, nem em terra inimiga durante uma guerra.
+- **Colheita automática**: quebre uma plantação (trigo, cenoura, batata, beterraba ou fungo do Nether) em qualquer fase menos a primeira e ela é replantada sozinha, com a colheita indo direto para o inventário (quebrada antes de crescer, ela só recomeça). Numa cana-de-açúcar de 2 blocos ou mais, o bloco de baixo fica e o resto vai para o inventário. Funciona sozinha, sem comando. Se o inventário estiver cheio, o que não couber cai no chão.
 
 ## Nome de item
 
